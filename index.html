@@ -693,6 +693,33 @@ body.has-telbar{padding-bottom:76px}}
 .kq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .kq-alt{margin:0 0 30px;padding:18px 20px;border-radius:12px;background:#F3EEDF}
 .kq-alt b{display:block;font-size:1.12rem;margin-bottom:4px}
+
+/*tbk-card*/
+.tbk{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;max-width:960px;margin:0 auto;padding:30px 32px;border-radius:22px;background:linear-gradient(135deg,#FFF8EA 0%,#F6EAD2 100%);border:3px solid #C99A4B;box-shadow:0 10px 28px rgba(122,90,34,.18);text-decoration:none;color:var(--ink);position:relative;transition:transform .2s,box-shadow .2s}
+.tbk:hover,.tbk:focus-visible{transform:translateY(-3px);box-shadow:0 16px 36px rgba(122,90,34,.26)}
+.tbk:focus-visible{outline:4px solid var(--pine);outline-offset:4px}
+.tbk-art{display:grid;place-items:center}
+.tbk-svg{width:100%;max-width:190px;height:auto}
+.tbk-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;list-style:none}
+.tbk-chips li{background:#1D4A3D;color:#fff;font-weight:700;font-size:.92rem;border-radius:99px;padding:3px 14px}
+.tbk-h{margin:0 0 6px;font-size:clamp(1.35rem,3.4vw,1.85rem);line-height:1.5;color:#1D4A3D}
+.tbk-name{margin:0 0 14px;font-weight:700;font-size:1.12rem;color:#7A5A22}
+.tbk-name small{font-size:.95rem;font-weight:400;margin-left:4px;color:var(--ink)}
+.tbk-steps{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.tbk-steps li{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #E3CFA4;border-radius:10px;padding:8px 14px;font-weight:700;font-size:1.02rem}
+.tbk-steps i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#C99A4B;color:#fff;font-style:normal;font-size:.9rem}
+.tbk-btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;padding:0 28px;border-radius:14px;background:#1D4A3D;color:#fff;font-weight:700;font-size:1.3rem;letter-spacing:.04em;animation:tbkPulse 2.4s ease-out infinite}
+.tbk:hover .tbk-btn{background:#163B30}
+.tbk-ar{width:26px;height:26px;transition:transform .2s}
+.tbk:hover .tbk-ar{transform:translateX(5px)}
+.tbk-note{margin:10px 0 0;font-size:.98rem;color:#4a4033}
+@keyframes tbkPulse{0%{box-shadow:0 0 0 0 rgba(29,74,61,.45)}70%{box-shadow:0 0 0 14px rgba(29,74,61,0)}100%{box-shadow:0 0 0 0 rgba(29,74,61,0)}}
+@media (prefers-reduced-motion:reduce){.tbk-btn{animation:none}.tbk,.tbk-ar{transition:none}}
+@media (max-width:700px){.tbk{grid-template-columns:1fr;gap:12px;padding:22px 18px;text-align:start}.tbk-art{order:-1}.tbk-svg{max-width:130px}.tbk-btn{font-size:1.2rem;min-height:62px}}
+.tbk-sec{padding:34px 0 10px}
+.tbk.mini{grid-template-columns:110px minmax(0,1fr);gap:18px;padding:20px 22px;margin:0 0 28px}
+.tbk.mini .tbk-h{font-size:1.25rem}.tbk.mini .tbk-btn{min-height:56px;font-size:1.12rem}.tbk.mini .tbk-steps{margin-bottom:12px}
+@media (max-width:700px){.tbk.mini{grid-template-columns:1fr}.tbk.mini .tbk-svg{max-width:96px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "家じまい123", "alternateName": ["家じまい相談窓口", "iejimai123"], "url": "https://iejimai123.jp/"}</script>
 </head>
@@ -750,6 +777,7 @@ body.has-telbar{padding-bottom:76px}}
 <div><span class="emb"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path class="ac" d="M10.5 16.5l3.8 3.8 7.4-7.6"/></svg></span><p><b>相談・見積り<wbr>無料</b><span>費用は必ず事前にご説明し、納得いただいてから進めます</span></p></div>
 <div><span class="emb"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="18" height="13" rx="2"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/><circle class="ac" cx="16" cy="20" r="1.8"/><path class="ac" d="M16 21.8v2"/></svg></span><p><b>同意なく<wbr>情報を渡しません</b><span>提携先へおつなぎするときは、相手と範囲をお伝えし、同意をいただいてからにします</span></p></div>
 </div></div></div>
+<section class="tbk-sec" aria-label="家じまいの手引き書"><div class="wrap"><a class="tbk" href="tebiki/index.html"><div class="tbk-art"><svg class="tbk-svg" viewBox="0 0 160 140" aria-hidden="true"><rect x="22" y="14" width="104" height="116" rx="8" fill="#FFFDF7" stroke="#1D4A3D" stroke-width="3"/><rect x="22" y="14" width="18" height="116" rx="6" fill="#1D4A3D"/><g fill="#C99A4B"><circle cx="31" cy="34" r="3"/><circle cx="31" cy="58" r="3"/><circle cx="31" cy="82" r="3"/><circle cx="31" cy="106" r="3"/></g><g stroke="#1D4A3D" stroke-width="3" stroke-linecap="round" fill="none"><path d="M54 40l5 5 9-11"/><path d="M54 66l5 5 9-11"/><path d="M54 92l5 5 9-11" stroke="#C99A4B"/></g><g stroke="#9DB3A8" stroke-width="4" stroke-linecap="round"><path d="M76 40h36"/><path d="M76 66h30"/><path d="M76 92h34"/><path d="M54 116h50"/></g><g transform="rotate(35 128 92)"><rect x="120" y="44" width="14" height="66" rx="3" fill="#C99A4B" stroke="#7A5A22" stroke-width="2"/><path d="M120 110l7 14 7-14z" fill="#FBF6EC" stroke="#7A5A22" stroke-width="2"/><rect x="120" y="44" width="14" height="10" fill="#B5401F"/></g></svg></div><div class="tbk-body"><ul class="tbk-chips"><li>無料</li><li>登録なし</li><li>スマホでも書ける</li></ul><p class="tbk-h">「何から始めれば？」が、<br>質問に答えるだけで分かります</p><p class="tbk-name">家じまいの手引き書<small>（無料のエンディングノート）</small></p><ol class="tbk-steps"><li><i>1</i>質問に答える</li><li><i>2</i>やることが分かる</li><li><i>3</i>印刷・保存できる</li></ol><span class="tbk-btn">手引き書をはじめる<svg class="tbk-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="tbk-note">1つの章からでも大丈夫です。この端末に保存すれば、続きはいつでも書けます。</p></div></a></div></section>
 <section class="sec s123-sec" id="s123"><div class="wrap">
 <div class="sec-h"><span class="eyebrow">家じまい123</span><h2>家じまいは、<span class="nw">1・2・3</span>で進みます</h2><p>「家じまい123」の「123」は、家じまい相談窓口にご相談いただいてから、お手伝いが始まるまでの3つの段階を表しています。何から始めればよいか分からなくても、まずは「1」からで大丈夫です。</p></div>
 <ol class="s123">
@@ -758,7 +786,7 @@ body.has-telbar{padding-bottom:76px}}
 <li><span class="n" aria-hidden="true">3</span><div><b>任せる</b><p>納得いただいたものから、お手伝いを始めます。運営会社がお受けする内容は電子契約か紙の契約書で、提携先・専門家へのご依頼は各事業者とのご契約です。進み具合は窓口がまとめてお知らせします。</p></div></li>
 </ol>
 <p class="s123-foot"><a class="more" href="flow/index.html">流れと費用の考え方を詳しく見る</a></p>
-<a class="tb-ban" href="tebiki/index.html"><span class="tb-ban-l">無料・登録不要</span><b>家じまいの手引き書</b><span>エンディングノートと同じ13の章に答えていくだけで、ご自身の希望が整理され、これからやることが分かります。印刷も、鍵をかけて預けることもできます。</span><em>手引き書を書いてみる →</em></a>
+
 </div></section>
 
 
