@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>提携先の登録（面談なし・無料）｜家じまい123（家じまい相談窓口）</title><meta name="description" content="家じまい123の提携先として登録できるページです。片付け・不動産・工事・葬儀・士業など、家じまいに関わる事業者・専門家の方が、面談なしで登録できます。登録は無料、関西・岐阜・愛知。"><link rel="canonical" href="https://iejimai123.jp/touroku/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
+<link rel="stylesheet" href="../keiyaku/keiyaku.css">
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>お試し表示です（入力した内容は送信されません）</div>
+<header class="top"><div class="in">
+<a class="brand" href="../index.html"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 24 24 13l14 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 21.5V35h20V21.5" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M21 35v-7h6v7" stroke="#C99A45" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>家じまい123</b><small>提携先の登録</small></span></a>
+<a class="tel" href="https://lin.ee/U8w26AP" target="_blank" rel="noopener">お問い合わせ <b>LINEで質問する</b> <small>メール info@iejimai123.jp</small></a>
+</div></header>
+<main>
+<div id="formBox">
+<h1>提携先の登録</h1>
+<p>家じまい123は、ご高齢の方やそのご家族から、実家の片付け・空き家・相続・施設入居などのご相談をお受けし、内容に合う事業者・専門家の方へおつなぎしています。<br>このページから、<b>面談なしで</b>提携先として登録できます（10分ほど・無料）。</p>
+<div class="note"> <b>登録の流れ</b><br> ① このページで登録　→　② 窓口が内容と許可・登録を確認（書類の写しをお願いすることがあります）　→　③ 業務提携契約と秘密保持契約を、電子契約で結ぶ　→　④ 登録完了。ご相談に合わせておつなぎを始めます<br> 面談はありません。確認のご連絡は、メール（またはご希望の方法）でお送りします。紹介料などの条件は、業務提携契約書に明記します。士業の方からは紹介料をいただきません（提携の条件は別にあります）。 </div>
+
+<form id="f" class="card" style="margin-top:20px" novalidate>
+<div class="fld"><label>提携・協業の分野<span class="req">必須</span></label>
+<p class="hint">「大分類」→「中分類」→「小分類」の順に選び、詳しい内容は「詳細」に書いてください。分野が複数あるときは「＋ 分野を追加」で行を増やせます。</p>
+<div id="bn"></div>
+<button type="button" class="btn btn-o" id="bnAdd" style="margin-top:10px">＋ 分野を追加</button></div>
+<div class="fld"><label for="name">会社名・事務所名<span class="req">必須</span></label><input type="text" id="name" autocomplete="organization"></div>
+<div class="fld"><label for="person">ご担当者のお名前<span class="req">必須</span></label><input type="text" id="person" autocomplete="name"></div>
+<div class="fld"><label for="phone">電話番号<span class="req">必須</span></label><input type="tel" id="phone" autocomplete="tel"></div>
+<div class="fld"><label for="email">メールアドレス<span class="req">必須</span></label><input type="email" id="email" autocomplete="email"><p class="hint">受付のお知らせと、電子契約のご案内をお送りします。</p></div>
+<div class="fld"><label for="address">所在地</label><input type="text" id="address" autocomplete="street-address"></div>
+<div class="fld"><label><span id="areaLabel">対応できる地域</span><span class="req">必須</span></label><p class="hint">大分類（地方）→ 中分類（都道府県）→ 小分類（市区町村）の順に選べます。1回押すと「✓ 対応」、もう1回で「✕ 除外」になります。</p><div id="area"></div></div>
+<div class="fld"><label>ご連絡の方法<span class="req">必須</span></label><div class="chk" id="cway"><label><input type="radio" name="cway" value="メール" checked> メール</label><label><input type="radio" name="cway" value="LINE"> LINE</label><label><input type="radio" name="cway" value="電話"> 電話</label></div><p class="hint">確認のご連絡と、おつなぎのご案内をお送りする方法です。LINEを選んだ方は、登録のあとに家じまい123のLINEを友だち追加してください。</p></div>
+<div class="fld"><label for="license">許可・登録・資格（番号も）</label><input type="text" id="license" placeholder="例：古物商許可 第○○号、一般廃棄物収集運搬業許可（○○市）、宅地建物取引業 大阪府知事（1）第○○号 など"><p class="hint">業務に必要な許可・登録があれば、番号まで書いてください。確認のため、あとで写しをお願いすることがあります。</p></div>
+<div class="fld"><label for="web">ホームページ</label><input type="text" id="web" placeholder="https://"></div>
+<div class="fld"><label for="price">料金の目安</label><textarea id="price" placeholder="例：1Kの片付け 5万円〜、出張見積り無料、相続登記 8万円〜 など"></textarea><p class="hint">分かる範囲で大丈夫です。お客様にご説明するときの目安にします。</p></div> <div class="fld"><label for="hours">対応できる曜日・時間</label><input type="text" id="hours" placeholder="例：月〜土 9時〜18時、土日も可 など"></div> <div class="fld"><label for="intro">自己紹介・強み</label><textarea id="intro" placeholder="得意な作業、対応できる規模、ご高齢のお客様への配慮など"></textarea></div>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label>空欄のまま<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="agree" for="agree"><input type="checkbox" id="agree"><span>個人情報の取り扱いに同意します。また、おつなぎしたお客様の情報は、ご依頼の対応のためだけに使い、ほかに漏らさないことを約束します。</span></label>
+<p class="err" id="err" role="alert"></p>
+<div class="btns"><button class="btn" type="submit" id="send">この内容で登録する</button></div>
+</form>
+</div>
+<section class="card ok" id="done" hidden>
+<h2>登録を受け付けました</h2> <p>ありがとうございます。受付のメールをお送りしました。窓口で内容と許可・登録を確認し、ご希望の方法でご連絡します。そのあと、業務提携契約と秘密保持契約を電子契約でお送りします。</p> <p class="hint">メールが届かない場合は、迷惑メールのフォルダーもご確認ください。それでも届かないときは、<a href="https://lin.ee/U8w26AP" target="_blank" rel="noopener">家じまい123のLINE</a>か、info@iejimai123.jp までお知らせください。</p> </section>
+</main>
+<script src="../keiyaku/config.js"></script>
+<script src="../keiyaku/api.js"></script>
+<script src="../keiyaku/cities.js"></script>
+<script src="../keiyaku/areapick.js"></script>
+<script src="../keiyaku/bunrui.js"></script>
+<script src="../assets/guide.js" defer></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+if(window.KEIYAKU_DEMO)$('demoBar').hidden=false;
+AreaPick.render($('area'),'');
+var REF=(location.search.match(/[?&]r=([0-9a-f]{8})/)||[])[1]||'';
+if(REF&&!window.KEIYAKU_DEMO)keiyakuApi('staff.formInfo',{r:REF}).then(function(r){if(r.name){var n=document.createElement('p');n.className='note';n.textContent='担当：'+r.name+'（家じまい123）からのご案内です。';$('f').insertBefore(n,$('f').firstChild)}}).catch(function(){});
+function opt(v,list,ph){return '<option value="">'+ph+'</option>'+list.map(function(x){return '<option'+(x===v?' selected':'')+'>'+x.replace(/</g,'&lt;')+'</option>'}).join('')}
+function addRow(){var r=document.createElement('div');r.className='bn-row';
+ r.innerHTML='<label><span>大分類</span><select class="bn1">'+opt('',Bunrui.l1(),'選んでください')+'</select></label><label><span>中分類</span><select class="bn2" disabled>'+opt('',[],'先に大分類を選んでください')+'</select></label><label><span>小分類</span><select class="bn3" disabled>'+opt('',[],'先に中分類を選んでください')+'</select></label><label class="bn-d"><span>詳細</span><input type="text" class="bn4" placeholder="例：遺品整理は月10件まで。特殊清掃にも対応"></label><button type="button" class="bn-x" aria-label="この行を消す">この行を消す</button>';
+ var a=r.querySelector('.bn1'),b=r.querySelector('.bn2'),c=r.querySelector('.bn3');
+ a.onchange=function(){b.innerHTML=opt('',Bunrui.l2(a.value),a.value?'選んでください':'先に大分類を選んでください');b.disabled=!a.value;c.innerHTML=opt('',[],'先に中分類を選んでください');c.disabled=true;syncKind()};
+ b.onchange=function(){c.innerHTML=opt('',b.value?Bunrui.l3(a.value,b.value):[],b.value?'選んでください':'先に中分類を選んでください');c.disabled=!b.value};
+ r.querySelector('.bn-x').onclick=function(){if($('bn').children.length>1){r.remove();syncKind()}else{a.value='';a.onchange()}};
+ $('bn').appendChild(r);return r}
+function rows(){return [].map.call($('bn').querySelectorAll('.bn-row'),function(r){return {l1:r.querySelector('.bn1').value,l2:r.querySelector('.bn2').value,l3:r.querySelector('.bn3').value,d:r.querySelector('.bn4').value.trim()}}).filter(function(x){return x.l1})}
+function kindNow(){var rs=rows();return rs.length?Bunrui.kind(rs[0].l1):'協力企業'}
+function syncKind(){var k=kindNow();$('areaLabel').textContent=(k==='紹介・協業'||k==='事業連携')?'活動している地域':'対応できる地域'}
+
+
+addRow();$('bnAdd').onclick=function(){var r=addRow();r.querySelector('.bn1').focus()};syncKind();
+$('f').addEventListener('submit',function(e){e.preventDefault();var b=$('send');$('err').textContent='';
+ var v=function(id){return $(id).value.trim()};
+ var rs=rows(),svc=[];rs.forEach(function(x){Bunrui.svc(x.l1,x.l2,x.l3).forEach(function(q){if(svc.indexOf(q)<0)svc.push(q)})});
+ var form={mode:'touroku',contact_way:(document.querySelector('input[name=cway]:checked')||{}).value||'メール',price:v('price'),hours:v('hours'),ref:REF,kind:kindNow(),meeting:'',meet_dates:[],cats:rs.map(function(x){return x.l1+'／'+(x.l2||'未選択')+'／'+(x.l3||'未選択')+(x.d?'：'+x.d:'')}),name:v('name'),person:v('person'),phone:v('phone'),email:v('email'),address:v('address'),
+  fields:svc,fields_other:'',area:AreaPick.value($('area')),license:v('license'),web:v('web'),intro:v('intro'),website:v('website'),agree:$('agree').checked};
+ var miss=(!rs.length||rs.some(function(x){return !x.l2||!x.l3||((x.l2===Bunrui.OTHER||x.l3===Bunrui.OTHER)&&!x.d)}))?'bn':!form.name?'name':!form.person?'person':!form.phone?'phone':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)?'email':!form.area?'area':'';
+ if(miss){$('err').textContent={name:'会社名・事務所名',person:'ご担当者のお名前',phone:'電話番号',email:'メールアドレス',bn:'提携・協業の分野（大分類・中分類・小分類。「その他」を選んだときは詳細も）',area:'対応できる地域'}[miss]+'をご確認ください。';var fe=miss==='area'?$('area').querySelector('button'):miss==='bn'?$('bn').querySelector('select'):$(miss);if(fe)fe.focus();return}
+ if(!form.agree){$('err').textContent='同意の欄に印を付けてください。';return}
+ b.disabled=true;b.textContent='送っています…';
+ (window.KEIYAKU_DEMO?Promise.resolve({ok:true}):keiyakuApi('partner.apply',{form:form})).then(function(){$('formBox').hidden=true;$('done').hidden=false;window.scrollTo(0,0)})
+ .catch(function(x){$('err').textContent=x.message;b.disabled=false;b.textContent='この内容で登録する'})});
+})();
+</script>
+</body>
+</html>
