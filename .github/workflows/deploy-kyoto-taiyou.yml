@@ -1,0 +1,32 @@
+# 京都太陽行政書士事務所の新しいサイトを、先生側のエックスサーバーへ自動で載せる
+# sites/kyoto-taiyou/ が変わったときに動く。手動でも動かせる（Actions → この仕組み → Run workflow）
+# 必要な設定（リポジトリの Settings → Secrets and variables → Actions）
+#   Variables : KT_FTP_SERVER（例 sv12345.xserver.jp）、KT_FTP_USER（例 deploy@新しいドメイン）
+#   Secrets   : KT_FTP_PASSWORD（そのFTPアカウントのパスワード）
+#   FTPアカウントの接続先は /新しいドメイン/public_html（＝公開フォルダ）にしておく
+name: 京都太陽のサイトをエックスサーバーへ公開
+on:
+  push:
+    branches: [main]
+    paths: ["sites/kyoto-taiyou/**"]
+  workflow_dispatch:
+concurrency:
+  group: deploy-kyoto-taiyou
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: ${{ vars.KT_FTP_SERVER != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: FTPで転送（変わったファイルだけ）
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ vars.KT_FTP_SERVER }}
+          username: ${{ vars.KT_FTP_USER }}
+          password: ${{ secrets.KT_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./sites/kyoto-taiyou/
+          server-dir: ./
+          state-name: .ftp-deploy-sync-state.json
