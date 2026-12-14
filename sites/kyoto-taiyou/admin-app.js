@@ -19,7 +19,7 @@ const MASTER_DEF={
   dailyWork:['相談対応','書類作成','役所手続き','訪問・面談','全社員ヒアリング','見積・請求','営業・広報','セミナー','移動','事務'],
   docItem:['技術承継・定着支援プログラム（月額）','事業承継・M&A支援','補助金申請支援','契約書の作成','内容証明の作成','定款作成・会社設立','経営事項審査（経審）','在留資格の申請','公正証書遺言の起案','遺言・相続・終活 生前6点セット','任意後見契約書の起案','相談料（60分）','セミナー・講座','交通費（実費）','印紙代・手数料（実費）'],
   unit:['式','件','回','時間','ヶ月','通','名'],
-  payMethod:['銀行振込','現金','クレジットカード','口座振替','電子マネー・QR決済'],
+  payMethod:['口座振替','銀行振込','現金','クレジットカード','電子マネー・QR決済'],
   expKind:['交通費','通信費','会費・登録料','研修費','書籍・資料','事務用品','広告・ホームページ','外注費','印紙・手数料（立替）','家賃・光熱費','その他'],
   expStatus:['支払予定','支払済'],
   quoteStatus:['作成中','提出済','受注','失注'],
@@ -47,7 +47,7 @@ const CTR_TPL_DEF=[
 本契約の期間は、{{開始日}}から{{期間}}とする。
 
 第4条（委託料）
-本業務の委託料は{{金額}}とし、甲は乙の発行する請求書に従い、指定の期日までに乙の指定する口座に振り込んで支払う。振込手数料は甲の負担とする。
+本業務の委託料は{{金額}}とし、甲は乙の発行する請求書に従い、甲の指定する口座からの口座振替により、取り決めた振替日に支払う。口座振替の手数料は甲の負担とする。
 
 第5条（返金制度）
 6ヶ月プランについては、乙が別に定める条件を満たした場合に限り、甲が支払った委託料の全額を返金する。条件の詳細は別紙のとおりとする。
@@ -640,7 +640,7 @@ function openDoc(id,preset){
   on('[data-dup]',()=>{collect();const c=JSON.parse(JSON.stringify(d));delete c.id;c.no=nextNo(c.type);c.issue=today();c.status='作成中';delete c.fromId;m.close();openDoc(null,c);});
   on('[data-toinv]',()=>{collect();d.status='受注';save('doc',d);const c=JSON.parse(JSON.stringify(d));delete c.id;c.type='請求';c.no=nextNo('請求');c.issue=today();c.due=addDays(today(),30);c.status='作成中';c.fromId=d.id;m.close();openDoc(null,c);toast('見積から請求書を作りました。確かめて保存してください');});
   on('[data-toctr]',()=>{collect();save('doc',d);m.close();openCtr(null,{custId:d.custId,caseId:d.caseId,docId:d.id,title:d.title,amount:yen(docCalc(d).total)+'（税込）'});});
-  on('[data-rcv]',()=>{collect();save('doc',d);m.close();openRcv(null,{docId:d.id,date:today(),amount:docCalc(d).total-paidOf(d.id),method:'銀行振込'});});
+  on('[data-rcv]',()=>{collect();save('doc',d);m.close();openRcv(null,{docId:d.id,date:today(),amount:docCalc(d).total-paidOf(d.id),method:'口座振替'});});
   on('[data-mail]',()=>{collect();save('doc',d);const c=get('cust',d.custId)||{};const tot=docCalc(d).total;m.close();openMail({to:c.mail||'',subject:`【${OFFICE.name}】${d.type==='見積'?'お見積り':'ご請求'}のご案内（${d.no}）`,body:`${c.company?c.company+'\n':''}${c.name||''} 様\n\nいつもお世話になっております。\n${OFFICE.name}の松宮でございます。\n\n${d.title}について、${d.type==='見積'?'お見積書':'ご請求書'}をお送りいたします。\n\n・番号：${d.no}\n・金額：${yen(tot)}（税込）\n・${d.type==='見積'?'有効期限':'お支払い期限'}：${dstr(d.due)}\n${d.type==='請求'&&OFFICE.bank?'・お振込先：'+OFFICE.bank+'\n':''}\n書類はPDFで添付しております。ご確認のほど、よろしくお願いいたします。\n\n${sign()}`,onDone:(o,via)=>{if(d.type==='請求'&&d.status==='作成中'){d.status='請求済';save('doc',d);}if(d.type==='見積'&&d.status==='作成中'){d.status='提出済';save('doc',d);}if(d.caseId){const k=get('case',d.caseId);if(k){k.log=k.log||[];k.log.unshift({at:nowStr(),kind:d.type==='見積'?'見積':'請求',by:ME.name,text:d.type+'書 '+d.no+' を送付（'+via+'）'});save('case',k);}}refresh();}});});
 }
 function printDoc(d){
@@ -663,7 +663,7 @@ const openRcv=(id,preset)=>editRec('rcv',id,RCV_F,'入金',preset,r=>{const d=r.
 VIEWS.rcv=el=>{
   const ym=today().slice(0,7);const sum=DB.rcv.filter(r=>String(r.date).slice(0,7)===ym).reduce((s,r)=>s+(Number(r.amount)||0),0);
   const waits=DB.doc.filter(d=>d.type==='請求'&&['請求済','一部入金','期限超過'].includes(invStatus(d)));
-  listView(el,{search:'名義・番号で探す',items:()=>DB.rcv.slice().sort((a,b)=>String(b.date).localeCompare(a.date)),item:rcvItem,addLabel:'入金を記録',onAdd:()=>openRcv(null,{date:today(),method:'銀行振込'}),extra:`<div class="grid2"><div class="card"><span class="muted">今月の入金</span><b style="display:block;font-size:22px">${yen(sum)}</b></div><div class="card"><span class="muted">入金待ちの請求</span><b style="display:block;font-size:22px">${waits.length}件　${yen(waits.reduce((s,d)=>s+docCalc(d).total-paidOf(d.id),0))}</b></div></div>${waits.length?`<section class="card"><h2>入金待ち</h2><ul class="list">${waits.map(docItem).join('')}</ul></section>`:''}`,empty:'入金の記録はまだありません'});
+  listView(el,{search:'名義・番号で探す',items:()=>DB.rcv.slice().sort((a,b)=>String(b.date).localeCompare(a.date)),item:rcvItem,addLabel:'入金を記録',onAdd:()=>openRcv(null,{date:today(),method:'口座振替'}),extra:`<div class="grid2"><div class="card"><span class="muted">今月の入金</span><b style="display:block;font-size:22px">${yen(sum)}</b></div><div class="card"><span class="muted">入金待ちの請求</span><b style="display:block;font-size:22px">${waits.length}件　${yen(waits.reduce((s,d)=>s+docCalc(d).total-paidOf(d.id),0))}</b></div></div>${waits.length?`<section class="card"><h2>入金待ち</h2><ul class="list">${waits.map(docItem).join('')}</ul></section>`:''}`,empty:'入金の記録はまだありません'});
 };
 
 /* ---------- 支払い ---------- */

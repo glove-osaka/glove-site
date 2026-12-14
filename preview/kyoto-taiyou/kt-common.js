@@ -50,13 +50,13 @@
       {n:'女性起業 事業プランニングコース',note:'',p:'19万円',ps:''},
       {n:'高齢者向け 詐欺被害防止セミナー',note:'',p:'無料',ps:''}]},
     terms:{
-      pay:['クレジットカード','銀行振込'],payOther:'',payNote:'分割払いをご利用の場合は分割手数料がかかります。',
-      payTiming:'クレジットカード：ご注文時に確定します。\n銀行振込：お振込みの時点で確定します。',
+      pay:['口座振替'],payOther:'',payNote:'ご契約時に、引き落とし口座のお手続きをご案内します。',
+      payTiming:'口座振替：ご契約時に取り決めた振替日に、ご指定の口座から引き落とします。',
       coolingOff:'インターネットでのお申込みには、法律上のクーリングオフ制度はありません。当事務所では独自の制度として、お申込み日から7日以内にご連絡いただければ、お支払い済みの金額を返金いたします。返金時の振込手数料はお客様のご負担となります。',
       cancel:'中途解約の場合は、お支払い額を講座の回数で割った金額に、残りの回数をかけた金額を振込で返金いたします。振込手数料はお客様のご負担となります。',
       delivery:'お支払いの確認後24時間以内に、メールまたはLINE公式アカウントでご案内いたします。',
       defect:'お申込み内容と異なる場合や、データが破損していた場合は、7日以内にご連絡ください。状況を確認のうえ、改めて提供いたします。',
-      extraFees:'分割払いの手数料、振込手数料'
+      extraFees:'返金時の振込手数料'
     }
   };
   var SITE_KEYS={info:'kt-info-v1',news:'kt-news-v1',fees:'kt-fees-v1',terms:'kt-settings-v1'};
@@ -82,6 +82,11 @@
 
   /* サイト表示用データを保存先から取り込む（公開側） */
   function pullSite(){
+    if(!apiUrl()&&onServer()){
+      return fetch('api/site.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+        var any=false;['info','news','fees','terms'].forEach(function(k){if(j&&j[k]!==undefined&&j[k]!==null){setJ(SITE_KEYS[k],j[k]);any=true;}});return any;
+      }).catch(function(){return false;});
+    }
     if(!apiUrl())return Promise.resolve(false);
     return call('siteData',{}).then(function(j){
       ['info','news','fees','terms'].forEach(function(k){if(j[k]!==undefined&&j[k]!==null)setJ(SITE_KEYS[k],j[k]);});
@@ -111,5 +116,10 @@
     return Promise.all((files||[]).map(fileToB64)).then(function(fs){return call('publicInquiry',{rec:rec,files:fs});});
   }
 
-  window.KT={DEF:DEF,SITE_KEYS:SITE_KEYS,site:site,getJ:getJ,setJ:setJ,esc:esc,pad:pad,today:today,nowStr:nowStr,uid:uid,yen:yen,apiUrl:apiUrl,call:call,pullSite:pullSite,submitInquiry:submitInquiry};
+  /* 管理画面から、サイトの内容をサーバーに保存する（エックスサーバー上のみ） */
+  function saveSite(key,val,pass,action){
+    return fetch('api/site.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action||'save',key:key,val:val,pass:pass})})
+      .then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'保存できませんでした'};return j;});});
+  }
+  window.KT={DEF:DEF,SITE_KEYS:SITE_KEYS,site:site,getJ:getJ,setJ:setJ,esc:esc,pad:pad,today:today,nowStr:nowStr,uid:uid,yen:yen,apiUrl:apiUrl,call:call,pullSite:pullSite,onServer:onServer,saveSite:saveSite,submitInquiry:submitInquiry};
 })();
