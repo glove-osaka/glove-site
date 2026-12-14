@@ -222,22 +222,9 @@ function saveConf(key,val){
 }
 /* エックスサーバー上では、お知らせ・料金などをサーバーに保存し、ホームページにすぐ反映する */
 const SITE_SRV=!REMOTE&&KT.onServer();
-function askPass(msg){
-  return new Promise(res=>{
-    const bg=document.createElement('div');bg.className='kt-pw-bg';
-    bg.innerHTML=`<div class="kt-pw" role="dialog" aria-modal="true" aria-labelledby="kt-pw-h"><h2 id="kt-pw-h">ホームページへ反映する合言葉</h2><p>${msg||'この端末で初めて反映するときだけ入力します。<br>まだ合言葉を決めていない場合は、ここで決めた言葉（8文字以上）が合言葉になります。'}</p><input type="password" id="kt-pw-in" autocomplete="current-password" aria-label="合言葉"><div class="row"><span class="spacer"></span><button class="btn" data-x>やめる</button><button class="btn btn-main" data-ok>反映する</button></div></div>`;
-    document.body.appendChild(bg);const inp=bg.querySelector('#kt-pw-in');inp.focus();
-    const fin=v=>{bg.remove();res(v);};
-    bg.querySelector('[data-x]').onclick=()=>fin('');
-    bg.querySelector('[data-ok]').onclick=()=>fin(inp.value.trim());
-    inp.addEventListener('keydown',e=>{if(e.key==='Enter')fin(inp.value.trim());if(e.key==='Escape')fin('');});
-  });
-}
-async function pushSite(key,val,msg){
-  let pass=getJ('kt-site-pass','');
-  if(!pass){pass=await askPass(msg);if(!pass){toast('ホームページへの反映はしていません（この端末にだけ登録）');return;}}
-  try{await KT.saveSite(key,val,pass);setJ('kt-site-pass',pass);toast('ホームページに反映しました');}
-  catch(e){if(e.code==='auth'){setJ('kt-site-pass','');return pushSite(key,val,'合言葉が違うか、短すぎます（8文字以上）。もう一度入力してください。');}toast('反映できませんでした：'+(e.message||''));}
+async function pushSite(key,val){
+  try{await KT.saveSite(key,val,'');toast('ホームページに反映しました');}
+  catch(e){toast('反映できませんでした：'+(e.message||''));}
 }
 const get=(t,id)=>DB[t].find(r=>r.id===id);
 const custName=id=>{const c=get('cust',id);return c?(c.company?c.company+'　'+c.name:c.name):'';};
