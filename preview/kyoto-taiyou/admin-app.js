@@ -945,7 +945,7 @@ async function srvGate(g){
 /* ---------- フォームから届いた相談を、サーバーから取り込む ---------- */
 async function pullInq(){
   if(!SITE_SRV)return 0;
-  let items=[];try{items=await KT.serverInquiries();}catch(e){if(e.code==='auth'){ME=null;showGate();}return 0;}
+  let items=[];try{items=await KT.serverInquiries();}catch(e){if(e&&e.code==='auth'){ME=null;showGate();}else toast('届いた相談を読み込めませんでした：'+((e&&e.message)||'ページを読み込み直してください'));return 0;}
   let n=0;
   items.forEach(r=>{
     const cur=DB.inq.find(x=>x.no===r.no);
