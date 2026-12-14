@@ -3,3 +3,4 @@ User-agent: *
 Disallow: /
 
 # 2026-12-14 kyotosun.com へ転送
+# 18:28 転送の確認
