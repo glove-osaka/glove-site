@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
 /* ---------- 設定 ---------- */
-const TO_ADDR     = 'info@kyoto-taiyou.com';          // 相談が届くアドレス
+const TO_ADDR     = 'info@kyotosun.com';          // 相談が届くアドレス
 const FROM_ADDR   = 'no-reply@kyotosun.com';           // 送り主（このサーバーのドメイン）
 const OFFICE_NAME = '京都太陽行政書士事務所';
 const OFFICE_TEL  = '075-312-6647';

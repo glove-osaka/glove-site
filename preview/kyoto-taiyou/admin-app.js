@@ -157,7 +157,7 @@ const CTR_TPL_DEF=[
 　　{{事務所名}}
 　　{{行政書士名}}`}
 ];
-const OFFICE_DEF={name:'京都太陽行政書士事務所',rep:'特定行政書士　松宮 紀代',zip:'615-0023',addr:'京都府京都市右京区西院西平町',tel:'075-312-6647',mail:'contact@kyoto-taiyou.com',regNo:'',bank:'',invoiceNote:'お振込手数料はご負担いただきますようお願いいたします。',signText:''};
+const OFFICE_DEF={name:'京都太陽行政書士事務所',rep:'特定行政書士　松宮 紀代',zip:'615-0023',addr:'京都府京都市右京区西院西平町',tel:'075-312-6647',mail:'info@kyotosun.com',regNo:'',bank:'',invoiceNote:'お振込手数料はご負担いただきますようお願いいたします。',signText:''};
 
 /* ================= 保存 ================= */
 const KEYS={inq:'kt-inq-v1',cust:'kt-db-cust',case:'kt-db-case',ev:'kt-db-ev',daily:'kt-db-daily',doc:'kt-db-doc',rcv:'kt-db-rcv',exp:'kt-db-exp',ctr:'kt-db-ctr'};

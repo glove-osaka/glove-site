@@ -15,7 +15,7 @@
 
   /* ---------- 初期データ（サイトの表示） ---------- */
   var DEF = {
-    info:{tel:'075-312-6647',hours:'9:00〜18:00',mail:'contact@kyoto-taiyou.com'},
+    info:{tel:'075-312-6647',hours:'9:00〜18:00',mail:'info@kyotosun.com'},
     news:[
       {d:'2026-11-08',l:'ご案内',t:'ホームページを新しくしました。企業・個人のご相談をフォームから受け付けています'},
       {d:'2025-08-16',l:'相談会',t:'8月17日（日）10時〜17時半、京都駅八条口のイオンモールで終活の無料相談会を行います'},
@@ -24,7 +24,7 @@
       {d:'2025-05-24',l:'講演',t:'いよいよ明日、特別講演を行います'},
       {d:'2025-05-04',l:'講演',t:'公認会計士・市ノ澤翔氏による経営改善講演を主催します'},
       {d:'2024-11-09',l:'ご案内',t:'ご依頼について'},
-      {d:'2024-10-16',l:'重要',t:'メールアドレスが変わりました（新しいアドレス：contact@kyoto-taiyou.com）'},
+      {d:'2024-10-16',l:'重要',t:'メールアドレスが変わりました（新しいアドレス：info@kyotosun.com）'},
       {d:'2024-07-10',l:'セミナー',t:'遺言を1日で作るセミナー・遺産分割協議書を1日で作るセミナーへのご参加ありがとうございました'},
       {d:'2024-05-26',l:'セミナー',t:'6月22日・24日のセミナー、満席のお礼'}
     ],
@@ -97,7 +97,7 @@
   /* 相談フォームの受付（公開側） */
   function fileToB64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res({name:f.name,type:f.type,data:String(r.result).split(',')[1]});};r.onerror=rej;r.readAsDataURL(f);});}
   /* 相談フォームの受付
-     ・エックスサーバー上（kyotosun.com など）では api/inquiry.php に送る → info@kyoto-taiyou.com にメールで届く
+     ・エックスサーバー上（kyotosun.com など）では api/inquiry.php に送る → info@kyotosun.com にメールで届く
      ・Googleスプレッドシートを設定した場合はそちらへ
      ・確認用の画面では、この端末に保存するだけ */
   var T0=Date.now();

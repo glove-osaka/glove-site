@@ -3,7 +3,7 @@
  * 設置手順は「設置手順.md」を見てください。
  *
  * スクリプトのプロパティ（設定画面で登録）
- *   NOTIFY_TO          … 新しい相談の通知を受け取るメール（例 contact@kyoto-taiyou.com）
+ *   NOTIFY_TO          … 新しい相談の通知を受け取るメール（例 info@kyotosun.com）
  *   OFFICE_NAME        … 送信者名（例 京都太陽行政書士事務所）
  *   SITE_URL           … サイトの住所（例 https://kyoto-taiyou.com/）署名ページのリンクに使う
  *   ANTHROPIC_API_KEY  … AIを使う場合だけ（Claudeの開発者向けの鍵）
