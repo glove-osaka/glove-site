@@ -8,23 +8,32 @@ name: 京都太陽のサイトをエックスサーバーへ公開
 on:
   push:
     branches: [main]
-    paths: ["sites/kyoto-taiyou/**"]
+    paths: ["sites/kyoto-taiyou/**", ".github/workflows/deploy-kyoto-taiyou.yml"]
   workflow_dispatch:
 concurrency:
   group: deploy-kyoto-taiyou
   cancel-in-progress: false
 jobs:
   deploy:
-    if: ${{ vars.KT_FTP_SERVER != '' }}
     runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ vars.KT_FTP_SERVER || secrets.KT_FTP_SERVER }}
+      FTP_USER: ${{ vars.KT_FTP_USER || secrets.KT_FTP_USER }}
+      FTP_PASS: ${{ secrets.KT_FTP_PASSWORD || vars.KT_FTP_PASSWORD }}
     steps:
+      - name: 登録の確認
+        run: |
+          [ -n "$FTP_SERVER" ] && echo "KT_FTP_SERVER あり" || echo "::error::KT_FTP_SERVER が見つかりません"
+          [ -n "$FTP_USER" ] && echo "KT_FTP_USER あり" || echo "::error::KT_FTP_USER が見つかりません"
+          [ -n "$FTP_PASS" ] && echo "KT_FTP_PASSWORD あり" || echo "::error::KT_FTP_PASSWORD が見つかりません"
+          [ -n "$FTP_SERVER" ] && [ -n "$FTP_USER" ] && [ -n "$FTP_PASS" ]
       - uses: actions/checkout@v4
       - name: FTPで転送（変わったファイルだけ）
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ vars.KT_FTP_SERVER }}
-          username: ${{ vars.KT_FTP_USER }}
-          password: ${{ secrets.KT_FTP_PASSWORD }}
+          server: ${{ env.FTP_SERVER }}
+          username: ${{ env.FTP_USER }}
+          password: ${{ env.FTP_PASS }}
           protocol: ftps
           port: 21
           local-dir: ./sites/kyoto-taiyou/
