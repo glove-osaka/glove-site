@@ -217,7 +217,27 @@ function saveConf(key,val){
   const map={master:'kt-master-v1',office:'kt-office-v1',ctrTpl:'kt-ctrtpl-v1',staff:'kt-staff-v1',info:KT.SITE_KEYS.info,news:KT.SITE_KEYS.news,fees:KT.SITE_KEYS.fees,terms:KT.SITE_KEYS.terms};
   setJ(map[key],val);
   if(REMOTE)return KT.call('saveConf',{key,val}).catch(e=>toast('保存先に保存できませんでした：'+(e.message||'')));
+  if(SITE_SRV&&['info','news','fees','terms'].includes(key))return pushSite(key,val);
   return Promise.resolve();
+}
+/* エックスサーバー上では、お知らせ・料金などをサーバーに保存し、ホームページにすぐ反映する */
+const SITE_SRV=!REMOTE&&KT.onServer();
+function askPass(msg){
+  return new Promise(res=>{
+    const bg=document.createElement('div');bg.className='kt-pw-bg';
+    bg.innerHTML=`<div class="kt-pw" role="dialog" aria-modal="true" aria-labelledby="kt-pw-h"><h2 id="kt-pw-h">ホームページへ反映する合言葉</h2><p>${msg||'この端末で初めて反映するときだけ入力します。<br>まだ合言葉を決めていない場合は、ここで決めた言葉（8文字以上）が合言葉になります。'}</p><input type="password" id="kt-pw-in" autocomplete="current-password" aria-label="合言葉"><div class="row"><span class="spacer"></span><button class="btn" data-x>やめる</button><button class="btn btn-main" data-ok>反映する</button></div></div>`;
+    document.body.appendChild(bg);const inp=bg.querySelector('#kt-pw-in');inp.focus();
+    const fin=v=>{bg.remove();res(v);};
+    bg.querySelector('[data-x]').onclick=()=>fin('');
+    bg.querySelector('[data-ok]').onclick=()=>fin(inp.value.trim());
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')fin(inp.value.trim());if(e.key==='Escape')fin('');});
+  });
+}
+async function pushSite(key,val,msg){
+  let pass=getJ('kt-site-pass','');
+  if(!pass){pass=await askPass(msg);if(!pass){toast('ホームページへの反映はしていません（この端末にだけ登録）');return;}}
+  try{await KT.saveSite(key,val,pass);setJ('kt-site-pass',pass);toast('ホームページに反映しました');}
+  catch(e){if(e.code==='auth'){setJ('kt-site-pass','');return pushSite(key,val,'合言葉が違うか、短すぎます（8文字以上）。もう一度入力してください。');}toast('反映できませんでした：'+(e.message||''));}
 }
 const get=(t,id)=>DB[t].find(r=>r.id===id);
 const custName=id=>{const c=get('cust',id);return c?(c.company?c.company+'　'+c.name:c.name):'';};
@@ -716,7 +736,7 @@ VIEWS.site=el=>{
   $$('[data-ni]',el).forEach(b=>b.addEventListener('click',()=>editNews(+b.dataset.ni)));
   const bindF=()=>$$('[data-frm]',el).forEach(b=>b.onclick=()=>b.closest('[data-line]').remove());bindF();
   $$('[data-fadd]',el).forEach(b=>b.addEventListener('click',()=>{const box=el.querySelector(`[data-fg="${b.dataset.fadd}"]`);box.insertAdjacentHTML('beforeend',feeLine({}));wireFields(box.lastElementChild);bindF();}));
-  el.querySelector('[data-fsave]').addEventListener('click',()=>{const o={};['biz','per'].forEach(g=>o[g]=$$('[data-line]',el.querySelector(`[data-fg="${g}"]`)).map(r=>readFields(r)).filter(r=>r.n||r.p));saveConf('fees',o);toast('料金を登録しました');});
+  el.querySelector('[data-fsave]').addEventListener('click',()=>{const o={};['biz','per'].forEach(g=>o[g]=$$('[data-line]',el.querySelector(`[data-fg="${g}"]`)).map(r=>readFields(r)).filter(r=>r.n||r.p));saveConf('fees',o);if(!SITE_SRV)toast('料金を登録しました');});
   el.querySelector('[data-freset]').addEventListener('click',()=>{saveConf('fees',JSON.parse(JSON.stringify(KT.DEF.fees)));refresh();toast('初期の料金に戻しました');});
   el.querySelector('[data-isave]').addEventListener('click',()=>{const o=readFields(el.querySelector('[data-if]'));if(!o.tel||!o.hours||!o.mail){toast('3つとも入れてください');return;}saveConf('info',o);toast('登録しました');});
   el.querySelector('[data-tsave]').addEventListener('click',()=>{const o=readFields(el.querySelector('[data-tf]'));saveConf('terms',o);toast('登録しました');});
@@ -896,10 +916,11 @@ function showGate(){
 }
 async function start(user){
   ME=user;
+  if(SITE_SRV){await KT.pullSite();}
   if(REMOTE){try{await loadRemote();}catch(e){if(e.code==='auth'){setJ('kt-token','');ME=null;showGate();return;}toast('保存先から読み込めませんでした：'+(e.message||''));}}
   $('#gate').hidden=true;$('#app').hidden=false;
   $('#who').textContent=ME.name;
-  const md=$('#mode');md.textContent=REMOTE?'スプレッドシート保存':'この端末に保存（確認用）';md.className='mode '+(REMOTE?'mode-remote':'mode-local');
+  const md=$('#mode');md.textContent=REMOTE?'スプレッドシート保存':SITE_SRV?'サイトの内容はホームページに反映／記録はこの端末':'この端末に保存（確認用）';md.className='mode '+(REMOTE?'mode-remote':'mode-local');
   const h=(location.hash||'').replace('#v-','');go(VIEWS[h]?h:'home');
   if(!getJ('kt-tour-done',0))setTimeout(()=>startTour(0),700);
 }

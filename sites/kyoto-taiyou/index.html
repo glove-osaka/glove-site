@@ -171,6 +171,17 @@ html,body{margin:0;background:var(--kt-paper)}
 .kt-worries li::before{content:"";position:absolute;left:15px;top:18px;width:15px;height:15px;border-radius:50%;border:2px solid var(--kt-gold)}
 .kt-worries-g li::before{border-color:var(--kt-green)}
 .kt-worries-s li::before{border-color:var(--kt-sakura)}
+.kt-worries li{cursor:pointer;user-select:none;transition:background .15s,border-color .15s}
+.kt-worries li:hover{border-color:var(--kt-green)}
+.kt-worries li:focus-visible{outline:3px solid var(--kt-gold);outline-offset:2px}
+.kt-worries li.is-on{background:#f1f6ec;border-color:var(--kt-green)}
+.kt-worries li.is-on::before{background:var(--kt-green);border-color:var(--kt-green)}
+.kt-worries-s li.is-on{background:#fbf1f3;border-color:var(--kt-sakura)}
+.kt-worries-s li.is-on::before{background:var(--kt-sakura);border-color:var(--kt-sakura)}
+.kt-worries li.is-on::after{content:"";position:absolute;left:21px;top:21px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.kt-worry-go{text-align:center;margin-top:22px}
+.kt-worry-go p{font-size:14px;margin:0 0 10px}
+.kt-worry-go .kt-btn{min-width:min(100%,340px)}
 @media (max-width:580px){.kt-worries{grid-template-columns:1fr}}
 
 /* 選ばれる理由 */
@@ -230,9 +241,9 @@ html,body{margin:0;background:var(--kt-paper)}
 
 /* ボタン */
 .kt-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--kt-green);cursor:pointer;font-family:var(--kt-body)}
-.kt-btn-main{background:var(--kt-green);color:#fff}
-.kt-btn-main:hover{background:#3e5a30}
-.kt-btn-sub{background:var(--kt-white);color:var(--kt-green)}
+.kt-btn-main,.kt-site a.kt-btn-main{background:var(--kt-green);color:#fff}
+.kt-btn-main:hover,.kt-site a.kt-btn-main:hover{background:#3e5a30;color:#fff}
+.kt-btn-sub,.kt-site a.kt-btn-sub{background:var(--kt-white);color:var(--kt-green)}
 .kt-center{text-align:center;margin-top:28px}
 
 /* 相談の誘い */
@@ -697,14 +708,15 @@ body.kt-in-admin .kt-site{padding-bottom:0}
   <div class="kt-sec">
     <div class="kt-wrap">
       <div class="kt-head"><small>こんなお悩みはありませんか</small><h2>社長おひとりで抱えていませんか</h2></div>
-      <ul class="kt-worries kt-worries-g">
-        <li>腕のいいベテランが辞め、技術が社内に残らない</li>
-        <li>若手が定着せず、採用してもすぐに辞めてしまう</li>
-        <li>社員が指示待ちで、社長が現場を離れられない</li>
-        <li>後継者や事業承継の道筋が決まっていない</li>
-        <li>技術やノウハウの流出が心配</li>
-        <li>資金繰りに追われ、先の手が打てない</li>
+      <ul class="kt-worries kt-worries-g" aria-label="当てはまるお悩み（押すとチェック）">
+        <li data-topics="人が辞めない対策">腕のいいベテランが辞め、技術が社内に残らない</li>
+        <li data-topics="人が辞めない対策">若手が定着せず、採用してもすぐに辞めてしまう</li>
+        <li data-topics="人が辞めない対策">社員が指示待ちで、社長が現場を離れられない</li>
+        <li data-topics="事業承継・M&A">後継者や事業承継の道筋が決まっていない</li>
+        <li data-topics="契約書・内容証明">技術やノウハウの流出が心配</li>
+        <li data-topics="財務改善">資金繰りに追われ、先の手が打てない</li>
       </ul>
+      <div class="kt-worry-go"><p>当てはまるものを押すと、チェックが付きます。</p><button type="button" class="kt-btn kt-btn-main" data-worry-go="企業">チェックした内容で問い合わせる</button></div>
     </div>
   </div>
 
@@ -787,14 +799,15 @@ body.kt-in-admin .kt-site{padding-bottom:0}
   <div class="kt-sec">
     <div class="kt-wrap">
       <div class="kt-head"><small>こんなお悩みはありませんか</small><h2>どこに相談すればよいか迷ったら</h2></div>
-      <ul class="kt-worries kt-worries-s">
-        <li>認知症や寝たきりになったとき、頼れる人がいない</li>
-        <li>判断力が落ちたあとの詐欺や金銭被害が心配</li>
-        <li>自宅を売って施設に入りたいが、一人の契約が不安</li>
-        <li>遺言を書いても、その通りになるか心配</li>
-        <li>配偶者や障がいのある子の将来に備えたい</li>
-        <li>田舎の土地や空き家、お墓をどうするか決めたい</li>
+      <ul class="kt-worries kt-worries-s" aria-label="当てはまるお悩み（押すとチェック）">
+        <li data-topics="任意後見・家族信託">認知症や寝たきりになったとき、頼れる人がいない</li>
+        <li data-topics="詐欺被害の防止">判断力が落ちたあとの詐欺や金銭被害が心配</li>
+        <li data-topics="空き家・自宅の管理や売却|施設への入居">自宅を売って施設に入りたいが、一人の契約が不安</li>
+        <li data-topics="遺言・相続">遺言を書いても、その通りになるか心配</li>
+        <li data-topics="任意後見・家族信託">配偶者や障がいのある子の将来に備えたい</li>
+        <li data-topics="空き家・自宅の管理や売却|墓じまい・死後の手続き">田舎の土地や空き家、お墓をどうするか決めたい</li>
       </ul>
+      <div class="kt-worry-go"><p>当てはまるものを押すと、チェックが付きます。</p><button type="button" class="kt-btn kt-btn-main" data-worry-go="個人">チェックした内容で問い合わせる</button></div>
     </div>
   </div>
 
@@ -1054,7 +1067,7 @@ body.kt-in-admin .kt-site{padding-bottom:0}
   <div class="kt-sec kt-sec-white" id="ph-reality">
     <div class="kt-wrap">
       <div class="kt-head"><small>製造業社長が直面する現実</small><h2>こんなことが起きていませんか</h2></div>
-      <ul class="kt-worries kt-worries-g">
+      <ul class="kt-worries kt-worries-g" aria-label="当てはまるお悩み（押すとチェック）">
         <li>給与を上げても、辞める人は辞める</li>
         <li>暗黙知という目に見えない財産が消えていく</li>
         <li>熟練社員の定年とともに、技術が衰える</li>
@@ -1368,6 +1381,31 @@ body.kt-in-admin .kt-site{padding-bottom:0}
     document.getElementById('kt-company-wrap').hidden=(r.value!=='企業');
     rest.hidden=false;
   });});
+
+  /* ---- お悩みのチェック → 問い合わせフォームへ引き継ぐ ---- */
+  document.querySelectorAll('.kt-worries li').forEach(function(li){
+    li.setAttribute('role','checkbox');li.setAttribute('aria-checked','false');li.tabIndex=0;
+    function tg(){var on=!li.classList.contains('is-on');li.classList.toggle('is-on',on);li.setAttribute('aria-checked',on?'true':'false');
+      var ul=li.parentNode,n=ul.querySelectorAll('li.is-on').length,b=ul.parentNode.querySelector('[data-worry-go]');
+      if(b)b.textContent=n?'チェックした'+n+'件で問い合わせる':'チェックした内容で問い合わせる';}
+    li.addEventListener('click',tg);
+    li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();tg();}});
+  });
+  var PRE=null;
+  document.querySelectorAll('[data-worry-go]').forEach(function(b){b.addEventListener('click',function(){
+    var ul=b.closest('.kt-wrap').querySelector('.kt-worries'),on=[].slice.call(ul.querySelectorAll('li.is-on'));
+    PRE={type:b.dataset.worryGo,items:on.map(function(li){return li.textContent;}),topics:on.reduce(function(a,li){return a.concat((li.dataset.topics||'').split('|'));},[])};
+    if(location.hash==='#contact')applyPre();else location.hash='#contact';
+  });});
+  function applyPre(){
+    if(!PRE||location.hash!=='#contact')return;var p=PRE;PRE=null;
+    var r=form.querySelector('input[name="type"][value="'+p.type+'"]');
+    if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}
+    topics.querySelectorAll('input[name="topic"]').forEach(function(c){if(p.topics.indexOf(c.value)>-1)c.checked=true;});
+    var m=document.getElementById('kt-msg');
+    if(m&&p.items.length&&!m.value.trim())m.value='【気になっていること】\n'+p.items.map(function(t){return '・'+t;}).join('\n')+'\n\n';
+  }
+  window.addEventListener('hashchange',function(){setTimeout(applyPre,0);});
   function drawFiles(){
     fileList.innerHTML=files.map(function(f,i){return '<li><span>'+esc(f.name)+'（'+Math.ceil(f.size/1024)+'KB）</span><button type="button" data-i="'+i+'">外す</button></li>';}).join('');
   }

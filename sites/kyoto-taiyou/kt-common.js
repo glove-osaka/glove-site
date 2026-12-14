@@ -82,6 +82,11 @@
 
   /* サイト表示用データを保存先から取り込む（公開側） */
   function pullSite(){
+    if(!apiUrl()&&onServer()){
+      return fetch('api/site.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+        var any=false;['info','news','fees','terms'].forEach(function(k){if(j&&j[k]!==undefined&&j[k]!==null){setJ(SITE_KEYS[k],j[k]);any=true;}});return any;
+      }).catch(function(){return false;});
+    }
     if(!apiUrl())return Promise.resolve(false);
     return call('siteData',{}).then(function(j){
       ['info','news','fees','terms'].forEach(function(k){if(j[k]!==undefined&&j[k]!==null)setJ(SITE_KEYS[k],j[k]);});
@@ -111,5 +116,10 @@
     return Promise.all((files||[]).map(fileToB64)).then(function(fs){return call('publicInquiry',{rec:rec,files:fs});});
   }
 
-  window.KT={DEF:DEF,SITE_KEYS:SITE_KEYS,site:site,getJ:getJ,setJ:setJ,esc:esc,pad:pad,today:today,nowStr:nowStr,uid:uid,yen:yen,apiUrl:apiUrl,call:call,pullSite:pullSite,submitInquiry:submitInquiry};
+  /* 管理画面から、サイトの内容をサーバーに保存する（エックスサーバー上のみ） */
+  function saveSite(key,val,pass,action){
+    return fetch('api/site.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action||'save',key:key,val:val,pass:pass})})
+      .then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'保存できませんでした'};return j;});});
+  }
+  window.KT={DEF:DEF,SITE_KEYS:SITE_KEYS,site:site,getJ:getJ,setJ:setJ,esc:esc,pad:pad,today:today,nowStr:nowStr,uid:uid,yen:yen,apiUrl:apiUrl,call:call,pullSite:pullSite,onServer:onServer,saveSite:saveSite,submitInquiry:submitInquiry};
 })();
