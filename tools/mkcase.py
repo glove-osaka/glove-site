@@ -180,8 +180,8 @@ CASES = [
          ('清掃と使いやすい配置', '通り道を確保して水回りを簡易清掃し、よく使う物だけを手の届く位置に置き直しました。')],
   roles='片付け、買取、ハウスクリーニング',
   result=['ご近所に気付かれることなく、つまずく危険のない安全な暮らしの場所を取り戻しました。', '無理に処分を迫らなかったことでお父さまの表情も和らぎ、「次は台所も頼むわ」と前向きな言葉が出ました。'],
-  voice='',
-  voice_by='',
+  voice='私だと5分で喧嘩になるのに、スタッフさんが父の『捨てたくない理由』を否定せず聞いてくれて驚きました。『ゴミにするんじゃなく、次の人に使ってもらおう』の一言で父が変わりました。',
+  voice_by='次女さま（40代）',
   points=[('「捨てたくない理由」を否定しない', 'ご本人の思いを聞き、捨てるのではなく「次の人に使ってもらう」方法（買取など）を示すと、気持ちが動きやすくなります。', '../services/kazai.html', '家財整理・不用品の出張買取'),
           ('大切な場所には触れず、通り道から', '思い入れのある部屋は後回しにし、安全に関わる通り道から始めました。', '../services/seizen.html', '生前整理'),
           ('親を説得できていなくても相談できる', 'ご家族だけのご相談からお受けしています。説得の進め方も一緒に考えます。', '../services/kazoku.html', 'ご家族への支援')],
@@ -212,6 +212,19 @@ CASES = [
  )
 ]
 
+# この事例が参考になる方（検索でよく使われる言葉を、自然な文で入れる）と、記事の主な言葉
+FIT = {
+ '2026-10-ikuno-taikyo': (['親の施設入居が決まり、賃貸マンションの退去と片付けを急いでいる方', '退去期限まで1か月を切り、仕事で片付けの時間が取れない方', '母の指輪や着物などを、処分する前に査定・買取に出したい方'], '施設入居 退去 片付け,賃貸 退去 期限 片付け,生野区 片付け,遺品 買取 大阪'),
+ '2026-08-higashiosaka-jikka': (['東京など遠方に住んでいて、大阪の実家じまいを進めたい方', '不動産会社に「荷物を空にしないと売りにくい」と言われた方', '仏壇の供養から家の売却まで、窓口を一つにしたい方'], '東大阪 実家じまい,実家じまい 遠方,実家 片付け 立ち会いなし,仏壇 供養 処分,実家 売却 荷物'),
+ '2026-06-kyoto-souzoku': (['相続人が複数いて、遺品を勝手に処分できずに困っている方', '遺産分割の話し合いと遺品整理を同時に進めたい方', '宝飾品や美術品の査定書を、親族全員に共有したい方'], '京都 遺品整理,遺品整理 相続人 複数,遺品整理 親族 トラブル,遺品 査定書,遺品整理 行政書士'),
+ '2026-09-toyonaka-sumikae': (['一戸建てからマンションへの住み替えで、荷物を半分にしたい方', '子どもに片付けの負担を残さないよう、生前整理を考えている方', '時計・バッグ・オーディオを、押し買いの心配なく売りたい方'], '豊中 生前整理,住み替え 片付け,マンション 住み替え 荷物 減らす,生前整理 買取,押し買い 不安'),
+ '2026-11-sakai-katazuke': (['一人暮らしの親の家が物であふれ、転倒や火事が心配な方', '親が「勝手に捨てるな」と片付けを嫌がっている方', '近所に知られずに片付けを頼みたい方'], '堺市 片付け,親 片付け 拒否,ゴミ屋敷 手前 片付け,近所に知られず 片付け,一人暮らし 親 家 片付け'),
+ '2024-03-amagasaki-danchi': (['親の施設入居で、団地や賃貸の退去を急いでいる方', 'エレベーターのない階からの搬出や、団地の原状回復のルールが不安な方', '片付けの中から現金や通帳が見つからないか心配な方'], '尼崎 遺品整理,団地 退去 片付け,施設入居 団地 退去,原状回復 団地 エアコン,片付け 現金 発見'),
+ '2024-10-kashihara-akiya': (['実家が何年も空き家のままで、自治体から通知が届いた方', '解体して更地にするか、そのまま売るか迷っている方', '遠方に住んでいて、思い出の品を選びながら片付けたい方'], '橿原 空き家,空き家 実家 片付け 売却,空き家 解体せず 売却,空き家 通知 自治体,実家 遠方 奈良'),
+ '2025-06-ikuno-nagaya': (['親が片付けを嫌がって、家族だけだと口論になってしまう方', '一人暮らしの親の家の廊下や通り道が、物でふさがっている方', '近所の目が気になり、目立たない形で片付けを頼みたい方'], '親 片付け 嫌がる,親 片付け 説得,長屋 片付け,生野区 片付け 一人暮らし,全部捨てない 片付け'),
+ '2025-11-fushimi-tenpo': (['店舗兼住宅の実家に、閉店した店の在庫や什器が残っている方', '相続人の兄弟が遠方にいて、もめずに遺品整理を進めたい方', 'ほかの業者に「事業ごみで高額になる」と言われた方'], '京都 伏見 遺品整理,店舗兼住宅 片付け,閉店 在庫 買取,遺品整理 兄弟 もめない,事業ごみ 遺品整理'),
+}
+
 def page(c):
     src = open('column/iejimai.html', encoding='utf-8').read()
     url = 'https://iejimai123.jp/cases/%s.html' % c['slug']
@@ -232,7 +245,8 @@ def page(c):
             ('きっかけ', c['trigger']), ('期間', c['period']), ('費用', c['cost']), ('買取額', c['buy']), ('実質のご負担', c['net'])]
     tbl = '<div style="overflow-x:auto"><table class="tbl"><tbody>' + ''.join('<tr><th style="white-space:nowrap;text-align:left">%s</th><td>%s</td></tr>' % (E(a), E(b)) for a, b in rows if b) + '</tbody></table></div>'
     toc = ['この事例のあらまし', 'ご相談の内容', '窓口が行ったこと', '費用と買取', '結果', 'お客様の声', 'この事例のポイント']
-    S = [sec(1, toc[0], tbl),
+    fit, kw = FIT.get(c['slug'], ([], ''))
+    S = [sec(1, toc[0], tbl + ('<h3>この事例が参考になる方</h3><ul class="dots">' + ''.join('<li>%s</li>' % E(x) for x in fit) + '</ul>' if fit else '')),
          sec(2, toc[1], '<ul class="dots">' + ''.join('<li>%s</li>' % E(x) for x in c['trouble']) + '</ul><p>%sで、ご相談をいただきました。</p>' % E(c['trigger'])),
          sec(3, toc[2], '<ol class="s123-mini">' + ''.join('<li><b>%d　%s</b>%s</li>' % (i + 1, E(a), E(b)) for i, (a, b) in enumerate(c['steps'])) + '</ol><p class="fine">関わった業種：%s</p>' % E(c['roles'])),
          sec(4, toc[3], '<div style="overflow-x:auto"><table class="tbl"><tbody><tr><th style="text-align:left">片付けなどの費用</th><td>%s</td></tr><tr><th style="text-align:left">買取額</th><td>%s</td></tr><tr><th style="text-align:left">実質のご負担</th><td><b>%s</b></td></tr></tbody></table></div><p class="fine">金額はおおよその額です。費用は、家財の量・建物の条件・作業の内容によって変わります。</p>' % (E(c['cost']), E(c['buy']), E(c['net']))),
@@ -248,7 +262,7 @@ def page(c):
     a = s.find('<nav class="art-toc"'); b = s.find('<section class="art-src">'); e = s.find('</section>', b) + len('</section>')
     s = s[:a] + body + s[e:]
     art = {"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": c['desc'], "inLanguage": "ja", "datePublished": c['date'], "dateModified": c['date'],
-           "image": "https://iejimai123.jp/assets/ogp.jpg", "mainEntityOfPage": url, "about": c['short'], "contentLocation": {"@type": "Place", "name": c['area']},
+           "image": "https://iejimai123.jp/assets/ogp.jpg", "mainEntityOfPage": url, "about": c['short'], "keywords": FIT.get(c['slug'], ([], ''))[1], "contentLocation": {"@type": "Place", "name": c['area']},
            "author": {"@type": "Organization", "name": "家じまい123", "url": "https://iejimai123.jp/"}, "publisher": {"@type": "Organization", "name": "家じまい123（運営：株式会社グローブ）", "url": "https://iejimai123.jp/"}}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://iejimai123.jp/"},
           {"@type": "ListItem", "position": 2, "name": "相談事例", "item": "https://iejimai123.jp/cases/"}, {"@type": "ListItem", "position": 3, "name": h1, "item": url}]}
@@ -274,6 +288,13 @@ def index():
     s = s[:a] + blk + s[a:]
     if '<h2 class="ex-h">よくあるご相談の例（想定の事例）</h2>' not in s:
         s = s.replace('<p class="acc-hint">', '<h2 class="ex-h">よくあるご相談の例（想定の事例）</h2><p class="acc-hint">', 1)
+    n = len(CASES); areas = '・'.join(dict.fromkeys(c['area'].replace('兵庫県', '').replace('奈良県', '').replace('京都府', '') for c in CASES))
+    t = '実家じまい・遺品整理の実際の事例%d件｜大阪・京都・兵庫・奈良の相談事例｜家じまい123' % n
+    d = '家じまい123で実際にお受けした実家じまい・遺品整理・生前整理・空き家・退去の片付けの事例%d件（%s）。遠方からの実家じまい、相続人が複数いる遺品整理、施設入居に伴う賃貸の退去、親が片付けを嫌がる場合など、期間・費用・買取額・実質のご負担まで載せています。' % (n, areas)
+    s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % E(t), s, count=1)
+    for k in ('name="description"', 'property="og:description"'):
+        s = re.sub(r'(<meta %s content=")[^"]*' % k, lambda m: m.group(1) + E(d), s, count=1)
+    s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + E(t), s, count=1)
     open(f, 'w', encoding='utf-8').write(s)
 
 def sitemap(urls):
@@ -308,3 +329,18 @@ def links():
         open(f, 'w', encoding='utf-8').write(s); print('link', f, len(cs))
 
 links()
+
+def home():
+    """トップページに「実際の事例」の欄を作り直す（新しい順に4件）"""
+    f = 'index.html'; s = open(f, encoding='utf-8').read()
+    s = re.sub(r'<!--home-cases-->.*?<!--/home-cases-->\n?', '', s, flags=re.S)
+    cs = sorted(CASES, key=lambda c: c['slug'], reverse=True)[:4]
+    cards = ''.join('<a href="cases/%s.html"><span class="tag">%s</span><b>%s</b><span class="fine">%s・期間 %s・実質のご負担 %s</span></a>' % (c['slug'], E(c['area']), E(c['short']), E(c['month']), E(c['period']), E(c['net'])) for c in cs)
+    blk = ('<!--home-cases--><section class="sec"><div class="wrap"><div class="sec-h"><span class="eyebrow">実際の事例</span><h2>実際にお受けしたご相談（%d件）</h2></div>'
+           '<p>ご本人・ご家族の了解をいただき、お名前など個人が分かる情報を除いて載せています。期間・費用・買取額まで、そのままお伝えします。</p><div class="arts">%s</div>'
+           '<p style="margin-top:20px"><a class="more" href="cases/index.html">実際の事例をすべて見る</a></p></div></section><!--/home-cases-->\n') % (len(CASES), cards)
+    i = s.find('<section class="sec band home-col">')
+    s = s[:i] + blk + s[i:]
+    open(f, 'w', encoding='utf-8').write(s)
+
+home()
