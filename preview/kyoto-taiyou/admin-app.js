@@ -7,6 +7,7 @@ const REMOTE=!!KT.apiUrl();
 /* ================= 基本の設定 ================= */
 const STAFF_DEF=[{id:'matsumiya',name:'松宮 紀代',role:'代表・特定行政書士'},{id:'ma',name:'MA',role:'運営'}];
 const MASTER_DEF={
+  sender:['松宮 紀代 <matsumiya@kyotosun.com>','事務所 <info@kyotosun.com>'],
   inqStatus:['未対応','連絡済','面談予定','見積提示','受任','完了','見送り'],
   caseStatus:['相談中','見積中','受任','作業中','完了','保留','見送り'],
   caseKind:['人が辞めない対策','事業承継・M&A','財務改善','補助金の申請','契約書・内容証明','許認可','会社設立・変更','外国人雇用・在留資格','遺言・相続','任意後見・家族信託','終活','空き家・施設入居','女性の起業','セミナー・講座','その他'],
@@ -25,7 +26,7 @@ const MASTER_DEF={
   quoteStatus:['作成中','提出済','受注','失注'],
   ctrStatus:['下書き','送付済','締結','取消']
 };
-const MASTER_NAMES={inqStatus:'相談受付の対応状況',caseStatus:'対応（案件）の状況',caseKind:'相談・案件の種類',custKind:'顧客の区分',custSource:'顧客のきっかけ',custTag:'顧客の目印',logKind:'経過記録の種類',evKind:'予定の種類',place:'場所・方法',dailyWork:'日報の業務',docItem:'見積・請求の品目',unit:'単位',payMethod:'支払い方法',expKind:'支払いの科目',expStatus:'支払いの状態',quoteStatus:'見積の状態',ctrStatus:'契約の状態'};
+const MASTER_NAMES={sender:'メールの送り主（「名前 <アドレス>」の形）',inqStatus:'相談受付の対応状況',caseStatus:'対応（案件）の状況',caseKind:'相談・案件の種類',custKind:'顧客の区分',custSource:'顧客のきっかけ',custTag:'顧客の目印',logKind:'経過記録の種類',evKind:'予定の種類',place:'場所・方法',dailyWork:'日報の業務',docItem:'見積・請求の品目',unit:'単位',payMethod:'支払い方法',expKind:'支払いの科目',expStatus:'支払いの状態',quoteStatus:'見積の状態',ctrStatus:'契約の状態'};
 
 const CTR_TPL_DEF=[
 {name:'業務委託契約書（技術承継・定着支援プログラム）',body:`業務委託契約書
@@ -437,10 +438,11 @@ async function busy(btn,fn){const l=btn.textContent;btn.disabled=true;btn.textCo
 function mailBox(m,{to,subject,body,onDone}){
   /* 送る部分（Gmail・メールアプリ・写す・この画面から送信） */
   const box=m.el.querySelector('[data-mailbox]');
-  box.innerHTML=`<div class="fgrid">${fieldHTML({k:'to',label:'宛先',type:'email',full:1},to)}${fieldHTML({k:'s',label:'件名',full:1},subject)}${fieldHTML({k:'b',label:'本文',type:'textarea',rows:12,full:1},body)}</div>
+  const SENDERS=(MASTER.sender&&MASTER.sender.length?MASTER.sender:MASTER_DEF.sender);
+  box.innerHTML=`<div class="fgrid">${SITE_SRV?`<div class="field full" style="grid-column:1/-1"><label for="mb-from">送り主</label><select id="mb-from" data-nofield>${SENDERS.map((x,i)=>`<option value="${esc(x)}"${i===0?' selected':''}>${esc(x)}</option>`).join('')}</select></div>`:''}${fieldHTML({k:'to',label:'宛先',type:'email',full:1},to)}${fieldHTML({k:'s',label:'件名',full:1},subject)}${fieldHTML({k:'b',label:'本文',type:'textarea',rows:12,full:1},body)}</div>
   <div class="row"><button class="btn btn-s" data-polish>AIに読みやすく整えてもらう</button><button class="btn btn-s" data-check>AIに送る前の点検をしてもらう</button></div><div class="check-out" data-out hidden></div>
   <div class="row">${REMOTE||SITE_SRV?'<button class="btn btn-main" data-send>この画面から送信する</button>':''}<a class="btn${REMOTE||SITE_SRV?'':' btn-main'}" data-gmail target="_blank" rel="noopener" href="#">Gmailで送る</a><a class="btn" data-mailto href="#">メールアプリで送る</a><button class="btn" data-copy>件名と本文を写す</button></div>
-  <p class="note">${SITE_SRV?'「この画面から送信する」を押すと、info@kyotosun.com から送られ、自動で記録されます。送ったメールの控えは info@kyotosun.com にも届きます。':REMOTE?'「この画面から送信」は事務所のGmailから送られ、自動で記録されます。':'押すと、宛先・件名・本文が入った状態でメールが開きます。送ったら「送信済みにする」を押して記録してください。'}</p>`;
+  <p class="note">${SITE_SRV?'「この画面から送信する」を押すと、選んだ送り主のアドレスから送られ、自動で記録されます。送ったメールの控えは、送り主のアドレスにも届きます。':REMOTE?'「この画面から送信」は事務所のGmailから送られ、自動で記録されます。':'押すと、宛先・件名・本文が入った状態でメールが開きます。送ったら「送信済みにする」を押して記録してください。'}</p>`;
   wireFields(box);
   const val=()=>{const o=readFields(box);return o;};
   const upd=()=>{const o=val();box.querySelector('[data-gmail]').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(o.to)+'&su='+encodeURIComponent(o.s)+'&body='+encodeURIComponent(o.b);box.querySelector('[data-mailto]').href='mailto:'+encodeURIComponent(o.to)+'?subject='+encodeURIComponent(o.s)+'&body='+encodeURIComponent(o.b);};
@@ -448,7 +450,7 @@ function mailBox(m,{to,subject,body,onDone}){
   let via='';
   box.querySelector('[data-gmail]').addEventListener('click',()=>via='Gmail');box.querySelector('[data-mailto]').addEventListener('click',()=>via='メールアプリ');
   box.querySelector('[data-copy]').addEventListener('click',()=>{via='写して送信';const o=val();copy('件名：'+o.s+'\n\n'+o.b);});
-  const sb=box.querySelector('[data-send]');if(sb)sb.addEventListener('click',async()=>{const o=val();if(!o.to){toast('宛先を入れてください');return;}sb.disabled=true;if(SITE_SRV&&!confirm(o.to+' へ送信します。よろしいですか？')){sb.disabled=false;return;}try{if(SITE_SRV){await KT.serverMail({to:o.to,subject:o.s,body:o.b});toast('送信しました');onDone(o,'info@kyotosun.com から送信');}else{await KT.call('sendMail',{to:o.to,subject:o.s,body:o.b});onDone(o,'事務所のGmailから送信');}}catch(e){if(e&&e.code==='auth'){toast('ログインが切れました。もう一度ログインしてください');ME=null;showGate();}else toast('送信できませんでした：'+((e&&e.message)||''));}sb.disabled=false;});
+  const sb=box.querySelector('[data-send]');if(sb)sb.addEventListener('click',async()=>{const o=val();if(!o.to){toast('宛先を入れてください');return;}sb.disabled=true;if(SITE_SRV&&!confirm('送り主：'+((box.querySelector('#mb-from')||{}).value||'')+'\n宛先：'+o.to+'\n\nこの内容で送信します。よろしいですか？')){sb.disabled=false;return;}try{if(SITE_SRV){const fr=(box.querySelector('#mb-from')||{}).value||SENDERS[0];const fm=/^(.*?)\s*<([^>]+)>\s*$/.exec(fr)||['',' ',fr];await KT.serverMail({to:o.to,subject:o.s,body:o.b,from:fm[2].trim(),fromName:fm[1].trim()});toast('送信しました');onDone(o,fm[2].trim()+' から送信');}else{await KT.call('sendMail',{to:o.to,subject:o.s,body:o.b});onDone(o,'事務所のGmailから送信');}}catch(e){if(e&&e.code==='auth'){toast('ログインが切れました。もう一度ログインしてください');ME=null;showGate();}else toast('送信できませんでした：'+((e&&e.message)||''));}sb.disabled=false;});
   box.querySelector('[data-polish]').addEventListener('click',e=>busy(e.target,async()=>{const o=val();const t=await ai(RULES+'\n\n次のメール本文を、意味と伏せ字（〇）を変えずに、読みやすく丁寧に整えてください。署名はそのまま残す。答えは整えた本文だけ。\n\n'+o.b);box.querySelector('[data-k="b"] textarea').value=String(t).trim();upd();toast('整えました。内容を確かめてください');}));
   box.querySelector('[data-check]').addEventListener('click',e=>busy(e.target,async()=>{const o=val();const out=box.querySelector('[data-out]');const t=await ai(RULES+'\n\n【送ろうとしているメール】\n宛先：'+o.to+'\n件名：'+o.s+'\n'+o.b+'\n\n送る前の点検をしてください。見る点：宛名の誤り、埋め忘れの〇、行政書士の業務範囲を超える表現、断定や約束、料金の誤り、失礼な表現、誤字。問題ごとに1行で。問題がなければ「問題は見つかりませんでした」とだけ答える。');out.textContent=String(t).trim();out.hidden=false;}));
   return {set:(s,b)=>{box.querySelector('[data-k="s"] input').value=s;box.querySelector('[data-k="b"] textarea').value=b;upd();},get:val,via:()=>via||'メール'};
