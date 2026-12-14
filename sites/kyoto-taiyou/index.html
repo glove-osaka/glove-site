@@ -346,9 +346,12 @@ html,body{margin:0;background:var(--kt-paper)}
 .kt-label{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:0 8px;margin-right:8px;background:#efe8da;color:var(--kt-sumi);vertical-align:1px;line-height:1.9}
 .kt-label-s{background:var(--kt-sakura-pale);color:#8e4a55}
 .kt-label-g{background:var(--kt-green-pale);color:var(--kt-green)}
-.kt-sns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.kt-sns a{border:1px solid currentColor;border-radius:999px;padding:4px 14px;font-size:14px;text-decoration:none}
-.kt-footer .kt-sns a{color:#eef0e6}
+.kt-sns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 24px;padding:0;list-style:none}
+.kt-site .kt-sns a{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;height:40px;min-width:120px;justify-content:center;margin:0;padding:0 18px;border:1px solid var(--kt-green);border-radius:999px;background:var(--kt-white);color:var(--kt-green);font-family:var(--kt-body);font-size:14px;font-weight:600;line-height:1;letter-spacing:.02em;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.kt-site .kt-sns a::after{content:"↗";font-size:12px;opacity:.75}
+.kt-site .kt-sns a:hover{background:var(--kt-green);color:#fff}
+.kt-site .kt-footer .kt-sns a{color:#eef0e6;background:transparent;border-color:rgba(238,240,230,.6)}
+.kt-site .kt-footer .kt-sns a:hover{background:#eef0e6;color:var(--kt-green)}
 .kt-admin-link{opacity:.6;font-size:12px}
 
 /* 目次 */
