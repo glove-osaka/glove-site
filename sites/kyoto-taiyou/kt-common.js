@@ -91,7 +91,20 @@
 
   /* 相談フォームの受付（公開側） */
   function fileToB64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res({name:f.name,type:f.type,data:String(r.result).split(',')[1]});};r.onerror=rej;r.readAsDataURL(f);});}
+  /* 相談フォームの受付
+     ・エックスサーバー上（kyotosun.com など）では api/inquiry.php に送る → info@kyoto-taiyou.com にメールで届く
+     ・Googleスプレッドシートを設定した場合はそちらへ
+     ・確認用の画面では、この端末に保存するだけ */
+  var T0=Date.now();
+  function onServer(){return /^https?:$/.test(location.protocol)&&!/(github\.io|claude\.ai|claudeusercontent|localhost|127\.0\.0\.1)$/.test(location.hostname);}
   function submitInquiry(rec,files){
+    if(onServer()&&!apiUrl()){
+      var fd=new FormData();
+      fd.append('rec',JSON.stringify(rec));fd.append('agree','1');fd.append('elapsed',String(Math.round((Date.now()-T0)/1000)));
+      var hp=document.getElementById('kt-website');fd.append('website',hp?hp.value:'');
+      (files||[]).forEach(function(f){fd.append('files[]',f,f.name);});
+      return fetch('api/inquiry.php',{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return {error:'送信できませんでした'};}).then(function(j){if(!r.ok||j.error)throw {message:j.error||'送信できませんでした'};return j;});});
+    }
     if(!apiUrl()){
       var a=getJ('kt-inq-v1',null);if(!a)a=[];a.unshift(rec);setJ('kt-inq-v1',a);return Promise.resolve({ok:true,local:true});
     }
