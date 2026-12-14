@@ -54,7 +54,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  }
  if(t==='partner'&&!isNew){
   if(isAdm()&&o.apply_status!=='提携開始')h+='<div class="note" style="margin-top:16px">'+(o.apply_status==='見送り'?'見送りにした申し込みです。':'契約が済んだら「提携を始める」を押してください。提携先（会員）になり、取次ぎ先として選べるようになります。')+'<div class="btns"><button type="button" class="btn" id="eApprove">提携を始める</button>'+(o.apply_status!=='見送り'?'<button type="button" class="btn o" id="eDecline">見送る</button>':'')+'</div></div>';
-  h+=sub('電子契約',conList(r.contracts)+'<button type="button" class="small-btn" data-sendp="nda_p">秘密保持契約書（業務提携用）を送る</button><button type="button" class="small-btn" data-sendp="teikei">業務提携契約書を送る</button>');
+  h+=sub('電子契約',conList(r.contracts)+'<button type="button" class="small-btn" data-sendp="nda_p">秘密保持契約書（業務提携用）を送る</button><button type="button" class="small-btn" data-sendp="teikei2">業務提携契約書を送る</button>');
   if(o.apply_status==='提携開始')h+=sub('この提携先への取次ぎ',r.refs.length?'<ul class="ul">'+r.refs.map(function(x){return '<li><button type="button" class="lnk" data-open="ref" data-id="'+esc(x.id)+'">'+esc(x.case_name)+'</button>　'+esc(x.service)+'　<span class="tag st-'+esc(x.status)+'">'+esc(x.status)+'</span></li>'}).join('')+'</ul>':'<p class="hint">まだありません</p>');
  }
  if(!isNew&&(t==='case'||t==='partner')){var lg=[];try{lg=JSON.parse(o.log||'[]')}catch(e){}
