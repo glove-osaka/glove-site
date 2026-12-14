@@ -3,7 +3,7 @@ function start(){$('tabs').hidden=false;soundLabel();$('applyUrl').textContent=(
  api('admin.me').then(function(r){if(r.me&&r.me.r==='partner'){location.href='../partner/';return}ME=r.me||ME;if(ME.r==='staff'){PERMS=r.perms||[];applyPerms()}document.body.classList.toggle('role-staff',ME.r==='staff');$('whoAmI').textContent=(ME.n||'')+(ME.r==='staff'?'（担当者）':'（管理者）');
   var first=false;try{first=!localStorage.getItem('ij-help-'+ME.r);localStorage.setItem('ij-help-'+ME.r,'1')}catch(e){}
   go(ME.r==='staff'?'home':'dash');if(first)openHelp()}).catch(function(){go('dash')});
- api('admin.templates').then(function(r){TPL=r.templates;FIELDS=r.fields;setNames(r.names||[]);$('tpl').innerHTML=TPL.map(function(t){return'<option value="'+t.key+'">'+esc(t.title)+'</option>'}).join('');onTpl()}).catch(function(e){$('errI').textContent=e.message});
+ api('admin.templates').then(function(r){TPL=r.templates;FIELDS=r.fields;setNames(r.names||[]);$('tpl').innerHTML=tplOpts(TPL);onTpl()}).catch(function(e){$('errI').textContent=e.message});
 }
 function showLogin(msg){$('tabs').hidden=true;document.querySelectorAll('.view').forEach(function(x){x.hidden=true});$('gate').hidden=false;$('errL').textContent=msg||'';$('lpw').value='';setTimeout(function(){$('lid').focus()},50)}
 $('lshow').addEventListener('change',function(){$('lpw').type=this.checked?'text':'password'});
