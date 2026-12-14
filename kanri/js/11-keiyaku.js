@@ -18,9 +18,14 @@ var NOTE={teikei2:'特記事項（対応地域など。なければ空のまま�
 function onTpl(){var t=TPL.filter(function(x){return x.key===$('tpl').value})[0];if(!t)return;
  $('errI').textContent=(LINK&&t.audience&&((/^partner:/.test(LINK)&&t.audience!=='partner')||(/^case:/.test(LINK)&&t.audience!=='customer')))?'ご注意：選んだ契約書は「'+(t.audience==='partner'?'提携先用':'お客様用')+'」です。送る相手と合っているか確かめてください。':'';
  $('termsBox').innerHTML=(t.terms||[]).map(function(x){return '<div class="fld"><label for="tm_'+x.key+'">'+esc(x.label)+(x.required?'（必須）':'')+'</label><input type="text"'+(x.num?' inputmode="decimal"':'')+' id="tm_'+x.key+'" data-term="'+x.key+'" placeholder="'+esc(x.hint||'')+'"><p class="hint">'+(x.required?'必ず入れてください。'+(x.num?'数字だけ入れると、契約書には「10％」のように入ります。':''):'空のままなら「'+esc(x.def)+'」と入ります。')+'</p></div>'}).join('');
+ termsMem(t.key);
  $('fieldChk').innerHTML=Object.keys(FIELDS).map(function(k){return'<label><input type="checkbox" value="'+k+'"'+(t.defaultFields.indexOf(k)>=0?' checked':'')+(k==='name'?' checked disabled':'')+'>'+esc(FIELDS[k].label)+'</label>'}).join('');
  $('reqId').checked=!!t.requireId;$('itemsBox').hidden=!t.items;if(t.items&&!$('items').children.length)addItem();$('noteLabel').textContent=NOTE[t.key]||'特記事項';if(NAMES.some(function(n){return n.key===t.defName}))$('iss').value=t.defName;issPrev();$('pCompanyBox').hidden=false}
 $('tpl').addEventListener('change',onTpl);
+/* 振込先・締日などは、この端末に覚えておき次回から自動で入れる（紹介料の率は相手ごとに違うので覚えない） */
+var TERM_KEEP=['bank','shime'];
+function termsMem(k){try{var m=JSON.parse(localStorage.getItem('ij-terms-'+k)||'{}');[].forEach.call($('termsBox').querySelectorAll('[data-term]'),function(i){if(TERM_KEEP.indexOf(i.dataset.term)>=0&&m[i.dataset.term])i.value=m[i.dataset.term]})}catch(e){}}
+$('termsBox').addEventListener('input',function(e){var i=e.target;if(!i.dataset||TERM_KEEP.indexOf(i.dataset.term)<0)return;try{var k='ij-terms-'+$('tpl').value,m=JSON.parse(localStorage.getItem(k)||'{}');m[i.dataset.term]=i.value.trim();localStorage.setItem(k,JSON.stringify(m))}catch(x){}});
 function addItem(){var d=document.createElement('div');d.className='items-row';d.innerHTML='<input placeholder="品名（例：金の指輪）"><input type="number" min="1" value="1" aria-label="数量"><input type="number" min="0" placeholder="金額（円）" aria-label="金額"><input placeholder="特徴（例：18金・約5g）"><button type="button" aria-label="この行を消す">×</button>';d.querySelector('button').onclick=function(){d.remove()};$('items').appendChild(d)}
 $('addItem').addEventListener('click',addItem);
 /* 直して出し直す：前の内容を入れた状態で作り直す（送ると前の下書きは自動で取り消し） */
