@@ -130,5 +130,9 @@
   function serverInquiries(){
     return fetch('api/inquiries.php',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'読み込めませんでした'};return j.items||[];});});
   }
-  window.KT={DEF:DEF,SITE_KEYS:SITE_KEYS,site:site,getJ:getJ,setJ:setJ,esc:esc,pad:pad,today:today,nowStr:nowStr,uid:uid,yen:yen,apiUrl:apiUrl,call:call,pullSite:pullSite,onServer:onServer,saveSite:saveSite,auth:auth,serverInquiries:serverInquiries,submitInquiry:submitInquiry};
+  /* 管理ページ：事務所のアドレスでメールを送る（エックスサーバー上のみ） */
+  function serverMail(o){
+    return fetch('api/sendmail.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'送れませんでした'};return j;});});
+  }
+  window.KT={DEF:DEF,SITE_KEYS:SITE_KEYS,site:site,getJ:getJ,setJ:setJ,esc:esc,pad:pad,today:today,nowStr:nowStr,uid:uid,yen:yen,apiUrl:apiUrl,call:call,pullSite:pullSite,onServer:onServer,saveSite:saveSite,auth:auth,serverInquiries:serverInquiries,serverMail:serverMail,submitInquiry:submitInquiry};
 })();
