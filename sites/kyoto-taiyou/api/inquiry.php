@@ -144,8 +144,19 @@ if ($mail !== '') {
 /* ---------- 控えを残す ---------- */
 $mine[] = $now; $rate[$key] = $mine;
 @file_put_contents($rateFile, json_encode($rate), LOCK_EX);
+/* 添付資料を、管理ページで見られるようにサーバー内（外から見えない場所）に保存 */
+$saved = [];
+if ($atts) {
+  $dir = DATA_DIR . '/files/' . $no . '-' . bin2hex(random_bytes(3));
+  if (@mkdir($dir, 0755, true)) {
+    foreach ($atts as $i => $a) {
+      $fn = ($i + 1) . '.' . ALLOWED[$a['mime']];
+      if (@file_put_contents($dir . '/' . $fn, $a['data']) !== false) $saved[] = ['name' => $a['name'], 'key' => basename($dir) . '/' . $fn];
+    }
+  }
+}
 $log = ['no' => $no, 'at' => date('Y-m-d H:i'), 'type' => $type, 'topics' => $topics, 'name' => $name, 'company' => $company, 'tel' => $tel, 'mail' => $mail,
-        'timing' => $timing, 'how' => $how, 'contact' => $contact, 'time' => $times, 'msg' => $msg, 'files' => array_column($atts, 'name'), 'status' => '未対応'];
+        'timing' => $timing, 'how' => $how, 'contact' => $contact, 'time' => $times, 'msg' => $msg, 'files' => $saved ?: array_column($atts, 'name'), 'status' => '未対応'];
 @file_put_contents(DATA_DIR . '/inquiries.jsonl', json_encode($log, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 
 out(200, ['ok' => true, 'no' => $no]);

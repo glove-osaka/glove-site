@@ -386,11 +386,11 @@ function inqItem(x){return `<li><button class="item" data-open="inq:${esc(x.id)}
 VIEWS.inq=el=>listView(el,{search:'名前・会社・電話・内容で探す',chips:MASTER.inqStatus,chipKey:x=>x.status,items:()=>DB.inq.slice().sort((a,b)=>String(b.at).localeCompare(a.at)),item:inqItem,empty:'相談はまだありません。サイトの相談フォームから届くと、ここに出ます'});
 function openInq(id){
   const x=get('inq',id);if(!x)return;
-  const rows=[['受付日時',x.at],['区分',x.type+'のご相談'],['お名前',x.name],['会社名',x.company],['お電話',x.tel],['メール',x.mail],['ご相談の種類',(x.topics||[]).join('、')],['時期',x.timing],['相談方法',x.how],['ご連絡の希望',x.contact],['つながりやすい時間',(x.time||[]).join('、')],['ご相談の内容',x.msg],['添付資料',(x.files||[]).map(f=>typeof f==='string'?f:f.name).join('、')]].filter(r=>r[1]);
+  const rows=[['受付日時',x.at],['区分',x.type+'のご相談'],['お名前',x.name],['会社名',x.company],['お電話',x.tel],['メール',x.mail],['ご相談の種類',(x.topics||[]).join('、')],['時期',x.timing],['相談方法',x.how],['ご連絡の希望',x.contact],['つながりやすい時間',(x.time||[]).join('、')],['ご相談の内容',x.msg],['添付資料',(x.files||[]).length?'__files__':'']].filter(r=>r[1]);
   const cust=x.custId&&get('cust',x.custId);
   const m=modal(`${x.type}のご相談　${x.no}`,`
     <div class="row"><button class="btn btn-main" data-rep>メールで返信する</button>${cust?`<button class="btn" data-cust>顧客カルテを開く</button>`:`<button class="btn" data-mkcust>顧客と対応に登録する</button>`}<button class="btn" data-ev>予定を入れる</button></div>
-    <dl class="dl">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[0]==='お電話'?`<a href="tel:${esc(r[1].replace(/[^0-9+]/g,''))}">${esc(r[1])}</a>`:r[0]==='メール'?`<a href="mailto:${esc(r[1])}">${esc(r[1])}</a>`:esc(r[1])}</dd>`).join('')}</dl>
+    <dl class="dl">${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[0]==='お電話'?`<a href="tel:${esc(r[1].replace(/[^0-9+]/g,''))}">${esc(r[1])}</a>`:r[0]==='メール'?`<a href="mailto:${esc(r[1])}">${esc(r[1])}</a>`:r[1]==='__files__'?(x.files||[]).map(f=>typeof f==='string'?esc(f):f.key?`<a href="api/inquiries.php?file=${encodeURIComponent(f.key)}" target="_blank" rel="noopener">${esc(f.name)}</a>`:esc(f.name)).join('、')+((x.files||[]).some(f=>f&&f.key)?'':'<br><small class="muted">資料は届いたメールに付いています</small>'):esc(r[1])}</dd>`).join('')}</dl>
     ${(x.replies||[]).length?`<div><h3 style="font-size:15px;margin-bottom:6px">返信の記録（${x.replies.length}件）</h3>${x.replies.map(r=>`<details class="card" style="padding:10px 12px;margin-bottom:6px"><summary><b>${esc(r.at)}</b>　${esc(r.s)} <span class="muted">${esc(r.via)}</span></summary><pre style="white-space:pre-wrap;font:inherit;margin:8px 0 0">${esc(r.b)}</pre></details>`).join('')}</div>`:''}
     <div class="fgrid">${fieldHTML({k:'status',label:'対応状況',type:'pick',master:'inqStatus'},x.status)}${fieldHTML({k:'next',label:'次に連絡する日',type:'date'},x.next)}${fieldHTML({k:'memo',label:'対応メモ',type:'textarea',full:1,ph:'例）11/10 電話。来所面談を11/15 14時で予約'},x.memo)}</div>`,
     `<button class="btn btn-del" data-del>削除</button><span class="spacer"></span><button class="btn btn-main" data-save>保存する</button>`,{noFocus:1});
@@ -941,9 +941,23 @@ async function srvGate(g){
   $('#lu').focus();
   $('#lg').addEventListener('submit',async e=>{e.preventDefault();try{const j=await KT.auth('login',{id:$('#lu').value.trim(),pass:$('#lp').value});start(j.user);}catch(err){$('#lm').textContent=err.message;}});
 }
+
+/* ---------- フォームから届いた相談を、サーバーから取り込む ---------- */
+async function pullInq(){
+  if(!SITE_SRV)return 0;
+  let items=[];try{items=await KT.serverInquiries();}catch(e){if(e.code==='auth'){ME=null;showGate();}return 0;}
+  let n=0;
+  items.forEach(r=>{
+    const cur=DB.inq.find(x=>x.no===r.no);
+    if(!cur){DB.inq.push(Object.assign({},r,{id:r.no,src:'server'}));n++;}
+    else if((r.files||[]).some(f=>f&&f.key)&&!(cur.files||[]).some(f=>f&&f.key)){cur.files=r.files;}
+  });
+  setJ(KEYS.inq,DB.inq);
+  return n;
+}
 async function start(user){
   ME=user;
-  if(SITE_SRV){await KT.pullSite();}
+  if(SITE_SRV){await KT.pullSite();const n=await pullInq();if(!ME)return;if(n)setTimeout(()=>toast(`新しい相談が${n}件届いています`),600);}
   if(REMOTE){try{await loadRemote();}catch(e){if(e.code==='auth'){setJ('kt-token','');ME=null;showGate();return;}toast('保存先から読み込めませんでした：'+(e.message||''));}}
   $('#gate').hidden=true;$('#app').hidden=false;
   $('#who').textContent=ME.name;
@@ -980,7 +994,7 @@ $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b
 $('#help').addEventListener('click',()=>startTour(0));
 $('#logout').addEventListener('click',()=>{if(SITE_SRV){KT.auth('logout').catch(()=>{}).then(()=>{ME=null;showGate();});return;}setJ('kt-me',null);if(REMOTE){KT.call('logout',{}).catch(()=>{});setJ('kt-token','');}ME=null;showGate();});
 /* ほかの画面（署名ページ・サイトの相談フォーム）で変わった内容を読み込み直す */
-function reloadData(){if(!ME)return;if(REMOTE){loadRemote().then(()=>{if(!$('#modals').children.length)refresh();renderNav();}).catch(()=>{});}else{loadLocal();if(!$('#modals').children.length)refresh();renderNav();}}
+function reloadData(){if(!ME)return;if(REMOTE){loadRemote().then(()=>{if(!$('#modals').children.length)refresh();renderNav();}).catch(()=>{});}else{loadLocal();pullInq().then(()=>{if(!$('#modals').children.length)refresh();renderNav();});}}
 window.addEventListener('storage',e=>{if(e.key&&/^kt-(db-|inq-)/.test(e.key))reloadData();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reloadData();});
 window.addEventListener('hashchange',()=>{const h=(location.hash||'').replace('#v-','');if(ME&&VIEWS[h]&&h!==CUR)go(h);});
