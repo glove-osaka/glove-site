@@ -1,0 +1,3 @@
+# 正式公開までは検索に出さない（先生の確認が済んだら Disallow の行を消す）
+User-agent: *
+Disallow: /
