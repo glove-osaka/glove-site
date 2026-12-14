@@ -224,7 +224,7 @@ function saveConf(key,val){
 const SITE_SRV=!REMOTE&&KT.onServer();
 async function pushSite(key,val){
   try{await KT.saveSite(key,val,'');toast('ホームページに反映しました');}
-  catch(e){toast('反映できませんでした：'+(e.message||''));}
+  catch(e){if(e.code==='auth'){toast('ログインが切れました。もう一度ログインしてください');ME=null;showGate();return;}toast('反映できませんでした：'+(e.message||''));}
 }
 const get=(t,id)=>DB[t].find(r=>r.id===id);
 const custName=id=>{const c=get('cust',id);return c?(c.company?c.company+'　'+c.name:c.name):'';};
@@ -733,6 +733,9 @@ const feeLine=r=>`<div class="line line-fee" data-line>${fieldHTML({k:'n',label:
 /* ---------- 設定 ---------- */
 VIEWS.set=el=>{
   el.innerHTML=`
+  ${SITE_SRV?`<section class="card" id="acct"><h2>ログインできる人<small>IDとパスワードは、サーバーの中だけに保存しています</small></h2><div data-ul class="lines">読み込んでいます…</div>
+    <h3 style="font-size:15px;margin-top:14px">人を追加する</h3><div class="fgrid"><div class="field"><label for="au-n">お名前</label><input id="au-n"></div><div class="field"><label for="au-i">ID（半角英数字3文字以上）</label><input id="au-i" autocapitalize="off"></div><div class="field"><label for="au-p">はじめのパスワード（8文字以上）</label><input id="au-p" type="text" autocomplete="off"></div></div><div class="row" style="margin-top:8px"><span class="spacer"></span><button class="btn btn-main" data-auadd>追加する</button></div>
+    <h3 style="font-size:15px;margin-top:14px">自分のパスワードを変える</h3><div class="fgrid"><div class="field"><label for="cp-o">今のパスワード</label><input id="cp-o" type="password" autocomplete="current-password"></div><div class="field"><label for="cp-n">新しいパスワード（8文字以上）</label><input id="cp-n" type="password" autocomplete="new-password"></div></div><div class="row" style="margin-top:8px"><span class="spacer"></span><button class="btn" data-cpw>変更する</button></div></section>`:''}
   <section class="card"><h2>保存先<small>${REMOTE?'Googleスプレッドシートにつながっています':'今はこの端末のブラウザに保存しています'}</small></h2>
     ${REMOTE?'':'<p class="warn">確認用の状態です。データはこの端末のブラウザにだけ保存され、ほかの端末からは見えません。設置手順に沿ってGoogleスプレッドシートを用意し、下にアドレスを入れると切り替わります。</p>'}
     <div class="fgrid" style="margin-top:10px">${fieldHTML({k:'api',label:'保存先のアドレス（Apps Script）',type:'text',full:1,ph:'https://script.google.com/macros/s/…/exec'},getJ('kt-api-url',''))}</div>
@@ -769,6 +772,15 @@ VIEWS.set=el=>{
   on('[data-csv2]',()=>{ta.value=[['種類','番号','発行日','期限','宛先','件名','合計（税込）','状態','入金済']].concat(DB.doc.map(d=>[d.type,d.no,d.issue,d.due,custName(d.custId),d.title,docCalc(d).total,invStatus(d),paidOf(d.id)])).map(r=>r.map(q).join('\t')).join('\n');copy(ta.value);});
   on('[data-imp]',()=>{let o;try{o=JSON.parse(ta.value);}catch(e){toast('控えの形式が正しくありません');return;}if(o.db)TABLES.forEach(t=>{if(o.db[t]){DB[t]=o.db[t];if(!REMOTE)persistLocal(t);else o.db[t].forEach(r=>KT.call('save',{table:t,rec:r}));}});['master','office','ctrTpl','staff','info','news','fees','terms'].forEach(k=>{if(o[k])saveConf(k,o[k]);});loadLocalConf();toast('読み込みました');refresh();});
   on('[data-clr]',()=>{TABLES.forEach(t=>{DB[t]=DB[t].filter(r=>!r.sample);persistLocal(t);});toast('見本のデータを消しました');refresh();});
+  if(SITE_SRV){
+    const ul=el.querySelector('[data-ul]');
+    const drawU=()=>KT.auth('users').then(j=>{ul.innerHTML=j.users.map(u=>`<div class="master-row" style="align-items:center"><span style="flex:1"><b>${esc(u.name)}</b>　<span class="muted">ID：${esc(u.id)}</span>${ME&&u.id===ME.id?'　<span class="muted">（ご自分）</span>':''}</span>${ME&&u.id===ME.id?'':`<button class="btn btn-s btn-del" data-udel="${esc(u.id)}">消す</button>`}</div>`).join('');
+      $$('[data-udel]',ul).forEach(b=>b.onclick=()=>{if(!confirm('この人をログインできないようにしますか？'))return;KT.auth('delUser',{id:b.dataset.udel}).then(()=>{toast('消しました');drawU();}).catch(e=>toast(e.message));});
+    }).catch(e=>{ul.textContent=e.message;});
+    drawU();
+    el.querySelector('[data-auadd]').onclick=()=>KT.auth('addUser',{name:$('#au-n').value.trim(),id:$('#au-i').value.trim(),pass:$('#au-p').value}).then(()=>{toast('追加しました。IDとパスワードをご本人に伝えてください');['#au-n','#au-i','#au-p'].forEach(x=>$(x).value='');drawU();}).catch(e=>toast(e.message));
+    el.querySelector('[data-cpw]').onclick=()=>KT.auth('changePass',{old:$('#cp-o').value,pass:$('#cp-n').value}).then(()=>{toast('パスワードを変更しました');$('#cp-o').value='';$('#cp-n').value='';}).catch(e=>toast(e.message));
+  }
 };
 function loadLocalConf(){if(REMOTE)return;MASTER=Object.assign({},MASTER_DEF,getJ('kt-master-v1',{}));OFFICE=Object.assign({},OFFICE_DEF,getJ('kt-office-v1',{}));TPL=getJ('kt-ctrtpl-v1',null)||CTR_TPL_DEF;STAFF=getJ('kt-staff-v1',null)||STAFF_DEF;}
 
@@ -893,6 +905,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#tour'))endTour(
 /* ================= 入口 ================= */
 function showGate(){
   const g=$('#gate');g.hidden=false;$('#app').hidden=true;
+  if(SITE_SRV){srvGate(g);return;}
   if(REMOTE){
     g.innerHTML=`<form class="card" id="lg" novalidate><h1>事務所管理</h1><p class="muted">京都太陽行政書士事務所</p><div class="field"><label for="lu">担当者</label><select id="lu">${STAFF.map(s=>`<option>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label for="lp">合言葉</label><input id="lp" type="password" autocomplete="current-password"></div><p class="err-msg" id="lm" role="alert"></p><button class="btn btn-main" type="submit">ログイン</button></form>`;
     $('#lg').addEventListener('submit',async e=>{e.preventDefault();try{const j=await KT.call('login',{user:$('#lu').value,pass:$('#lp').value});setJ('kt-token',j.token);setJ('kt-me',j.user);start(j.user);}catch(err){$('#lm').textContent=err.message||'ログインできませんでした';}});
@@ -900,6 +913,33 @@ function showGate(){
     g.innerHTML=`<div class="card"><h1>事務所管理</h1><p class="muted">京都太陽行政書士事務所</p><p class="warn">確認用の状態です。データはこの端末のブラウザにだけ保存されます。</p><p style="font-weight:700">使う人を選んでください</p><div class="users">${STAFF.map(s=>`<button type="button" data-u="${esc(s.name)}">${esc(s.name)}<small>${esc(s.role||'')}</small></button>`).join('')}</div></div>`;
     $$('[data-u]',g).forEach(b=>b.addEventListener('click',()=>{const u=STAFF.find(s=>s.name===b.dataset.u);setJ('kt-me',u);start(u);}));
   }
+}
+
+/* ---------- ログイン画面（エックスサーバー上） ---------- */
+async function srvGate(g){
+  g.innerHTML='<div class="card"><p class="muted">読み込んでいます…</p></div>';
+  let st={};try{st=await KT.auth('status');}catch(e){g.innerHTML=`<div class="card"><h1>事務所管理</h1><p class="err-msg">サーバーにつながりませんでした：${esc(e.message||'')}</p><button class="btn" onclick="location.reload()">もう一度読み込む</button></div>`;return;}
+  if(st.user){start(st.user);return;}
+  if(st.setup){
+    g.innerHTML=`<form class="card" id="lg" novalidate><h1>事務所管理</h1><p class="muted">京都太陽行政書士事務所</p>
+      <p class="warn">はじめての登録です。ここで決めたIDとパスワードで、次からログインします。紙などに控えてください。</p>
+      <div class="field"><label for="ln">お名前</label><input id="ln" autocomplete="name" placeholder="例）松宮 紀代"></div>
+      <div class="field"><label for="lu">ID（半角英数字3文字以上）</label><input id="lu" autocomplete="username" inputmode="latin" placeholder="例）matsumiya"></div>
+      <div class="field"><label for="lp">パスワード（8文字以上）</label><input id="lp" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="lp2">パスワード（確認のため、もう一度）</label><input id="lp2" type="password" autocomplete="new-password"></div>
+      <p class="err-msg" id="lm" role="alert"></p><button class="btn btn-main" type="submit">登録してはじめる</button></form>`;
+    $('#lg').addEventListener('submit',async e=>{e.preventDefault();const m=$('#lm');
+      if($('#lp').value!==$('#lp2').value){m.textContent='2つのパスワードが合っていません';return;}
+      try{const j=await KT.auth('setup',{name:$('#ln').value,id:$('#lu').value,pass:$('#lp').value});start(j.user);}catch(err){m.textContent=err.message;}});
+    return;
+  }
+  g.innerHTML=`<form class="card" id="lg" novalidate><h1>事務所管理</h1><p class="muted">京都太陽行政書士事務所</p>
+    <div class="field"><label for="lu">ID</label><input id="lu" autocomplete="username" inputmode="latin" autocapitalize="off"></div>
+    <div class="field"><label for="lp">パスワード</label><input id="lp" type="password" autocomplete="current-password"></div>
+    <p class="err-msg" id="lm" role="alert"></p><button class="btn btn-main" type="submit">ログイン</button>
+    <p class="muted" style="font-size:13px">ログインすると、この端末では30日間そのまま使えます。</p></form>`;
+  $('#lu').focus();
+  $('#lg').addEventListener('submit',async e=>{e.preventDefault();try{const j=await KT.auth('login',{id:$('#lu').value.trim(),pass:$('#lp').value});start(j.user);}catch(err){$('#lm').textContent=err.message;}});
 }
 async function start(user){
   ME=user;
@@ -913,7 +953,7 @@ async function start(user){
 }
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v);});
 $('#help').addEventListener('click',()=>startTour(0));
-$('#logout').addEventListener('click',()=>{setJ('kt-me',null);if(REMOTE){KT.call('logout',{}).catch(()=>{});setJ('kt-token','');}ME=null;showGate();});
+$('#logout').addEventListener('click',()=>{if(SITE_SRV){KT.auth('logout').catch(()=>{}).then(()=>{ME=null;showGate();});return;}setJ('kt-me',null);if(REMOTE){KT.call('logout',{}).catch(()=>{});setJ('kt-token','');}ME=null;showGate();});
 /* ほかの画面（署名ページ・サイトの相談フォーム）で変わった内容を読み込み直す */
 function reloadData(){if(!ME)return;if(REMOTE){loadRemote().then(()=>{if(!$('#modals').children.length)refresh();renderNav();}).catch(()=>{});}else{loadLocal();if(!$('#modals').children.length)refresh();renderNav();}}
 window.addEventListener('storage',e=>{if(e.key&&/^kt-(db-|inq-)/.test(e.key))reloadData();});
@@ -922,5 +962,6 @@ window.addEventListener('hashchange',()=>{const h=(location.hash||'').replace('#
 
 if(!REMOTE)loadLocal();
 const me=getJ('kt-me',null);
-if(me&&(!REMOTE||getJ('kt-token','')))start(me);else showGate();
+if(SITE_SRV){$('#logout').textContent='ログアウト';showGate();}
+else if(me&&(!REMOTE||getJ('kt-token','')))start(me);else showGate();
 })();

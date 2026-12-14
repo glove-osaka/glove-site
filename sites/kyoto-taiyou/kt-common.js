@@ -118,8 +118,13 @@
 
   /* 管理画面から、サイトの内容をサーバーに保存する（エックスサーバー上のみ） */
   function saveSite(key,val,pass,action){
-    return fetch('api/site.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action||'save',key:key,val:val,pass:pass})})
+    return fetch('api/site.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action||'save',key:key,val:val,pass:pass})})
       .then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'保存できませんでした'};return j;});});
   }
-  window.KT={DEF:DEF,SITE_KEYS:SITE_KEYS,site:site,getJ:getJ,setJ:setJ,esc:esc,pad:pad,today:today,nowStr:nowStr,uid:uid,yen:yen,apiUrl:apiUrl,call:call,pullSite:pullSite,onServer:onServer,saveSite:saveSite,submitInquiry:submitInquiry};
+  /* 管理ページのログイン（エックスサーバー上のみ） */
+  function auth(action,data){
+    return fetch('api/auth.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({action:action},data||{}))})
+      .then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'うまくいきませんでした'};return j;});});
+  }
+  window.KT={DEF:DEF,SITE_KEYS:SITE_KEYS,site:site,getJ:getJ,setJ:setJ,esc:esc,pad:pad,today:today,nowStr:nowStr,uid:uid,yen:yen,apiUrl:apiUrl,call:call,pullSite:pullSite,onServer:onServer,saveSite:saveSite,auth:auth,submitInquiry:submitInquiry};
 })();

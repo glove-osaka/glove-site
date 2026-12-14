@@ -1,7 +1,7 @@
 <?php
 /* サイトの内容（お知らせ・料金・連絡先・支払い条件）をサーバーに保存し、公開ページに反映する
    GET  : 誰でも読める（公開ページが表示に使う）
-   POST : 管理ページから保存（合言葉なし。同じサイトからの保存だけ受け付ける） */
+   POST : 管理ページから保存（ログインした人だけ） */
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 const KEYS = ['info','news','fees','terms'];
@@ -12,10 +12,10 @@ function readAll(){if(!is_file(FILE))return new stdClass();$j=json_decode((strin
 if($_SERVER['REQUEST_METHOD']==='GET')out(readAll());
 if($_SERVER['REQUEST_METHOD']!=='POST')out(['error'=>'使えない方法です'],405);
 if(!is_dir(__DIR__.'/data'))@mkdir(__DIR__.'/data',0755,true);
-/* 合言葉なし。ほかのサイトからの書き換えを防ぐため、同じサイト（管理ページ）からの保存だけ受け付ける */
-$host=strtolower(preg_replace('/:\d+$/','',$_SERVER['HTTP_HOST']??''));
-$src=$_SERVER['HTTP_ORIGIN']??($_SERVER['HTTP_REFERER']??'');
-if($src===''||strtolower((string)parse_url($src,PHP_URL_HOST))!==$host)out(['error'=>'管理ページから保存してください'],403);
+/* ログインした人が、管理ページから保存したときだけ受け付ける */
+require __DIR__.'/_auth.php';
+if(!auth_same_site())out(['error'=>'管理ページから保存してください'],403);
+if(!auth_current())out(['error'=>'ログインし直してください','code'=>'auth'],401);
 /* 短い時間に大量の保存が来たら止める（1時間に60回まで） */
 $ip=hash('sha256',($_SERVER['REMOTE_ADDR']??'').'kt');
 $f=is_file(FAIL)?(json_decode((string)file_get_contents(FAIL),true)?:[]):[];
