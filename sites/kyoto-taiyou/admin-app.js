@@ -951,6 +951,31 @@ async function start(user){
   const h=(location.hash||'').replace('#v-','');go(VIEWS[h]?h:'home');
   if(!getJ('kt-tour-done',0))setTimeout(()=>startTour(0),700);
 }
+
+/* ---------- パスワード変更（画面上のボタンから） ---------- */
+$('#pwbtn').addEventListener('click',()=>{
+  const m=modal('パスワードを変える',`
+    <div class="fgrid">
+      <div class="field" style="grid-column:1/-1"><label for="pw-o">今のパスワード</label><input id="pw-o" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="pw-n">新しいパスワード（8文字以上）</label><input id="pw-n" type="password" autocomplete="new-password"></div>
+      <div class="field"><label for="pw-n2">新しいパスワード（確認のため、もう一度）</label><input id="pw-n2" type="password" autocomplete="new-password"></div>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="pw-show"> 入力した文字を表示する</label>
+    <p class="err-msg" id="pw-m" role="alert"></p>
+    <p class="muted" style="font-size:13px">変更したあとも、この端末ではログインしたまま使えます。新しいパスワードは紙などに控えてください。</p>`,
+    `<span class="spacer"></span><button class="btn" data-close>やめる</button><button class="btn btn-main" data-pwgo>変更する</button>`);
+  const q=x=>m.el.querySelector(x);
+  q('#pw-show').addEventListener('change',e=>{['#pw-o','#pw-n','#pw-n2'].forEach(x=>q(x).type=e.target.checked?'text':'password');});
+  q('[data-pwgo]').addEventListener('click',async()=>{
+    const o=q('#pw-o').value,n=q('#pw-n').value,n2=q('#pw-n2').value,msg=q('#pw-m');
+    if(!o){msg.textContent='今のパスワードを入れてください';return;}
+    if(n.length<8){msg.textContent='新しいパスワードは8文字以上にしてください';return;}
+    if(n!==n2){msg.textContent='新しいパスワードが2つで合っていません';return;}
+    if(n===o){msg.textContent='今と同じパスワードです';return;}
+    try{await KT.auth('changePass',{old:o,pass:n});m.close();toast('パスワードを変更しました');}
+    catch(e){if(e.code==='auth'){m.close();toast('ログインが切れました。もう一度ログインしてください');ME=null;showGate();return;}msg.textContent=e.message;}
+  });
+});
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v);});
 $('#help').addEventListener('click',()=>startTour(0));
 $('#logout').addEventListener('click',()=>{if(SITE_SRV){KT.auth('logout').catch(()=>{}).then(()=>{ME=null;showGate();});return;}setJ('kt-me',null);if(REMOTE){KT.call('logout',{}).catch(()=>{});setJ('kt-token','');}ME=null;showGate();});
@@ -962,6 +987,6 @@ window.addEventListener('hashchange',()=>{const h=(location.hash||'').replace('#
 
 if(!REMOTE)loadLocal();
 const me=getJ('kt-me',null);
-if(SITE_SRV){$('#logout').textContent='ログアウト';showGate();}
+if(SITE_SRV){$('#logout').textContent='ログアウト';$('#pwbtn').hidden=false;showGate();}
 else if(me&&(!REMOTE||getJ('kt-token','')))start(me);else showGate();
 })();

@@ -233,6 +233,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rep-card span{font-size:12px;color:var(--text);line-height:1.6}
 .rep-card.on{border-color:var(--green);background:var(--green-p)}
 .check-out{white-space:pre-wrap;background:var(--amber-p);border:1px solid #ecd7a2;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#5b4718}
+.kt-pw-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:120;padding:16px}.kt-pw{background:#fff;border-radius:14px;padding:22px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}.kt-pw h2{font-size:18px;margin:0 0 8px}.kt-pw p{font-size:14px;margin:0 0 12px}.kt-pw input{width:100%;font-size:18px;padding:10px 12px;border:1px solid #bbb;border-radius:8px;margin-bottom:14px;box-sizing:border-box}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--sumi);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .master-list{display:grid;gap:6px}
 .master-list>*,.fgrid>*,.form>*{min-width:0}
@@ -252,7 +253,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="side-foot"><a href="index.html">サイトを見る</a><span id="side-mode"></span></div>
   </aside>
   <div class="main">
-    <header class="top"><h1 id="view-title">ホーム</h1><div class="who"><button class="help-btn" id="help" type="button" aria-label="使い方を見る">？</button><span class="mode" id="mode"></span><span id="who"></span><button class="btn btn-s" type="button" id="logout">切り替え</button></div></header>
+    <header class="top"><h1 id="view-title">ホーム</h1><div class="who"><button class="help-btn" id="help" type="button" aria-label="使い方を見る">？</button><span class="mode" id="mode"></span><span id="who"></span><button class="btn btn-s" type="button" id="pwbtn" hidden>パスワード変更</button><button class="btn btn-s" type="button" id="logout">切り替え</button></div></header>
     <main class="view" id="view"></main>
   </div>
 </div>
