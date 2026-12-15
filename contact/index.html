@@ -843,7 +843,7 @@ function upd(){var t=txt();document.getElementById('shareMail').href='mailto:?su
 document.getElementById('next').addEventListener('click',function(){if(st===6)upd()});
 f.addEventListener('submit',function(e){e.preventDefault();if(st<secs.length-1){document.getElementById('next').click();return}if(!FORM_URL)return;var b=document.getElementById('send');b.disabled=true;b.textContent='送信しています…';
  var d=new URLSearchParams();rows().forEach(function(r){d.append(r[0],r[1]||'')});
- fetch(FORM_URL,{method:'POST',body:d}).then(function(r){return r.text()}).then(function(t){if(String(t).trim()!=='ok')throw new Error('ng');document.getElementById('copyMsg').textContent='送信しました。担当者から、ご希望の方法でご返信します。';b.textContent='送信しました'}).catch(function(){b.disabled=false;b.textContent='この内容で送信する';document.getElementById('copyMsg').textContent='送信できませんでした。時間をおいてもう一度お試しいただくか、info@iejimai123.jp へメールでお送りください。'})});
+ fetch(FORM_URL,{method:'POST',body:d}).then(function(r){return r.text()}).then(function(t){if(String(t).trim()!=='ok')throw new Error('ng');try{if(window.gtag)gtag('event','generate_lead',{form:'consult'})}catch(e){}document.getElementById('copyMsg').textContent='送信しました。担当者から、ご希望の方法でご返信します。';b.textContent='送信しました'}).catch(function(){b.disabled=false;b.textContent='この内容で送信する';document.getElementById('copyMsg').textContent='送信できませんでした。時間をおいてもう一度お試しいただくか、info@iejimai123.jp へメールでお送りください。'})});
 document.getElementById('copy').addEventListener('click',function(){var txt='【家じまい123 ご相談内容】\n'+rows().map(function(r){return r[0]+'：'+(r[1]||'未入力')}).join('\n'),m=document.getElementById('copyMsg');
  function fb(){var r=document.createRange();r.selectNodeContents(document.getElementById('sum'));var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='内容を選択しました。コピーしてお使いください。'}
  try{navigator.clipboard.writeText(txt).then(function(){m.textContent='写し取りました（コピーしました）。'},fb)}catch(e){fb()}});
@@ -865,7 +865,7 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;var w
  var ks=[].map.call(f.querySelectorAll('input[name=k]:checked'),function(x){return x.value}).join('、');
  var d=new URLSearchParams();[['入口','かんたん相談'],['分野',ks],['自由記入',$('kqm').value.trim()],['場所',$('kqa').value.trim()],['お名前',nm],['電話',w==='メール'||w==='LINE'?'':tl],['メール',w==='メール'?em:''],['連絡方法',w],['来たページ',(document.referrer||'').replace(location.origin,'')+(location.search?'（'+location.search+'）':'')],['website',f.website.value]].forEach(function(r){d.append(r[0],r[1])});
  btn.disabled=true;btn.lastChild.textContent='送っています…';
- fetch(URL_,{method:'POST',body:d}).then(function(r){return r.text()}).then(function(t){if(String(t).trim()!=='ok')throw 0;
+ fetch(URL_,{method:'POST',body:d}).then(function(r){return r.text()}).then(function(t){if(String(t).trim()!=='ok')throw 0;try{if(window.gtag)gtag('event','generate_lead',{form:'consult2'})}catch(e){}
   f.hidden=true;var dn=$('kqDone');dn.hidden=false;
   $('kqDoneTxt').textContent=w==='LINE'?'下のボタンからLINEの友だち追加をして、「フォームで送りました」と一言お送りください。担当者からLINEでご返信します。':w==='メール'?'担当者から、メール（'+em+'）でご返信します。迷惑メールのフォルダーに入ることがありますので、届かないときはそちらもご確認ください。':w==='ショートメール'?'担当者から、携帯のショートメール（'+tl+'）でご返信します。':'担当者から、お電話（'+tl+'）でご連絡します。';
   if(w==='LINE'){var q=dn.querySelector('.js-line-done');if(q)q.hidden=false}
@@ -873,6 +873,6 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;var w
  }).catch(function(){btn.disabled=false;btn.lastChild.textContent='この内容で送る';bad('送れませんでした。時間をおいてもう一度お試しいただくか、info@iejimai123.jp へメールでお送りください。')})});
 })();
 </script>
-<script src="../assets/line.js?v=2" defer></script>
+<script src="../assets/line.js?v=3" defer></script>
 </body>
 </html>
