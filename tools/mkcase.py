@@ -162,7 +162,7 @@ CASES = [
   points=[('解体の前に、そのまま売れるかを確かめる', '解体すると費用がかかるうえ、更地は土地の固定資産税が上がることがあります。先に不動産会社と見通しを確かめました。', '../services/shuzen.html', '実家の解体'),
           ('思い出の品は、離れていても選べる', '写真で報告を受けながら残す物を選べば、帰省しなくても大切な物を手元に残せます。', '../services/ihin.html', '遺品整理'),
           ('自治体の空き家の通知は、動き出すきっかけ', '空き家を放置すると、管理不全空家として固定資産税の特例が外れるおそれがあります。', '../services/akiya.html', '空き家管理')],
-  tags=[('../services/akiya.html', '空き家管理'), ('../services/ihin.html', '遺品整理'), ('../services/fudosan.html', '不動産の売却・活用'), ('../services/shuzen.html', '修繕・建替え・解体'), ('../area/nara-ken.html', '奈良県の家じまい')],
+  tags=[('../services/akiya.html', '空き家管理'), ('../services/ihin.html', '遺品整理'), ('../services/fudosan.html', '不動産の売却・活用'), ('../services/shuzen.html', '修繕・建替え・解体'), ('../area/kashihara.html', '橿原市の家じまい'), ('../area/nara-ken.html', '奈良県の家じまい')],
  ),
  dict(
   slug='2025-06-ikuno-nagaya', date='2026-12-15', month='2025年6月', area='大阪市生野区',
