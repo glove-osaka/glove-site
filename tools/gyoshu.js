@@ -24,12 +24,12 @@ let n=0;
 for(const [slug,groups] of Object.entries(per)){
   const file=`services/${slug}.html`;if(!fs.existsSync(file))continue;
   const body=Object.entries(groups).sort((a,b)=>(a[0]==='資格を持つ専門家')-(b[0]==='資格を持つ専門家')).map(([g,items])=>`<div class="gs-grp"><h3>${esc(g)}<small>${items.length}業種</small></h3><ul class="gs-c">${items.map(item).join('')}</ul></div>`).join('');
-  const html=`${CSS}<section class="gs" id="gyoshu"><h2>この分野でお手伝いする業種</h2><p class="gs-lead">「${esc(NAME[slug])}」のご相談では、内容に合わせて次の業種へおつなぎします。</p><p class="gs-note">見積りの比較や日程の調整は窓口がまとめて行います。それぞれに連絡する必要はありません。</p>${body}<p><a class="more" href="../renkei/index.html">連携する業種の一覧を見る</a></p></section>`;
+  const html=`${CSS}<section class="gs" id="gyoshu"><h2>この分野でお手伝いする業種</h2><p class="gs-lead">「${esc(NAME[slug])}」のご相談では、内容に合わせて次の業種へおつなぎします。</p><p class="gs-note">見積りの比較や日程の調整は窓口がまとめて行います。それぞれに連絡する必要はありません。</p>${body}<p><a class="more" href="../renkei/">連携する業種の一覧を見る</a></p></section>`;
   put(file,html,'</main>');n++;
 }
 // 一覧に載らないサービスのページは、一覧への案内だけ
 for(const slug of ['gyosha','kazoku','sonota']){const file=`services/${slug}.html`;if(!fs.existsSync(file))continue;
-  put(file,`${CSS}<section class="gs" id="gyoshu"><h2>連携する業種</h2><p>家じまい123は、片付け・引越し・不動産・工事・シニアライフサポート・葬儀や供養・暮らしの費用の事業者と、弁護士・司法書士・税理士・行政書士などの専門家と連携しています。ご相談の内容に合わせて、窓口がおつなぎします。</p><p><a class="more" href="../renkei/index.html">連携する業種の一覧を見る</a></p></section>`,'</main>');n++}
+  put(file,`${CSS}<section class="gs" id="gyoshu"><h2>連携する業種</h2><p>家じまい123は、片付け・引越し・不動産・工事・シニアライフサポート・葬儀や供養・暮らしの費用の事業者と、弁護士・司法書士・税理士・行政書士などの専門家と連携しています。ご相談の内容に合わせて、窓口がおつなぎします。</p><p><a class="more" href="../renkei/">連携する業種の一覧を見る</a></p></section>`,'</main>');n++}
 // 全体の一覧ページ
 const tpl=fs.readFileSync('faq/index.html','utf8');
 let total=0,gi=0;const toc=[];const secs=D.map(([big,kind,mids])=>{const head=kind==='士業'?'資格を持つ専門家':'作業・サービスの事業者';const links=[];
@@ -46,14 +46,14 @@ s=s.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g,'');
 s=s.replace('</head>',`<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://iejimai123.jp/"},{"@type":"ListItem","position":2,"name":"連携する業種の一覧","item":"https://iejimai123.jp/renkei/"}]})}</script>\n${CSS}</head>`);
 const a=s.indexOf('<main id="main">'),b=s.indexOf('</main>')+7;const old=s.slice(a,b);
 const emb=(old.match(/<span class="emb lg">[\s\S]*?<\/span>/)||[''])[0];
-const main=`<main id="main"><section class="ph"><img class="bg" src="../assets/head-1.jpg" alt=""><div class="wrap">${emb}<div><nav aria-label="現在地"><ol class="crumbs"><li><a href="../index.html">トップ</a></li><li aria-current="page">連携する業種の一覧</li></ol></nav><h1>連携する専門家・事業者の業種</h1><p>家じまい123は、ひとつの窓口でご相談を受け、内容に合わせて次のような業種の提携先や専門家へおつなぎします。</p></div></div></section>
+const main=`<main id="main"><section class="ph"><img class="bg" src="../assets/head-1.jpg" alt=""><div class="wrap">${emb}<div><nav aria-label="現在地"><ol class="crumbs"><li><a href="../">トップ</a></li><li aria-current="page">連携する業種の一覧</li></ol></nav><h1>連携する専門家・事業者の業種</h1><p>家じまい123は、ひとつの窓口でご相談を受け、内容に合わせて次のような業種の提携先や専門家へおつなぎします。</p></div></div></section>
 <div class="wrap" style="padding-block:56px 88px;max-width:980px">
 <p class="gs-lead">家じまいには、片付け・住まい・お金・手続き・葬儀など、たくさんの業種が関わります。窓口が次のことをまとめて行います。</p>
 <ul class="gs-pts"><li><em>1</em>ご状況をうかがって整理する</li><li><em>2</em>必要な業種だけを選んでおつなぎする</li><li><em>3</em>見積りの比較や日程の調整をする</li></ul>
 <p class="gs-note">全${total}業種。提携先は順次広げています。おつなぎする前に、相手と範囲をお伝えし、同意をいただきます。</p>
 <nav class="gs-toc" id="toc" aria-label="目次">${toc.join('')}</nav>
 ${secs}
-<p><a class="more" href="../partners/index.html">提携・協業をご希望の事業者・専門家の方はこちら</a></p>
+<p><a class="more" href="../partners/">提携・協業をご希望の事業者・専門家の方はこちら</a></p>
 </div></main>`;
 s=s.slice(0,a)+main+s.slice(b);
 fs.mkdirSync('renkei',{recursive:true});fs.writeFileSync('renkei/index.html',s);

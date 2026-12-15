@@ -118,7 +118,7 @@
       + '<h3>このページでできること</h3>' + G.d.map(function (x) { return '<p>' + x + '</p>'; }).join('')
       + '<div class="ijg-acts">' + (steps.length ? '<button type="button" class="p" data-a="tour">画面で順番に案内する（' + steps.length + 'か所）</button>' : '')
       + (kind === 'kyoryoku' ? '' : '<button type="button" data-a="big">文字を大きくする</button>')
-            + (kind !== 'contact' && kind !== 'kyoryoku' && kind !== 'keiyaku' ? '<a href="' + ROOT + 'contact/index.html">かんたん相談フォーム</a>' : '') + '</div>'
+            + (kind !== 'contact' && kind !== 'kyoryoku' && kind !== 'keiyaku' ? '<a href="' + ROOT + 'contact/">かんたん相談フォーム</a>' : '') + '</div>'
       + '<h3>操作のこつ</h3><ul><li>「開く」と書かれた見出しは、押すと中身が開きます。</li><li>前のページに戻るときは、画面の「戻る」を押してください。</li><li>分からないときは、かんたん相談フォームからお尋ねください。</li></ul>';
     panel = el('div', { 'class': 'ijg-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': G.t + 'の使い方' }, h);
     D.body.appendChild(ov); D.body.appendChild(panel);
