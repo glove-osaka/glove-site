@@ -27,10 +27,10 @@
   var navText = function () { return seen($('#menuBtn')) ? '「メニュー」を押すと、ほかのページの一覧が開きます。' : 'ほかのページへは、この上の帯から移動できます。'; };
   var common = [
     [function () { return first('.fs'); }, '文字が小さくて読みにくいときは、「大」か「特大」を押してください。文字が大きくなります。'],
-    [function () { return first('.telbar', '.util-tel'); }, 'ご相談はここから送れます。お名前と困りごとだけで送れ、24時間受け付けています。'],
+    [function () { return first('.telbar', '.util-tel'); }, 'ご相談はここから送れます。お名前とご返信先だけで送れ、24時間受け付けています。'],
     [nav, navText]
   ];
-  var cta = [function () { return first('main a.btn[href*="contact/"]', '.cta-band .btn', '.hd .cta'); }, '「かんたん相談」を押すと、お名前と困りごとだけでご相談を送れます。24時間受け付けています。'];
+  var cta = [function () { return first('main a.btn[href*="contact/"]', '.cta-band .btn', '.hd .cta'); }, '「かんたん相談」を押すと、お名前とご返信先だけでご相談を送れます。24時間受け付けています。'];
   var P = {
     top: { t: 'トップページ', d: ['家じまいのご相談を、どこから始めればよいかを選べるページです。', '迷ったときは「困りごとから探す」から選ぶのがおすすめです。'],
       s: common.slice(0, 2).concat([

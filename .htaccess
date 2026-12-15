@@ -3,6 +3,9 @@ RewriteCond %{HTTPS} !=on
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+# index.html つきのURLを末尾スラッシュに統一（管理・契約・提携先ページは除く）
+RewriteCond %{THE_REQUEST} \s/+((?!kanri/|keiyaku/|partner/)[^?\s]*/)?index\.html[?\s] [NC]
+RewriteRule ^ /%1 [R=301,L]
 ErrorDocument 404 /404.html
 Options -Indexes
 <IfModule mod_headers.c>
@@ -13,9 +16,15 @@ Header always set X-Frame-Options "DENY"
 Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=()"
 Header always set Cross-Origin-Opener-Policy "same-origin"
 Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
-<FilesMatch "\.(mp4|jpg|png|webp|svg|woff2)$">
+<FilesMatch "\.(mp4|webm|jpg|jpeg|png|webp|avif|svg|woff2|mp3|ogg|ico)$">
 Header set Cache-Control "max-age=604800"
 </FilesMatch>
+<FilesMatch "\.(css|js)$">
+Header set Cache-Control "max-age=86400"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml
 </IfModule>
 <Files ".ftp-deploy-sync-state.json">
 Require all denied
