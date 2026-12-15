@@ -12,7 +12,8 @@ def concl(xs):
     return '<dl class="sum">' + ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (a, b) for a, b in xs) + '</dl>'
 def rel(cols, svcs):
     return ('<p><b>関連する記事</b></p>' + ul(['<a href="%s">%s</a>' % (u, t) for u, t in cols]) +
-            '<p><b>関連するサービス</b></p>' + ul(['<a href="../services/%s.html">%s</a>' % (u, t) for u, t in svcs]))
+            '<p><b>関連するサービス</b></p>' + ul(['<a href="../services/%s.html">%s</a>' % (u, t) for u, t in svcs]) +
+            '<p><b>対応地域</b></p><p><a href="../area/">関西・愛知・岐阜の対応地域一覧</a>　<a href="../area/osaka-shi.html">大阪市</a>　<a href="../area/sakai.html">堺市</a>　<a href="../area/higashiosaka.html">東大阪市</a>　<a href="../area/kyoto-shi.html">京都市</a>　<a href="../area/kobe-shi.html">神戸市</a>　<a href="../area/nara-shi.html">奈良市</a>　<a href="../area/nagoya-shi.html">名古屋市</a></p>')
 def chk(xs): return '<ul class="dots">' + ''.join('<li>□　%s</li>' % x for x in xs) + '</ul>'
 
 S_MOJ_TOUKI = ('https://www.moj.go.jp/MINJI/minji05_00565', '法務省「相続登記の申請義務化について」')
