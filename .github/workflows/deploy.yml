@@ -54,3 +54,15 @@ jobs:
             tests/**
             tools/**
             node_modules/**
+      - name: 検索エンジンへ更新を知らせる（IndexNow）
+        if: steps.chk.outputs.ok == '1' && github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BEFORE" || exit 0
+          urls=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html' | grep -v -E '^(kanri|keiyaku|partner|tests|tools|kyoryoku|touroku)/|^404\.html$' | sed -e 's#index\.html$##' -e 's#^#https://iejimai123.jp/#' | head -9000 || true)
+          [ -z "$urls" ] && exit 0
+          echo "$urls" | wc -l
+          body=$(printf '%s\n' "$urls" | python3 -c 'import sys,json;print(json.dumps({"host":"iejimai123.jp","key":"5561d5251f2425c49a40cb9741510407","keyLocation":"https://iejimai123.jp/5561d5251f2425c49a40cb9741510407.txt","urlList":[l.strip() for l in sys.stdin if l.strip()]}))')
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -H 'Content-Type: application/json; charset=utf-8' -d "$body" https://api.indexnow.org/indexnow
