@@ -526,6 +526,9 @@ def crosslinks():
         blk = '<section class="art-sec" id="more-col"><h2>くわしい解説記事</h2><ul class="dots">' + ''.join('<li><a href="../column/%s.html">%s</a></li>' % (x, E(t[x])) for x in slugs) + '</ul></section>\n'
         i = s.find('<section class="art-sec" id="real-case">')
         if i < 0: i = s.find('<section class="art-sec" id="area')
+        if i < 0 and f.startswith('situations/'):
+            m = list(re.finditer(r'</details>', s[:s.find('</main>')]))
+            i = m[-1].end() if m else -1
         if i < 0: i = s.find('<section class="art-sec')
         if i < 0: i = s.find('<details class="blk"')
         if i < 0: print('skip', f); continue
