@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GLOVE Business Bridge 会員ページ・運営画面</title>
+<meta name="claude:search" content="ビジネスマッチングサイトの会員ページと運営画面の見本。会員企業はIDとパスワードで入り、相手企業とのメールのやり取り、翻訳、提案書の提出、電子契約の署名ができる。運営側は候補企業の台帳、打診メールの作成と翻訳、案件の進み具合の管理ができる。濃紺にオレンジの管理画面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b14;--bg2:#081322;--bg3:#0d1c2f;--card:rgba(13,27,44,.9);--line:rgba(255,255,255,.11);--ink:#d6e1ec;--head:#fff;--sub:#93a6b9;--or:#ff7a1a;--or2:#ffb45c;--ok:#5fd39a;--ng:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans JP","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head);line-height:1.3;margin:0 0 .5em}h2{font:700 24px/1.3 "Noto Serif JP",serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;background:linear-gradient(135deg,#ff8a2a,#e8620f);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.o{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.3)}.btn.s{min-height:38px;padding:0 14px;font-size:13px}.btn:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--head)}
+label{font-weight:700;font-size:13px;display:block;margin:10px 0 4px;color:var(--head)}
+:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.note{font-size:13px;color:var(--sub)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.pill.or{background:rgba(255,122,26,.16);border-color:rgba(255,122,26,.5);color:var(--or2)}.pill.ok{color:var(--ok);border-color:rgba(95,211,154,.5)}.pill.ng{color:var(--ng);border-color:rgba(255,107,107,.5)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--sub);font-weight:500;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 7.5em;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:0;width:7em;color:var(--sub);font-size:12px}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:rgba(5,11,20,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .in{max-width:1240px;margin:auto;padding:0 18px;min-height:62px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--head);text-decoration:none;display:flex;gap:8px;align-items:center}
+#who{margin-left:auto;font-size:14px}
+</style>
+<header><div class="in">
+  <a class="logo" href="index.html"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#ff7a1a" stroke-width="2.5"/><path d="M3 17h28M17 3c6 5 6 23 0 28M17 3c-6 5-6 23 0 28" fill="none" stroke="#ff7a1a" stroke-width="1.6"/></svg>GLOVE Business Bridge</a>
+  <div id="who"></div>
+</div></header>
+
+<style>
+#login{min-height:calc(100vh - 62px);display:grid;place-items:center;padding:40px 18px;background:radial-gradient(70% 60% at 50% 100%,rgba(255,122,26,.22),transparent 70%)}
+#login .card{width:min(440px,100%);padding:30px}
+.demo{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.demo button{display:flex;justify-content:space-between;width:100%;margin-top:8px;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:44px}
+</style>
+<section id="login">
+  <form class="card" id="lf">
+    <h2>ログイン</h2>
+    <p class="note">会員企業さまは、発行されたIDとパスワードで自社ページに入れます。</p>
+    <label for="lid">ID</label><input id="lid" autocomplete="username">
+    <label for="lpw">パスワード</label><input id="lpw" type="password" autocomplete="current-password">
+    <p id="lerr" class="note" style="color:var(--ng)" role="alert"></p>
+    <button class="btn" style="width:100%">ログイン</button>
+    <div class="demo">
+      <div class="note">見本用のIDです。押すと入力されます。</div>
+      <button type="button" data-u="yukiguni"><span>雪国酒造（日本の会員）</span><span>yukiguni</span></button>
+      <button type="button" data-u="lioncity"><span>Lion City Select（シンガポールの会員）</span><span>lioncity</span></button>
+      <button type="button" data-u="admin"><span>株式会社グローブ（運営）</span><span>admin</span></button>
+    </div>
+  </form>
+</section>
+
+<style>
+#app{display:none;max-width:1240px;margin:auto;padding:24px 18px 80px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs button{flex:none;border:0;background:none;color:var(--sub);font:inherit;font-weight:700;padding:12px 16px;min-height:48px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--head);border-bottom-color:var(--or)}
+.tabs .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--or);color:#fff;font-size:11px;margin-left:6px;padding:0 5px}
+.grid2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:8px}.list button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer;min-height:56px}
+.list button[aria-current=true]{border-color:var(--or);background:rgba(255,122,26,.1)}.list b{color:var(--head);display:block}
+.flow{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 16px}.flow span{font-size:12px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.05);color:var(--sub)}
+.flow span.d{background:rgba(255,122,26,.25);color:var(--head)}.flow span.c{background:var(--or);color:#fff;font-weight:700}
+.msg{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+.msg.me{border-color:rgba(255,122,26,.4);background:rgba(255,122,26,.06)}
+.msg .h{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-bottom:6px}
+.msg .b{white-space:pre-wrap;color:var(--head)}.msg .t{white-space:pre-wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.log{font-size:13px;color:var(--sub);border-left:2px solid var(--line);padding-left:12px;margin-top:14px}.log div{margin-bottom:4px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg2);white-space:pre-wrap;margin:8px 0}
+.warn{border:1px solid rgba(255,107,107,.5);background:rgba(255,107,107,.08);border-radius:12px;padding:10px 14px;font-size:14px}
+.okbox{border:1px solid rgba(95,211,154,.5);background:rgba(95,211,154,.08);border-radius:12px;padding:10px 14px;font-size:14px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}@media(max-width:600px){.f2{grid-template-columns:minmax(0,1fr)}}
+.sig{font:700 22px "Noto Serif JP",serif;color:var(--or2)}
+</style>
+<section id="app">
+  <p class="note" id="demoNote">見本のため、ここでの操作はこのブラウザの中にだけ保存され、実際のメールは送られません。翻訳は実際に動きます。</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="view"></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=()=>new Date().toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+const LN={ja:"日本語",en:"英語",zh:"中国語",ko:"韓国語",vi:"ベトナム語",th:"タイ語",de:"ドイツ語",fr:"フランス語",es:"スペイン語",ar:"アラビア語"};
+const LNEN={ja:"Japanese",en:"English",zh:"Simplified Chinese",ko:"Korean",vi:"Vietnamese",th:"Thai",de:"German",fr:"French",es:"Spanish",ar:"Arabic"};
+const ST=["申請受付","打診中","先方了承","提案書受領","翻訳・提案済","商談中","契約手続き","成約"];
+const USERS={yukiguni:{pw:"demo1234",role:"member",org:"m1"},lioncity:{pw:"demo1234",role:"member",org:"m2"},admin:{pw:"admin1234",role:"admin"}};
+const K="gb_portal_v3";
+function seed(){return{
+orgs:{
+ m1:{name:"雪国酒造",country:"日本",lang:"ja",email:"info@yukiguni-sake.example",member:true},
+ m2:{name:"Lion City Select Pte. Ltd.",country:"シンガポール",lang:"en",email:"hello@lioncity-select.example",member:true},
+ c1:{name:"Harbor Sake & Wine Imports",country:"アメリカ",lang:"en",email:"sales@harbor-imports.example",member:false,src:"https://harbor-imports.example/contact",pub:true,optout:false,ind:"酒類の輸入卸",memo:"会社サイトの問い合わせ先に掲載",founded:"2009",biz:"日本酒・ワインの輸入と卸売",channels:"西海岸の日本食レストラン約200店、酒販店",strengths:"日本の小さな蔵元の発掘",record:"取扱い蔵元30社",ceo:"John Harbor",ceoAge:"50代"},
+ c2:{name:"上海美食贸易有限公司",country:"中国",lang:"zh",email:"biz@shanghai-food.example",member:false,src:"https://shanghai-food.example/about",pub:true,optout:false,ind:"日本食品の輸入",memo:"会社概要ページに掲載",founded:"2015",biz:"日本の菓子・調味料の輸入販売",channels:"上海のスーパー、ネット通販",strengths:"中国の通関と販売許可の手続き",record:"年商は非公表",ceo:"王 明",ceoAge:""},
+ c3:{name:"Nordic Living AB",country:"スウェーデン",lang:"en",email:"info@nordic-living.example",member:false,src:"https://nordic-living.example",pub:true,optout:true,ind:"家具・雑貨",memo:"営業メールお断りの表示あり"},"ki1": {"name": "GUGUS（구구스）", "country": "韓国", "lang": "ko", "email": "cs@gugus.co.kr", "member": false, "src": "https://www.kedglobal.com/newsView/ked202404230010", "pub": true, "optout": false, "ind": "リユース：バッグ・時計・ブランド品", "memo": "日本とのつながり：日本の業者と提携済み（強い）", "founded": "2005", "biz": "中古ブランド品の買取・委託・鑑定・販売", "channels": "全国26店舗とネット", "strengths": "3段階の真贋・価格鑑定", "record": "韓国最大の中古ブランド品のネット販売", "ceo": "Kim Jeong-nam（代表）", "ceoAge": ""}, "ki2": {"name": "Reebonz（旧 Reebonz Korea）", "country": "韓国", "lang": "ko", "email": "（未確認）", "member": false, "src": "https://www.koreaherald.com/article/2872705", "pub": false, "optout": false, "ind": "リユース：バッグ・ブランド品", "memo": "メールアドレス未確認", "founded": "2012", "biz": "新品・中古の高級品の売買とレンタル", "channels": "ネット", "strengths": "", "record": "販売200万点超", "ceo": "Ha Dong-gu（代表）", "ceoAge": ""}, "ki3": {"name": "Feelway（필웨이）", "country": "韓国", "lang": "ko", "email": "（未確認）", "member": false, "src": "https://www.cbinsights.com/compare/feelway-vs-reebonz-korea", "pub": false, "optout": false, "ind": "リユース：ブランド品のネット取引", "memo": "メールアドレス未確認", "founded": "2002", "biz": "高級品のネット取引と真贋確認", "channels": "", "strengths": "", "record": "", "ceo": "", "ceoAge": ""}, "ki4": {"name": "TURN BAG", "country": "韓国", "lang": "ko", "email": "（未確認）", "member": false, "src": "https://www.cbinsights.com/company/feelway/alternatives-competitors", "pub": false, "optout": false, "ind": "リユース：バッグ", "memo": "メールアドレス未確認", "founded": "", "biz": "高級バッグの鑑定と売買", "channels": "", "strengths": "", "record": "", "ceo": "", "ceoAge": ""}, "ki5": {"name": "Bunjang（번개장터）", "country": "韓国", "lang": "ko", "email": "（未確認）", "member": false, "src": "https://v.daum.net/v/20220823170816083", "pub": false, "optout": false, "ind": "リユース：中古品全般", "memo": "メールアドレス未確認", "founded": "", "biz": "中古品の取引アプリ", "channels": "", "strengths": "", "record": "韓国最大の中古取引アプリ", "ceo": "", "ceoAge": ""}, "ki6": {"name": "Luxury Pop Private Limited", "country": "インド", "lang": "en", "email": "info@theluxurypop.com", "member": false, "src": "https://www.theluxurypop.com/pages/about-us", "pub": true, "optout": false, "ind": "リユース：バッグ・ブランド品", "memo": "", "founded": "2015", "biz": "中古高級バッグ・小物の売買と修理", "channels": "ネット通販、ムンバイの予約制店舗", "strengths": "多段階の鑑定と鑑定書", "record": "", "ceo": "Punit Anand（創業者）", "ceoAge": ""}, "ki7": {"name": "Confidential Couture", "country": "インド", "lang": "en", "email": "info@confidentialcouture.com", "member": false, "src": "https://confidentialcouture.com/blogs/press/this-entrepreneur-is-getting-indians-to-embrace-preowned-luxury-goods", "pub": true, "optout": false, "ind": "リユース：バッグ・ブランド品", "memo": "", "founded": "2014", "biz": "中古高級バッグ・小物のネット販売と委託", "channels": "自社サイト、世界発送", "strengths": "鑑定、クリーニング", "record": "多くの商品が1か月以内に売れる", "ceo": "Anvita Mehra（創業者）", "ceoAge": ""}, "ki8": {"name": "Luxepolis", "country": "インド", "lang": "en", "email": "（未確認）", "member": false, "src": "https://yourstory.com/2017/02/luxepolis", "pub": false, "optout": false, "ind": "リユース：バッグ・時計・ブランド品", "memo": "メールアドレス未確認", "founded": "2015", "biz": "中古・型落ちの高級品のネット販売", "channels": "ネット", "strengths": "鑑定と等級の証明書", "record": "創業1年で黒字", "ceo": "Namrata Valecha／Vijay KG", "ceoAge": ""}, "ki9": {"name": "Ziniosa", "country": "インド", "lang": "en", "email": "（未確認）", "member": false, "src": "https://indianstartupnews.com/funding/preloved-luxury-fashion-platform-ziniosa-raises-funding-from-inflection-point-ventures-9317350", "pub": false, "optout": false, "ind": "リユース：バッグ・ブランド品", "memo": "メールアドレス未確認", "founded": "2020", "biz": "中古高級ファッションの売買・委託・レンタル", "channels": "自社サイト、Tata CLiQ Luxury", "strengths": "", "record": "前年比40%成長", "ceo": "Ashri Jaiswal／Varun Ramani", "ceoAge": ""}, "ki10": {"name": "Zapyle", "country": "インド", "lang": "en", "email": "（未確認）", "member": false, "src": "https://www.deccanherald.com/business/zapyle-building-revolving-wardrobe-young-1985960", "pub": false, "optout": false, "ind": "リユース：服・小物・ブランド品", "memo": "日本とのつながり：代表が「国内の仕入れが不安定」と発言", "founded": "", "biz": "新品・中古のブランドファッションの売買", "channels": "ベンガルール等", "strengths": "", "record": "", "ceo": "Rashi Menda（創業者）", "ceoAge": ""}, "ki11": {"name": "Culture Circle", "country": "インド", "lang": "en", "email": "（未確認）", "member": false, "src": "https://www.tribuneindia.com/news/business/culture-circle-achieves-%E2%82%B9153-crore-gmv-sales-in-fy26-sets-sights-on-%E2%82%B91000-crore-run-rate-by-fy27/", "pub": false, "optout": false, "ind": "リユース：スニーカー・ブランド品", "memo": "メールアドレス未確認", "founded": "2023", "biz": "鑑定済みスニーカー・高級ファッションの売買", "channels": "アプリと3都市の店舗", "strengths": "二重鑑定", "record": "出品者4,000超", "ceo": "Devansh Jain Nawal／Ackshay Jain", "ceoAge": ""}, "ki12": {"name": "DuaVivo", "country": "インド", "lang": "en", "email": "（未確認）", "member": false, "src": "https://yourstory.com/2017/01/duavivo-mehal-kejriwal/", "pub": false, "optout": false, "ind": "リユース：ブランド品", "memo": "メールアドレス未確認", "founded": "", "biz": "中古高級品のネット販売と店舗", "channels": "デリー・ベンガルールの店舗", "strengths": "", "record": "", "ceo": "Mehal Kejriwal（創業者）", "ceoAge": ""}, "ki13": {"name": "Bid For Sale", "country": "インド", "lang": "en", "email": "（未確認）", "member": false, "src": "https://t2online.in/goodlife/fashion-beauty/bid-for-sale-is-redefining-pre-loved-luxury-in-india----/2003670", "pub": false, "optout": false, "ind": "リユース：ブランド品", "memo": "メールアドレス未確認", "founded": "", "biz": "中古高級品の売買の場", "channels": "", "strengths": "", "record": "", "ceo": "Pratiik Jalan／Akriti Jalan／Mayank", "ceoAge": ""}, "sg1": {"name": "Loveholic.sg", "country": "シンガポール", "lang": "en", "email": "（未確認）", "member": false, "src": "https://fr.trustpilot.com/review/loveholic.sg", "pub": false, "optout": false, "ind": "リユース：バッグ・ブランド品", "memo": "メールアドレス未確認", "founded": "2020", "biz": "高級バッグの買い付け代行・鑑定・販売", "channels": "地元の顧客と日本の提携先から仕入れ、世界の顧客へ販売", "strengths": "鑑定済み品のみ、真贋の生涯保証", "record": "Trustpilot評価4.9", "ceo": "", "ceoAge": ""}, "sg2": {"name": "Watch Exchange", "country": "シンガポール", "lang": "en", "email": "customerservice@watchexchange.sg", "member": false, "src": "https://watchexchange.sg/", "pub": true, "optout": false, "ind": "リユース：時計", "memo": "", "founded": "", "biz": "中古高級時計の売買・委託・下取り・修理", "channels": "店舗、ネット、アプリ、WhatsApp、Telegram。輸出サービスあり", "strengths": "60項目の真贋検査、12か月保証", "record": "販売3万本超", "ceo": "", "ceoAge": ""}, "sg3": {"name": "The Attic Place Pte Ltd", "country": "シンガポール", "lang": "en", "email": "admin@theatticplace.com", "member": false, "src": "https://theatticplace.com/about-us/", "pub": true, "optout": false, "ind": "リユース：バッグ・ブランド品", "memo": "", "founded": "2003", "biz": "中古・新品のバッグ、小物、宝飾、時計", "channels": "ネット通販と店舗、海外発送", "strengths": "自社鑑定と鑑定書", "record": "2003年創業の老舗", "ceo": "", "ceoAge": ""}, "sg4": {"name": "Madam Milan", "country": "シンガポール", "lang": "en", "email": "mmfe@madammilan.com.sg", "member": false, "src": "https://zula.sg/pre-loved-luxury-bags-singapore", "pub": true, "optout": false, "ind": "リユース：バッグ・ブランド品", "memo": "", "founded": "2004", "biz": "高級バッグの売買・委託・交換", "channels": "Far East Plazaの店舗", "strengths": "実物を見ての鑑定", "record": "", "ceo": "", "ceoAge": ""}, "sg5": {"name": "The Fifth Collection", "country": "シンガポール", "lang": "en", "email": "wecare@thefifthcollection.com", "member": false, "src": "https://www.reviews.io/company-reviews/store/thefifthcollection-com/dE", "pub": true, "optout": false, "ind": "リユース：ヴィンテージ・ブランド品", "memo": "", "founded": "2014", "biz": "ヴィンテージ・中古ブランド品の委託販売サイト", "channels": "ネット通販、海外発送", "strengths": "エルメス・シャネル", "record": "バーキンを14万シンガポールドルで販売", "ceo": "Nejla Matam-Finn／Michael Finn（共同創業）", "ceoAge": ""}, "sg6": {"name": "Times Avenue（Horology Maison）", "country": "シンガポール", "lang": "en", "email": "（未確認）", "member": false, "src": "https://recordowl.com/company/horology-maison-pte-ltd", "pub": false, "optout": false, "ind": "リユース：時計", "memo": "メールアドレス未確認", "founded": "2020", "biz": "中古高級時計の販売と買取", "channels": "店舗、Carousell、Telegram", "strengths": "規制業者として登録、店内鑑定", "record": "5年で3,000本超", "ceo": "", "ceoAge": ""}, "sg7": {"name": "HuntStreet", "country": "シンガポール", "lang": "en", "email": "sg@huntstreet.com", "member": false, "src": "https://zula.sg/pre-loved-luxury-bags-singapore", "pub": true, "optout": false, "ind": "リユース：バッグ・服・ブランド品", "memo": "", "founded": "2021（シンガポール進出）", "biz": "新品・中古の高級ファッションの売買", "channels": "ネットとショールーム", "strengths": "地域中から集めた品揃え", "record": "", "ceo": "Sabrina Joseph-Tan／Janice Winata（共同創業）", "ceoAge": ""}, "sg8": {"name": "StyleTribute", "country": "シンガポール", "lang": "en", "email": "info@styletribute.com", "member": false, "src": "https://zula.sg/pre-loved-luxury-bags-singapore", "pub": true, "optout": false, "ind": "リユース：バッグ・服・ブランド品", "memo": "", "founded": "", "biz": "中古高級品の販売", "channels": "ショールーム", "strengths": "手頃な価格帯", "record": "", "ceo": "", "ceoAge": ""}, "sg9": {"name": "Inluxgence", "country": "シンガポール", "lang": "en", "email": "（未確認）", "member": false, "src": "https://krisworld.singaporeair.com/krisworlddigital/perks/silverkris/inluxgence.html", "pub": false, "optout": false, "ind": "リユース：バッグ・宝飾・時計", "memo": "メールアドレス未確認", "founded": "", "biz": "鑑定済みの中古・未使用の高級品", "channels": "Tanjong Pagarの店舗", "strengths": "宝飾・時計も扱う", "record": "", "ceo": "", "ceoAge": ""}, "sg10": {"name": "The Née Vintage Store", "country": "シンガポール", "lang": "en", "email": "（未確認）", "member": false, "src": "https://vogue.sg/the-nee-vintage-store-interview/", "pub": false, "optout": false, "ind": "リユース：ヴィンテージ・ブランド品", "memo": "メールアドレス未確認", "founded": "", "biz": "ヴィンテージ高級品の販売", "channels": "店舗とネット", "strengths": "ヴィンテージ・シャネル", "record": "", "ceo": "", "ceoAge": ""}, "sg11": {"name": "Hock Siong & Co.", "country": "シンガポール", "lang": "en", "email": "（未確認）", "member": false, "src": "https://vulcanpost.com/912345/hock-siong-secondhand-furniture/", "pub": false, "optout": false, "ind": "リユース：家具・雑貨", "memo": "メールアドレス未確認", "founded": "1990年代初め", "biz": "中古家具の買取・修理・販売", "channels": "ショールーム、ホテル等から仕入れ", "strengths": "修理・再生", "record": "", "ceo": "Toh Chin Siong（創業者）、現在は娘3姉妹が運営", "ceoAge": "Brillyn Toh 35歳（記事時点）"}, "sg12": {"name": "Mobile Life", "country": "シンガポール", "lang": "en", "email": "（未確認）", "member": false, "src": "https://www.mobilelife.com.sg/collections/refurbished-phones", "pub": false, "optout": false, "ind": "リユース：スマホ・電子機器", "memo": "メールアドレス未確認", "founded": "2006", "biz": "スマホの下取り・修理・整備品の販売", "channels": "複数の店舗と集荷", "strengths": "100項目の検査、100日保証", "record": "", "ceo": "", "ceoAge": ""}, "sg13": {"name": "Why Mobile", "country": "シンガポール", "lang": "en", "email": "（未確認）", "member": false, "src": "https://whymobile.com/faq", "pub": false, "optout": false, "ind": "リユース：スマホ・電子機器", "memo": "メールアドレス未確認", "founded": "", "biz": "スマホ・タブレットの販売と中古端末の買取", "channels": "店舗、輸出向け端末も扱う", "strengths": "", "record": "", "ceo": "", "ceoAge": ""}, "sg14": {"name": "myhalo", "country": "シンガポール", "lang": "en", "email": "（未確認）", "member": false, "src": "https://blog.myhalo.com.sg/?p=172", "pub": false, "optout": false, "ind": "リユース：スマホ・電子機器", "memo": "メールアドレス未確認", "founded": "", "biz": "端末の買取（法人の大口も）と整備品の販売", "channels": "ネット、集荷、持ち込み窓口", "strengths": "データ消去の証明", "record": "", "ceo": "", "ceoAge": ""}
+},
+cases:[
+ {id:"A1",from:"m1",to:"c1",title:"純米酒の米国での輸入販売",st:1,want:"米国西海岸の飲食店向けに純米酒を輸入販売してくれる会社を探しています。",prop:null,log:[{at:"12/10 10:02",t:"雪国酒造さまから提携の相談を受付"},{at:"12/11 09:30",t:"Harbor Sake & Wine Imports へ打診メールを送信（英語）"}]},
+ {id:"A2",from:"m1",to:"m2",title:"東南アジアでの日本酒ギフト販売",st:6,want:"シンガポールの通販で日本酒ギフトを扱ってほしい。",prop:{orig:"弊社の純米吟醸3本セットを、貴社の通販サイトで年末ギフトとして販売いただけないでしょうか。卸価格は1セット4,500円、最低ロットは50セットを想定しています。",tr:"Would you consider selling our three-bottle junmai ginjo set as a year-end gift on your online store? We are thinking of a wholesale price of JPY 4,500 per set, with a minimum order of 50 sets."},log:[{at:"12/01 11:00",t:"相談を受付"},{at:"12/02 10:15",t:"Lion City Select へ打診（英語）"},{at:"12/03 18:40",t:"先方より了承の返答"},{at:"12/04 09:00",t:"雪国酒造さまより提案書を受領"},{at:"12/04 13:20",t:"提案書を英語に翻訳して提案"},{at:"12/05 16:00",t:"先方が会員登録し、商談を開始"},{at:"12/12 15:30",t:"契約書の下書きを作成"}]},
+ {id:"A3",from:"m2",to:"c2",title:"日本の菓子を中国向けにも共同仕入れ",st:0,want:"中国本土向けに日本の菓子を共同で仕入れたい。",prop:null,log:[{at:"12/15 20:10",t:"Lion City Select さまから相談を受付"}]}
+],
+msgs:[
+ {id:1,cs:"A2",from:"m2",at:"12/06 10:12",lang:"en",body:"Thank you for the proposal. We would like to start with 50 sets for the December campaign. Could you ship by December 15?",tr:{}},
+ {id:2,cs:"A2",from:"m1",at:"12/06 14:30",lang:"ja",body:"ご注文の方向でご検討いただき、ありがとうございます。12月15日の出荷は可能です。送料は弊社負担で調整いたします。",tr:{en:"Thank you for considering an order. We can ship by December 15, and we will cover the shipping cost."}},
+ {id:3,cs:"A2",from:"m2",at:"12/12 09:05",lang:"en",body:"Great. Please send the contract and we will sign it this week.",tr:{}}
+],
+contracts:[
+ {id:"K1",cs:"A2",title:"商品売買基本契約書（日本酒ギフト）",body:"第1条（目的）売主 雪国酒造（以下「甲」）は、買主 Lion City Select Pte. Ltd.（以下「乙」）に対し、純米吟醸3本セットを継続して販売する。\n第2条（価格）1セットあたり4,500円（税別）とする。\n第3条（最低数量）初回発注は50セットとする。\n第4条（引渡し）甲は2026年12月15日までに出荷する。送料は甲の負担とする。\n第5条（支払）乙は納品月の翌月末日までに支払う。",sign:{m1:null,m2:null}}
+]}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S)S=seed();
+Object.entries(S.issued||{}).forEach(([id,u])=>USERS[id]={pw:u.pw,role:"member",org:u.org});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let U=null,tab=null,sel=null;
+const org=id=>S.orgs[id]||{name:"?"};
+const myCases=()=>S.cases.filter(c=>c.from===U.org||c.to===U.org);
+const other=c=>c.from===U.org?c.to:c.from;
+
+/* 翻訳 */
+let samp=null;(async()=>{try{samp=await claude.use("sample")}catch(e){}})();
+async function tr(text,lang){
+  if(!samp)throw new Error("この画面では翻訳を使えません（claude.ai上で開くと動きます）");
+  const r=await samp(`You are a professional business translator. Translate the text below into ${LNEN[lang]||lang}. Keep it polite and natural for business correspondence between companies. Keep numbers, prices, dates and company names exact. Output only the translation, nothing else.\n\n<text>\n${text}\n</text>`,{modelTier:"default"});
+  return r.text.trim();
+}
+async function trBtn(btn,text,lang,done){
+  btn.disabled=true;const o=btn.textContent;btn.textContent="翻訳中…";
+  try{const t=await tr(text,lang);done(t)}catch(e){alertBox(e.message||"翻訳できませんでした")}finally{btn.disabled=false;btn.textContent=o}
+}
+function alertBox(m){const d=document.createElement("div");d.className="warn";d.style.cssText="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;max-width:90vw";d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),5000)}
+
+/* ログイン */
+document.querySelectorAll(".demo button").forEach(b=>b.onclick=()=>{$("#lid").value=b.dataset.u;$("#lpw").value=USERS[b.dataset.u].pw});
+$("#lf").onsubmit=e=>{e.preventDefault();const u=USERS[$("#lid").value.trim()];if(!u||u.pw!==$("#lpw").value){$("#lerr").textContent="IDかパスワードが違います。";return}U={...u,id:$("#lid").value.trim()};start()};
+function start(){
+  $("#login").style.display="none";$("#app").style.display="block";
+  $("#who").innerHTML=`${esc(U.role==="admin"?"株式会社グローブ（運営）":org(U.org).name)} <button class="btn o s" id="out">ログアウト</button>`;
+  $("#out").onclick=()=>{U=null;$("#app").style.display="none";$("#login").style.display="grid";$("#who").textContent=""};
+  tab=U.role==="admin"?"cases":"cases";sel=null;draw();
+}
+function tabs(){
+  const T=U.role==="admin"?[["cases","案件の管理"],["apps","登録の申し込み",apps().filter(x=>x.pending&&!x.done).length],["cands","候補企業の台帳"],["sent","送信記録"]]:[["cases","提携の相談"],["mail","メール",myCases().reduce((n,c)=>n+S.msgs.filter(m=>m.cs===c.id&&m.from!==U.org&&!m.read?.[U.org]).length,0)],["contract","電子契約",S.contracts.filter(k=>myCases().some(c=>c.id===k.cs)&&k.sign[U.org]==null).length],["profile","自社ページ"],["new","新しく相談する"]];
+  $("#tabs").innerHTML=T.map(([k,l,n])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${l}${n?`<span class="n">${n}</span>`:""}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;draw()});
+}
+function flow(st){return `<div class="flow">${ST.map((s,i)=>`<span class="${i<st?"d":i===st?"c":""}">${s}</span>`).join("")}</div>`}
+function draw(){tabs();const v=$("#view");
+  const f={apps:admApps,cases:U.role==="admin"?admCases:memCases,cands:admCands,sent:admSent,mail:memMail,contract:memContract,profile:memProfile,new:memNew}[tab];f(v);}
+
+/* ===== 会員：提携の相談 ===== */
+function memCases(v){
+  const cs=myCases();if(!sel&&cs[0])sel=cs[0].id;const c=S.cases.find(x=>x.id===sel);
+  v.innerHTML=`<div class="grid2"><div class="list">${cs.map(x=>`<button data-c="${x.id}" aria-current="${x.id===sel}"><b>${esc(x.title)}</b><span class="note">${x.from===U.org?"相手先："+esc(org(x.to).member||x.st>=5?org(x.to).name:"（打診先の会社）"):"相談元："+esc(org(x.from).name)}</span><br><span class="pill or">${ST[x.st]}</span></button>`).join("")||'<p class="note">まだ相談はありません。</p>'}</div><div id="det"></div></div>`;
+  v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel=b.dataset.c;draw()});
+  if(!c)return;const mine=c.from===U.org,d=$("#det");
+  let act="";
+  if(mine&&c.st<=1)act=`<div class="okbox">株式会社グローブが、相手先へ「このような企業様から業務提携のご相談が入っております」とお問い合わせしています。返答があればお知らせします。</div>`;
+  if(mine&&c.st===2)act=`<div class="card" style="margin-top:12px"><h3>相手先が話を聞いてくださるそうです。提案書をお送りください</h3><p class="note">日本語で書いてください。株式会社グローブが相手先の言葉（${LN[org(c.to).lang]}）に翻訳してお届けします。</p><textarea id="prop" rows="6" placeholder="例：弊社の商品を貴社で販売いただけないでしょうか。価格は…"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="sendProp">提案書を提出する</button></div></div>`;
+  if(c.st>=3&&c.prop)act+=`<h3 style="margin-top:16px">提案書</h3><div class="box">${esc(mine?c.prop.orig:(c.prop.tr||c.prop.orig))}</div>`;
+  if(c.st>=5)act+=`<div class="row" style="margin-top:10px"><button class="btn o" id="goMail">この相手とのメールを開く</button>${S.contracts.some(k=>k.cs===c.id)?'<button class="btn o" id="goK">契約書を見る</button>':""}</div>`;
+  d.innerHTML=`<div class="card"><h2>${esc(c.title)}</h2>${flow(c.st)}<p><b style="color:var(--head)">相談内容：</b>${esc(c.want)}</p>${act}<div class="log">${c.log.map(l=>`<div>${esc(l.at)}　${esc(l.t)}</div>`).join("")}</div></div>`;
+  $("#sendProp")&&($("#sendProp").onclick=()=>{const t=$("#prop").value.trim();if(!t)return;c.prop={orig:t,tr:null};c.st=3;c.log.push({at:now(),t:"提案書を提出（グローブで翻訳して先方へお届けします）"});save();draw()});
+  $("#goMail")&&($("#goMail").onclick=()=>{tab="mail";draw()});$("#goK")&&($("#goK").onclick=()=>{tab="contract";sel=null;draw()});
+}
+
+/* ===== 会員：メール ===== */
+function memMail(v){
+  const cs=myCases().filter(c=>c.st>=5);if(!sel||!cs.some(c=>c.id===sel))sel=cs[0]?.id;const c=S.cases.find(x=>x.id===sel);
+  const me=org(U.org),lang=me.lang;
+  v.innerHTML=`<div class="grid2"><div class="list">${cs.map(x=>{const n=S.msgs.filter(m=>m.cs===x.id&&m.from!==U.org&&!m.read?.[U.org]).length;return `<button data-c="${x.id}" aria-current="${x.id===sel}"><b>${esc(org(other(x)).name)}</b><span class="note">${esc(x.title)}</span>${n?` <span class="pill or">未読 ${n}</span>`:""}</button>`}).join("")||'<p class="note">商談が始まった相手とのメールがここに並びます。</p>'}</div><div id="det"></div></div>`;
+  v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel=b.dataset.c;draw()});
+  if(!c)return;const o=org(other(c));
+  const ms=S.msgs.filter(m=>m.cs===c.id);ms.forEach(m=>{if(m.from!==U.org){m.read=m.read||{};m.read[U.org]=1}});save();
+  $("#det").innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(o.name)}</h2><span class="pill">相手の言葉：${LN[o.lang]}</span></div>
+   <p class="note">相手のメールアドレス：${esc(o.email)}　（このページから送ると、相手にもメールで届きます。相手がメールで返信した内容もここに入ります）</p>
+   <div id="thr">${ms.map(m=>{const mine=m.from===U.org;const t=m.lang!==lang?(m.tr[lang]||""):"";return `<div class="msg ${mine?"me":""}"><div class="h"><b>${esc(org(m.from).name)}</b><span>${esc(m.at)}</span><span class="pill">${LN[m.lang]}</span>${mine&&m.tr[o.lang]?`<span class="pill ok">${LN[o.lang]}に翻訳して送信</span>`:""}</div><div class="b">${esc(m.body)}</div>${m.lang!==lang?(t?`<div class="t"><span class="pill or">${LN[lang]}訳</span>\n${esc(t)}</div>`:`<div class="row" style="margin-top:8px"><button class="btn o s" data-tr="${m.id}">${LN[lang]}に翻訳する</button></div>`):""}</div>`}).join("")}</div>
+   <label for="mb">新しいメール（${LN[lang]}で書けます）</label><textarea id="mb" rows="4"></textarea>
+   <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="mtr" checked style="width:18px;min-height:18px;height:18px;accent-color:var(--or)">相手の言葉（${LN[o.lang]}）に翻訳した文も一緒に送る</label>
+   <div id="mprev"></div>
+   <div class="row" style="margin-top:10px"><button class="btn o" id="mpre">翻訳を確認する</button><button class="btn" id="msend">送信する</button></div></div>`;
+  $("#thr").querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{const m=S.msgs.find(x=>x.id==b.dataset.tr);trBtn(b,m.body,lang,t=>{m.tr[lang]=t;save();draw()})});
+  let pv=null;
+  $("#mpre").onclick=e=>{const t=$("#mb").value.trim();if(!t)return;if(o.lang===lang){alertBox("相手も同じ言葉なので翻訳はいりません");return}trBtn(e.target,t,o.lang,x=>{pv={src:t,tr:x};$("#mprev").innerHTML=`<div class="box"><span class="pill or">${LN[o.lang]}訳（この文が一緒に届きます）</span>\n${esc(x)}</div>`})};
+  $("#msend").onclick=async e=>{const t=$("#mb").value.trim();if(!t)return;const m={id:Date.now(),cs:c.id,from:U.org,at:now(),lang,body:t,tr:{}};
+    if($("#mtr").checked&&o.lang!==lang){if(pv&&pv.src===t)m.tr[o.lang]=pv.tr;else{let ok=false;await trBtn(e.target,t,o.lang,x=>{m.tr[o.lang]=x;ok=true});if(!ok)return}}
+    S.msgs.push(m);save();draw()};
+}
+
+/* ===== 会員：電子契約 ===== */
+function memContract(v){
+  const ks=S.contracts.filter(k=>myCases().some(c=>c.id===k.cs));
+  v.innerHTML=ks.length?ks.map(k=>{const c=S.cases.find(x=>x.id===k.cs),a=c.from,b=c.to,lang=org(U.org).lang;const done=k.sign[a]&&k.sign[b];
+   return `<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(k.title)}</h2><span class="pill ${done?"ok":"or"}">${done?"締結済み":"署名待ち"}</span></div>
+   <p class="note">当事者：${esc(org(a).name)} ／ ${esc(org(b).name)}</p><div class="box">${esc(k.body)}</div>
+   ${lang!=="ja"?(k.tr?.[lang]?`<div class="box"><span class="pill or">${LN[lang]}訳（参考）</span>\n${esc(k.tr[lang])}</div>`:`<button class="btn o s" data-ktr="${k.id}">${LN[lang]}訳を表示（参考）</button>`):""}
+   <table style="margin-top:14px"><tr><th>当事者</th><th>署名</th></tr>${[a,b].map(x=>`<tr><td>${esc(org(x).name)}</td><td>${k.sign[x]?`<span class="sig">${esc(k.sign[x].name)}</span><br><span class="note">${esc(k.sign[x].at)}</span>`:'<span class="note">未署名</span>'}</td></tr>`).join("")}</table>
+   ${k.sign[U.org]?"":`<div class="card" style="margin-top:14px"><label for="sn${k.id}">署名する方のお名前</label><input id="sn${k.id}" placeholder="例：代表取締役 山田太郎"><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="sa${k.id}" style="width:18px;min-height:18px;height:18px;accent-color:var(--or)">上の契約内容を確認し、同意します</label><button class="btn" data-sign="${k.id}" style="margin-top:8px">同意して署名する</button></div>`}
+   <p class="note">本番では、自社で作った電子契約システムとつないで、本人確認と押印の記録を残します。</p></div>`}).join(""):'<p class="note">まだ契約書はありません。商談がまとまると、運営が下書きを作ってここに届けます。</p>';
+  v.querySelectorAll("[data-ktr]").forEach(b=>b.onclick=()=>{const k=S.contracts.find(x=>x.id===b.dataset.ktr),l=org(U.org).lang;trBtn(b,k.body,l,t=>{k.tr=k.tr||{};k.tr[l]=t;save();draw()})});
+  v.querySelectorAll("[data-sign]").forEach(b=>b.onclick=()=>{const id=b.dataset.sign,k=S.contracts.find(x=>x.id===id),n=$("#sn"+id).value.trim();if(!n||!$("#sa"+id).checked){alertBox("お名前と同意のチェックが必要です");return}
+    k.sign[U.org]={name:n,at:now()};const c=S.cases.find(x=>x.id===k.cs);c.log.push({at:now(),t:`${org(U.org).name}さまが契約書に署名`});if(k.sign[c.from]&&k.sign[c.to]){c.st=7;c.log.push({at:now(),t:"契約が成立しました"})}save();draw()});
+}
+
+/* ===== 会員：自社ページ・新規相談 ===== */
+function memProfile(v){const o=org(U.org);
+  v.innerHTML=`<div class="card" style="max-width:720px"><h2>自社ページ</h2><div class="f2"><div><label for="pn">会社名</label><input id="pn" value="${esc(o.name)}"></div><div><label for="pc">国・地域</label><input id="pc" value="${esc(o.country)}"></div><div><label for="pe">メールアドレス</label><input id="pe" value="${esc(o.email)}"></div><div><label for="pl">ふだん使う言葉</label><select id="pl">${Object.entries(LN).map(([k,l])=>`<option value="${k}" ${k===o.lang?"selected":""}>${l}</option>`).join("")}</select></div></div><p class="note">ふだん使う言葉に合わせて、届いたメールや提案書を翻訳します。</p><button class="btn" id="ps">保存する</button> <span id="pok" class="note"></span></div>`;
+  $("#ps").onclick=()=>{o.name=$("#pn").value.trim()||o.name;o.country=$("#pc").value.trim();o.email=$("#pe").value.trim();o.lang=$("#pl").value;save();$("#pok").textContent="保存しました"};}
+function memNew(v){
+  const cands=Object.entries(S.orgs).filter(([k])=>k!==U.org);
+  v.innerHTML=`<div class="card" style="max-width:760px"><h2>新しく提携の相談をする</h2><p class="note">相手が会員でなくても大丈夫です。株式会社グローブが代わりに、相手の言葉でお問い合わせします。</p>
+  <label for="nt">相談の題名</label><input id="nt" placeholder="例：日本茶のヨーロッパでの販売">
+  <label for="nto">相手先</label><select id="nto"><option value="">グローブに探してもらう（相手は未定）</option>${cands.map(([k,o])=>`<option value="${k}">${esc(o.name)}（${esc(o.country)}）</option>`).join("")}</select>
+  <label for="nw">どんな相手と、何をしたいか</label><textarea id="nw" rows="4"></textarea>
+  <button class="btn" id="ns" style="margin-top:12px">相談を送る</button></div>`;
+  $("#ns").onclick=()=>{const t=$("#nt").value.trim(),w=$("#nw").value.trim();if(!t||!w){alertBox("題名と内容を書いてください");return}
+    const c={id:"A"+(S.cases.length+1)+"-"+Date.now()%1000,from:U.org,to:$("#nto").value||null,title:t,st:0,want:w,prop:null,log:[{at:now(),t:"相談を受付"}]};S.cases.unshift(c);save();tab="cases";sel=c.id;draw()};
+}
+
+/* ===== 運営：案件の管理 ===== */
+const SITE="https://glove-japan.com/bridge/";
+const CC={"シンガポール":"sg","香港":"hk","台湾":"tw","中国":"cn","韓国":"kr","ベトナム":"vn","タイ":"th","マレーシア":"my","インド":"in","アメリカ":"us","カナダ":"ca","イギリス":"uk","ドイツ":"de","フランス":"fr","アラブ首長国連邦":"ae","オーストラリア":"au"};
+const CN={JP:"日本",CN:"中国",TW:"台湾",KR:"韓国",VN:"ベトナム",TH:"タイ",SG:"シンガポール",MY:"マレーシア",IN:"インド",HK:"香港",US:"アメリカ",CA:"カナダ",GB:"イギリス",FR:"フランス",DE:"ドイツ",AE:"アラブ首長国連邦",AU:"オーストラリア",XX:"その他"};
+function apps(){try{return JSON.parse(localStorage.getItem("gb_members")||"[]")}catch(e){return []}}
+function saveApps(a){try{localStorage.setItem("gb_members",JSON.stringify(a))}catch(e){}}
+function admApps(v){
+  const A=apps(),P=A.filter(x=>x.pending&&!x.done);
+  v.innerHTML=`<div class="card"><h2>登録の申し込み</h2><p class="note">トップページの「1分で無料登録」や会員登録から届いた申し込みです。確認して承認すると会員になり、ログイン用のIDを、その会社が使った言葉のメールで送ります。</p>
+  ${P.length?`<table class="stack"><thead><tr><th>会社名</th><th>国</th><th>言葉</th><th>メール</th><th>入口</th><th>申し込み</th><th></th></tr></thead><tbody>${P.map(x=>`<tr><td data-l="会社名">${esc(x.name?.ja||"")}${x.quick?'<br><span class="pill or">1分登録</span>':""}<br><span class="note">${esc(x.d?.ja||"")}</span></td><td data-l="国">${esc(CN[x.c]||x.c)}</td><td data-l="言葉">${LN[x.lang]||"日本語"}</td><td data-l="メール">${esc(x.mail||"（未入力）")}</td><td data-l="入口">${x.from?esc("#"+x.from+" の紹介リンク"):"直接"}</td><td data-l="申し込み">${esc(x.at||"")}</td><td><div class="row"><button class="btn s" data-ok="${esc(x.id)}">承認してIDを発行</button><button class="btn o s" data-ng="${esc(x.id)}">見送る</button></div></td></tr>`).join("")}</tbody></table>`:'<p class="note">いまは申し込みはありません。トップページの「1分で無料登録」から試せます。</p>'}
+  <div id="issued"></div></div>`;
+  v.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const A=apps(),x=A.find(y=>y.id===b.dataset.ok);if(!x)return;
+    const id=(x.name?.en||"member").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,12)||"member"+String(Date.now()).slice(-4),pw=Math.random().toString(36).slice(2,10);
+    const key="r"+Date.now();S.orgs[key]={name:x.name?.ja||id,country:CN[x.c]||x.c,lang:x.lang||"en",email:x.mail||"",member:true};USERS[id]={pw,role:"member",org:key};
+    S.issued=S.issued||{};S.issued[id]={pw,org:key};save();x.done=1;x.pending=0;saveApps(A);
+    const lang=x.lang||"en";
+    const ja=`${x.name?.ja} ご担当者様\n\nGLOVE Business Bridgeへのご登録ありがとうございます。審査が完了しました。\nログインID：${id}\n初回パスワード：${pw}\nログイン後、自社ページで会社の紹介と、探している取引先を追加してください。日本企業からの提案は、貴社の言葉に翻訳してお届けします。\n\n株式会社グローブ　GLOVE Business Bridge事務局`;
+    $("#issued").innerHTML=`<div class="okbox" style="margin-top:16px">${esc(x.name?.ja)} を会員にしました。ID：<b>${esc(id)}</b>（見本のため、このブラウザでのみログインできます）</div><label>お知らせメール（日本語）</label><div class="box">${esc(ja)}</div>${lang!=="ja"?`<button class="btn o s" id="trMail">${LN[lang]}に翻訳する</button><div id="trOut"></div>`:""}`;
+    const tb=$("#trMail");if(tb)tb.onclick=()=>trBtn(tb,ja,lang,t=>{$("#trOut").innerHTML=`<label>${LN[lang]}訳（この文を送ります）</label><div class="box">${esc(t)}</div>`});
+    tabs()});
+  v.querySelectorAll("[data-ng]").forEach(b=>b.onclick=()=>{const A=apps(),x=A.find(y=>y.id===b.dataset.ng);if(x){x.pending=0;x.done=1;x.rejected=1;saveApps(A)}draw()});
+}
+function admCases(v){
+  if(!sel&&S.cases[0])sel=S.cases[0].id;const c=S.cases.find(x=>x.id===sel);
+  v.innerHTML=`<div class="grid2"><div class="list">${S.cases.map(x=>`<button data-c="${x.id}" aria-current="${x.id===sel}"><b>${esc(x.title)}</b><span class="note">${esc(org(x.from).name)} → ${x.to?esc(org(x.to).name):"相手未定"}</span><br><span class="pill or">${ST[x.st]}</span></button>`).join("")}</div><div id="det"></div></div>`;
+  v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel=b.dataset.c;draw()});
+  if(!c)return;const A=org(c.from),B=c.to?org(c.to):null,d=$("#det");
+  const lg=t=>{c.log.push({at:now(),t});save()};
+  let body="";
+  if(!B){body=`<div class="warn">相手先がまだ決まっていません。候補企業の台帳から選んでください。</div><label for="pick">打診する相手</label><select id="pick">${Object.entries(S.orgs).filter(([k])=>k!==c.from).map(([k,o])=>`<option value="${k}">${esc(o.name)}（${esc(o.country)}・${LN[o.lang]}）</option>`).join("")}</select><button class="btn" id="setTo" style="margin-top:10px">この会社に決める</button>`}
+  else if(c.st===0){
+    const ok=B.member||(B.pub&&!B.optout);
+    body=`<h3>打診メールを作る</h3>${B.member?"":`<p class="note">送り先：${esc(B.email)}（${LN[B.lang]}） ／ 出どころ：${esc(B.src||"")}</p>`}${PF.some(([f])=>B[f])?`<div class="box" style="font-size:13px">${PF.filter(([f])=>B[f]).map(([f,l])=>`${l}：${esc(B[f])}`).join("\n")}</div>`:""}
+    ${ok?"":`<div class="warn">この会社は「営業メールお断り」の表示があるため、打診メールは送れません。</div>`}
+    <label for="dj">日本語の下書き</label><textarea id="dj" rows="8">${esc(`${B.name} ご担当者様\n\n突然のご連絡失礼いたします。株式会社グローブが運営する企業交流サイト「GLOVE Business Bridge」の事務局です。\n\n${A.country}の${A.name}様より、貴社との業務提携についてご相談をいただいております。\n\n【ご相談の概要】\n${c.want}\n\n貴社の国の会社を探している日本企業の一覧は、こちらからご覧いただけます（貴社の言葉で表示されます）。無料登録は1分で終わります。\n${SITE}#${CC[B.country]||""}\n\nもしお話をお聞きいただけるようでしたら、このメールにご返信ください。詳しい提案書を、貴社の言語に翻訳してお届けします。ご関心がない場合もご返信いただければ、今後のご連絡は控えます。\n\n株式会社グローブ　GLOVE Business Bridge事務局\ninfo@glove-japan.com`)}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn o" id="dtr" ${B.lang==="ja"?"disabled":""}>${LN[B.lang]}に翻訳する</button></div><div id="dout"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="dsend" ${ok?"":"disabled"}>送信したことにする</button></div>`;
+  } else if(c.st===1){
+    body=`<div class="okbox">打診メールを送信済みです。先方の返答を記録してください。</div><div class="row" style="margin-top:12px"><button class="btn" id="rYes">話を聞いてもらえる</button><button class="btn o" id="rNo">断られた</button><button class="btn o" id="rStop">今後の連絡を断られた</button></div>`;
+  } else if(c.st===2){
+    body=`<div class="okbox">先方が了承済みです。${esc(A.name)}様の会員ページに提案書の提出依頼を出しています。提出を待っています。</div>`;
+  } else if(c.st===3){
+    body=`<h3>提案書（${LN[A.lang]}・原文）</h3><div class="box">${esc(c.prop.orig)}</div><label for="ptr">${LN[B.lang]}訳（確認・手直しできます）</label><textarea id="ptr" rows="6">${esc(c.prop.tr||"")}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn o" id="pdo">${LN[B.lang]}に翻訳する</button><button class="btn" id="psend">先方へ提案する</button></div>`;
+  } else if(c.st===4){
+    body=`<div class="okbox">翻訳した提案を先方に届けました。</div><p>先方が商談に進むと決めたら、先方用のIDを発行して、サイト上でやり取りできるようにします。</p><button class="btn" id="mkid">先方のIDを発行して商談を始める</button>`;
+  } else if(c.st===5){
+    body=`<p>両社がサイト上でメールをやり取りしています（${S.msgs.filter(m=>m.cs===c.id).length}通）。条件がまとまったら契約書の下書きを作ります。</p><label for="kt">契約書の題名</label><input id="kt" value="業務提携基本契約書"><label for="kb">契約書の本文</label><textarea id="kb" rows="6">第1条（目的）\n第2条（条件）\n第3条（期間）</textarea><button class="btn" id="kmk" style="margin-top:10px">契約書を両社に送る</button>`;
+  } else if(c.st===6){const k=S.contracts.find(x=>x.cs===c.id);
+    body=`<p>契約書の署名待ちです。</p><table><tr><th>当事者</th><th>署名</th></tr>${[c.from,c.to].map(x=>`<tr><td>${esc(org(x).name)}</td><td>${k?.sign[x]?esc(k.sign[x].name):'<span class="note">未署名</span>'}</td></tr>`).join("")}</table>`;
+  } else body=`<div class="okbox">契約が成立しました。紹介料の請求に進めます。</div>`;
+  d.innerHTML=`<div class="card"><h2>${esc(c.title)}</h2>${flow(c.st)}<p class="note">相談元：${esc(A.name)}（${LN[A.lang]}） ／ 相手先：${B?esc(B.name)+"（"+LN[B.lang]+"・"+(B.member?"会員":"台帳の候補企業")+"）":"未定"}</p><p><b style="color:var(--head)">相談内容：</b>${esc(c.want)}</p>${body}<div class="log">${c.log.map(l=>`<div>${esc(l.at)}　${esc(l.t)}</div>`).join("")}</div></div>`;
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on("#setTo",()=>{c.to=$("#pick").value;lg(`相手先を ${org(c.to).name} に決定`);draw()});
+  on("#dtr",e=>trBtn(e.target,$("#dj").value,B.lang,t=>{$("#dout").innerHTML=`<label for="dtx">${LN[B.lang]}訳（この文を送ります）</label><textarea id="dtx" rows="8">${esc(t)}</textarea>`}));
+  on("#dsend",()=>{const tx=$("#dtx")?.value||(B.lang==="ja"?$("#dj").value:"");if(!tx){alertBox("先に翻訳してください");return}
+    S.sent=S.sent||[];S.sent.unshift({at:now(),to:B.name,email:B.email,lang:LN[B.lang],basis:B.member?"会員（同意済み）":"アドレス公表・拒否表示なし",src:B.src||"",subj:"業務提携のご相談"});c.st=1;lg(`${B.name} へ打診メールを送信（${LN[B.lang]}）`);draw()});
+  on("#rYes",()=>{c.st=2;lg("先方より了承の返答。相談元へ提案書の提出を依頼");draw()});
+  on("#rNo",()=>{lg("先方よりお断りの返答");c.st=0;c.to=null;draw()});
+  on("#rStop",()=>{B.optout=true;lg("先方より今後の連絡お断り。台帳に記録");c.st=0;c.to=null;draw()});
+  on("#pdo",e=>trBtn(e.target,c.prop.orig,B.lang,t=>{$("#ptr").value=t}));
+  on("#psend",()=>{const t=$("#ptr").value.trim();if(!t&&B.lang!==A.lang){alertBox("先に翻訳してください");return}c.prop.tr=t||c.prop.orig;c.st=4;lg(`提案書を${LN[B.lang]}に翻訳して提案`);draw()});
+  on("#mkid",()=>{B.member=true;c.st=5;lg(`${B.name} のIDを発行し、商談を開始`);draw()});
+  on("#kmk",()=>{S.contracts.push({id:"K"+Date.now()%10000,cs:c.id,title:$("#kt").value,body:$("#kb").value,sign:{[c.from]:null,[c.to]:null}});c.st=6;lg("契約書の下書きを両社へ送付");draw()});
+}
+
+/* ===== 運営：候補企業の台帳 ===== */
+const PF=[["founded","設立"],["biz","事業内容"],["channels","販路"],["strengths","得意分野"],["record","実績"],["ceo","代表者"],["ceoAge","代表者の年齢"]];
+function admCands(v){
+  const L=Object.entries(S.orgs).filter(([,o])=>!o.member);
+  v.innerHTML=`<div class="card" style="margin-bottom:18px"><h2>候補企業の台帳</h2><p class="note">ネット上で見つけた、メールアドレスが分かる会社です。サイトには公開しません。会社が自分で公表しているアドレスだけを登録し、出どころのページも残します。</p>
+  <table class="stack"><thead><tr><th>会社名</th><th>国</th><th>言葉</th><th>業種</th><th>メール</th><th>状態</th></tr></thead><tbody>${L.map(([k,o])=>`<tr><td data-l="会社名">${esc(o.name)}<br><span class="note">${esc(o.memo||"")}</span>${PF.some(([f])=>o[f])?`<details style="margin-top:6px"><summary class="note" style="cursor:pointer">会社の詳しい情報</summary><div style="font-size:13px;margin-top:6px">${PF.filter(([f])=>o[f]).map(([f,l])=>`<div><span class="note">${l}：</span>${esc(o[f])}</div>`).join("")}</div></details>`:""}</td><td data-l="国">${esc(o.country)}</td><td data-l="言葉">${LN[o.lang]}</td><td data-l="業種">${esc(o.ind||"")}</td><td data-l="メール">${esc(o.email)}<br><span class="note">${esc(o.src||"")}</span></td><td data-l="状態">${o.optout?'<span class="pill ng">連絡お断り</span>':!/@/.test(o.email)?'<span class="pill ng">アドレス未確認</span>':o.pub?'<span class="pill ok">打診できる</span>':'<span class="pill ng">公表の確認なし</span>'}</td></tr>`).join("")}</tbody></table></div>
+  <div class="card"><h3>候補企業を追加する</h3><div class="f2">
+  <div><label for="cn">会社名</label><input id="cn"></div><div><label for="cc">国・地域</label><input id="cc"></div>
+  <div><label for="ce">メールアドレス</label><input id="ce" type="email"></div><div><label for="cl">相手の言葉</label><select id="cl">${Object.entries(LN).map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></div>
+  <div><label for="ci">業種</label><input id="ci"></div><div><label for="cs">アドレスが載っていたページ</label><input id="cs" placeholder="https://"></div></div>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="cp" style="width:18px;min-height:18px;height:18px;accent-color:var(--or)">会社が自分で公表しているアドレスで、「営業メールお断り」の表示がないことを確認した</label>
+  <button class="btn" id="cadd" style="margin-top:10px">台帳に追加する</button></div>
+  <div class="card" style="margin-top:18px"><h3>まとめて追加する</h3><p class="note">表計算ソフトから貼り付けられます。1行に1社。項目の順番は「会社名、国、言葉、業種、メール、出どころのページ、設立年、事業内容、販路、得意分野、実績、代表者名、代表者の年齢」です。表計算ソフトから貼るとそのまま区切られます。言葉は ja・en・zh などの記号で入れます。</p>
+  <textarea id="bulk" rows="5" placeholder="Harbor Sake Imports,アメリカ,en,酒類の輸入卸,sales@example.com,https://example.com/contact"></textarea>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="bp" style="width:18px;min-height:18px;height:18px;accent-color:var(--or)">すべて会社が自分で公表しているアドレスで、「営業メールお断り」の表示がないことを確認した</label>
+  <button class="btn" id="badd" style="margin-top:10px">まとめて追加する</button> <span class="note" id="bres"></span></div>`;
+  $("#badd").onclick=()=>{let n=0,skip=0;const have=new Set(Object.values(S.orgs).map(o=>o.email.toLowerCase()));
+    $("#bulk").value.split(/\r?\n/).forEach((ln,i)=>{const f=(ln.includes("\t")?ln.split("\t"):ln.split(",")).map(x=>x.trim());if(f.length<5||!/\S+@\S+\.\S+/.test(f[4])||have.has(f[4].toLowerCase())){if(ln.trim())skip++;return}
+      have.add(f[4].toLowerCase());S.orgs["c"+Date.now()+"_"+i]={name:f[0],country:f[1],lang:LN[f[2]]?f[2]:"en",ind:f[3],email:f[4],src:f[5]||"",founded:f[6]||"",biz:f[7]||"",channels:f[8]||"",strengths:f[9]||"",record:f[10]||"",ceo:f[11]||"",ceoAge:f[12]||"",member:false,pub:$("#bp").checked,optout:false,memo:""};n++});
+    save();draw();alertBox(`${n}社を追加しました${skip?`（${skip}行は形式の誤りか重複のため飛ばしました）`:""}`)};
+  $("#cadd").onclick=()=>{const n=$("#cn").value.trim(),e=$("#ce").value.trim();if(!n||!/\S+@\S+\.\S+/.test(e)){alertBox("会社名とメールアドレスを入れてください");return}
+    S.orgs["c"+Date.now()]={name:n,country:$("#cc").value.trim(),lang:$("#cl").value,email:e,member:false,src:$("#cs").value.trim(),pub:$("#cp").checked,optout:false,ind:$("#ci").value.trim(),memo:""};save();draw()};
+}
+function admSent(v){const L=S.sent||[];
+  v.innerHTML=`<div class="card"><h2>打診メールの送信記録</h2><p class="note">いつ、誰に、どんな理由で送ってよいと判断したかを残します。</p>${L.length?`<table class="stack"><thead><tr><th>日時</th><th>送り先</th><th>言葉</th><th>送ってよい理由</th><th>出どころ</th></tr></thead><tbody>${L.map(x=>`<tr><td data-l="日時">${esc(x.at)}</td><td data-l="送り先">${esc(x.to)}<br><span class="note">${esc(x.email)}</span></td><td data-l="言葉">${esc(x.lang)}</td><td data-l="理由">${esc(x.basis)}</td><td data-l="出どころ">${esc(x.src)}</td></tr>`).join("")}</tbody></table>`:'<p class="note">まだ記録はありません。「案件の管理」で打診メールを送ると、ここに残ります。</p>'}
+  <button class="btn o s" id="reset" style="margin-top:16px">見本のデータを最初の状態に戻す</button></div>`;
+  $("#reset").onclick=()=>{S=seed();save();tab="cases";sel=null;draw()};
+}
+}
+</script>
+</body>
+</html>

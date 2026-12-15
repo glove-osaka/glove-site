@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GLOVE Business Bridge</title>
+<meta name="claude:search" content="日本全国と海外の企業をつなぐ会員制ビジネスマッチングサイト「GLOVE Business Bridge」の見本。企業が会員登録し、地域・業種・目的で相手企業を検索して、つながり申請を送れる。日本語・英語・中国語の切り替え付き。夜の宇宙のような濃紺にオレンジの光、夜景に光る日本列島から世界へ伸びる線の図が目印。B2Bマッチング、企業交流プラットフォーム、海外進出支援サイトの一種。">
+<meta name="description" content="Find Japanese suppliers and partners across Japan. Pre-owned luxury goods, food, crafts and more — with translation in English, Chinese, Korean and Japanese. Free to join.">
+<meta property="og:title" content="GLOVE Business Bridge — Connect with companies across Japan">
+<meta property="og:description" content="Japanese companies are looking for partners in your country. Free membership, translation included.">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"GLOVE Inc.","alternateName":"株式会社グローブ","url":"https://glove-japan.com/","email":"info@glove-japan.com","areaServed":"Worldwide","knowsLanguage":["ja","en","zh","ko"]},{"@type":"WebSite","name":"GLOVE Business Bridge","alternateName":["GLOVE ビジネスブリッジ","GLOVE 商务桥"],"description":"B2B matching platform connecting companies in Japan with partners worldwide, with translation in English, Chinese, Korean and Japanese.","inLanguage":["en","ja","zh","ko"]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050b14;--bg2:#081322;--bg3:#0d1c2f;--card:rgba(13,27,44,.86);--line:rgba(255,255,255,.11);--ink:#d6e1ec;--head:#fff;--sub:#93a6b9;--or:#ff7a1a;--or2:#ffb45c;--tl:#ffb45c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;color:var(--head)}h2{font:700 clamp(28px,4.2vw,44px)/1.25 "Noto Serif JP",serif;text-align:center;letter-spacing:.04em}
+.lb{display:block;text-align:center;color:var(--or);font-size:13px;font-weight:700;margin-bottom:10px}.lead{text-align:center;color:var(--sub);max-width:46em;margin:0 auto 8px}
+.w{max-width:1240px;margin:auto;padding:0 20px}section{padding:88px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(135deg,#ff8a2a,#e8620f);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 8px 24px rgba(255,122,26,.28)}
+.btn.o{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.35);box-shadow:none}
+.btn.o::after{content:"→"}.hd-cta.o::after{content:none}#fClr::after{content:none}
+:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--head)}
+select option{background:var(--bg2)}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:6px;color:var(--head)}
+.note{font-size:13px;color:var(--sub)}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(5,11,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:17px;text-decoration:none;color:var(--head);display:flex;align-items:center;gap:10px}
+.logo small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}nav a{color:var(--head);text-decoration:none;font-weight:700;font-size:14px}nav a:hover{color:var(--or2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--head);font:inherit;font-size:13px;min-height:40px;padding:0 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--or);font-weight:700}
+.hd-cta{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:1400px){.hd-cta:not(.o){display:none}}
+@media(max-width:900px){nav{order:3;width:100%;margin:0 0 10px;gap:16px;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}.lang{margin-left:auto}.hd-cta{display:none}}
+</style>
+<header><div class="w">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#ff7a1a" stroke-width="2.5"/><path d="M3 17h28M17 3c6 5 6 23 0 28M17 3c-6 5-6 23 0 28" fill="none" stroke="#ff7a1a" stroke-width="1.6"/><circle cx="23" cy="14" r="3" fill="#ffb45c"/></svg><span>GLOVE Business Bridge<small data-i="fOp">運営：株式会社グローブ</small></span></a>
+  <nav>
+    <a href="#wants" data-i="nWants">日本からの募集</a>
+    <a href="#search" data-i="nSearch">企業を探す</a>
+    <a href="#how" data-i="nHow">使い方</a>
+    <a href="#join" data-i="nJoin">会員登録</a>
+    <a href="#plan" data-i="nPlan">料金</a>
+    <a href="#faq" data-i="nFaq">よくある質問</a>
+  </nav>
+  <div class="lang" role="group" aria-label="言語">
+    <button data-l="ja" aria-pressed="true">日本語</button><button data-l="en" aria-pressed="false">EN</button><button data-l="zh" aria-pressed="false">中文</button><button data-l="ko" aria-pressed="false">한국어</button>
+  </div>
+  <a class="btn o hd-cta" href="portal.html" data-i="login" style="min-height:42px">ログイン</a><a class="btn hd-cta" href="#join" data-i="hB1">無料で会員登録</a>
+</div></header>
+
+<style>
+.hero{position:relative;padding:64px 0 0;overflow:hidden;background:radial-gradient(120% 70% at 80% 110%,rgba(255,122,26,.28),transparent 60%),radial-gradient(60% 50% at 10% 0%,rgba(30,70,120,.35),transparent 70%),var(--bg)}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--or);font-weight:700;font-size:14px;margin-bottom:18px}.eyebrow::before{content:"";width:28px;height:2px;background:var(--or)}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.18;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--or);display:block}
+.hero p{font-size:17px;max-width:32em;color:var(--ink)}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 0;border-top:1px solid var(--line);padding:22px 0 0}
+.stats b{display:block;font-size:30px;line-height:1.1;color:var(--head);font-weight:800}.stats span{font-size:13px;color:var(--sub)}
+.earth{display:block;width:100%;height:auto;margin-top:36px}
+.earth .arc{fill:none;stroke:#ff9a3d;stroke-width:1.6;stroke-dasharray:5 7;animation:dash 3s linear infinite;opacity:.9}
+@keyframes dash{to{stroke-dashoffset:-48}}
+.city{fill:#ffcf8f}.glow{fill:#ff9a3d;opacity:.35}
+.earth text{fill:#ffd9b0;font-size:13px;font-weight:700;font-family:"Noto Sans JP",sans-serif}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top"><div class="w">
+  <div>
+    <div class="eyebrow" data-i="hEy">日本全国 × 世界のビジネス交流</div>
+    <h1><span data-i="hT1">日本全国と世界の会社を、</span><em data-i="hT2">ひとつの場所で</em><span data-i="hT3">つなぐ。</span></h1>
+    <p data-i="hP">海外へ売りたい、海外から仕入れたい、日本に進出したい、別の地域の会社と組みたい。会員企業同士が、地域・業種・目的で相手を探して、直接つながれる会員制サイトです。</p>
+    <div class="acts"><a class="btn" href="#join" data-i="hB1">無料で会員登録</a><a class="btn o" href="#search" data-i="hB2">登録企業を見てみる</a></div>
+    <div class="stats"><div><b id="sCo">0</b><span data-i="st1">登録企業</span></div><div><b id="sCt">0</b><span data-i="st2">国・地域</span></div><div><b>4</b><span data-i="st3">対応言語</span></div></div>
+  </div>
+
+  <style>
+  .navi{padding:26px}.navi h3{font-size:14px;color:var(--sub);font-weight:500;margin:0 0 4px}
+  .navi .sub{font-size:13px;color:var(--sub);margin:0 0 16px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tabs button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--head);border-radius:14px;padding:12px 8px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:64px;line-height:1.35}
+  .tabs button small{display:block;color:var(--sub);font-size:12px;font-weight:500}
+  .tabs button[aria-selected=true]{background:linear-gradient(135deg,#ff8a2a,#e8620f);border-color:transparent}.tabs button[aria-selected=true] small{color:#fff}
+  .pane{margin-top:16px;padding:22px;border-radius:16px;background:rgba(5,11,20,.6);border:1px solid var(--line)}
+  .pane .k{color:var(--or);font-size:13px;font-weight:700}.pane h4{font-size:22px;color:var(--head);margin:4px 0 8px}
+  .pane ul{list-style:none;padding:0;margin:12px 0 16px}.pane li{padding:6px 0 6px 18px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}.pane li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--or)}
+  .pane a{color:var(--or2);font-weight:700;text-decoration:none}
+  </style>
+  <div class="glass navi">
+    <h3 data-i="nvT">つながりナビ</h3>
+    <p class="sub" data-i="nvS">探したい方向をタップすると、できることが切り替わります。</p>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-d="out"><small>01</small><span data-i="d1">日本から海外へ</span></button>
+      <button role="tab" aria-selected="false" data-d="in"><small>02</small><span data-i="d2">海外から日本へ</span></button>
+      <button role="tab" aria-selected="false" data-d="dom"><small>03</small><span data-i="d3">国内の地域同士</span></button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </div>
+</div>
+
+  <svg class="earth" viewBox="0 0 1240 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="夜の日本列島から世界の都市へ伸びる線">
+    <defs><radialGradient id="eg" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".55"/><stop offset=".25" stop-color="#3b2a1e" stop-opacity=".5"/><stop offset="1" stop-color="#050b14" stop-opacity="0"/></radialGradient></defs>
+    <path d="M-40 300Q620 40 1280 300Z" fill="#081322"/>
+    <path d="M-40 300Q620 40 1280 300" fill="none" stroke="#ff9a3d" stroke-width="2" opacity=".7"/>
+    <path d="M-40 300Q620 40 1280 300" fill="none" stroke="#ffb45c" stroke-width="14" opacity=".08"/>
+    <path d="M-40 300Q620 40 1280 300Z" fill="url(#eg)" opacity=".6"/>
+    <path d="M700 140c10 14 6 34-8 50s-30 30-50 40-36 20-44 30" fill="none" stroke="#ffcf8f" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <g class="arc">
+      <path d="M690 160Q500 20 210 210"/><path d="M690 160Q560 90 380 190"/><path d="M690 160Q880 40 1050 200"/>
+      <path d="M690 160Q820 130 930 250"/><path d="M690 160Q640 210 520 260"/><path d="M706 150Q720 190 650 222"/>
+    </g>
+    <g><circle class="glow" cx="690" cy="160" r="16"/><circle class="city" cx="690" cy="160" r="5"/><circle class="city" cx="706" cy="150" r="3"/><circle class="city" cx="650" cy="222" r="3"/><circle class="city" cx="672" cy="196" r="3"/>
+      <circle class="city" cx="210" cy="210" r="4"/><circle class="city" cx="380" cy="190" r="4"/><circle class="city" cx="1050" cy="200" r="4"/><circle class="city" cx="930" cy="250" r="4"/><circle class="city" cx="520" cy="260" r="4"/></g>
+    <text x="712" y="170" data-i="mJp">日本</text><text x="150" y="200">Europe</text><text x="350" y="182">Middle East</text><text x="1010" y="190">North America</text><text x="900" y="276">Oceania</text><text x="440" y="285">Southeast Asia</text>
+  </svg>
+</section>
+
+<style>
+.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:14px 0}
+.track{display:flex;gap:12px;width:max-content;animation:tk 60s linear infinite}
+.track span{flex:none;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--head)}
+.track span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<style>
+#wants{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:24px 0}
+.rtabs button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--head);border-radius:999px;padding:0 18px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
+.rtabs button[aria-pressed=true]{background:linear-gradient(135deg,#ff8a2a,#e8620f);border-color:transparent}
+.here{text-align:center;color:var(--or2);font-weight:700;min-height:1.6em}
+.offers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.of{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.of .who{font-size:13px;color:var(--sub)}.of h3{font-size:18px;margin:0}.of p{margin:0;font-size:15px;flex:1}
+.of .btn{min-height:42px;font-size:14px;align-self:flex-start;padding:0 18px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.why div{padding:22px;border-radius:16px;background:rgba(255,122,26,.07);border:1px solid rgba(255,122,26,.3)}
+.why b{display:block;color:var(--head);font-size:18px;margin-bottom:6px}.why p{margin:0;font-size:15px}
+@media(max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="wants"><div class="w">
+  <span class="lb" data-i="lbW">日本からの提携募集</span>
+  <h2 data-i="wT">あなたの国の会社を探している日本企業</h2>
+  <p class="here" id="here"></p>
+  <div class="rtabs" id="rtabs"></div>
+  <p class="lead note" data-i="wNote">表示している募集はすべて見本用の架空データです。</p>
+  <div class="offers" id="offers" style="margin-top:16px"></div>
+  <style>
+  .quick{margin-top:28px;padding:26px;border-radius:20px;background:linear-gradient(135deg,rgba(255,122,26,.22),rgba(13,27,44,.9) 60%);border:1px solid rgba(255,122,26,.45)}
+  .quick h3{font:700 clamp(20px,2.6vw,26px)/1.3 "Noto Serif JP",serif;margin:0 0 4px}
+  .qf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;margin-top:14px;align-items:end}
+  @media(max-width:860px){.qf{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <form class="quick" id="qf" novalidate>
+    <h3 data-i="qkT">1分で無料登録。日本企業からの提案を受け取れます</h3>
+    <p class="note" style="margin:0" data-i="qkP">まずは会社名・国・メールアドレスだけで大丈夫です。詳しい情報はあとから自社ページで追加できます。</p>
+    <div class="qf">
+      <div><label for="qName" data-i="jName">会社名 ＊</label><input id="qName" autocomplete="organization"></div>
+      <div><label for="qCountry" data-i="jCountry">国・地域 ＊</label><select id="qCountry"></select></div>
+      <div><label for="qMail" data-i="jMail">メールアドレス ＊</label><input id="qMail" type="email" autocomplete="email"></div>
+      <button class="btn" type="submit" data-i="qkB">無料で登録する</button>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:500;margin-top:12px"><input type="checkbox" id="qAgree" style="width:18px;min-height:18px;height:18px;accent-color:var(--or)"><span data-i="jAgree">利用規約と個人情報の取り扱いに同意します</span></label>
+    <p class="note" id="qMsg" role="alert" style="margin:8px 0 0"></p>
+  </form>
+  <div class="why">
+    <div><b data-i="y1">許可を持つ業者が扱う中古品</b><p data-i="y1p">日本で中古品を売買するには公安委員会の許可が必要です。仕入れ元がはっきりした品物を扱えます。</p></div>
+    <div><b data-i="y2">丁寧に使われた状態の良さ</b><p data-i="y2p">日本の中古ブランド品・時計・道具は、状態を細かく等級分けして取引されています。</p></div>
+    <div><b data-i="y3">言葉の壁はこちらで越えます</b><p data-i="y3p">提案書もメールも、株式会社グローブがあなたの言葉に翻訳してお届けします。</p></div>
+  </div>
+</div></section>
+
+<style>
+.srch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:32px 0 8px;padding:22px}
+.srch .kw{grid-column:span 2}
+@media(max-width:980px){.srch{grid-template-columns:repeat(2,minmax(0,1fr))}.srch .kw{grid-column:1/-1}}
+@media(max-width:480px){.srch{grid-template-columns:minmax(0,1fr)}}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:20px}
+.co{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.co:hover{border-color:rgba(255,122,26,.6);transform:translateY(-2px)}
+.co h3{font-size:19px;margin:0}.co .loc{font-size:14px;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
+.tag.t{background:rgba(255,122,26,.14);border-color:rgba(255,122,26,.4);color:var(--or2)}.tag.p{background:var(--or);color:#fff;border-color:transparent}
+.co p{margin:0;font-size:15px;flex:1}.co .btn{min-height:44px;align-self:flex-start;padding:0 20px;font-size:14px}
+.cnt{font-weight:700;color:var(--head)}.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:18px;grid-column:1/-1}
+</style>
+<section id="search"><div class="w">
+  <span class="lb" data-i="lbS">企業を探す</span>
+  <h2 data-i="sT">登録企業を探す</h2>
+  <p class="lead note" data-i="sNote">表示している企業はすべて見本用の架空データです。</p>
+  <div class="srch glass">
+    <div><label for="fDir" data-i="fDir">つながりの方向</label><select id="fDir"></select></div>
+    <div><label for="fReg" data-i="fReg">地域</label><select id="fReg"></select></div>
+    <div><label for="fInd" data-i="fInd">業種</label><select id="fInd"></select></div>
+    <div><label for="fPur" data-i="fPur">目的</label><select id="fPur"></select></div>
+    <div class="kw"><label for="fKw" data-i="fKw">キーワード</label><input id="fKw" type="search" data-ip="fKwP" placeholder="例：日本酒、家具、物流"></div>
+    <div style="display:flex;align-items:flex-end"><button class="btn o" id="fClr" type="button" style="width:100%" data-i="fClr">条件をクリア</button></div>
+  </div>
+  <p class="cnt" id="cnt"></p>
+  <div class="res" id="res"></div>
+</div></section>
+
+<style>
+#how{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px;counter-reset:s}
+.steps div{padding:22px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.steps div:first-child{border-color:rgba(255,122,26,.7);background:rgba(255,122,26,.08)}
+.steps b{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--head);margin-bottom:8px}
+.steps b::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:14px}
+.steps p{margin:0;font-size:14px;color:var(--sub)}
+.safe{margin:22px auto 0;text-align:center;color:var(--or2);font-weight:700}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="how"><div class="w">
+  <span class="lb" data-i="lbH">しくみ</span>
+  <h2 data-i="hwT">つながるまでの流れ</h2>
+  <div class="steps">
+    <div><b data-i="s1">会員登録</b><p data-i="s1p">会社の情報と、探している相手の条件を登録します。</p></div>
+    <div><b data-i="s2">審査</b><p data-i="s2p">株式会社グローブが登記や実在を確認して掲載します。</p></div>
+    <div><b data-i="s3">検索</b><p data-i="s3p">地域・業種・目的で、条件に合う会社を探します。</p></div>
+    <div><b data-i="s4">つながり申請</b><p data-i="s4p">気になる会社に、用件を添えて申請を送ります。</p></div>
+    <div><b data-i="s5">承認・連絡</b><p data-i="s5p">相手が承認すると、お互いの連絡先が見えるようになります。</p></div>
+  </div>
+  <p class="safe" data-i="hwP">連絡先は、双方が承認するまで公開されません。知らない相手からいきなり営業されることはありません。</p>
+</div></section>
+
+<style>
+.jg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;margin-top:36px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:28px}
+.form .full{grid-column:1/-1}
+.chk{display:flex;flex-wrap:wrap;gap:8px}.chk label{font-weight:500;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;margin:0;background:rgba(255,255,255,.03)}
+.chk input{width:18px;min-height:18px;height:18px;accent-color:var(--or)}
+.ok{padding:18px;border-radius:14px;background:rgba(255,122,26,.14);border:1px solid rgba(255,122,26,.5);font-weight:700;color:var(--head)}
+.side{padding:30px;align-self:start;background:linear-gradient(160deg,rgba(255,122,26,.18),rgba(13,27,44,.86) 55%)}
+.side h3{font:700 24px/1.4 "Noto Serif JP",serif}
+.side ul{list-style:none;padding:0;margin:16px 0 0}.side li{margin-bottom:12px;padding-left:28px;position:relative}.side li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:800}
+@media(max-width:860px){.jg,.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="join"><div class="w">
+  <span class="lb" data-i="lbJ">会員登録</span>
+  <h2 data-i="jT">会員登録</h2>
+  <div class="jg">
+  <div class="side glass">
+    <h3 data-i="jP">登録は無料です。審査が終わると掲載され、ほかの会員企業を検索・申請できるようになります。</h3>
+    <ul>
+      <li data-i="j1">日本の会社も、海外の会社も登録できます</li>
+      <li data-i="j2">連絡先は承認した相手にだけ公開</li>
+      <li data-i="j3">日本語・英語・中国語のどれで書いても大丈夫です</li>
+    </ul>
+  </div>
+  <form class="form glass" id="jf" novalidate>
+    <div><label for="jName" data-i="jName">会社名 ＊</label><input id="jName" required></div>
+    <div><label for="jPerson" data-i="jPerson">担当者名</label><input id="jPerson" required></div>
+    <div><label for="jCountry" data-i="jCountry">国・地域 ＊</label><select id="jCountry" required></select></div>
+    <div><label for="jCity" data-i="jCity">都道府県・州・市</label><input id="jCity" data-ip="jCityP" placeholder="例：大阪府大阪市"></div>
+    <div><label for="jInd" data-i="jIndL">業種</label><select id="jInd" required></select></div>
+    <div><label for="jMail" data-i="jMail">メールアドレス ＊</label><input id="jMail" type="email" required></div>
+    <div class="full"><label data-i="jDir">探している方向（複数可）</label><div class="chk" id="jDirs"></div></div>
+    <div class="full"><label data-i="jPur">目的（複数可）</label><div class="chk" id="jPurs"></div></div>
+    <div class="full"><label for="jDesc" data-i="jDesc">会社紹介と、探している相手</label><textarea id="jDesc" rows="4" required data-ip="jDescP" placeholder="例：大阪で中古ブランド品の買取をしています。東南アジアで販売してくれる会社を探しています。"></textarea></div>
+    <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="jAgree" style="width:18px;min-height:18px;height:18px;accent-color:var(--or)"><span data-i="jAgree">利用規約と個人情報の取り扱いに同意します</span></label></div>
+    <div class="full"><button class="btn" type="submit" data-i="jSend">登録を申し込む</button> <span class="note" id="jErr" role="alert"></span></div>
+    <div class="full note" data-i="jDemo">見本のため、送信内容はこの画面の中にだけ保存され、どこにも送られません。</div>
+    <div class="full" id="jOk" hidden></div>
+  </form>
+  </div>
+</div></section>
+
+<style>
+#plan{background:var(--bg2)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.pl{padding:30px}
+.pl.hi{border-color:var(--or);box-shadow:0 0 0 1px var(--or),0 20px 50px rgba(255,122,26,.15)}
+.pl .pr{font-size:36px;font-weight:800;line-height:1.1;margin:8px 0 16px;color:var(--head)}.pl .pr small{font-size:14px;font-weight:500;color:var(--sub)}
+.pl ul{list-style:none;padding:0;margin:0}.pl li{padding:8px 0 8px 18px;border-top:1px solid var(--line);position:relative;font-size:15px}.pl li::before{content:"";position:absolute;left:0;top:18px;width:7px;height:7px;border-radius:50%;background:var(--or)}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="plan"><div class="w">
+  <span class="lb" data-i="lbP">料金</span>
+  <h2 data-i="pT">料金プラン</h2>
+  <p class="lead note" data-i="pNote">金額は見本用の仮の数字です。正式な料金は決まりしだい差し替えます。</p>
+  <div class="plans">
+    <div class="pl glass"><h3 data-i="p1">無料会員</h3><div class="pr">¥0</div><ul><li data-i="p1a">企業ページの掲載</li><li data-i="p1b">検索・閲覧</li><li data-i="p1c">つながり申請 月3件まで</li></ul></div>
+    <div class="pl glass hi"><h3 data-i="p2">スタンダード</h3><div class="pr">¥9,800<small data-i="pm"> ／月</small></div><ul><li data-i="p2a">つながり申請 無制限</li><li data-i="p2b">検索結果で上位に表示</li><li data-i="p2c">3言語の紹介文の翻訳代行</li></ul></div>
+    <div class="pl glass"><h3 data-i="p3">プレミアム</h3><div class="pr">¥29,800<small data-i="pm"> ／月</small></div><ul><li data-i="p3a">スタンダードの全機能</li><li data-i="p3b">担当者による相手探しの代行</li><li data-i="p3c">オンライン商談の通訳手配</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{font-weight:700;cursor:pointer;font-size:17px;min-height:32px;color:var(--head)}summary::marker{color:var(--or)}details p{margin:10px 0 0;color:var(--sub)}
+</style>
+<section id="faq"><div class="w" style="max-width:860px">
+  <span class="lb" data-i="lbQ">よくある質問</span>
+  <h2 data-i="qT">よくある質問</h2>
+  <details><summary data-i="q1">海外の会社とのやり取りは何語ですか？</summary><p data-i="a1">サイトは日本語・英語・中国語に対応しています。有料プランでは紹介文の翻訳や、商談の通訳手配もお手伝いします。</p></details>
+  <details><summary data-i="q2">個人事業主でも登録できますか？</summary><p data-i="a2">はい。事業の実態が確認できれば、法人でなくても登録できます。</p></details>
+  <details><summary data-i="q3">取引でトラブルになったら？</summary><p data-i="a3">契約や取引は会員企業同士で直接行っていただきます。悪質な会員は掲載を停止します。契約書の作成などは提携する専門家をご紹介できます。</p></details>
+  <details><summary data-i="q4">退会はできますか？</summary><p data-i="a4">いつでも退会できます。退会すると企業ページは非公開になります。</p></details>
+</div></section>
+
+<style>
+.cta{text-align:center;padding:96px 0;background:radial-gradient(70% 90% at 50% 100%,rgba(255,122,26,.3),transparent 70%),var(--bg)}
+.cta p{color:var(--sub);margin:0 0 28px}
+footer{background:#03070d;border-top:1px solid var(--line);padding:44px 0;font-size:14px}footer .w{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}footer b{color:var(--head);font-size:18px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;min-height:52px;padding:0 22px}
+</style>
+<section class="cta"><div class="w">
+  <h2 data-i="cT">まずは無料で、会社を登録しませんか。</h2>
+  <p data-i="cP">登録は5分ほどで終わります。審査が済みしだい、世界と全国の会員企業とつながれます。</p>
+  <a class="btn" href="#join" data-i="hB1">無料で会員登録</a>
+</div></section>
+<style>
+.share{padding:56px 0;border-top:1px solid var(--line);background:var(--bg2)}
+.share .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.share select{max-width:260px}
+</style>
+<section class="share" id="share"><div class="w" style="text-align:center">
+  <h2 style="font-size:clamp(22px,3vw,30px)" data-i="shT">取引先にこのサイトを紹介する</h2>
+  <p class="note" data-i="shP">国を選ぶと、その国向けの入口のリンクができます。開いた人には、その国を探している日本企業の募集が最初に表示されます。</p>
+  <div class="row2"><select id="shC" aria-label="国"></select><button class="btn" id="shB" type="button" data-i="shB">リンクをコピー</button></div>
+  <p class="note" id="shOut" style="word-break:break-all;margin-top:12px"></p>
+</div></section>
+<footer><div class="w">
+  <div><b>GLOVE Business Bridge</b><br><span data-i="fOp">運営：株式会社グローブ</span></div>
+  <div><span data-i="fMail">お問い合わせ</span>：info@glove-japan.com</div>
+</div></footer>
+<a class="btn fab" href="#join" data-i="fab">ご案内</a>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(560px,94vw);background:var(--bg3);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dlg{padding:28px;display:grid;gap:12px}.dlg .x{justify-self:end;border:0;background:none;color:var(--head);font-size:28px;min-width:44px;min-height:44px;cursor:pointer;margin:-16px -12px -8px 0}
+.lock{padding:12px 14px;border-radius:12px;background:rgba(255,122,26,.12);border:1px solid rgba(255,122,26,.4);font-size:14px}
+</style>
+<dialog id="dlg"><div class="dlg" id="dlgIn"></div></dialog>
+
+<script>
+{
+const T={
+ja:{},
+en:{brand:"Business Bridge",nSearch:"Find companies",nHow:"How it works",nJoin:"Join",nPlan:"Pricing",nFaq:"FAQ",
+hEy:"Japan × the world, business exchange",hT1:"Companies across Japan and the world,",hT2:"connected in one place",hT3:".",nvT:"Connection navigator",nvS:"Tap a direction to see what you can do.",lbS:"Search",lbH:"How it works",lbJ:"Join",lbP:"Pricing",lbQ:"FAQ",cT:"Register your company for free.",cP:"It takes about five minutes. Once reviewed, you can connect with member companies in Japan and worldwide.",fab:"Guide",login:"Log in",nWants:"Requests from Japan",lbW:"Partnership requests from Japan",wT:"Japanese companies looking for partners in your country",wNote:"All requests shown are fictional sample data.",y1:"Pre-owned goods from licensed dealers",y1p:"In Japan, buying and selling second-hand goods requires a police license, so you deal in items with a clear origin.",y2:"Carefully kept, carefully graded",y2p:"Japanese pre-owned luxury goods, watches and tools are traded with detailed condition grades.",y3:"We handle the language barrier",y3p:"GLOVE Inc. translates proposals and emails into your language.",intr:"I'm interested",hereT:"Showing requests for: ",allR:"All regions",wantL:"Looking for partners in",shT:"Introduce this site to a partner",shP:"Pick a country to get a link made for it. Whoever opens it sees requests from Japanese companies looking for partners in that country first.",shB:"Copy link",shOk:"Copied: ",qkT:"Register free in 1 minute and receive proposals from Japanese companies",qkP:"Company name, country and email are enough to start. You can add details later on your company page.",qkB:"Register free",qDone:"Thank you! Your application is received. After a quick review we will email your login ID — in your language.",qErr:"Please enter company name, country and a valid email, and agree to the terms.",hP:"Sell overseas, source from abroad, enter Japan, or team up with a company in another region. Member companies search by region, industry and purpose, and connect directly.",hB1:"Join for free",hB2:"Browse companies",st1:"Companies",st2:"Countries & regions",st3:"Languages",mJp:"Japan",
+d1:"Japan to the world",d1p:"Find overseas buyers, distributors and partners for exports, cross-border e-commerce and overseas stores.",d2:"The world to Japan",d2p:"Find Japanese suppliers, manufacturers and partners for entering Japan or sourcing Japanese products.",d3:"Region to region in Japan",d3p:"Team up with companies in other parts of Japan, from Hokkaido to Okinawa.",
+sT:"Find member companies",sNote:"All companies shown are fictional sample data.",fDir:"Direction",fReg:"Region",fInd:"Industry",fPur:"Purpose",fKw:"Keyword",fKwP:"e.g. sake, furniture, logistics",fClr:"Clear filters",
+hwT:"How you get connected",hwP:"Contact details stay hidden until both sides approve. No cold sales pitches from strangers.",s1:"Sign up",s1p:"Register your company and the kind of partner you want.",s2:"Review",s2p:"GLOVE Inc. verifies your company before listing it.",s3:"Search",s3p:"Find companies by region, industry and purpose.",s4:"Send a request",s4p:"Send a connection request with a short message.",s5:"Approve & talk",s5p:"Once approved, both sides can see each other's contact details.",
+jT:"Join",jP:"Membership is free. After review your page goes live and you can search and send requests.",j1:"Companies in Japan and abroad are welcome",j2:"Contact details shown only to approved partners",j3:"Write in Japanese, English or Chinese",
+jName:"Company name *",jPerson:"Contact person",jCountry:"Country / region *",jCity:"Prefecture / state / city",jCityP:"e.g. Osaka",jIndL:"Industry",jMail:"Email *",jDir:"Directions you're looking for",jPur:"Purposes",jDesc:"About your company and who you're looking for",jDescP:"e.g. We buy pre-owned luxury goods in Osaka and are looking for resellers in Southeast Asia.",jAgree:"I agree to the terms and privacy policy",jSend:"Apply to join",jDemo:"This is a sample: your entry is kept only in this browser and is not sent anywhere.",
+pT:"Pricing",pNote:"Prices are placeholders for this sample and will be replaced.",p1:"Free",p1a:"Company page listing",p1b:"Search and browse",p1c:"Up to 3 requests a month",p2:"Standard",pm:" / month",p2a:"Unlimited requests",p2b:"Higher placement in search",p2c:"Profile translation into 3 languages",p3:"Premium",p3a:"Everything in Standard",p3b:"We search for partners for you",p3c:"Interpreters for online meetings",
+qT:"FAQ",q1:"What language do we use with overseas companies?",a1:"The site supports Japanese, English and Chinese. Paid plans include profile translation and interpreter arrangements.",q2:"Can sole proprietors join?",a2:"Yes, as long as the business can be verified.",q3:"What if a deal goes wrong?",a3:"Contracts are made directly between members. We suspend bad actors and can introduce partner professionals for contracts.",q4:"Can I leave?",a4:"Any time. Your page becomes private.",
+fOp:"Operated by GLOVE Inc.",fMail:"Contact"},
+ko:{"brand": "비즈니스 브리지", "nSearch": "기업 찾기", "nHow": "이용 방법", "nJoin": "회원 가입", "nPlan": "요금", "nFaq": "자주 묻는 질문", "hEy": "일본 전국 × 세계 비즈니스 교류", "hT1": "일본 전국과 세계의 기업을,", "hT2": "한곳에서", "hT3": "연결합니다.", "nvT": "연결 내비", "nvS": "원하는 방향을 누르면 할 수 있는 일이 바뀝니다.", "lbS": "기업 찾기", "lbH": "이용 방법", "lbJ": "회원 가입", "lbP": "요금", "lbQ": "자주 묻는 질문", "cT": "먼저 무료로 회사를 등록해 보세요.", "cP": "등록은 5분 정도면 끝납니다. 심사가 끝나면 세계와 일본 전국의 회원 기업과 연결됩니다.", "fab": "안내", "login": "로그인", "nWants": "일본의 제휴 요청", "lbW": "일본에서 온 제휴 요청", "wT": "귀국의 파트너를 찾는 일본 기업", "wNote": "표시된 요청은 모두 예시용 가상 데이터입니다.", "y1": "허가를 받은 업자가 취급하는 중고품", "y1p": "일본에서 중고품을 매매하려면 공안위원회의 허가가 필요합니다. 출처가 분명한 상품을 취급할 수 있습니다.", "y2": "소중히 사용된 좋은 상태", "y2p": "일본의 중고 명품·시계·공구는 상태를 세밀하게 등급으로 나누어 거래됩니다.", "y3": "언어의 벽은 저희가 해결합니다", "y3p": "제안서도 메일도 주식회사 GLOVE가 귀사의 언어로 번역해 전달합니다.", "intr": "관심 있음", "hereT": "표시 중인 지역: ", "allR": "모든 지역", "wantL": "찾고 있는 지역", "shT": "거래처에 이 사이트를 소개하기", "shP": "국가를 고르면 그 나라 전용 링크가 만들어집니다. 링크를 연 사람에게는 그 나라의 파트너를 찾는 일본 기업의 요청이 먼저 표시됩니다.", "shB": "링크 복사", "shOk": "복사했습니다: ", "qkT": "1분 무료 등록으로 일본 기업의 제안을 받아 보세요", "qkP": "회사명·국가·메일 주소만으로 시작할 수 있습니다. 자세한 정보는 나중에 회사 페이지에서 추가할 수 있습니다.", "qkB": "무료 등록", "qDone": "감사합니다! 신청을 접수했습니다. 간단한 확인 후 로그인 ID를 한국어 메일로 보내 드립니다.", "qErr": "회사명·국가·올바른 메일 주소를 입력하고 동의란에 체크해 주세요.", "hP": "해외에 팔고 싶다, 해외에서 사들이고 싶다, 일본에 진출하고 싶다, 다른 지역의 회사와 손잡고 싶다. 회원 기업끼리 지역·업종·목적으로 상대를 찾아 직접 연결되는 회원제 사이트입니다.", "hB1": "무료 회원 가입", "hB2": "등록 기업 보기", "st1": "등록 기업", "st2": "국가·지역", "st3": "지원 언어", "mJp": "일본", "d1": "일본에서 해외로", "d1p": "해외의 판매처·대리점·제휴처를 찾습니다. 수출, 해외 직판, 해외 출점에.", "d2": "해외에서 일본으로", "d2p": "일본의 매입처·제조사·진출 파트너를 찾습니다. 일본 진출과 일본 제품 조달에.", "d3": "일본 국내 지역끼리", "d3p": "홋카이도부터 오키나와까지, 다른 지역의 회사와 손잡습니다.", "sT": "등록 기업 찾기", "sNote": "표시된 기업은 모두 예시용 가상 데이터입니다.", "fDir": "연결 방향", "fReg": "지역", "fInd": "업종", "fPur": "목적", "fKw": "키워드", "fKwP": "예: 사케, 가구, 물류", "fClr": "조건 초기화", "hwT": "연결되기까지의 흐름", "hwP": "연락처는 양쪽이 승인할 때까지 공개되지 않습니다. 모르는 상대에게 갑자기 영업을 받는 일은 없습니다.", "s1": "회원 가입", "s1p": "회사 정보와 찾는 상대의 조건을 등록합니다.", "s2": "심사", "s2p": "주식회사 GLOVE가 등기와 실재 여부를 확인한 뒤 게재합니다.", "s3": "검색", "s3p": "지역·업종·목적으로 조건에 맞는 회사를 찾습니다.", "s4": "연결 신청", "s4p": "관심 있는 회사에 용건을 적어 신청을 보냅니다.", "s5": "승인·연락", "s5p": "상대가 승인하면 서로의 연락처를 볼 수 있습니다.", "jT": "회원 가입", "jP": "가입은 무료입니다. 심사가 끝나면 게재되며 다른 회원 기업을 검색하고 신청할 수 있습니다.", "j1": "일본 회사도 해외 회사도 가입할 수 있습니다", "j2": "연락처는 승인한 상대에게만 공개", "j3": "일본어·영어·중국어·한국어 어느 것으로 써도 괜찮습니다", "jName": "회사명 *", "jPerson": "담당자명", "jCountry": "국가·지역 *", "jCity": "주·도시", "jCityP": "예: 서울특별시", "jIndL": "업종", "jMail": "메일 주소 *", "jDir": "찾고 있는 방향 (복수 선택 가능)", "jPur": "목적 (복수 선택 가능)", "jDesc": "회사 소개와 찾고 있는 상대", "jDescP": "예: 서울에서 중고 명품을 판매하고 있습니다. 일본의 매입 업체로부터 정기적으로 사들이고 싶습니다.", "jAgree": "이용 약관과 개인정보 처리 방침에 동의합니다", "jSend": "가입 신청하기", "jDemo": "예시이므로 입력 내용은 이 화면 안에만 저장되며 어디에도 보내지지 않습니다.", "pT": "요금제", "pNote": "금액은 예시용 임시 숫자입니다. 정식 요금이 정해지는 대로 바꿉니다.", "p1": "무료 회원", "p1a": "기업 페이지 게재", "p1b": "검색·열람", "p1c": "연결 신청 월 3건까지", "p2": "스탠다드", "pm": " / 월", "p2a": "연결 신청 무제한", "p2b": "검색 결과 상위 표시", "p2c": "소개문 3개 언어 번역 대행", "p3": "프리미엄", "p3a": "스탠다드의 모든 기능", "p3b": "담당자의 상대 찾기 대행", "p3c": "온라인 상담 통역 수배", "qT": "자주 묻는 질문", "q1": "해외 회사와는 어떤 언어로 주고받나요?", "a1": "사이트는 일본어·영어·중국어·한국어를 지원합니다. 유료 요금제에서는 소개문 번역과 상담 통역 수배도 도와드립니다.", "q2": "개인사업자도 가입할 수 있나요?", "a2": "네. 사업 실체를 확인할 수 있으면 법인이 아니어도 가입할 수 있습니다.", "q3": "거래에서 문제가 생기면?", "a3": "계약과 거래는 회원 기업끼리 직접 진행합니다. 악질 회원은 게재를 중지합니다. 계약서 작성 등은 제휴 전문가를 소개해 드릴 수 있습니다.", "q4": "탈퇴할 수 있나요?", "a4": "언제든 탈퇴할 수 있습니다. 탈퇴하면 기업 페이지는 비공개가 됩니다.", "fOp": "운영: 주식회사 GLOVE", "fMail": "문의"},
+zh:{brand:"商务桥",nSearch:"查找企业",nHow:"使用流程",nJoin:"会员注册",nPlan:"价格",nFaq:"常见问题",
+hEy:"日本全国 × 世界 商务交流",hT1:"日本全国与世界各地的企业，",hT2:"在一个平台上",hT3:"建立联系。",nvT:"合作导航",nvS:"点击想要的方向，查看可以做的事情。",lbS:"查找企业",lbH:"流程",lbJ:"会员注册",lbP:"价格",lbQ:"常见问题",cT:"先免费注册您的公司吧。",cP:"注册约需5分钟。审核通过后，即可与世界和日本全国的会员企业建立联系。",fab:"导览",login:"登录",nWants:"日本合作需求",lbW:"来自日本的合作需求",wT:"正在寻找贵国合作伙伴的日本企业",wNote:"所示需求均为示例用虚构数据。",y1:"持牌商家经营的二手商品",y1p:"在日本买卖二手商品需要获得公安委员会许可，货源清楚可查。",y2:"保养良好，分级细致",y2p:"日本的二手名牌、手表和工具按成色细致分级交易。",y3:"语言障碍由我们解决",y3p:"提案书和邮件均由株式会社GLOVE翻译成您的语言。",intr:"我有兴趣",hereT:"当前显示的地区：",allR:"全部地区",wantL:"寻找合作伙伴的地区",shT:"向合作伙伴介绍本网站",shP:"选择国家后会生成该国专用的入口链接。打开链接的人会首先看到寻找该国合作伙伴的日本企业需求。",shB:"复制链接",shOk:"已复制：",qkT:"1分钟免费注册，接收日本企业的合作提案",qkP:"只需填写公司名称、国家和邮箱即可开始，详细信息可稍后在企业页面补充。",qkB:"免费注册",qDone:"感谢注册！审核后我们会用您的语言通过邮件发送登录ID。",qErr:"请填写公司名称、国家和有效邮箱，并勾选同意。",hP:"想把产品卖到海外、从海外采购、进入日本市场，或与其他地区的企业合作。会员企业可按地区、行业、目的查找并直接建立联系。",hB1:"免费注册",hB2:"浏览注册企业",st1:"注册企业",st2:"国家和地区",st3:"支持语言",mJp:"日本",
+d1:"从日本走向海外",d1p:"寻找海外买家、代理商和合作伙伴，适用于出口、跨境电商和海外开店。",d2:"从海外进入日本",d2p:"寻找日本的供应商、制造商和合作伙伴，适用于进入日本市场和采购日本商品。",d3:"日本国内地区之间",d3p:"与日本其他地区的企业合作，从北海道到冲绳。",
+sT:"查找注册企业",sNote:"页面显示的企业均为示例用虚构数据。",fDir:"合作方向",fReg:"地区",fInd:"行业",fPur:"目的",fKw:"关键词",fKwP:"例：清酒、家具、物流",fClr:"清除条件",
+hwT:"建立联系的流程",hwP:"双方都同意之前，联系方式不会公开。不会突然收到陌生企业的推销。",s1:"会员注册",s1p:"登记公司信息和希望寻找的合作对象。",s2:"审核",s2p:"株式会社GLOVE核实企业真实性后予以刊登。",s3:"搜索",s3p:"按地区、行业、目的查找符合条件的企业。",s4:"发送申请",s4p:"附上简短说明，向感兴趣的企业发送联系申请。",s5:"同意·联系",s5p:"对方同意后，双方即可看到彼此的联系方式。",
+jT:"会员注册",jP:"注册免费。审核通过后即可刊登，并可搜索其他会员企业、发送申请。",j1:"日本企业和海外企业均可注册",j2:"联系方式仅向已同意的对象公开",j3:"可用日语、英语或中文填写",
+jName:"公司名称 *",jPerson:"负责人",jCountry:"国家/地区 *",jCity:"省/州/城市",jCityP:"例：上海市",jIndL:"行业",jMail:"电子邮箱 *",jDir:"希望的合作方向（可多选）",jPur:"目的（可多选）",jDesc:"公司介绍及希望寻找的对象",jDescP:"例：我们在上海从事食品进口，正在寻找日本的食品生产商。",jAgree:"同意使用条款和个人信息处理方针",jSend:"提交注册申请",jDemo:"此为示例，填写内容只保存在本浏览器中，不会发送到任何地方。",
+pT:"价格方案",pNote:"金额为示例用暂定数字，正式价格确定后替换。",p1:"免费会员",p1a:"刊登企业页面",p1b:"搜索和浏览",p1c:"每月最多3次联系申请",p2:"标准版",pm:" ／月",p2a:"联系申请不限次数",p2b:"搜索结果优先显示",p2c:"代翻译三种语言的介绍",p3:"高级版",p3a:"包含标准版全部功能",p3b:"专人代为寻找合作伙伴",p3c:"安排在线洽谈翻译",
+qT:"常见问题",q1:"与海外企业用什么语言沟通？",a1:"网站支持日语、英语和中文。付费方案还提供介绍翻译和洽谈翻译安排。",q2:"个体经营者可以注册吗？",a2:"可以。只要能确认实际经营即可注册。",q3:"交易出现纠纷怎么办？",a3:"合同和交易由会员企业之间直接进行。对恶意会员将停止刊登，也可介绍合作的专业人士协助拟定合同。",q4:"可以退会吗？",a4:"随时可以退会，企业页面将不再公开。",
+fOp:"运营：株式会社GLOVE",fMail:"联系我们"}
+};
+const UI={
+all:{ja:"すべて",en:"All",zh:"全部",ko:"전체"},
+dir:{out:{ja:"日本→海外",en:"Japan → World",zh:"日本→海外",ko:"일본 → 해외"},in:{ja:"海外→日本",en:"World → Japan",zh:"海外→日本",ko:"해외 → 일본"},dom:{ja:"国内の地域同士",en:"Within Japan",zh:"日本国内地区间",ko:"일본 국내 지역끼리"}},
+reg:{jp:{ja:"日本",en:"Japan",zh:"日本",ko:"일본"},asia:{ja:"アジア",en:"Asia",zh:"亚洲",ko:"아시아"},na:{ja:"北米",en:"North America",zh:"北美",ko:"북미"},eu:{ja:"ヨーロッパ",en:"Europe",zh:"欧洲",ko:"유럽"},me:{ja:"中東",en:"Middle East",zh:"中东",ko:"중동"},oc:{ja:"オセアニア",en:"Oceania",zh:"大洋洲",ko:"오세아니아"},other:{ja:"その他",en:"Other",zh:"其他",ko:"기타"}},
+ind:{food:{ja:"食品・飲料",en:"Food & drink",zh:"食品饮料",ko:"식품·음료"},mfg:{ja:"製造",en:"Manufacturing",zh:"制造",ko:"제조"},reuse:{ja:"リユース・中古品",en:"Reuse & pre-owned",zh:"二手回收",ko:"리유스·중고품"},retail:{ja:"小売・EC",en:"Retail & e-commerce",zh:"零售电商",ko:"소매·전자상거래"},it:{ja:"IT・システム",en:"IT",zh:"IT",ko:"IT"},tour:{ja:"観光・宿泊",en:"Travel & hotels",zh:"旅游住宿",ko:"관광·숙박"},logi:{ja:"物流・貿易",en:"Logistics & trade",zh:"物流贸易",ko:"물류·무역"},svc:{ja:"サービス・士業",en:"Services",zh:"服务",ko:"서비스"}},
+pur:{sales:{ja:"販路開拓",en:"New sales channels",zh:"开拓销路",ko:"판로 개척"},buy:{ja:"仕入れ・調達",en:"Sourcing",zh:"采购",ko:"매입·조달"},partner:{ja:"業務提携",en:"Partnership",zh:"业务合作",ko:"업무 제휴"},invest:{ja:"出資・投資",en:"Investment",zh:"投资",ko:"출자·투자"},entry:{ja:"進出支援",en:"Market entry support",zh:"进入市场支持",ko:"진출 지원"}},
+see:{ja:"詳しく見る",en:"View details",zh:"查看详情",ko:"자세히 보기"},req:{ja:"つながり申請を送る",en:"Send a request",zh:"发送联系申请",ko:"연결 신청 보내기"},
+pend:{ja:"審査待ち",en:"Under review",zh:"审核中",ko:"심사 중"},hits:{ja:"件見つかりました",en:" companies found",zh:" 家企业",ko:"곳을 찾았습니다"},none:{ja:"条件に合う企業はまだありません。条件をゆるめてみてください。",en:"No matches yet. Try widening your filters.",zh:"暂无符合条件的企业，请放宽条件。",ko:"조건에 맞는 기업이 아직 없습니다. 조건을 넓혀 보세요."},
+lock:{ja:"連絡先は、相手が申請を承認すると表示されます。",en:"Contact details appear once they approve your request.",zh:"对方同意申请后将显示联系方式。",ko:"상대가 신청을 승인하면 연락처가 표시됩니다."},
+msg:{ja:"用件（どんな取引を考えているか）",en:"Your message (what kind of deal you have in mind)",zh:"留言（希望进行哪种合作）",ko:"용건 (어떤 거래를 생각하고 있는지)"},
+sent:{ja:"申請を送りました（見本のため実際には送信されていません）。相手が承認すると連絡先が表示されます。",en:"Request sent (sample only — nothing was actually sent). Contact details appear once approved.",zh:"申请已发送（示例，实际未发送）。对方同意后将显示联系方式。",ko:"신청을 보냈습니다 (예시이므로 실제로는 보내지지 않았습니다). 상대가 승인하면 연락처가 표시됩니다."},
+want:{ja:"探している方向",en:"Looking for",zh:"寻找方向",ko:"찾는 방향"},purL:{ja:"目的",en:"Purpose",zh:"目的",ko:"목적"},
+err:{ja:"＊の項目と同意欄を入力してください。",en:"Please fill in the * fields and agree to the terms.",zh:"请填写带*的项目并勾选同意。",ko:"* 항목을 입력하고 동의란에 체크해 주세요."},
+done:{ja:"申し込みを受け付けました。審査が終わると掲載されます。下の検索結果に「審査待ち」として表示しています。",en:"Application received. Your page goes live after review; it appears below as \"Under review\".",zh:"已收到申请。审核通过后将刊登，目前在搜索结果中显示为“审核中”。",ko:"신청을 접수했습니다. 심사가 끝나면 게재되며, 아래 검색 결과에 '심사 중'으로 표시됩니다."},
+pick:{ja:"選んでください",en:"Select",zh:"请选择",ko:"선택해 주세요"},
+see2:{ja:"この条件で企業を探す",en:"Search with this direction",zh:"按此方向查找企业",ko:"이 조건으로 기업 찾기"},
+pane:{
+out:{k:{ja:"日本の会社向け",en:"For companies in Japan",zh:"面向日本企业",ko:"일본 회사용"},h:{ja:"海外の買い手・提携先を見つける",en:"Find overseas buyers and partners",zh:"寻找海外买家和合作伙伴",ko:"해외 바이어·제휴처 찾기"},li:[{ja:"輸入代理店・卸・小売店を探す",en:"Importers, wholesalers and retailers",zh:"寻找进口代理、批发和零售商",ko:"수입 대리점·도매·소매점 찾기"},{ja:"越境EC・海外出店の協力先",en:"Partners for cross-border e-commerce and stores",zh:"跨境电商和海外开店的合作方",ko:"해외 직판·해외 출점의 협력처"},{ja:"中古品・リユース品の海外販路",en:"Overseas channels for pre-owned goods",zh:"二手商品的海外销路",ko:"중고품·리유스 상품의 해외 판로"}]},
+in:{k:{ja:"海外の会社向け",en:"For companies abroad",zh:"面向海外企业",ko:"해외 회사용"},h:{ja:"日本の仕入れ先・進出パートナーを見つける",en:"Find Japanese suppliers and entry partners",zh:"寻找日本供应商和进入市场的伙伴",ko:"일본의 매입처·진출 파트너 찾기"},li:[{ja:"日本の製造元から直接仕入れる",en:"Buy direct from Japanese makers",zh:"直接向日本厂家采购",ko:"일본 제조사에서 직접 매입"},{ja:"日本での販売代理店を探す",en:"Find a sales agent in Japan",zh:"寻找日本销售代理",ko:"일본 판매 대리점 찾기"},{ja:"倉庫・物流・手続きの支援先",en:"Warehousing, logistics and paperwork support",zh:"仓储、物流和手续支持",ko:"창고·물류·수속 지원처"}]},
+dom:{k:{ja:"国内の会社向け",en:"Within Japan",zh:"面向日本国内企业",ko:"일본 국내 지역끼리"},h:{ja:"別の地域の会社と組む",en:"Team up with companies in other regions",zh:"与其他地区的企业合作",ko:"다른 지역의 회사와 손잡기"},li:[{ja:"地方の特産品を都市部で売る",en:"Sell regional specialties in big cities",zh:"把地方特产卖到大城市",ko:"지방 특산품을 대도시에서 판매"},{ja:"全国の仕入れ先・協力会社を探す",en:"Find suppliers and partners nationwide",zh:"在全国寻找供应商和协作企业",ko:"전국의 매입처·협력사 찾기"},{ja:"観光・宿泊の相互送客",en:"Mutual referrals for travel and hotels",zh:"旅游住宿互相输送客源",ko:"관광·숙박의 상호 송객"}]}
+}
+};
+const COUNTRIES=[["JP","jp","日本","Japan","日本","일본"],["CN","asia","中国","China","中国","중국"],["TW","asia","台湾","Taiwan","台湾","대만"],["KR","asia","韓国","South Korea","韩国","한국"],["VN","asia","ベトナム","Vietnam","越南","베트남"],["TH","asia","タイ","Thailand","泰国","태국"],["SG","asia","シンガポール","Singapore","新加坡","싱가포르"],["MY","asia","マレーシア","Malaysia","马来西亚","말레이시아"],["IN","asia","インド","India","印度","인도"],["HK","asia","香港","Hong Kong","香港","홍콩"],["US","na","アメリカ","United States","美国","미국"],["CA","na","カナダ","Canada","加拿大","캐나다"],["GB","eu","イギリス","United Kingdom","英国","영국"],["FR","eu","フランス","France","法国","프랑스"],["DE","eu","ドイツ","Germany","德国","독일"],["AE","me","アラブ首長国連邦","UAE","阿联酋","아랍에미리트"],["AU","oc","オーストラリア","Australia","澳大利亚","호주"],["XX","other","その他","Other","其他","기타"]];
+const CO=[
+{id:"s1",c:"JP",city:{ja:"新潟県",en:"Niigata",zh:"新潟县"},ind:"food",pur:["sales","partner"],dir:["out","dom"],name:{ja:"雪国酒造",en:"Yukiguni Sake Brewery",zh:"雪国酒造"},d:{ja:"創業120年の酒蔵。純米酒を海外のレストランや輸入代理店へ広げたい。都市部の百貨店とも組みたい。",en:"A 120-year-old sake brewery looking for overseas restaurants and importers, and department stores in big cities.",zh:"创业120年的酒厂，希望将纯米酒推广给海外餐厅和进口代理商，也想与大城市百货店合作。"}},
+{id:"s2",c:"SG",city:{ja:"シンガポール",en:"Singapore",zh:"新加坡"},ind:"retail",pur:["buy","partner"],dir:["in"],name:{ja:"ライオンシティ・セレクト",en:"Lion City Select",zh:"狮城精选"},d:{ja:"東南アジアで日本の雑貨・化粧品を販売するEC。日本の製造元から直接仕入れたい。",en:"E-commerce selling Japanese goods and cosmetics across Southeast Asia. Wants to buy direct from Japanese makers.",zh:"在东南亚销售日本杂货和化妆品的电商，希望直接向日本厂家采购。"}},
+{id:"s3",c:"JP",city:{ja:"大阪府",en:"Osaka",zh:"大阪府"},ind:"reuse",pur:["sales"],dir:["out"],name:{ja:"なにわリユース商会",en:"Naniwa Reuse Trading",zh:"浪速二手商会"},d:{ja:"ブランド品・時計・貴金属の買取店。買い取った商品を海外で販売してくれる業者を探している。",en:"A buyback shop for luxury goods, watches and precious metals, looking for overseas resellers.",zh:"回收名牌、手表、贵金属的店铺，正在寻找能在海外销售回收商品的企业。"}},
+{id:"s4",c:"US",city:{ja:"カリフォルニア州",en:"California",zh:"加利福尼亚州"},ind:"food",pur:["buy","invest"],dir:["in"],name:{ja:"パシフィック・フーズ",en:"Pacific Foods Group",zh:"太平洋食品"},d:{ja:"米国西海岸の食品卸。日本の調味料・菓子の新しい取引先を探している。",en:"West Coast food wholesaler seeking new Japanese suppliers of seasonings and snacks.",zh:"美国西海岸食品批发商，正在寻找日本调味料和零食的新供应商。"}},
+{id:"s5",c:"JP",city:{ja:"北海道",en:"Hokkaido",zh:"北海道"},ind:"tour",pur:["partner","sales"],dir:["dom","out"],name:{ja:"道東ネイチャーツアーズ",en:"Doto Nature Tours",zh:"道东自然旅游"},d:{ja:"北海道東部の体験ツアー会社。海外の旅行会社や、本州の宿泊施設と送客で組みたい。",en:"Eastern Hokkaido tour operator seeking overseas travel agencies and hotels on Honshu for referrals.",zh:"北海道东部体验旅游公司，希望与海外旅行社和本州住宿设施互相输送客源。"}},
+{id:"s6",c:"VN",city:{ja:"ホーチミン",en:"Ho Chi Minh City",zh:"胡志明市"},ind:"mfg",pur:["sales","partner"],dir:["in"],name:{ja:"サイゴン精密工業",en:"Saigon Precision",zh:"西贡精密工业"},d:{ja:"金属部品の加工工場。日本のメーカーからの委託生産を受けたい。日本語対応スタッフあり。",en:"Metal parts factory seeking contract manufacturing from Japanese makers. Japanese-speaking staff.",zh:"金属零件加工厂，希望承接日本厂商的委托生产，有会日语的员工。"}},
+{id:"s7",c:"JP",city:{ja:"福岡県",en:"Fukuoka",zh:"福冈县"},ind:"logi",pur:["entry","partner"],dir:["in","out"],name:{ja:"玄海ロジスティクス",en:"Genkai Logistics",zh:"玄海物流"},d:{ja:"アジア向けの輸出入と通関を代行。日本進出する海外企業の倉庫・配送も引き受けます。",en:"Import/export and customs for Asia; warehousing and delivery for overseas firms entering Japan.",zh:"代理面向亚洲的进出口与报关，也为进入日本的海外企业提供仓储配送。"}},
+{id:"s8",c:"AE",city:{ja:"ドバイ",en:"Dubai",zh:"迪拜"},ind:"retail",pur:["buy"],dir:["in"],name:{ja:"デザート・ラグジュアリー",en:"Desert Luxury Trading",zh:"沙漠奢品贸易"},d:{ja:"中東で中古の高級時計・バッグを販売。日本の買取業者から継続的に仕入れたい。",en:"Sells pre-owned luxury watches and bags in the Middle East; wants steady supply from Japanese buyback firms.",zh:"在中东销售二手高级手表和包，希望长期从日本回收企业采购。"}},
+{id:"s9",c:"JP",city:{ja:"沖縄県",en:"Okinawa",zh:"冲绳县"},ind:"food",pur:["sales"],dir:["dom","out"],name:{ja:"琉球ファーム",en:"Ryukyu Farm",zh:"琉球农场"},d:{ja:"黒糖・シークヮーサー加工品の製造。本州の小売店と、台湾・香港の輸入業者を探している。",en:"Makes brown sugar and shikuwasa products; seeking mainland retailers and importers in Taiwan and Hong Kong.",zh:"生产黑糖和香檬加工品，正在寻找本州零售店以及台湾、香港的进口商。"}},
+{id:"s10",c:"DE",city:{ja:"ミュンヘン",en:"Munich",zh:"慕尼黑"},ind:"it",pur:["entry","partner"],dir:["in"],name:{ja:"アルペン・ソフトウェア",en:"Alpen Software",zh:"阿尔卑斯软件"},d:{ja:"工場向けの管理ソフト会社。日本の販売代理店と導入支援の提携先を探している。",en:"Factory management software firm seeking a Japanese reseller and implementation partner.",zh:"工厂管理软件公司，正在寻找日本的销售代理和实施合作伙伴。"}}
+];
+const K="gb_members";let mine=[];try{mine=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+let L="ja";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=o=>o?.[L]??(L==="ko"?o?.en:undefined)??o?.ja??"";
+const cty=code=>COUNTRIES.find(x=>x[0]===code)||COUNTRIES.at(-1);
+const cName=code=>{const x=cty(code);return x[{ja:2,en:3,zh:4,ko:5}[L]]||x[3]};
+document.querySelectorAll("[data-i]").forEach(e=>T.ja[e.dataset.i]=e.textContent);
+document.querySelectorAll("[data-ip]").forEach(e=>T.ja[e.dataset.ip]=e.placeholder);
+const all=()=>[...mine,...CO];
+function opts(sel,obj,keep){const v=sel.value;sel.innerHTML=`<option value="">${t(UI.all)}</option>`+Object.entries(obj).map(([k,o])=>`<option value="${k}">${esc(t(o))}</option>`).join("");if(keep)sel.value=v}
+function fillForm(){
+  const c=$("#jCountry"),cv=c.value;c.innerHTML=`<option value="">${t(UI.pick)}</option>`+COUNTRIES.map(x=>`<option value="${x[0]}">${esc(cName(x[0]))}</option>`).join("");c.value=cv;
+  const i=$("#jInd"),iv=i.value;i.innerHTML=`<option value="">${t(UI.pick)}</option>`+Object.entries(UI.ind).map(([k,o])=>`<option value="${k}">${esc(t(o))}</option>`).join("");i.value=iv;
+  const ck=(box,obj,n)=>{const on=[...box.querySelectorAll("input:checked")].map(x=>x.value);box.innerHTML=Object.entries(obj).map(([k,o])=>`<label><input type="checkbox" name="${n}" value="${k}" ${on.includes(k)?"checked":""}>${esc(t(o))}</label>`).join("")};
+  ck($("#jDirs"),UI.dir,"d");ck($("#jPurs"),UI.pur,"p");
+}
+function render(){
+  const f={d:$("#fDir").value,r:$("#fReg").value,i:$("#fInd").value,p:$("#fPur").value,k:$("#fKw").value.trim().toLowerCase()};
+  const list=all().filter(c=>(!f.d||c.dir.includes(f.d))&&(!f.r||cty(c.c)[1]===f.r)&&(!f.i||c.ind===f.i)&&(!f.p||c.pur.includes(f.p))&&(!f.k||[t(c.name),t(c.d),t(c.city),c.name.ja,c.d.ja,c.d.en||""].join(" ").toLowerCase().includes(f.k)));
+  $("#cnt").textContent=L==="ja"?`${list.length}${t(UI.hits)}`:`${list.length}${t(UI.hits)}`;
+  $("#res").innerHTML=list.length?list.map(c=>`<article class="co">
+    <div class="tags">${c.pending?`<span class="tag p">${t(UI.pend)}</span>`:""}<span class="tag t">${esc(t(UI.ind[c.ind]))}</span>${c.dir.map(d=>`<span class="tag">${esc(t(UI.dir[d]))}</span>`).join("")}</div>
+    <h3>${esc(t(c.name))}</h3><div class="loc">${esc(cName(c.c))}${t(c.city)?" ・ "+esc(t(c.city)):""}</div>
+    <p>${esc(t(c.d))}</p><button class="btn o" data-id="${esc(c.id)}">${t(UI.see)}</button></article>`).join(""):`<div class="empty">${t(UI.none)}</div>`;
+  const a=all();$("#sCo").textContent=a.length;$("#sCt").textContent=new Set(a.map(c=>c.c)).size;
+}
+function open(id){
+  const c=all().find(x=>x.id===id);if(!c)return;
+  $("#dlgIn").innerHTML=`<button class="x" aria-label="close">×</button>
+  <div class="tags"><span class="tag t">${esc(t(UI.ind[c.ind]))}</span></div>
+  <h2 style="font-size:26px;margin:0">${esc(t(c.name))}</h2><div class="note">${esc(cName(c.c))}${t(c.city)?" ・ "+esc(t(c.city)):""}</div>
+  <p style="margin:0">${esc(t(c.d))}</p>
+  <div><b>${t(UI.want)}：</b>${c.dir.map(d=>esc(t(UI.dir[d]))).join(" / ")}</div>
+  <div><b>${t(UI.purL)}：</b>${c.pur.map(p=>esc(t(UI.pur[p]))).join(" / ")}</div>
+  <div class="lock">${t(UI.lock)}</div>
+  <form id="rq" style="display:grid;gap:10px"><label for="rqM">${t(UI.msg)}</label><textarea id="rqM" rows="3" required></textarea><button class="btn" type="submit">${t(UI.req)}</button></form>
+  <div id="rqOk" class="ok" hidden></div>`;
+  const d=$("#dlg");d.showModal();
+  $("#dlgIn .x").onclick=()=>d.close();
+  $("#rq").onsubmit=e=>{e.preventDefault();if(!$("#rqM").value.trim())return;$("#rq").hidden=true;const o=$("#rqOk");o.hidden=false;o.textContent=t(UI.sent)};
+}
+function setLang(l){
+  L=l;document.documentElement.lang=l==="zh"?"zh-CN":l;
+  document.querySelectorAll("[data-i]").forEach(e=>{const v=T[l][e.dataset.i]??T.ja[e.dataset.i];if(v!=null)e.textContent=v});
+  document.querySelectorAll("[data-ip]").forEach(e=>{e.placeholder=T[l][e.dataset.ip]??T.ja[e.dataset.ip]});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  opts($("#fDir"),UI.dir,1);opts($("#fReg"),UI.reg,1);opts($("#fInd"),UI.ind,1);opts($("#fPur"),UI.pur,1);fillForm();render();if(typeof pane==="function"){pane();ticker();wants();share()}
+  try{localStorage.setItem("gb_lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+["#fDir","#fReg","#fInd","#fPur"].forEach(s=>$(s).onchange=render);$("#fKw").oninput=render;
+$("#fClr").onclick=()=>{["#fDir","#fReg","#fInd","#fPur","#fKw"].forEach(s=>$(s).value="");render()};
+const JA_UI={shOk:"コピーしました：",qDone:"ありがとうございます。申し込みを受け付けました。簡単な確認のあと、ログイン用のIDをメールでお送りします。",qErr:"会社名・国・メールアドレスを入れて、同意欄にチェックしてください。",intr:"興味がある",hereT:"表示中の地域：",allR:"すべての地域",wantL:"探している地域"};
+const OFFERS=[
+{r:["asia","me","na","eu"],ind:"reuse",who:{ja:"大阪府・中古ブランド品の買取店",en:"Osaka · pre-owned luxury buyback shop",zh:"大阪府・二手名牌回收店",ko:"오사카 · 중고 명품 매입점"},h:{ja:"ブランドバッグ・財布を毎月まとめて卸したい",en:"Monthly lots of branded bags and wallets for wholesale",zh:"每月批量批发名牌包和钱包",ko:"명품 가방·지갑을 매달 모아서 도매하고 싶습니다"},d:{ja:"ルイ・ヴィトン、シャネル、グッチなど。状態の等級と写真を付けてお見積りします。",en:"Louis Vuitton, Chanel, Gucci and more. Quotes come with condition grades and photos.",zh:"路易威登、香奈儿、古驰等。报价附成色等级和照片。",ko:"루이비통, 샤넬, 구찌 등. 상태 등급과 사진을 붙여 견적을 드립니다."}},
+{r:["asia","me"],ind:"reuse",who:{ja:"東京都・中古時計店",en:"Tokyo · pre-owned watch dealer",zh:"东京都・二手手表店",ko:"도쿄 · 중고 시계점"},h:{ja:"中古高級時計の卸先を探しています",en:"Seeking resellers for pre-owned luxury watches",zh:"寻找二手高级手表的批发对象",ko:"중고 고급 시계의 도매처를 찾고 있습니다"},d:{ja:"ロレックス、オメガ、セイコーの上位品。付属品の有無を明記します。",en:"Rolex, Omega and high-end Seiko. Accessories listed for each piece.",zh:"劳力士、欧米茄及精工高端型号，逐件注明配件情况。",ko:"롤렉스, 오메가, 세이코 상위 모델. 부속품 유무를 명시합니다."}},
+{r:["asia","me","oc"],ind:"reuse",who:{ja:"愛知県・中古工具と機械の買取",en:"Aichi · used tools and machinery buyer",zh:"爱知县・二手工具与机械回收",ko:"아이치 · 중고 공구·기계 매입"},h:{ja:"電動工具・小型機械を輸出したい",en:"Exporting used power tools and small machinery",zh:"希望出口二手电动工具和小型机械",ko:"전동 공구·소형 기계를 수출하고 싶습니다"},d:{ja:"マキタ、日立などの電動工具をコンテナ単位で出せます。",en:"Makita, Hitachi and other power tools, available by the container.",zh:"牧田、日立等电动工具，可整柜出货。",ko:"마키타, 히타치 등의 전동 공구를 컨테이너 단위로 출하할 수 있습니다."}},
+{r:["asia","na","eu"],ind:"reuse",who:{ja:"京都府・着物と古美術の買取",en:"Kyoto · kimono and antiques buyer",zh:"京都府・和服与古董回收",ko:"교토 · 기모노·골동품 매입"},h:{ja:"中古着物・帯・古美術の販売先を探しています",en:"Seeking buyers for vintage kimono, obi and antiques",zh:"寻找二手和服、腰带和古董的销售渠道",ko:"중고 기모노·오비·골동품의 판매처를 찾고 있습니다"},d:{ja:"ヴィンテージ衣料店や雑貨店向けに、まとめて卸せます。",en:"Bulk lots for vintage clothing and lifestyle stores.",zh:"可向古着店和杂货店批量批发。",ko:"빈티지 의류점과 잡화점에 대량으로 도매할 수 있습니다."}},
+{r:["na","asia","eu"],ind:"food",who:{ja:"新潟県・酒蔵",en:"Niigata · sake brewery",zh:"新潟县・酒厂",ko:"니가타 · 양조장"},h:{ja:"純米酒の輸入代理店を探しています",en:"Looking for a sake importer",zh:"寻找纯米酒进口代理商",ko:"사케 수입 대리점을 찾고 있습니다"},d:{ja:"創業120年。小ロットから試していただけます。",en:"120 years of brewing. Small trial orders welcome.",zh:"创业120年，可小批量试订。",ko:"창업 120년. 소량 시험 주문도 가능합니다."}},
+{r:["na","eu"],ind:"food",who:{ja:"静岡県・茶園",en:"Shizuoka · tea farm",zh:"静冈县・茶园",ko:"시즈오카 · 차 농원"},h:{ja:"抹茶・煎茶の卸先を探しています",en:"Seeking wholesale buyers for matcha and sencha",zh:"寻找抹茶和煎茶的批发对象",ko:"말차·센차의 도매처를 찾고 있습니다"},d:{ja:"カフェ向けの業務用抹茶も用意できます。",en:"Café-grade matcha available.",zh:"可提供面向咖啡店的业务用抹茶。",ko:"카페용 업무용 말차도 준비할 수 있습니다."}},
+{r:["asia","na"],ind:"food",who:{ja:"北海道・水産加工",en:"Hokkaido · seafood processor",zh:"北海道・水产加工",ko:"홋카이도 · 수산 가공"},h:{ja:"冷凍ホタテの輸入業者を探しています",en:"Looking for frozen scallop importers",zh:"寻找冷冻扇贝进口商",ko:"냉동 가리비 수입업체를 찾고 있습니다"},d:{ja:"輸出に必要な証明書の手配に対応します。",en:"We arrange the certificates needed for export.",zh:"可办理出口所需的证明文件。",ko:"수출에 필요한 증명서 준비에 대응합니다."}},
+{r:["eu","na","oc"],ind:"retail",who:{ja:"岐阜県・陶器の窯元",en:"Gifu · pottery studio",zh:"岐阜县・陶瓷窑",ko:"기후 · 도자기 가마"},h:{ja:"海外のセレクトショップと組みたい",en:"Hoping to work with overseas select shops",zh:"希望与海外精品店合作",ko:"해외 셀렉트숍과 손잡고 싶습니다"},d:{ja:"美濃焼の食器。お店の名前を入れた別注も相談できます。",en:"Mino-ware tableware. Custom orders with your shop's name possible.",zh:"美浓烧餐具，可商量定制店名款。",ko:"미노야키 식기. 가게 이름을 넣은 별주도 상담 가능합니다."}},
+{r:["asia","me","eu","na","oc"],ind:"logi",who:{ja:"福岡県・物流会社",en:"Fukuoka · logistics company",zh:"福冈县・物流公司",ko:"후쿠오카 · 물류 회사"},h:{ja:"日本からの仕入れの通関と発送を引き受けます",en:"Customs and shipping for your purchases from Japan",zh:"承接从日本采购的报关与发货",ko:"일본에서의 매입품 통관과 발송을 맡습니다"},d:{ja:"複数の仕入れ先の荷物をまとめて1つの便で送れます。",en:"We consolidate goods from several suppliers into one shipment.",zh:"可将多家供应商的货物合并为一批发运。",ko:"여러 매입처의 짐을 한 번에 모아 보낼 수 있습니다."}}
+];
+let REG="";
+function regionFromTz(){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+  if(/^Asia\/(Dubai|Riyadh|Qatar|Kuwait|Bahrain|Muscat|Tehran|Baghdad|Jerusalem|Tel_Aviv|Amman|Beirut)/.test(z))return "me";
+  if(z==="Asia/Tokyo")return "";
+  if(/^(Asia)\//.test(z))return "asia";if(/^America\//.test(z))return "na";if(/^Europe\//.test(z))return "eu";if(/^(Australia|Pacific)\//.test(z))return "oc";}catch(e){}return ""}
+const tt=k=>(T[L]&&T[L][k])||JA_UI[k]||T.ja[k]||"";
+function wants(){
+  const regs=["","asia","na","eu","me","oc"];
+  $("#rtabs").innerHTML=regs.map(r=>`<button data-r="${r}" aria-pressed="${r===REG}">${r?esc(t(UI.reg[r])):esc(tt("allR"))}</button>`).join("");
+  $("#rtabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{REG=b.dataset.r;wants()});
+  $("#here").textContent=REG?tt("hereT")+t(UI.reg[REG]):"";
+  const L2=OFFERS.filter(o=>!REG||o.r.includes(REG)).sort((a,b)=>(b.ind==="reuse")-(a.ind==="reuse"));
+  $("#offers").innerHTML=L2.map((o,i)=>`<article class="of"><span class="tag t" style="align-self:flex-start">${esc(t(UI.ind[o.ind]))}</span><div class="who">${esc(t(o.who))}</div><h3>${esc(t(o.h))}</h3><p>${esc(t(o.d))}</p><div class="note">${esc(tt("wantL"))}：${o.r.map(r=>esc(t(UI.reg[r]))).join(" / ")}</div><button class="btn" data-o="${OFFERS.indexOf(o)}">${esc(tt("intr"))}</button></article>`).join("");
+  $("#offers").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const o=OFFERS[b.dataset.o];
+    $("#jDesc").value=({ja:"次の募集に興味があります：",zh:"对以下需求感兴趣：",ko:"다음 요청에 관심이 있습니다: "}[L]||"Interested in: ")+t(o.h);
+    const c=$("#jDirs input[value=in]");if(c)c.checked=true;document.getElementById("join").scrollIntoView();setTimeout(()=>$("#jName").focus(),400)});
+}
+const CODE={sg:["SG","asia"],hk:["HK","asia"],in:["IN","asia"],tw:["TW","asia"],cn:["CN","asia"],kr:["KR","asia"],vn:["VN","asia"],th:["TH","asia"],my:["MY","asia"],us:["US","na"],ca:["CA","na"],uk:["GB","eu"],gb:["GB","eu"],de:["DE","eu"],fr:["FR","eu"],ae:["AE","me"],au:["AU","oc"]};
+const SITE="https://glove-japan.com/bridge/";
+const SHC=[["sg","SG"],["hk","HK"],["in","IN"],["tw","TW"],["cn","CN"],["kr","KR"],["vn","VN"],["th","TH"],["my","MY"],["us","US"],["ca","CA"],["uk","GB"],["de","DE"],["fr","FR"],["ae","AE"],["au","AU"]];
+function share(){const c=$("#shC"),v=c.value;c.innerHTML=SHC.map(([k,cc])=>`<option value="${k}">${esc(cName(cc))}</option>`).join("");if(v)c.value=v;
+  const q=$("#qCountry"),qv=q.value;q.innerHTML=`<option value="">${t(UI.pick)}</option>`+COUNTRIES.map(x=>`<option value="${x[0]}">${esc(cName(x[0]))}</option>`).join("");q.value=qv||$("#jCountry").value||""}
+$("#shB").onclick=async()=>{const u=SITE+"#"+$("#shC").value;$("#shOut").textContent=u;try{await navigator.clipboard.writeText(u);$("#shOut").textContent=tt("shOk")+u}catch(e){}};
+$("#qf").onsubmit=e=>{e.preventDefault();const n=$("#qName").value.trim(),c=$("#qCountry").value,m=$("#qMail").value.trim();
+  if(!n||!c||!/\S+@\S+\.\S+/.test(m)||!$("#qAgree").checked){$("#qMsg").textContent=tt("qErr");return}
+  const x={id:"m"+Date.now(),pending:1,quick:1,c,city:{ja:"",en:"",zh:""},ind:"svc",dir:[c==="JP"?"out":"in"],pur:["partner"],name:{ja:n,en:n,zh:n},d:{ja:"",en:"",zh:""},mail:m,lang:L,from:(location.hash||"").slice(1),at:new Date().toLocaleString()};
+  mine.unshift(x);try{localStorage.setItem(K,JSON.stringify(mine))}catch(err){}
+  $("#qf").reset();$("#qMsg").textContent=tt("qDone");render()};
+let D="out";
+function pane(){const p=UI.pane[D];$("#pane").innerHTML=`<div class="k">${esc(t(p.k))}</div><h4>${esc(t(p.h))}</h4><ul>${p.li.map(x=>`<li>${esc(t(x))}</li>`).join("")}</ul><a href="#search" id="pgo">${t(UI.see2)} →</a>`;$("#pgo").onclick=()=>{$("#fDir").value=D;render()}}
+function ticker(){const a=[...Object.values(UI.ind).map(t),...COUNTRIES.slice(0,15).map(x=>cName(x[0]))];const h=a.map(x=>`<span>${esc(x)}</span>`).join("");$("#track").innerHTML=h+h}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{D=b.dataset.d;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));pane()});
+$("#res").onclick=e=>{const b=e.target.closest("[data-id]");if(b)open(b.dataset.id)};
+$("#dlg").onclick=e=>{if(e.target.id==="dlg")e.target.close()};
+$("#jf").onsubmit=e=>{
+  e.preventDefault();const v=s=>$(s).value.trim();
+  if(!v("#jName")||!v("#jCountry")||!/\S+@\S+\.\S+/.test(v("#jMail"))||!$("#jAgree").checked){$("#jErr").textContent=t(UI.err);return}
+  $("#jErr").textContent="";
+  const txt=x=>({ja:x,en:x,zh:x});
+  const dirs=[...document.querySelectorAll("#jDirs input:checked")].map(x=>x.value),purs=[...document.querySelectorAll("#jPurs input:checked")].map(x=>x.value);
+  const m={id:"m"+Date.now(),pending:1,c:v("#jCountry"),city:txt(v("#jCity")),ind:v("#jInd")||"svc",mail:v("#jMail"),person:v("#jPerson"),lang:L,from:(location.hash||"").slice(1),dir:dirs.length?dirs:["out"],pur:purs.length?purs:["partner"],name:txt(v("#jName")),d:txt(v("#jDesc")),at:new Date().toLocaleString()};
+  mine.unshift(m);try{localStorage.setItem(K,JSON.stringify(mine))}catch(err){}
+  const ok=$("#jOk");ok.hidden=false;ok.className="full ok";ok.textContent=t(UI.done);$("#jf").reset();render();
+};
+let start="";try{start=localStorage.getItem("gb_lang")||""}catch(e){}
+if(!start){const n=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();start=n.startsWith("ja")?"ja":n.startsWith("zh")?"zh":n.startsWith("ko")?"ko":"en"}
+REG=regionFromTz();
+const h0=(location.hash||"").slice(1).toLowerCase();
+if(CODE[h0]){REG=CODE[h0][1];if(!localStorage.getItem?.("gb_lang"))start=h0==="cn"||h0==="tw"||h0==="hk"?"zh":h0==="kr"?"ko":"en";setTimeout(()=>{const c=$("#jCountry");if(c){c.value=CODE[h0][0]}document.getElementById("wants").scrollIntoView()},300)}
+setLang(["ja","en","zh","ko"].includes(start)?start:"ja");
+}
+</script>
+</body>
+</html>
