@@ -80,7 +80,7 @@ if __name__ == '__main__':
     us = [glossary(), editorial()]
     f = 'column/index.html'; s = open(f, encoding='utf-8').read()
     s = re.sub(r'<!--extra-cols-->.*?<!--/extra-cols-->', '', s, flags=re.S)
-    blk = '<!--extra-cols--><p style="margin:18px 0"><a class="more" href="yougo.html">家じまい用語集（21語）</a>　<a class="more" href="henshu-houshin.html">記事の編集方針</a></p><!--/extra-cols-->'
+    blk = '<!--extra-cols--><p style="margin:18px 0"><a class="more" href="yougo.html">家じまい用語集（21語）</a>　<a class="more" href="henshu-houshin.html">記事の編集方針</a>　<a class="more" href="muryou-shiryou.html">無料資料（印刷用PDF）</a>　<a class="more" href="shindan.html">30秒の無料診断</a></p><!--/extra-cols-->'
     i = s.find('<!--seo-cols-->'); s = s[:i] + blk + s[i:]
     open(f, 'w', encoding='utf-8').write(s)
     m = open('sitemap.xml', encoding='utf-8').read()
