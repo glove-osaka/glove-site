@@ -360,10 +360,10 @@ def home():
     s = re.sub(r'<!--home-cases-->.*?<!--/home-cases-->\n?', '', s, flags=re.S)
     cs = sorted(CASES, key=lambda c: c['slug'], reverse=True)[:4]
     cards = ''.join('<a href="cases/%s.html"><span class="tag">%s</span><b>%s</b><span class="fine">%s・期間 %s・実質のご負担 %s</span></a>' % (c['slug'], E(c['area']), E(c['short']), E(c['month']), E(c['period']), E(c['net'])) for c in cs)
-    blk = ('<!--home-cases--><section class="sec"><div class="wrap"><div class="sec-h"><span class="eyebrow">実際の事例</span><h2>実際にお受けしたご相談（%d件）</h2></div>'
+    blk = ('<!--home-cases--><section class="sec band"><div class="wrap"><div class="sec-h"><span class="eyebrow">実際の事例</span><h2>実際にお受けしたご相談（%d件）</h2></div>'
            '<p>ご本人・ご家族の了解をいただき、お名前など個人が分かる情報を除いて載せています。期間・費用・買取額まで、そのままお伝えします。</p><div class="arts">%s</div>'
            '<p style="margin-top:20px"><a class="more" href="cases/">実際の事例をすべて見る</a></p></div></section><!--/home-cases-->\n') % (len(CASES), cards)
-    i = s.find('<section class="sec band home-col">')
+    i = s.find('<!--home-entry-->')
     s = s[:i] + blk + s[i:]
     open(f, 'w', encoding='utf-8').write(s)
 
