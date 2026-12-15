@@ -313,7 +313,7 @@ def index():
     if '<h2 class="ex-h">よくあるご相談の例（想定の事例）</h2>' not in s:
         s = s.replace('<p class="acc-hint">', '<h2 class="ex-h">よくあるご相談の例（想定の事例）</h2><p class="acc-hint">', 1)
     n = len(CASES); areas = '・'.join(dict.fromkeys(c['area'].replace('兵庫県', '').replace('奈良県', '').replace('京都府', '') for c in CASES))
-    t = '実家じまい・遺品整理の実際の事例%d件｜大阪・京都・兵庫・奈良の相談事例｜家じまい123' % n
+    t = '家じまい・実家じまいの相談事例｜実際の費用・買取額・期間（大阪・京都・兵庫・奈良・滋賀）｜家じまい123'
     d = '家じまい123で実際にお受けした実家じまい・遺品整理・生前整理・空き家・退去の片付けの事例%d件（%s）。遠方からの実家じまい、相続人が複数いる遺品整理、施設入居に伴う賃貸の退去、親が片付けを嫌がる場合など、期間・費用・買取額・実質のご負担まで載せています。' % (n, areas)
     s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % E(t), s, count=1)
     for k in ('name="description"', 'property="og:description"'):
@@ -368,3 +368,18 @@ def home():
     open(f, 'w', encoding='utf-8').write(s)
 
 home()
+
+def hiyou():
+    """費用の記事に「実際の事例でかかった費用」の表を作り直す"""
+    f = 'column/jikka-jimai-hiyou.html'; s = open(f, encoding='utf-8').read()
+    s = re.sub(r'<!--case-cost-->.*?<!--/case-cost-->\n?', '', s, flags=re.S)
+    cs = sorted(CASES, key=lambda c: c['slug'], reverse=True)
+    rows = ''.join('<h3 style="margin:22px 0 8px;font-size:1.05rem"><a href="../cases/%s.html">%s｜%s</a></h3><dl class="sum"><div><dt>お住まい</dt><dd>%s</dd></div><div><dt>期間</dt><dd>%s</dd></div><div><dt>費用</dt><dd>%s</dd></div><div><dt>買取額</dt><dd>%s</dd></div><div><dt>実質のご負担</dt><dd><b>%s</b></dd></div></dl>' % (c['slug'], E(c['area']), E(c['short']), E(c['house']), E(c['period']), E(c['cost']), E(c['buy']), E(c['net'])) for c in cs)
+    blk = ('<!--case-cost--><section class="art-sec" id="case-cost"><h2>実際の事例でかかった費用（%d件）</h2>'
+           '<p>家じまい123が実際にお受けしたご相談で、かかった費用・買取額・実質のご負担です。費用は家財の量や建物の条件で大きく変わるため、相場ではなく個別の実例としてご覧ください。</p>%s'
+           '<p class="fine" style="margin-top:14px">金額はおおよその額です。くわしい内容は各事例のページをご覧ください。<a href="../cases/">実際の事例の一覧</a></p></section><!--/case-cost-->\n') % (len(CASES), rows)
+    i = s.find('<section class="art-sec" id="s2">')
+    s = s[:i] + blk + s[i:]
+    open(f, 'w', encoding='utf-8').write(s)
+
+hiyou()

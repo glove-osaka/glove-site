@@ -68,7 +68,7 @@ C = [
   akiya=HYOGO_AKIYA + '兵庫県の「市町空き家担当窓口」の一覧では、宝塚市の担当は都市整備部住まいづくり推進課とされています。',
   src=[('https://www.city.takarazuka.hyogo.jp/cleancenter/household_garbage/1002040.html', '宝塚市「粗大ごみの収集・持ち込み方法」'), ('https://www.city.takarazuka.hyogo.jp/cleancenter/household_garbage/index.html', '宝塚市「ごみの分別・収集」'), ('https://www.city.takarazuka.hyogo.jp/faq/5000002/5000008/5000066/5001439.html', '宝塚市「引っ越しで出た大量のごみを持ち込みたいのですが」'), S_HYOGO, S_HYOGO_M],
   near=['nishinomiya', 'itami', 'ikeda', 'kawanishi']),
- dict(slug='ikoma', name='生駒市', pref='nara-ken',
+ dict(slug='ikoma', name='生駒市', pref='nara-ken', gomi_label='大型ごみ（粗大ごみ）',
   desc='生駒市の遺品整理・実家の片付け・空き家を、無料の窓口でまとめて相談できます。生駒市の大型ごみ（月1回10点まで）の申込みと、清掃リレーセンターへの持ち込みも紹介します。',
   point=['生駒市では「粗大ごみ」ではなく「大型ごみ」と呼び、申込みによる収集です。1世帯につき月に1回、10点までで、収集日の指定はできません。家全体の片付けでは、市の収集だけでは期限に間に合わないことが多くなります。',
          'インターネットで申し込むには、初回だけ電話での登録が必要です。実家が空き家で遠方から手配する場合は、早めに電話登録を済ませておくと便利です。'],
@@ -131,7 +131,7 @@ def make(c, N):
     t = t[:a] + t[b:]
     a = t.find('<section class="art-sec"><h2>豊中市で実家じまいを進めるときのポイント</h2>'); b = t.find('<aside class="cta-in">')
     secs = '<section class="art-sec"><h2>%sで実家じまいを進めるときのポイント</h2>%s</section>' % (nm, ''.join('<p>%s</p>' % E(p) for p in c['point']))
-    secs += '<section class="art-sec"><h2>%sの粗大ごみの出し方</h2>%s</section>' % (nm, ul([E(x) for x in c['gomi']]))
+    secs += '<section class="art-sec"><h2>%sの%sの出し方</h2>%s</section>' % (nm, c.get('gomi_label', '粗大ごみ'), ul([E(x) for x in c['gomi']]))
     secs += '<section class="art-sec"><h2>引越し・片付けで多量に出るとき（%s）</h2>%s<p>量が多いときや、家の中からの運び出しが難しいときは、市の収集と片付け業者の使い分けをご提案します。</p></section>' % (nm, ul([E(x) for x in c['many']]))
     if c['akiya']:
         secs += '<section class="art-sec"><h2>%sの空き家の相談先</h2><p>%s家じまい123では、見回り、片付け、売却・活用まで、実務面をまとめてお手伝いします。</p></section>' % (nm, E(c['akiya']))
