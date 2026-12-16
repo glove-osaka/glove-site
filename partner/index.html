@@ -26,6 +26,13 @@
 .k-rows input,.inv-rows input,.inv-rows select{min-width:0;width:100%;box-sizing:border-box}
 @media (max-width:700px){.k-rows .kr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inv-rows .ir{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .tabs{position:static}.tabs button{min-height:44px;padding:0 12px;font-size:.95rem}.tabs .who{width:100%;order:-1;margin:0;padding:4px 8px}}
+.pr-rows .pr{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,.9fr) minmax(0,1.1fr) 84px minmax(0,1.4fr) 40px;gap:6px;align-items:center;margin-bottom:4px}
+.pr-rows .pr input,.pr-rows .pr select{min-height:44px;padding:6px 8px;min-width:0;width:100%;box-sizing:border-box}
+.pr-head{font-size:.85rem;color:var(--muted);font-weight:700}
+.pr-avg{font-size:.82rem;color:var(--muted);margin:0 0 10px;padding-left:2px}
+.pr-kari{background:#FFF4D6;border-radius:8px}
+.chipbtn{display:inline-flex;align-items:center;min-height:40px;margin:0 6px 6px 0;padding:0 12px;border:1.5px dashed var(--line);border-radius:999px;background:#fff;cursor:pointer;font:inherit}
+@media (max-width:700px){.pr-rows .pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}.pr-rows .pr input:first-child{grid-column:1/-1}.pr-head{display:none!important}}
 .anchor-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .anchor-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;color:var(--pine);font-weight:700;background:#fff}
 </style>
@@ -34,7 +41,7 @@
 <div class="demo" id="demoBar" hidden>お試し表示です（この端末の中だけで動きます）</div>
 <header class="top"><div class="in"><span class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 24 24 13l14 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 21.5V35h20V21.5" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>家じまい123</b><small>提携先ページ</small></span></span></div></header>
 <nav class="tabs" id="tabs" hidden aria-label="画面の切り替え">
-<button type="button" data-v="home" class="on">案件の一覧</button><button type="button" data-v="inv">請求書</button><button type="button" data-v="set">登録番号・振込先</button>
+<button type="button" data-v="home" class="on">案件の一覧</button><button type="button" data-v="inv">請求書</button><button type="button" data-v="price">基本料金</button><button type="button" data-v="set">登録番号・振込先</button>
 <span class="who" id="whoAmI"></span><button type="button" class="acct" id="helpBtn">？ 使い方</button><button type="button" class="acct" id="pwBtn">パスワード変更</button><button type="button" class="acct" id="logout">ログアウト</button>
 </nav>
 <main class="wrap" id="main">
@@ -107,6 +114,19 @@
 <div class="tbl"><table class="list"><thead><tr><th>番号</th><th>作った日</th><th>あて名・件名</th><th>合計（税込）</th><th>状態</th><th></th></tr></thead><tbody id="invAll"></tbody></table></div></section>
 </div>
 
+<!-- 基本料金 -->
+<div class="view" id="v-price" hidden>
+<section class="card"><h2>基本料金の登録</h2>
+<p class="hint">家じまい123がお客様にご紹介するときの、料金の目安として使います。<b>金額は貴社で決めてください。</b>項目は追加・削除でき、金額は何度でも変えられます。</p>
+<div id="prNote"></div>
+<div class="pr-rows" id="prRows"><p class="hint">読み込み中…</p></div>
+<p><button type="button" class="small-btn" id="prAdd">＋ 項目を追加する</button></p>
+<div id="prSugg"></div>
+<p class="err" id="errPr" role="alert"></p>
+<button type="button" class="btn" id="prGo">保存する</button> <span class="hint" id="prWhen"></span>
+<p class="hint">金額は数字だけ（円）で入れてください。決まっていない項目は空のままで構いません（「未設定」として保存されます）。</p></section>
+</div>
+
 <!-- 登録番号・振込先 -->
 <div class="view" id="v-set" hidden>
 <section class="card"><h2>請求書に入れる情報</h2><p class="hint">ここに入れておくと、請求書を作るときに自動で入ります。</p>
@@ -129,6 +149,7 @@
 <li>お客様へのメールは「お客様に連絡する」から。あなたにも同じメールが届きます。</li>
 <li>紙の契約書や見積書は「書類を登録する」でPDFや写真を登録できます。電子契約で結ぶこともできます。</li>
 <li>作業が終わったら「請求書を作る」で請求書（PDF）を作り、メールで送れます。入金を確かめたら「入金を確かめた」を押してください。</li>
+<li>「基本料金」に、貴社の作業の料金を登録してください。項目は追加でき、金額は何度でも変えられます。</li>
 <li>完了したら、必ず「進捗を報告する」で結果を報告してください（業務提携契約書の報告義務）。</li></ol>
 <div class="btns"><button class="btn" type="button" id="helpClose">閉じる</button></div></dialog>
 
@@ -164,7 +185,7 @@ $('helpBtn').addEventListener('click',function(){dlg('helpDlg',true)});$('helpCl
 $('pwBtn').addEventListener('click',function(){$('errPw').textContent='';dlg('pwDlg',true)});$('pwClose').addEventListener('click',function(){dlg('pwDlg',false)});
 $('pwGo').addEventListener('click',function(){api('admin.password',{current:$('pwCur').value,next:$('pwNew').value}).then(function(){dlg('pwDlg',false);$('pwCur').value=$('pwNew').value='';toast('パスワードを変えました')}).catch(function(e){$('errPw').textContent=e.message})});
 
-function go(v){document.querySelectorAll('.view').forEach(function(x){x.hidden=x.id!=='v-'+v});document.querySelectorAll('#tabs button[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v||(v==='ref'&&b.dataset.v==='home'))});window.scrollTo(0,0);if(v==='home')home();if(v==='inv')home(true);if(v==='set')setView()}
+function go(v){document.querySelectorAll('.view').forEach(function(x){x.hidden=x.id!=='v-'+v});document.querySelectorAll('#tabs button[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v||(v==='ref'&&b.dataset.v==='home'))});window.scrollTo(0,0);if(v==='home')home();if(v==='inv')home(true);if(v==='set')setView();if(v==='price')priceView()}
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b)go(b.dataset.v)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-v2]');if(b)go(b.dataset.v2)});
 
@@ -296,6 +317,30 @@ function refresh(){home();if(CUR&&!$('v-ref').hidden)openRef(CUR.id)}
 /* ---- 設定 ---- */
 function setView(){var go2=function(){var p=H.partner;$('sReg').value=p.reg_no||'';$('sBank').value=p.bank||'';$('sInfo').innerHTML=kv('会社名',p.name)+kv('ご担当者',p.person)+kv('住所',p.address)+kv('電話',p.phone)+kv('メール',p.email)};if(H)go2();else home().then(go2)}
 $('sGo').addEventListener('click',function(){$('errS').textContent='';api('pt.profile',{reg_no:$('sReg').value,bank:$('sBank').value}).then(function(){toast('保存しました');home()}).catch(function(e){$('errS').textContent=e.message})});
+
+/* ---- 基本料金 ---- */
+var PR=null;
+function prRow(x){var d=document.createElement('div');d.className='pr'+(x.kari?' pr-kari':'');
+ d.innerHTML='<input type="text" class="pn" maxlength="60" placeholder="項目（例：遺品整理 1LDK）" aria-label="項目"><input type="text" class="pu" maxlength="20" placeholder="単位（例：一式）" aria-label="単位"><input type="text" class="pp" inputmode="numeric" maxlength="12" placeholder="金額（円）" aria-label="金額（円）"><select class="pt" aria-label="税込・税抜"><option>税込</option><option>税抜</option></select><input type="text" class="pm" maxlength="200" placeholder="メモ（条件など）" aria-label="メモ"><button type="button" class="rowbtn" aria-label="この項目を消す">×</button>';
+ d.querySelector('.pn').value=x.name||'';d.querySelector('.pu').value=x.unit||'';d.querySelector('.pp').value=x.price===''||x.price==null?'':Number(x.price).toLocaleString('ja-JP');d.querySelector('.pt').value=x.tax==='税抜'?'税抜':'税込';d.querySelector('.pm').value=x.note||'';
+ var wrap=document.createElement('div');wrap.appendChild(d);
+ var a=document.createElement('p');a.className='pr-avg';a.textContent=(x.avg?'ほかの提携先の平均：'+Number(x.avg).toLocaleString('ja-JP')+'円（'+x.avgN+'社・税込）':'')+(x.kari?(x.avg?'　※仮に入れた金額です。貴社の金額に直してください':'　※業種に合わせて入れた項目です。金額を入れてください'):'');if(a.textContent)wrap.appendChild(a);
+ d.querySelector('.rowbtn').addEventListener('click',function(){wrap.remove()});
+ d.addEventListener('input',function(){d.classList.remove('pr-kari')});
+ return wrap}
+function prHead(){var h=document.createElement('div');h.className='pr pr-head';h.innerHTML='<span>項目</span><span>単位</span><span>金額（円）</span><span>税</span><span>メモ</span><span></span>';return h}
+function priceView(){$('errPr').textContent='';$('prRows').innerHTML='<p class="hint">読み込み中…</p>';
+ api('pt.price').then(function(r){PR=r;var b=$('prRows');b.innerHTML='';b.appendChild(prHead());r.items.forEach(function(x){b.appendChild(prRow(x))});
+  $('prNote').innerHTML=r.saved?'':'<p class="note">貴社の業種に合わせて、基本の項目を入れてあります。黄色の行の金額は、ほかの提携先（'+r.avgMin+'社以上）の平均を<b>仮に</b>入れたものです。金額は貴社で決めるものですので、必ず確かめて直してから「保存する」を押してください。</p>';
+  $('prWhen').textContent=r.updated?'最後に保存：'+r.updated:'まだ保存していません';prSugg()}).catch(function(e){$('prRows').innerHTML='<p class="err">'+esc(e.message)+'</p>'})}
+function prSugg(){var s=(PR&&PR.sugg)||[],have={};[].forEach.call(document.querySelectorAll('#prRows .pn'),function(i){have[i.value.replace(/\s/g,'')]=1});s=s.filter(function(x){return !have[x.name.replace(/\s/g,'')]});
+ $('prSugg').innerHTML=s.length?'<p class="hint">業種に合わせた項目の候補（押すと追加されます）</p>'+s.map(function(x,i){return '<button type="button" class="chipbtn" data-sg="'+i+'">＋ '+esc(x.name)+'（'+esc(x.unit)+'）</button>'}).join(''):'';
+ [].forEach.call(document.querySelectorAll('#prSugg [data-sg]'),function(b){b.addEventListener('click',function(){var x=s[+b.dataset.sg];$('prRows').appendChild(prRow({name:x.name,unit:x.unit,price:x.avg||'',tax:'税込',kari:true,avg:x.avg,avgN:x.avgN}));prSugg()})})}
+$('prAdd').addEventListener('click',function(){var w=prRow({name:'',unit:'',price:'',tax:'税込'});$('prRows').appendChild(w);w.querySelector('.pn').focus()});
+$('prGo').addEventListener('click',function(){var b=this,items=[].map.call(document.querySelectorAll('#prRows .pr:not(.pr-head)'),function(d){var q=function(c){return d.querySelector(c).value};return{name:q('.pn').trim(),unit:q('.pu').trim(),price:q('.pp').replace(/[,，円\s]/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}),tax:q('.pt'),note:q('.pm').trim()}}).filter(function(x){return x.name});
+ $('errPr').textContent='';var bad=items.filter(function(x){return x.price!==''&&!/^\d{1,9}$/.test(x.price)})[0];if(bad){$('errPr').textContent='「'+bad.name+'」の金額は、数字（円）で入れてください';return}
+ if(!items.length&&!confirm('項目が1つもありません。このまま保存しますか？'))return;
+ b.disabled=true;api('pt.priceSave',{items:items}).then(function(r){toast(r.nochange?'変更はありませんでした':'保存しました');priceView()}).catch(function(e){$('errPr').textContent=e.message}).then(function(){b.disabled=false})});
 
 if(window.keiyakuHasSession&&keiyakuHasSession())start();else showGate();
 })();

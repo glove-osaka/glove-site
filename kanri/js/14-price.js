@@ -1,0 +1,9 @@
+/* 管理画面：提携先の基本料金・料金改定の履歴・提携先ページの操作記録（管理者だけが見られる） */
+function priceInit(o){var b=$('priceBox');if(!b)return;b.innerHTML='<p class="hint">読み込み中…</p>';
+ api('kanri.price',{partner_id:o.id}).then(function(r){var y=function(n){return n===''||n==null?'<span class="hint">未設定</span>':Number(n).toLocaleString('ja-JP')+'円'};
+  var h=r.saved?'<p class="hint">提携先が登録した料金です（最後に変えた日時：'+esc(r.updated)+'）。</p><div class="tbl"><table class="list"><thead><tr><th>項目</th><th>単位</th><th>金額</th><th>税</th><th>メモ</th><th>ほかの提携先の平均</th></tr></thead><tbody>'+
+   r.items.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+esc(x.unit)+'</td><td style="text-align:right">'+y(x.price)+'</td><td>'+esc(x.tax)+'</td><td><small>'+esc(x.note)+'</small></td><td><small>'+(x.avg?esc(Number(x.avg).toLocaleString('ja-JP'))+'円（'+esc(x.avgN)+'社）':'—')+'</small></td></tr>'}).join('')+'</tbody></table></div>'
+   :'<p class="hint">まだ登録されていません。提携先ページの「基本料金」から、提携先が登録します。</p>';
+  h+='<details style="margin-top:12px"><summary><b>料金改定の履歴</b>（'+r.hist.length+'件・管理者だけが見られます）</summary>'+(r.hist.length?'<ul class="log">'+r.hist.map(function(x){return '<li><small>'+esc(x.t)+'　'+esc(x.who)+'</small><br>'+esc(x.what).replace(/\n/g,'<br>')+'</li>'}).join('')+'</ul>':'<p class="hint">まだありません</p>')+'</details>';
+  h+='<details style="margin-top:8px"><summary><b>提携先ページの操作記録</b>（新しい順に'+r.touch.length+'件・管理者だけが見られます）</summary>'+(r.touch.length?'<div class="tbl"><table class="list"><thead><tr><th>日時</th><th>操作</th><th>対象</th><th>結果</th></tr></thead><tbody>'+r.touch.map(function(x){return '<tr><td><small>'+esc(x.t)+'</small></td><td>'+esc(x.act)+'</td><td><small>'+esc(x.target)+'</small></td><td><small>'+esc(x.res)+'</small></td></tr>'}).join('')+'</tbody></table></div>':'<p class="hint">まだありません</p>')+'</details>';
+  b.innerHTML=h}).catch(function(e){b.innerHTML='<p class="err">'+esc(e.message)+'</p>'})}

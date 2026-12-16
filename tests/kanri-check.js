@@ -25,6 +25,7 @@ function answer(a,d){switch(a){
  case 'kanri.audit':return{rows:[{at:'2026-11-18 10:00',who:X,what:X,target:X,detail:X}]};
  case 'kanri.customers':return{rows:[{name:X,phone:X,email:X,area:X,relation:X,staff:X,last:T,open:1,signed:1,cats:[X],cases:[Object.assign({},rows.case[0])],contracts:[con]}]};
  case 'staff.home':return{me:{n:X},perms:['case','ref','contract','partner'],applyUrl:'https://iejimai123.jp/kyoryoku/?ref=x',contracts:{draft:1,waiting:1,signed:1},partners:[Object.assign({},rows.partner[1],{next_date:'2026-11-01',refs:1,refsOpen:1,source:X})],sent:[{t:'2026-11-18',company:X,to:X,person:X}]};
+ case 'kanri.price':return{saved:true,updated:'2026-12-16 10:00',items:[{name:X,unit:X,price:3000,tax:'税込',note:X,avg:2500,avgN:2}],hist:[{t:'2026-12-16 10:00',who:X,what:X+'\n金額：a → b'}],touch:[{t:'2026-12-16 10:00:00',act:X,target:X,res:X}]};
  case 'kanri.refx':return{ref:Object.assign({},rows.ref[0],{pg:[],files:[],invoices:[]})};
  default:return{};
 }}

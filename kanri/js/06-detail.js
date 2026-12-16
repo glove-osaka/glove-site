@@ -55,6 +55,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  if(t==='partner'&&!isNew){
   if(isAdm()&&o.apply_status!=='提携開始')h+='<div class="note" style="margin-top:16px">'+(o.apply_status==='見送り'?'見送りにした申し込みです。':'契約が済んだら「提携を始める」を押してください。提携先（会員）になり、取次ぎ先として選べるようになります。')+'<div class="btns"><button type="button" class="btn" id="eApprove">提携を始める</button>'+(o.apply_status!=='見送り'?'<button type="button" class="btn o" id="eDecline">見送る</button>':'')+'</div></div>';
   h+=sub('電子契約',conList(r.contracts)+'<button type="button" class="small-btn" data-sendp="nda_p">秘密保持契約書（業務提携用）を送る</button><button type="button" class="small-btn" data-sendp="teikei2">業務提携契約書を送る</button>');
+  if(isAdm())h+=sub('基本料金・改定履歴・操作記録','<div id="priceBox"><p class="hint">読み込み中…</p></div>');
   if(o.apply_status==='提携開始'&&isAdm())h+=sub('紹介料の請求','<div id="feeBox"><p class="hint">読み込み中…</p></div>');
   if(o.apply_status==='提携開始')h+=sub('この提携先への取次ぎ',r.refs.length?'<ul class="ul">'+r.refs.map(function(x){return '<li><button type="button" class="lnk" data-open="ref" data-id="'+esc(x.id)+'">'+esc(x.case_name)+'</button>　'+esc(x.service)+'　<span class="tag st-'+esc(x.status)+'">'+esc(x.status)+'</span></li>'}).join('')+'</ul>':'<p class="hint">まだありません</p>');
  }
@@ -71,6 +72,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  if(t==='case')treeWire('tc');
  if(t==='ref'){treeWire('tc',refPick);refPick();if(!isNew)loadRefx(o.id)}
  if(t==='partner'&&!isNew&&isAdm()&&o.apply_status==='提携開始'&&window.feeInit)feeInit(o);
+ if(t==='partner'&&!isNew&&isAdm()&&window.priceInit)priceInit(o);
  if(t==='partner'&&!isNew&&!isAdm()){edBox(v).querySelectorAll('input,select,textarea').forEach(function(i){i.disabled=true});$('eSave').disabled=true}}
 function refPick(){var s=$('rPid');if(!s)return;var svc=($('tc2')||{}).value||'',cur=s.value,ps=CUR.partners||[],bl=CUR.builtins||[];
  var fit=ps.filter(function(p){return svc&&split(p.fields).indexOf(svc)>=0}),rest=ps.filter(function(p){return fit.indexOf(p)<0});
