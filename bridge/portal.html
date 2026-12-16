@@ -135,11 +135,15 @@ const other=c=>c.from===U.org?c.to:c.from;
 
 /* 翻訳 */
 let samp=null;(async()=>{try{samp=await claude.use("sample")}catch(e){}})();
+/* AI呼び出し：claude.ai上では内蔵のAI、glove-japan.com上ではサーバーのAI窓口（api/ai.php）を使う */
+async function ai(prompt){
+  if(samp){const r=await samp(prompt,{modelTier:"default"});return r.text.trim()}
+  const r=await fetch("api/ai.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.text)throw new Error(j.error||"AIにつながりませんでした。少し待ってからもう一度お試しください");return j.text.trim()}
 async function tr(text,lang){
-  if(!samp)throw new Error("この画面では翻訳を使えません（claude.ai上で開くと動きます）");
-  const r=await samp(`You are a professional business translator. Translate the text below into ${LNEN[lang]||lang}. Keep it polite and natural for business correspondence between companies. Keep numbers, prices, dates and company names exact. Output only the translation, nothing else.\n\n<text>\n${text}\n</text>`,{modelTier:"default"});
-  return r.text.trim();
+  return ai(`You are a professional business translator. Translate the text below into ${LNEN[lang]||lang}.${TRHINT?" Follow this request from the user about the wording: "+TRHINT:""} Keep it polite and natural for business correspondence between companies. Keep numbers, prices, dates and company names exact. Output only the translation, nothing else.\n\n<text>\n${text}\n</text>`);
 }
+let TRHINT="";
 async function trBtn(btn,text,lang,done){
   btn.disabled=true;const o=btn.textContent;btn.textContent="翻訳中…";
   try{const t=await tr(text,lang);done(t)}catch(e){alertBox(e.message||"翻訳できませんでした")}finally{btn.disabled=false;btn.textContent=o}
@@ -153,7 +157,7 @@ function start(){
   $("#login").style.display="none";$("#app").style.display="block";
   $("#who").innerHTML=`${esc(U.role==="admin"?"株式会社グローブ（運営）":org(U.org).name)} <button class="btn o s" id="out">ログアウト</button>`;
   $("#out").onclick=()=>{U=null;$("#app").style.display="none";$("#login").style.display="grid";$("#who").textContent=""};
-  tab=U.role==="admin"?"cases":"cases";sel=null;draw();
+  tab=U.role==="admin"?"cases":"cases";sel=null;draw();if(U.role==="admin")syncMail(true);
 }
 function tabs(){
   const T=U.role==="admin"?[["cases","案件の管理"],["apps","登録の申し込み",apps().filter(x=>x.pending&&!x.done).length],["cands","候補企業の台帳"],["bill","料金・請求",(S.charges||[]).filter(x=>!x.paid).length],["sent","送信記録"]]:[["cases","提携の相談"],["mail","メール",myCases().reduce((n,c)=>n+S.msgs.filter(m=>m.cs===c.id&&m.from!==U.org&&!m.read?.[U.org]).length,0)],["contract","電子契約",S.contracts.filter(k=>myCases().some(c=>c.id===k.cs)&&k.sign[U.org]==null).length],["profile","自社ページ"],["new","新しく相談する"]];
@@ -163,6 +167,24 @@ function tabs(){
 function flow(st){return `<div class="flow">${ST.map((s,i)=>`<span class="${i<st?"d":i===st?"c":""}">${s}</span>`).join("")}</div>`}
 function draw(){tabs();const v=$("#view");
   const f={bill:admBill,apps:admApps,cases:U.role==="admin"?admCases:memCases,cands:admCands,sent:admSent,mail:memMail,contract:memContract,profile:memProfile,new:memNew}[tab];f(v);}
+
+
+/* ===== サーバー連携（本番のメール送受信） ===== */
+const AK=()=>{try{return localStorage.getItem("gb_admin_key")||""}catch(e){return ""}};
+async function srv(action,data){const r=await fetch("api/mail.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:AK(),action,...(data||{})})});const j=await r.json().catch(()=>({error:"サーバーにつながりませんでした"}));if(!r.ok||j.error)throw new Error(j.error||"サーバーの誤り");return j}
+const FUI={ja:"先日お送りしたメールについて、念のため再度ご連絡いたしました。ご関心がない場合も、その旨ご返信いただければ今後のご連絡は控えます。",en:"We are following up on our email below, in case it was missed. If you are not interested, just reply and we will not contact you again.",zh:"特此跟进下方邮件，以防您未收到。如无兴趣，请回复告知，我们将不再联系。",ko:"아래 메일을 혹시 못 보셨을까 하여 다시 연락드립니다. 관심이 없으시면 회신 주시면 더 이상 연락드리지 않겠습니다.",th:"ขออนุญาตติดตามอีเมลด้านล่างอีกครั้ง หากไม่สนใจ กรุณาตอบกลับ เราจะไม่ติดต่อมาอีก",vi:"Chúng tôi xin gửi lại email bên dưới phòng khi quý công ty chưa nhận được. Nếu không quan tâm, xin vui lòng trả lời, chúng tôi sẽ không liên hệ thêm.",id:"Kami menindaklanjuti email di bawah ini, barangkali terlewat. Jika tidak berminat, cukup balas dan kami tidak akan menghubungi lagi.",pt:"Estamos retomando o e-mail abaixo, caso não tenha sido visto. Se não houver interesse, basta responder e não entraremos mais em contato.",tr:"Aşağıdaki e-postamızı gözden kaçmış olabileceği için tekrar iletiyoruz. İlgilenmiyorsanız yanıtlamanız yeterli, tekrar iletişime geçmeyeceğiz."};
+let syncing=false;
+async function syncMail(quiet){if(!AK()||syncing)return;syncing=true;
+  try{const j=await srv("status");let ch=0;
+    Object.entries(j.cases||{}).forEach(([id,x])=>{const c=S.cases.find(y=>y.id===id);if(!c)return;
+      const ns=x.sends.map((t,i)=>({at:t.slice(5).replace("-","/"),k:i?"追いかけ"+i:"初回",auto:i>0}));
+      if(ns.length>(c.sends||[]).length){for(let i=(c.sends||[]).length;i<ns.length;i++)c.log.push({at:ns[i].at,t:`追いかけメール${i}回目を自動で送信`});c.sends=ns;ch=1}
+      (x.replies||[]).forEach(r=>{const key=id+r.at+r.body.slice(0,40);if(S.msgs.some(m=>m.key===key))return;
+        S.msgs.push({id:Date.now()+Math.random(),key,cs:id,from:c.to,at:r.at,lang:org(c.to).lang||"en",body:r.body,tr:{}});if(c.st<2)c.st=2;c.log.push({at:r.at,t:`${org(c.to).name} からの返事を自動で取り込み、会員ページに反映`});ch=1});
+      if(x.optout&&c.to&&!org(c.to).optout){org(c.to).optout=true;c.log.push({at:now(),t:"返事に配信停止の希望があったため、今後の連絡を止めました"});ch=1}});
+    S.lastSync=j.checked||"";if(ch){save();draw()}else if(!quiet)alertBox("新しい返事はありません（最終確認 "+(j.checked||"未実行")+"）")}
+  catch(e){if(!quiet)alertBox(e.message)}finally{syncing=false}}
+setInterval(()=>{if(U&&U.role==="admin")syncMail(true)},120000);
 
 /* ===== 料金プラン ===== */
 const PLANS={free:{n:"無料プラン",fee:"月額0円",view:"返信の確認は1件ごとに料金がかかります"},std:{n:"スタンダード",fee:"月額（金額は未定）",view:"返信の確認は月10件まで含まれます"},pro:{n:"プレミアム",fee:"月額（金額は未定）",view:"返信の確認は何件でも含まれます"}};
@@ -252,24 +274,29 @@ function memNew(v){const me=org(U.org);
   <label for="na">自社のアピールポイント</label><textarea id="na" rows="3">${esc(me.appeal||"")}</textarea>
   <label for="nw">何で提携したいか</label><textarea id="nw" rows="3" placeholder="例：貴社の店舗で弊社の商品を販売していただきたい"></textarea>
   <label for="nx">条件や伝えたいこと（任意）</label><textarea id="nx" rows="2" placeholder="例：少量から可能、見本を無料でお送りします"></textarea>
-  <div class="row" style="margin-top:12px"><button class="btn" id="nai">メールを作る</button><span class="note" id="nst"></span></div>
-  <label for="nb">相手先へ届ける文面（${LN[me.lang]}・手直しできます）</label><textarea id="nb" rows="9"></textarea>
-  <div class="row" style="margin-top:10px"><label for="ntl" style="margin:0">翻訳する言葉</label><select id="ntl" style="max-width:200px">${Object.entries(LN).map(([k,l])=>`<option value="${k}" ${k==="en"?"selected":""}>${l}</option>`).join("")}</select><button class="btn o" id="ntr">翻訳する</button></div>
-  <label for="nbt">翻訳した文面（この文が相手に届きます）</label><textarea id="nbt" rows="9"></textarea>
+  <label for="nh">こんな感じで（AIへの希望・何度でも変えられます）</label><textarea id="nh" rows="2" placeholder="例：もっと短く／もっと丁寧に／実績を前に出して／最後にオンライン面談を提案して"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="nai">AIで文面を作る</button><button class="btn o" id="nre">この希望で作り直す</button><span class="note" id="nst"></span></div>
+  <label for="nb">相手先へ届ける文面（${LN[me.lang]}・自分で手直しもできます）</label><textarea id="nb" rows="10"></textarea>
+  <div class="row" style="margin-top:10px"><label for="ntl" style="margin:0">翻訳する言葉</label><select id="ntl" style="max-width:200px">${Object.entries(LN).map(([k,l])=>`<option value="${k}" ${k==="en"?"selected":""}>${l}</option>`).join("")}</select><button class="btn o" id="ntr">翻訳する</button><button class="btn o" id="ntr2">「こんな感じで」に合わせて訳し直す</button></div>
+  <label for="nbt">翻訳した文面（この文が相手に届きます・手直しできます）</label><textarea id="nbt" rows="10"></textarea>
   <button class="btn" id="ns" style="margin-top:12px">依頼する</button></div>`;
   $("#nto").onchange=()=>{const o=org($("#nto").value);if(o.lang)$("#ntl").value=o.lang};
-  $("#nai").onclick=async e=>{const a=$("#na").value.trim(),w=$("#nw").value.trim();if(!a||!w){alertBox("アピールポイントと、何で提携したいかを書いてください");return}
-    const to=$("#nto").value?org($("#nto").value):null;
-    const plain=`${to?to.name+" ご担当者様":"ご担当者様"}\n\nはじめてご連絡いたします。${me.name}と申します。\n\n【弊社について】\n${a}\n\n【ご提案したいこと】\n${w}${$("#nx").value.trim()?"\n\n【条件など】\n"+$("#nx").value.trim():""}\n\nご関心をお持ちいただけましたら、ぜひ一度お話しさせてください。\n\n${me.name}`;
-    if(!samp){$("#nb").value=plain;$("#nst").textContent="（この画面ではAIが使えないため、ひな形で作りました）";return}
-    e.target.disabled=true;$("#nst").textContent="AIが作成中…";
-    try{const r=await samp(`Write a first partnership proposal letter in ${LNEN[me.lang]||"Japanese"} from ${me.name} (${me.country}) to ${to?to.name+" ("+to.country+", business: "+(to.biz||to.ind||"unknown")+")":"a prospective overseas partner company"}.
-Strengths of the sender: ${a}
-What they want to partner on: ${w}
-Conditions / notes: ${$("#nx").value||"none"}
-Rules: polite and natural business tone; under 250 words in the target language; start with a greeting to the recipient; one short paragraph about the sender, one about the proposal and the benefit for the recipient, one with an easy next step (reply or online meeting); do not invent facts, numbers or prices not given above. Output only the letter text.`,{modelTier:"default"});$("#nb").value=r.text.trim();$("#nst").textContent=""}
-    catch(x){$("#nb").value=plain;$("#nst").textContent="AIで作れなかったため、ひな形で作りました"}finally{e.target.disabled=false}};
-  $("#ntr").onclick=e=>{const t=$("#nb").value.trim();if(!t){alertBox("先に「メールを作る」を押してください");return}trBtn(e.target,t,$("#ntl").value,x=>{$("#nbt").value=x})};
+  const brief=()=>{const to=$("#nto").value?org($("#nto").value):null;return `Sender: ${me.name} (${me.country})
+Recipient: ${to?to.name+" ("+to.country+", business: "+(to.biz||to.ind||"unknown")+")":"a prospective overseas partner company"}
+Strengths of the sender: ${$("#na").value}
+What they want to partner on: ${$("#nw").value}
+Conditions / notes: ${$("#nx").value||"none"}`};
+  const RULES=`Rules: write in ${LNEN[me.lang]||"Japanese"}; polite and natural business tone; under 250 words; greet the recipient; one short paragraph about the sender, one about the proposal and the benefit for the recipient, one with an easy next step (reply or online meeting); never invent facts, numbers or prices not given. Output only the letter text.`;
+  const gen=async(btn,redo)=>{const a=$("#na").value.trim(),w=$("#nw").value.trim();if(!a||!w){alertBox("アピールポイントと、何で提携したいかを書いてください");return}
+    const h=$("#nh").value.trim();if(redo&&!$("#nb").value.trim()){alertBox("先に「AIで文面を作る」を押してください");return}
+    btn.disabled=true;$("#nst").textContent=redo?"作り直しています…":"AIが作成中…";
+    try{$("#nb").value=await ai(redo?`Revise the partnership proposal letter below.\nRequest from the user: ${h||"make it better"}\n${brief()}\n${RULES}\n\n<letter>\n${$("#nb").value}\n</letter>`:`Write a first partnership proposal letter.\n${brief()}\n${h?"Style request from the user: "+h+"\n":""}${RULES}`);$("#nst").textContent="できました。気に入らなければ「こんな感じで」を書いて作り直せます"}
+    catch(x){alertBox(x.message);$("#nst").textContent=""}finally{btn.disabled=false}};
+  $("#nai").onclick=e=>gen(e.target,false);
+  $("#nre").onclick=e=>gen(e.target,true);
+  const trn=(btn,hint)=>{const t=$("#nb").value.trim();if(!t){alertBox("先に文面を作ってください");return}TRHINT=hint?$("#nh").value.trim():"";trBtn(btn,t,$("#ntl").value,x=>{$("#nbt").value=x;TRHINT=""})};
+  $("#ntr").onclick=e=>trn(e.target,false);
+  $("#ntr2").onclick=e=>trn(e.target,true);
   $("#ns").onclick=()=>{const t=$("#nt").value.trim(),w=$("#nw").value.trim(),b=$("#nb").value.trim();if(!t||!w||!b){alertBox("題名・提携したいこと・文面が必要です");return}
     if(!$("#nbt").value.trim()&&$("#ntl").value!==me.lang){alertBox("「翻訳する」を押してから依頼してください");return}
     me.appeal=$("#na").value.trim();
@@ -313,11 +340,11 @@ function admCases(v){
     ${ok?"":`<div class="warn">「営業メールお断り」の表示があるか、アドレスの公表が確認できていません。</div>`}
     <label for="dj">日本語の下書き</label><textarea id="dj" rows="9">${esc(`${B.name} ご担当者様\n\n突然のご連絡失礼いたします。株式会社グローブが運営する企業交流サイト「GLOVE Business Bridge」の事務局です。\n\n${A.country}の${A.name}様が、貴社との業務提携を希望されています。\n\n【ご提案の概要】\n${c.want}\n\n先方からのご提案文（貴社の言葉に翻訳済み）を下に添えます。お話をお聞きいただけるようでしたら、このメールにご返信ください。ご関心がない場合もご返信いただければ、今後のご連絡は控えます。\n\n${SITE}#${CC[B.country]||""}\n\n株式会社グローブ　GLOVE Business Bridge事務局\ninfo@glove-japan.com`)}</textarea>
     <div class="row" style="margin-top:10px"><button class="btn o" id="dtr" ${B.lang==="ja"?"disabled":""}>${LN[B.lang]}に翻訳する</button></div><div id="dout"></div>
-    <div class="row" style="margin-top:10px"><button class="btn" id="dsend" ${ok&&rk!=="ng"?"":"disabled"}>送信したことにする</button></div>`;
+    <div class="row" style="margin-top:10px"><button class="btn" id="dsend" ${ok&&rk!=="ng"?"":"disabled"}>${AK()?"送信する（追いかけは自動）":"送信したことにする（見本）"}</button></div>`;
   } else if(c.st===1){const n=(c.sends||[]).length,first=c.sends?.[0]?.at||"";
     body=prop+`<div class="okbox">相手先へ送信済み：${n}回（初回 ${esc(first)}）。返事がなければ、初回から${FU.join("日後・")}日後に追いかけメールを送ります（最大3回）。</div>
     <table style="margin-top:10px"><tr><th>回</th><th>予定</th><th>状態</th></tr>${["初回",...FU.map((d,i)=>`追いかけ${i+1}回目（${d}日後）`)].map((l,i)=>`<tr><td>${l}</td><td>${i===0?"":esc(FU[i-1]+"日後")}</td><td>${c.sends?.[i]?'<span class="pill ok">送信済み '+esc(c.sends[i].at)+"</span>":'<span class="note">未送信</span>'}</td></tr>`).join("")}</table>
-    <div class="row" style="margin-top:12px">${n<4?`<button class="btn o" id="fu">追いかけメールを送る（${n}回目）</button>`:`<button class="btn o" id="nore">返事なしで終える</button>`}</div>
+    ${c.live?`<div class="note" style="margin-top:10px">追いかけと返事の取り込みは、サーバーが1時間ごとに自動で行います（最終確認 ${esc(S.lastSync||"未実行")}）。</div><div class="row" style="margin-top:8px"><button class="btn o" id="sync">いますぐ返事を確認</button>${n>=4?'<button class="btn o" id="nore">返事なしで終える</button>':""}</div>`:`<div class="row" style="margin-top:12px">${n<4?`<button class="btn o" id="fu">追いかけメールを送る（${n}回目）</button>`:`<button class="btn o" id="nore">返事なしで終える</button>`}</div>`}
     <h3 style="margin-top:16px">返事を預かる</h3><label for="rv">相手先から届いた返事（届いたまま貼り付け）</label><textarea id="rv" rows="5"></textarea><div class="row"><label for="rl" style="margin:0">返事の言葉</label><select id="rl" style="max-width:200px">${Object.entries(LN).map(([k,l])=>`<option value="${k}" ${k===B.lang?"selected":""}>${l}</option>`).join("")}</select></div>
     <div class="row" style="margin-top:10px"><button class="btn" id="rk">預かって会員ページに反映する</button><button class="btn o" id="rStop">今後の連絡を断られた</button></div>`;
   } else if(c.st<=3){const ms=S.msgs.filter(m=>m.cs===c.id);
@@ -333,12 +360,14 @@ function admCases(v){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("#setTo",()=>{c.to=$("#pick").value;lg(`相手先を ${org(c.to).name} に決定`);draw()});
   on("#dtr",e=>trBtn(e.target,$("#dj").value,B.lang,t=>{$("#dout").innerHTML=`<label for="dtx">${LN[B.lang]}訳（この文と、会員の提案文を送ります）</label><textarea id="dtx" rows="9">${esc(t)}</textarea>`}));
-  on("#dsend",()=>{const tx=$("#dtx")?.value||(B.lang==="ja"?$("#dj").value:"");if(!tx){alertBox("先に翻訳してください");return}
+  on("#dsend",async e=>{const tx=$("#dtx")?.value||(B.lang==="ja"?$("#dj").value:"");if(!tx){alertBox("先に翻訳してください");return}
+    if(AK()){e.target.disabled=true;try{await srv("send",{case:c.id,to:B.email,subject:B.lang==="ja"?"業務提携のご相談":B.lang==="zh"?"业务合作咨询":B.lang==="ko"?"업무 제휴 문의":"Business partnership inquiry",body:tx+(c.prop?"\n\n----------\n"+(c.prop.tl===B.lang&&c.prop.tr?c.prop.tr:c.prop.orig):""),followups:[1,2,3].map(()=>FUI[B.lang]||FUI.en)});c.live=true}catch(x){alertBox(x.message);e.target.disabled=false;return}}
     S.sent=S.sent||[];S.sent.unshift({at:now(),to:B.name,email:B.email,lang:LN[B.lang],basis:B.member?"会員（同意済み）":"アドレス公表・拒否表示なし",src:B.src||"",subj:"業務提携のご相談"});
-    c.sends=[{at:now(),k:"初回"}];c.st=1;lg(`${B.name} へ初回の連絡（${LN[B.lang]}・無料）`);draw()});
+    c.sends=[{at:now(),k:"初回"}];c.st=1;lg(`${B.name} へ初回の連絡（${LN[B.lang]}・無料）${c.live?"。返事がなければ自動で追いかけます":""}`);draw()});
   on("#fu",()=>{const n=c.sends.length;c.sends.push({at:now(),k:"追いかけ"+n});S.sent=S.sent||[];S.sent.unshift({at:now(),to:B.name,email:B.email,lang:LN[B.lang],basis:`追いかけ${n}回目`,src:B.src||"",subj:"業務提携のご相談（再送）"});lg(`追いかけメール${n}回目を送信`);draw()});
+  on("#sync",()=>syncMail(false));
   on("#nore",()=>{c.closed="返事がありませんでした（4回連絡済み）";lg("返事がないため終了");draw()});
-  on("#rk",()=>{const t=$("#rv").value.trim();if(!t)return;S.msgs.push({id:Date.now(),cs:c.id,from:c.to,at:now(),lang:$("#rl").value,body:t,tr:{}});if(c.st<2)c.st=2;lg(`${B.name} からの返事を預かり、会員ページに反映`);draw()});
+  on("#rk",()=>{const t=$("#rv").value.trim();if(!t)return;if(c.live)srv("stop",{case:c.id}).catch(()=>{});S.msgs.push({id:Date.now(),cs:c.id,from:c.to,at:now(),lang:$("#rl").value,body:t,tr:{}});if(c.st<2)c.st=2;lg(`${B.name} からの返事を預かり、会員ページに反映`);draw()});
   on("#rStop",()=>{B.optout=true;c.closed="相手先から今後の連絡をお断りされました";lg("連絡お断り。台帳に記録");draw()});
   on("#kmk",()=>{S.contracts.push({id:"K"+Date.now()%10000,cs:c.id,title:$("#kt").value,body:$("#kb").value,sign:{[c.from]:null,[c.to]:null}});c.st=4;lg("契約書を両社へ送付");draw()});
   on("#ivb",()=>{const a=$("#iv").value.trim();if(!a){alertBox("請求額を入れてください");return}S.charges=S.charges||[];S.charges.unshift({at:now(),org:c.from,cs:c.id,kind:FEE.success,note:c.title,amt:a,paid:false});lg(`提携成立協力金を請求（${a}）`);draw()});
@@ -411,11 +440,13 @@ function aiMail(k){const o=S.orgs[k],g=glance(o),[ok,rt]=rule(o.country);const b
   <label for="am">当社の紹介（変えられます）</label><textarea id="am" rows="3">${esc(ME_DEF)}</textarea>
   <label for="ax">付け加えたいこと（任意）</label><textarea id="ax" rows="2" placeholder="例：まずは小ロット・見本の送付から可能です"></textarea>
   <label for="aa">会社の住所（アメリカあてなどに必要）</label><input id="aa" placeholder="例：大阪府大阪市生野区…">
-  <button class="btn" id="ago" style="margin-top:10px">AIで文面を作る</button> <span class="note" id="ast"></span>
+  <label for="ah">こんな感じで（AIへの希望）</label><textarea id="ah" rows="2" placeholder="例：もっと短く／リユース品の卸を前に出して／親しみやすく"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" id="ago">AIで文面を作る</button><button class="btn o" id="are">この希望で作り直す</button><span class="note" id="ast"></span></div>
   <div id="aout"></div>`;
   box.scrollIntoView({behavior:"smooth"});
-  $("#ago").onclick=async()=>{if(!samp){alertBox("この画面ではAIを使えません（claude.ai上で開くと動きます）");return}
-    $("#ago").disabled=true;$("#ast").textContent="作成中…（20秒ほど）";
+  let last=null;
+  const run=async(btn,redo)=>{if(redo&&!last){alertBox("先に「AIで文面を作る」を押してください");return}
+    btn.disabled=true;$("#ast").textContent=redo?"作り直しています…":"作成中…（20秒ほど）";
     const extra=o.country==="アメリカ"?"End with an unsubscribe line and this postal address: "+($("#aa").value||"[COMPANY POSTAL ADDRESS]")+".":o.country==="シンガポール"?"The subject MUST start with <ADV>. End with an unsubscribe line.":"End with a short polite line saying they can reply 'unsubscribe' to receive no further emails.";
     const prompt=`Write a first-contact B2B partnership email from a Japanese company to an overseas company.
 Write it in ${LNEN[o.lang]||"English"}. Also give a Japanese translation so the sender can check it.
@@ -424,18 +455,26 @@ Sender website: https://glove-japan.com/bridge/
 Recipient: ${o.name} (${o.country}). What they do: ${o.biz||g.one}. Sales channels: ${o.channels||"unknown"}. Link to Japan: ${o.memo||"unknown"}. Type: ${g.role}.
 Purpose: ${$("#ap").value}. Tone: ${$("#at").value}. Extra: ${$("#ax").value||"none"}.
 Rules: mention one specific thing about the recipient's business so it is clearly not a mass mail; keep it under 180 words; propose one easy next step (reply or short online call); no exaggeration, no prices, no false claims; sign as "GLOVE Business Bridge / GLOVE Inc." ${extra}
+${$("#ah").value.trim()?"Style request from the user: "+$("#ah").value.trim():""}
+${redo?"Revise this previous version according to the request:\n"+JSON.stringify({subject:$("#os")?.value||last.subject,body:$("#ob")?.value||last.body}):""}
 Return JSON only: {"subject":"...","body":"...","subject_ja":"...","body_ja":"..."}`;
-    try{const r=await samp(prompt,{modelTier:"default"});const t=r.text.trim().replace(/^```(json)?|```$/g,"");const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+    try{const t=(await ai(prompt)).replace(/^```(json)?|```$/g,"");const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));last=j;
       $("#aout").innerHTML=`<div class="f2" style="margin-top:14px"><div><label>送る文面（${LN[o.lang]||o.lang}）</label><input id="os" value="${esc(j.subject)}"><textarea id="ob" rows="12">${esc(j.body)}</textarea><button class="btn s" id="oc">件名と本文をコピー</button></div>
       <div><label>日本語の確認用</label><input value="${esc(j.subject_ja)}" readonly><textarea rows="12" readonly>${esc(j.body_ja)}</textarea></div></div>
       <p class="note">送る前に、宛先のアドレスと出どころのページ、上の「送り方」を確認してください。</p>`;
       $("#oc").onclick=()=>{navigator.clipboard.writeText($("#os").value+"\n\n"+$("#ob").value);alertBox("コピーしました")};
       $("#ast").textContent="";
-    }catch(e){$("#ast").textContent="作れませんでした。もう一度お試しください。"}finally{$("#ago").disabled=false}};
+    }catch(e){$("#ast").textContent=e.message||"作れませんでした。もう一度お試しください。"}finally{btn.disabled=false}};
+  $("#ago").onclick=e=>run(e.target,false);$("#are").onclick=e=>run(e.target,true);
 }
 function admSent(v){const L=S.sent||[];
   v.innerHTML=`<div class="card"><h2>打診メールの送信記録</h2><p class="note">いつ、誰に、どんな理由で送ってよいと判断したかを残します。</p>${L.length?`<table class="stack"><thead><tr><th>日時</th><th>送り先</th><th>言葉</th><th>送ってよい理由</th><th>出どころ</th></tr></thead><tbody>${L.map(x=>`<tr><td data-l="日時">${esc(x.at)}</td><td data-l="送り先">${esc(x.to)}<br><span class="note">${esc(x.email)}</span></td><td data-l="言葉">${esc(x.lang)}</td><td data-l="理由">${esc(x.basis)}</td><td data-l="出どころ">${esc(x.src)}</td></tr>`).join("")}</tbody></table>`:'<p class="note">まだ記録はありません。「案件の管理」で打診メールを送ると、ここに残ります。</p>'}
-  <button class="btn o s" id="reset" style="margin-top:16px">見本のデータを最初の状態に戻す</button></div>`;
+  <button class="btn o s" id="reset" style="margin-top:16px">見本のデータを最初の状態に戻す</button></div>
+  <div class="card" style="margin-top:18px"><h2>メールの自動送受信の設定</h2><p class="note">サーバーの設定が済んだら、ここに運営キーを入れます。入れると、初回メールを実際に送り、返事がなければ3日後・7日後・14日後に自動で追いかけ、届いた返事を自動で取り込みます。キーはこのブラウザにだけ保存されます。</p>
+  <label for="akey">運営キー</label><input id="akey" type="password" value="${esc(AK())}" autocomplete="off">
+  <div class="row" style="margin-top:10px"><button class="btn" id="aksave">保存してつながりを確かめる</button><button class="btn o" id="akdel">キーを消す（見本に戻す）</button><span class="note" id="akres"></span></div></div>`;
+  $("#aksave").onclick=async()=>{try{localStorage.setItem("gb_admin_key",$("#akey").value.trim())}catch(e){}try{const j=await srv("ping");$("#akres").textContent=`つながりました。送信元：${j.from}`;syncMail(true)}catch(e){$("#akres").textContent=e.message}};
+  $("#akdel").onclick=()=>{try{localStorage.removeItem("gb_admin_key")}catch(e){}draw()};
   $("#reset").onclick=()=>{S=seed();save();tab="cases";sel=null;draw()};
 }
 }
