@@ -317,7 +317,7 @@ document.getElementById("ptf").addEventListener("submit",e=>{e.preventDefault();
   a.push({id:"p"+Date.now(),partner:1,pending:1,name:{ja:ptn.value,en:ptn.value},c:"XX",city:ptc.value,mail:ptm.value,d:{ja:"【現地パートナー応募】"+ptc.value+"／"+ptw.value},lang:["ja","en","zh","ko"].includes(l)?l:"en",at:new Date().toLocaleString("ja-JP")});
   try{localStorage.setItem("gb_members",JSON.stringify(a))}catch(x){}
   fetch("api/partner.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:ptn.value,city:ptc.value,mail:ptm.value,work:ptw.value,lang:l})}).catch(()=>{});
-  document.getElementById("ptok").textContent=(typeof T!=="undefined"&&T[l]&&T[l].ptOk)||"ありがとうございます。担当者から、あなたの言葉でご連絡します。";e.target.reset()});
+  document.getElementById("ptok").textContent=({ja:"ありがとうございます。担当者から、あなたの言葉でご連絡します。",en:"Thank you. Our team will contact you in your language.",zh:"谢谢。负责人将用您的语言与您联系。",ko:"감사합니다. 담당자가 귀하의 언어로 연락드리겠습니다."})[l]||"ありがとうございます。担当者から、あなたの言葉でご連絡します。";e.target.reset()});
 </script>
 <section id="plan"><div class="w">
   <span class="lb" data-i="lbP">料金</span>
