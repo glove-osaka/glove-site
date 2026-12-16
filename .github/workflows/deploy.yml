@@ -60,8 +60,12 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
+          if git log -1 --format=%B | grep -q 'indexnow-all'; then
+            urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed -e 's#<loc>##' -e 's#</loc>##' | head -9000)
+          else
           git fetch --no-tags --depth=1 origin "$BEFORE" || exit 0
           urls=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html' | grep -v -E '^(kanri|keiyaku|partner|tests|tools|kyoryoku|touroku)/|^404\.html$' | sed -e 's#index\.html$##' -e 's#^#https://iejimai123.jp/#' | head -9000 || true)
+          fi
           [ -z "$urls" ] && exit 0
           echo "$urls" | wc -l
           body=$(printf '%s\n' "$urls" | python3 -c 'import sys,json;print(json.dumps({"host":"iejimai123.jp","key":"5561d5251f2425c49a40cb9741510407","keyLocation":"https://iejimai123.jp/5561d5251f2425c49a40cb9741510407.txt","urlList":[l.strip() for l in sys.stdin if l.strip()]}))')
