@@ -437,7 +437,7 @@ function aiMail(k){const o=S.orgs[k],g=glance(o),[ok,rt]=rule(o.country);const b
   box.innerHTML=`<h3>初回メールをAIで作る：${esc(o.name)}</h3>
   <p class="note">${esc(o.country)}／${LN[o.lang]||o.lang}／${esc(g.role)}／${esc(g.one)}</p>
   <div class="${ok==="ng"?"warn":"note"}" style="margin:8px 0">${ok==="ng"?"この国は送り方に注意：":"この国の送り方："}${esc(rt)}</div>
-  <div class="f2"><div><label for="ap">提案したいこと</label><select id="ap"><option>当店の買取品を卸したい（相手に買ってほしい）</option><option>相手から仕入れたい</option><option>お互いの販路を使う業務提携</option><option>まずは情報交換・顔つなぎ</option><option>このビジネスブリッジの現地パートナーとして一緒に事業をしてほしい（会員の紹介と商談の後押し。報酬は会費と提携成立協力金の一部）</option></select></div>
+  <div class="f2"><div><label for="ap">提案したいこと</label><select id="ap"><option>当店の買取品を卸したい（相手に買ってほしい）</option><option>相手から仕入れたい</option><option>お互いの販路を使う業務提携</option><option>まずは情報交換・顔つなぎ</option><option>このビジネスブリッジの現地パートナー（創業パートナー）として一緒に事業をしてほしい。1か国5社まで先着・地域か業種で分担・入会金なし・報酬は紹介した会社の会費と提携成立協力金の一部・将来その国の運営権を優先して取得できる</option></select></div>
   <div><label for="at">文面の調子</label><select id="at"><option>丁寧で短め</option><option>丁寧でしっかり説明</option><option>親しみやすく短め</option></select></div></div>
   <label for="am">当社の紹介（変えられます）</label><textarea id="am" rows="3">${esc(ME_DEF)}</textarea>
   <label for="ax">付け加えたいこと（任意）</label><textarea id="ax" rows="2" placeholder="例：まずは小ロット・見本の送付から可能です"></textarea>
