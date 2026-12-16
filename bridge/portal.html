@@ -430,6 +430,8 @@ function admCands(v){
 }
 
 /* ===== 初回メールをAIで作る ===== */
+const ADDR_JA="〒544-0033 大阪府大阪市生野区勝山南2-2-7",ADDR_EN="2-2-7 Katsuyama-minami, Ikuno-ku, Osaka 544-0033, Japan";
+const FOOT=l=>l==="ja"?`\n\n株式会社グローブ　GLOVE Business Bridge事務局\n${ADDR_JA}\ninfo@glove-japan.com\n今後のご連絡が不要な場合は「配信停止」とご返信ください。`:`\n\nGLOVE Inc. / GLOVE Business Bridge\n${ADDR_EN}\ninfo@glove-japan.com\nTo stop receiving our emails, simply reply "unsubscribe".`;
 const ME_DEF="株式会社グローブ（日本・大阪）。買取専門店を運営し、ブランドバッグ・時計・貴金属・宝飾・家電・生活用品などの中古品を日本国内で毎月安定して買い取っています。真贋確認と状態の等級付けをしたうえで、海外の販売店へまとめて卸すことができます。";
 function aiMail(k){const o=S.orgs[k],g=glance(o),[ok,rt]=rule(o.country);const box=$("#aibox");box.style.display="block";
   box.innerHTML=`<h3>初回メールをAIで作る：${esc(o.name)}</h3>
@@ -439,7 +441,7 @@ function aiMail(k){const o=S.orgs[k],g=glance(o),[ok,rt]=rule(o.country);const b
   <div><label for="at">文面の調子</label><select id="at"><option>丁寧で短め</option><option>丁寧でしっかり説明</option><option>親しみやすく短め</option></select></div></div>
   <label for="am">当社の紹介（変えられます）</label><textarea id="am" rows="3">${esc(ME_DEF)}</textarea>
   <label for="ax">付け加えたいこと（任意）</label><textarea id="ax" rows="2" placeholder="例：まずは小ロット・見本の送付から可能です"></textarea>
-  <label for="aa">会社の住所（アメリカあてなどに必要）</label><input id="aa" placeholder="例：大阪府大阪市生野区…">
+  <label for="aa">会社の住所（アメリカあてなどに必要）</label><input id="aa" value="${ADDR_EN}">
   <label for="ah">こんな感じで（AIへの希望）</label><textarea id="ah" rows="2" placeholder="例：もっと短く／リユース品の卸を前に出して／親しみやすく"></textarea>
   <div class="row" style="margin-top:10px"><button class="btn" id="ago">AIで文面を作る</button><button class="btn o" id="are">この希望で作り直す</button><span class="note" id="ast"></span></div>
   <div id="aout"></div>`;
