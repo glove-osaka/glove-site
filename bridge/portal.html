@@ -457,7 +457,7 @@ Sender: ${$("#am").value}
 Sender website: https://glove-japan.com/bridge/
 Recipient: ${o.name} (${o.country}). What they do: ${o.biz||g.one}. Sales channels: ${o.channels||"unknown"}. Link to Japan: ${o.memo||"unknown"}. Type: ${g.role}.
 Purpose: ${$("#ap").value}. Tone: ${$("#at").value}. Extra: ${$("#ax").value||"none"}.
-Rules: mention one specific thing about the recipient's business so it is clearly not a mass mail; keep it under 180 words; propose one easy next step (reply or short online call); no exaggeration, no prices, no false claims; sign as "GLOVE Business Bridge / GLOVE Inc." ${extra}
+${/現地パートナー/.test($("#ap").value)?"Open with our belief in 2 short sentences: AI is erasing the language barrier, but the barrier of trust remains when working across borders; GLOVE Business Bridge connects forward-looking people and companies across borders through trust, so business takes the whole world as its market. Then explain why this recipient would be a great partner.\n":""}Rules: mention one specific thing about the recipient's business so it is clearly not a mass mail; keep it under 180 words; propose one easy next step (reply or short online call); no exaggeration, no prices, no false claims; sign as "GLOVE Business Bridge / GLOVE Inc." ${extra}
 ${$("#ah").value.trim()?"Style request from the user: "+$("#ah").value.trim():""}
 ${redo?"Revise this previous version according to the request:\n"+JSON.stringify({subject:$("#os")?.value||last.subject,body:$("#ob")?.value||last.body}):""}
 Return JSON only: {"subject":"...","body":"...","subject_ja":"...","body_ja":"..."}`;
