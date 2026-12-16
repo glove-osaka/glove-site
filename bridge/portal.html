@@ -415,7 +415,7 @@ function sumBy(L){const g={};L.forEach(x=>{const c=x.cur||"";g[c]=g[c]||{t:0,p:0
 function pRev(v){const L=(S.pinv||[]).filter(x=>x.pid===U.pid&&x.paid);const g=sumBy(L);
   v.innerHTML=`<div class="card"><h2>収益と精算</h2><p class="note">入金済みの売上から計算しています。毎月の最低額はありません。</p>
   <table class="stack"><thead><tr><th>通貨</th><th>入金の合計</th><th>貴社の収益（60％）</th><th>システム利用料（40％）</th></tr></thead><tbody>${Object.entries(g).map(([c,x])=>`<tr><td data-l="通貨">${esc(c)}</td><td data-l="合計">${fmt(x.t,c)}</td><td data-l="収益"><b>${fmt(x.p,c)}</b></td><td data-l="利用料">${fmt(x.o+x.h,c)}<br><span class="note">サイト運営費30％：${fmt(x.o,c)}／本部10％：${fmt(x.h,c)}</span></td></tr>`).join("")||'<tr><td colspan="4" class="note">まだ入金はありません。</td></tr>'}</tbody></table>
-  <p class="note" style="margin-top:12px">本番では、会員の支払いをサイトで受け取り、60％を貴社へ自動で送金します。国によっては源泉税などが差し引かれる場合があります。</p></div>`;}
+  <p class="note" style="margin-top:12px">本番では、会員の支払いをサイトで受け取り、決済手数料を引いた後の60％を貴社へ自動で送金します。システム利用料40％にかかる現地の源泉税は貴社の負担となり、その額を差し引いて精算します。</p></div>`;}
 function admPset(v){const P=S.partners||{};
   v.innerHTML=`<div class="card"><h2>パートナー精算</h2><p class="note">各国の創業パートナーの売上と、システム利用料（40％＝サイト運営費30％＋本部10％）です。</p>
   <table class="stack"><thead><tr><th>パートナー</th><th>国・担当</th><th>会員数</th><th>入金の合計</th><th>パートナーへ（60％）</th><th>グローブへ（40％）</th><th>未入金の請求</th><th>独占の条件</th></tr></thead><tbody>${Object.entries(P).map(([pid,p])=>{const G=goal(pid);const L=(S.pinv||[]).filter(x=>x.pid===pid);const g=sumBy(L.filter(x=>x.paid));const n=Object.values(S.orgs).filter(o=>o.member&&o.partner===pid).length;
