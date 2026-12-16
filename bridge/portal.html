@@ -233,8 +233,8 @@ function memNew(v){
 
 /* ===== 運営：案件の管理 ===== */
 const SITE="https://glove-japan.com/bridge/";
-const CC={"シンガポール":"sg","香港":"hk","台湾":"tw","中国":"cn","韓国":"kr","ベトナム":"vn","タイ":"th","マレーシア":"my","インド":"in","アメリカ":"us","カナダ":"ca","イギリス":"uk","ドイツ":"de","フランス":"fr","アラブ首長国連邦":"ae","オーストラリア":"au"};
-const CN={JP:"日本",CN:"中国",TW:"台湾",KR:"韓国",VN:"ベトナム",TH:"タイ",SG:"シンガポール",MY:"マレーシア",IN:"インド",HK:"香港",US:"アメリカ",CA:"カナダ",GB:"イギリス",FR:"フランス",DE:"ドイツ",AE:"アラブ首長国連邦",AU:"オーストラリア",XX:"その他"};
+const CC={"シンガポール":"sg","香港":"hk","台湾":"tw","中国":"cn","韓国":"kr","ベトナム":"vn","タイ":"th","マレーシア":"my","フィリピン":"ph","インドネシア":"id","カンボジア":"kh","モンゴル":"mn","バングラデシュ":"bd","スリランカ":"lk","トルコ":"tr","ポーランド":"pl","ブラジル":"br","ペルー":"pe","インド":"in","アメリカ":"us","カナダ":"ca","イギリス":"uk","ドイツ":"de","フランス":"fr","アラブ首長国連邦":"ae","オーストラリア":"au"};
+const CN={JP:"日本",CN:"中国",TW:"台湾",KR:"韓国",VN:"ベトナム",TH:"タイ",SG:"シンガポール",MY:"マレーシア",PH:"フィリピン",ID:"インドネシア",KH:"カンボジア",MN:"モンゴル",BD:"バングラデシュ",LK:"スリランカ",TR:"トルコ",PL:"ポーランド",BR:"ブラジル",PE:"ペルー",IN:"インド",HK:"香港",US:"アメリカ",CA:"カナダ",GB:"イギリス",FR:"フランス",DE:"ドイツ",AE:"アラブ首長国連邦",AU:"オーストラリア",XX:"その他"};
 function apps(){try{return JSON.parse(localStorage.getItem("gb_members")||"[]")}catch(e){return []}}
 function saveApps(a){try{localStorage.setItem("gb_members",JSON.stringify(a))}catch(e){}}
 function admApps(v){
