@@ -102,10 +102,10 @@ const LN={ja:"日本語",en:"英語",zh:"中国語",ko:"韓国語",vi:"ベトナ
 const LNEN={ja:"Japanese",en:"English",zh:"Simplified Chinese",ko:"Korean",vi:"Vietnamese",th:"Thai",id:"Indonesian",pt:"Brazilian Portuguese",tr:"Turkish",de:"German",fr:"French",es:"Spanish",ar:"Arabic"};
 const ST=["依頼の預かり","打診中","返信あり","交渉中","契約手続き","提携成立"];
 const USERS={yukiguni:{pw:"demo1234",role:"member",org:"m1"},lioncity:{pw:"demo1234",role:"member",org:"m2"},admin:{pw:"admin1234",role:"admin"},partner_vn:{pw:"demo1234",role:"partner",pid:"p1"}};
-const K="gb_portal_v9";
+const K="gb_portal_v10";
 function seed(){return{
 partners:{p1:{name:"Saigon Bridge Co.（見本）",country:"ベトナム",lang:"vi",area:"ホーチミン・リユース",start:"2026-11-01",excl:true}},
-pinv:[{id:"I1",pid:"p1",org:"m3",kind:"会費",note:"12月分",amt:3000000,cur:"VND",at:"12/01",paid:true},{id:"I2",pid:"p1",org:"m4",kind:"会費",note:"12月分",amt:3000000,cur:"VND",at:"12/01",paid:false},{id:"I3",pid:"p1",org:"m3",kind:"提携成立協力金",note:"日本の買取店との卸取引",amt:25000000,cur:"VND",at:"12/12",paid:true}],
+pinv:[{id:"I1",pid:"p1",org:"m3",kind:"会費",note:"12月分（スタンダード）",amt:19,cur:"USD",at:"12/01",paid:true},{id:"I2",pid:"p1",org:"m4",kind:"返信の確認料",note:"12月・1件",amt:2,cur:"USD",at:"12/05",paid:false},{id:"I3",pid:"p1",org:"m3",kind:"提携成立協力金",note:"日本の買取店との卸取引（初回取引額の5％）",amt:250,cur:"USD",at:"12/12",paid:true}],
 orgs:{
  m3:{name:"Hanoi Craft JSC（見本）",country:"ベトナム",lang:"vi",email:"info@hanoicraft.example",member:true,partner:"p1",plan:"std"},
  m4:{name:"Saigon Vintage Co.（見本）",country:"ベトナム",lang:"vi",email:"hi@saigonvintage.example",member:true,partner:"p1",plan:"free"},
@@ -192,8 +192,14 @@ async function syncMail(quiet){if(!AK()||syncing)return;syncing=true;
 setInterval(()=>{if(U&&U.role==="admin")syncMail(true)},120000);
 
 /* ===== 料金プラン ===== */
-const PLANS={free:{n:"無料プラン",fee:"月額0円",view:"返信の確認は1件ごとに料金がかかります"},std:{n:"スタンダード",fee:"月額（金額は未定）",view:"返信の確認は月10件まで含まれます"},pro:{n:"プレミアム",fee:"月額（金額は未定）",view:"返信の確認は何件でも含まれます"}};
-const FEE={view:"返信の確認料（1件・金額は未定）",success:"提携成立協力金"};
+const RATE=155;/* 1ドル何円で換算するか */
+const TIER={J:{c:"円",s:9800,p:29800,v:500,m:50000,n:"日本"},A:{c:"ドル",s:79,p:199,v:5,m:500,n:"A（優先）：アメリカ・カナダ・イギリス・ドイツ・オランダ・スイス・北欧・オーストラリア・ニュージーランド・シンガポール・香港・UAE・韓国"},B:{c:"ドル",s:39,p:99,v:3,m:250,n:"B：台湾・マレーシア・タイ・トルコ・ブラジル・ペルー・ポーランド"},C:{c:"ドル",s:19,p:49,v:2,m:120,n:"C：ベトナム・インドネシア・フィリピン・スリランカ・モンゴル"},D:{c:"ドル",s:12,p:29,v:1,m:80,n:"D：インド・バングラデシュ・カンボジア"}};
+const TIER_OF={"日本":"J","シンガポール":"A","香港":"A","台湾":"B","カナダ":"A","イギリス":"A","ドイツ":"A","オランダ":"A","スイス":"A","デンマーク":"A","ノルウェー":"A","スウェーデン":"A","フィンランド":"A","オーストラリア":"A","ニュージーランド":"A","韓国":"A","アメリカ":"A","UAE":"A","アラブ首長国連邦":"A","マレーシア":"B","タイ":"B","トルコ":"B","ブラジル":"B","ペルー":"B","ポーランド":"B","ベトナム":"C","インドネシア":"C","フィリピン":"C","スリランカ":"C","モンゴル":"C","インド":"D","バングラデシュ":"D","カンボジア":"D"};
+const tierOf=id=>TIER[TIER_OF[(org(id)||{}).country]||"A"];
+const yen=(t,n)=>t.c==="円"?n.toLocaleString()+"円":n+"ドル（約"+(n*RATE>=1000?Math.round(n*RATE/100)*100:Math.round(n*RATE/10)*10).toLocaleString()+"円）";
+const price=(id,k)=>{const t=tierOf(id);return k==="free"?"月額0":"月額"+yen(t,k==="std"?t.s:t.p)};
+const PLANS={free:{n:"無料プラン",view:"返信の確認は1件ごとに料金がかかります"},std:{n:"スタンダード",view:"返信の確認は月10件まで含まれます"},pro:{n:"プレミアム",view:"返信の確認は何件でも含まれます"}};
+const FEE={view:"返信の確認料",success:"提携成立協力金"};
 const plan=id=>PLANS[org(id).plan||"free"];
 const canSee=(m,me)=>m.from===me||(org(me).plan&&org(me).plan!=="free")||(m.open&&m.open[me]);
 const FU=[3,7,14];/* 追いかけメール：初回から何日後か */
@@ -208,7 +214,7 @@ function thread(c,me){const lang=org(me).lang;const ms=S.msgs.filter(m=>m.cs===c
     return `<div class="msg ${mine?"me":""}"><div class="h"><b>${esc(mine?"自社":org(m.from).name)}</b><span>${esc(m.at)}</span><span class="pill">${LN[m.lang]}</span>${mine&&m.relay?`<span class="pill ok">${esc(m.relay)}</span>`:""}</div><div class="b">${esc(m.body)}</div>${m.lang!==lang?(t?`<div class="t"><span class="pill or">${LN[lang]}訳</span>\n${esc(t)}</div>`:`<div class="row" style="margin-top:8px"><button class="btn o s" data-tr="${m.id}">${LN[lang]}に翻訳する</button></div>`):""}</div>`}).join("")||'<p class="note">まだやり取りはありません。</p>'}
 function bindThread(root,c,me){const lang=org(me).lang;
   root.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{const m=S.msgs.find(x=>x.id==b.dataset.tr);trBtn(b,m.body,lang,t=>{m.tr[lang]=t;save();draw()})});
-  root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const m=S.msgs.find(x=>x.id==b.dataset.open);m.open=m.open||{};m.open[me]=1;charge(me,FEE.view,`${c.title}（${m.at}の返信）`);c.log.push({at:now(),t:"返信の内容を確認（確認料を計上）"});save();draw()});
+  root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const m=S.msgs.find(x=>x.id==b.dataset.open);m.open=m.open||{};m.open[me]=1;charge(me,FEE.view,`${c.title}（${m.at}の返信）`,yen(tierOf(me),tierOf(me).v));c.log.push({at:now(),t:"返信の内容を確認（確認料を計上）"});save();draw()});
   root.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{tab="profile";draw()});}
 function replyBox(c,me){const o=org(other(c)),lang=org(me).lang;
   return `<label for="mb">返信を書く（${LN[lang]}で書けます）</label><textarea id="mb" rows="4"></textarea><div id="mprev"></div>
@@ -266,7 +272,7 @@ function memProfile(v){const o=org(U.org);const my=(S.charges||[]).filter(x=>x.o
   <label for="pa">自社のアピールポイント</label><textarea id="pa" rows="4" placeholder="例：創業30年の酒蔵。全国新酒鑑評会で金賞5回。少量からの輸出に対応できます。">${esc(o.appeal||"")}</textarea>
   <p class="note">ここに書いた内容は、提携の相談でAIがメールを作るときに使います。</p><button class="btn" id="ps">保存する</button> <span id="pok" class="note"></span></div>
   <div class="card" style="max-width:760px;margin-top:18px"><h2>ご契約プラン</h2><p class="note">初回の連絡はどのプランでも無料です。返信の確認はプランによって料金が変わります。提携が成立したときは、提携成立協力金をご請求します。</p>
-  <table class="stack"><thead><tr><th>プラン</th><th>月額</th><th>返信の確認</th><th></th></tr></thead><tbody>${Object.entries(PLANS).map(([k,p])=>`<tr><td data-l="プラン"><b>${p.n}</b></td><td data-l="月額">${p.fee}</td><td data-l="返信の確認">${p.view}</td><td>${(o.plan||"free")===k?'<span class="pill ok">ご契約中</span>':`<button class="btn o s" data-pl="${k}">このプランにする</button>`}</td></tr>`).join("")}</tbody></table>
+  <table class="stack"><thead><tr><th>プラン</th><th>月額</th><th>返信の確認</th><th></th></tr></thead><tbody>${Object.entries(PLANS).map(([k,p])=>`<tr><td data-l="プラン"><b>${p.n}</b></td><td data-l="月額">${price(U.org,k)}</td><td data-l="返信の確認">${p.view}</td><td>${(o.plan||"free")===k?'<span class="pill ok">ご契約中</span>':`<button class="btn o s" data-pl="${k}">このプランにする</button>`}</td></tr>`).join("")}</tbody></table>
   ${my.length?`<h3 style="margin-top:16px">ご利用の記録</h3><table class="stack"><tbody>${my.map(x=>`<tr><td data-l="日時">${esc(x.at)}</td><td data-l="内容">${esc(x.kind)}<br><span class="note">${esc(x.note)}</span></td><td data-l="金額">${esc(x.amt)}</td></tr>`).join("")}</tbody></table>`:""}</div>`;
   $("#ps").onclick=()=>{o.name=$("#pn").value.trim()||o.name;o.country=$("#pc").value.trim();o.email=$("#pe").value.trim();o.lang=$("#pl").value;o.appeal=$("#pa").value.trim();save();$("#pok").textContent="保存しました"};
   v.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{o.plan=b.dataset.pl;charge(U.org,"プラン変更",PLANS[o.plan].n+"に変更");save();draw()});}
@@ -359,7 +365,7 @@ function admCases(v){
   } else if(c.st===4){const k=S.contracts.find(x=>x.cs===c.id);
     body=`<p>契約書の署名待ちです。</p><table><tr><th>当事者</th><th>署名</th></tr>${[c.from,c.to].map(x=>`<tr><td>${esc(org(x).name)}</td><td>${k?.sign[x]?esc(k.sign[x].name):'<span class="note">未署名</span>'}</td></tr>`).join("")}</table>`;
   } else {const inv=(S.charges||[]).find(x=>x.cs===c.id&&x.kind===FEE.success);
-    body=`<div class="okbox">提携が成立しました。</div>${inv?`<p>提携成立協力金の請求書を発行済みです（${esc(inv.amt)}・${esc(inv.at)}）。</p>`:`<h3>提携成立協力金の請求</h3><label for="iv">請求額</label><input id="iv" placeholder="例：300,000円（プランの取り決めに合わせて入力）"><button class="btn" id="ivb" style="margin-top:10px">${esc(A.name)}さまへ請求書を発行する</button>`}`;
+    body=`<div class="okbox">提携が成立しました。</div>${inv?`<p>提携成立協力金の請求書を発行済みです（${esc(inv.amt)}・${esc(inv.at)}）。</p>`:`<h3>提携成立協力金の請求</h3><label for="iv">請求額</label><input id="iv" placeholder="初回取引額の5％。最低額：${esc(yen(tierOf(c.from),tierOf(c.from).m))}"><button class="btn" id="ivb" style="margin-top:10px">${esc(A.name)}さまへ請求書を発行する</button>`}`;
   }
   d.innerHTML=`<div class="card"><h2>${esc(c.title)}</h2>${flow(c.st)}<p class="note">相談元：${esc(A.name)}（${LN[A.lang]}・${esc(plan(c.from).n)}） ／ 相手先：${B?esc(B.name)+"（"+LN[B.lang]+"・"+(B.member?"会員":"台帳の候補企業")+"）":"未定"}</p><p><b style="color:var(--head)">何で提携したいか：</b>${esc(c.want)}</p>${body}<div class="log">${c.log.map(l=>`<div>${esc(l.at)}　${esc(l.t)}</div>`).join("")}</div></div>`;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
@@ -378,7 +384,7 @@ function admCases(v){
   on("#ivb",()=>{const a=$("#iv").value.trim();if(!a){alertBox("請求額を入れてください");return}S.charges=S.charges||[];S.charges.unshift({at:now(),org:c.from,cs:c.id,kind:FEE.success,note:c.title,amt:a,paid:false});lg(`提携成立協力金を請求（${a}）`);draw()});
 }
 function admBill(v){const L=S.charges||[];
-  v.innerHTML=`<div class="card"><h2>料金・請求</h2><p class="note">初回の連絡は無料。返信の確認料（無料プランの会員）、プラン変更、提携成立協力金がここに並びます。金額は未定のものは「未定」と表示しています。</p>
+  v.innerHTML=`<div class="card"><h2>料金・請求</h2><p class="note">初回の連絡は無料。返信の確認料（無料プランの会員）、プラン変更、提携成立協力金がここに並びます。</p><h3>国の区分ごとの料金（1ドル${RATE}円で換算）</h3><table class="stack"><thead><tr><th>区分</th><th>スタンダード</th><th>プレミアム</th><th>返信の確認料</th><th>提携成立協力金の最低額</th></tr></thead><tbody>${Object.values(TIER).map(t=>`<tr><td data-l="区分">${t.n}</td><td data-l="スタンダード">${yen(t,t.s)}</td><td data-l="プレミアム">${yen(t,t.p)}</td><td data-l="確認料">${yen(t,t.v)}</td><td data-l="最低額">${yen(t,t.m)}</td></tr>`).join("")}</tbody></table>
   ${L.length?`<table class="stack"><thead><tr><th>日時</th><th>会員</th><th>内容</th><th>金額</th><th>入金</th></tr></thead><tbody>${L.map((x,i)=>`<tr><td data-l="日時">${esc(x.at)}</td><td data-l="会員">${esc(org(x.org).name)}</td><td data-l="内容">${esc(x.kind)}<br><span class="note">${esc(x.note)}</span></td><td data-l="金額">${esc(x.amt)}</td><td data-l="入金">${x.paid?'<span class="pill ok">入金済み</span>':`<button class="btn o s" data-pd="${i}">入金済みにする</button>`}</td></tr>`).join("")}</tbody></table>`:'<p class="note">まだ記録はありません。</p>'}</div>`;
   v.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{L[+b.dataset.pd].paid=true;save();draw()});
 }
@@ -407,7 +413,7 @@ function pMem(v){const P=pinfo(U.pid);const L=Object.entries(S.orgs).filter(([,o
 function pBill(v){const P=pinfo(U.pid);const L=(S.pinv||[]).filter(x=>x.pid===U.pid);const M=Object.entries(S.orgs).filter(([,o])=>o.member&&o.partner===U.pid);
   v.innerHTML=`<div class="card"><h2>請求</h2><p class="note">会員への請求書は貴社の名前で発行されます。入金されると、60％が貴社、40％がシステム利用料として自動で分けて記録されます。</p>
   <table class="stack"><thead><tr><th>日付</th><th>会員</th><th>内容</th><th>金額</th><th>貴社の収益（60％）</th><th>入金</th></tr></thead><tbody>${L.map(x=>`<tr><td data-l="日付">${esc(x.at)}</td><td data-l="会員">${esc(org(x.org).name)}</td><td data-l="内容">${esc(x.kind)}<br><span class="note">${esc(x.note||"")}</span></td><td data-l="金額">${fmt(x.amt,x.cur)}</td><td data-l="収益">${fmt(Math.round(x.amt*SPLIT.partner),x.cur)}</td><td data-l="入金">${x.paid?'<span class="pill ok">入金済み</span>':`<button class="btn o s" data-pp="${x.id}">入金を確認した</button>`}</td></tr>`).join("")||'<tr><td colspan="6" class="note">まだ請求はありません。</td></tr>'}</tbody></table></div>
-  <div class="card" style="margin-top:18px"><h3>請求書を作る</h3><div class="f2"><div><label for="pbo">会員</label><select id="pbo">${M.map(([k,o])=>`<option value="${k}">${esc(o.name)}</option>`).join("")}</select></div><div><label for="pbk">内容</label><select id="pbk"><option>会費</option><option>提携成立協力金</option><option>返信の確認料</option></select></div><div><label for="pba">金額</label><input id="pba" inputmode="numeric" placeholder="例：3000000"></div><div><label for="pbc">通貨</label><input id="pbc" value="${P.country==="ベトナム"?"VND":"USD"}"></div></div><label for="pbn">メモ</label><input id="pbn" placeholder="例：1月分"><button class="btn" id="pbs" style="margin-top:10px">請求書を発行して送る</button></div>`;
+  <div class="card" style="margin-top:18px"><h3>請求書を作る</h3><div class="f2"><div><label for="pbo">会員</label><select id="pbo">${M.map(([k,o])=>`<option value="${k}">${esc(o.name)}</option>`).join("")}</select></div><div><label for="pbk">内容</label><select id="pbk"><option>会費</option><option>提携成立協力金</option><option>返信の確認料</option></select></div><div><label for="pba">金額</label><input id="pba" inputmode="numeric" placeholder="例：3000000"></div><div><label for="pbc">通貨</label><input id="pbc" value="USD"></div></div><label for="pbn">メモ</label><input id="pbn" placeholder="例：1月分"><button class="btn" id="pbs" style="margin-top:10px">請求書を発行して送る</button></div>`;
   v.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{const x=S.pinv.find(y=>y.id===b.dataset.pp);x.paid=true;x.paidAt=now();save();draw()});
   $("#pbs").onclick=()=>{const a=parseInt(($("#pba").value||"").replace(/[^0-9]/g,""));if(!a||!$("#pbo").value){alertBox("会員と金額を入れてください");return}
     S.pinv=S.pinv||[];S.pinv.unshift({id:"I"+Date.now(),pid:U.pid,org:$("#pbo").value,kind:$("#pbk").value,note:$("#pbn").value.trim(),amt:a,cur:$("#pbc").value.trim(),at:now(),paid:false});save();draw();alertBox("請求書を発行しました（本番では会員にメールで届きます）")};}
