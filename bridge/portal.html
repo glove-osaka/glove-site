@@ -68,15 +68,15 @@ header .in{max-width:1240px;margin:auto;padding:0 18px;min-height:62px;display:f
     <p class="note">この画面は最初の1回だけ出ます。サーバーの設定ファイルに書いた「運営キー」と、これから使うIDとパスワードを入れてください。パスワードはサーバーに暗号化して保存され、このページには残りません。</p>
     <label for="skey">運営キー（設定ファイルに書いたもの）</label><input id="skey" type="password" autocomplete="off">
     <label for="sid">運営のID（半角の英小文字・数字、3文字以上）</label><input id="sid" autocomplete="username" placeholder="例：glove">
-    <label for="spw">パスワード（10文字以上）</label><input id="spw" type="password" autocomplete="new-password">
+    <label for="spw">パスワード（8文字以上）</label><input id="spw" type="password" autocomplete="new-password">
     <p id="serr" class="note" style="color:var(--ng)" role="alert"></p>
     <button class="btn" style="width:100%">運営アカウントを作る</button>
   </form>
   <form class="card" id="cf" style="display:none">
     <h2>パスワードを変えてください</h2>
-    <p class="note">初回のパスワードのままです。安全のため、自分だけが知るパスワード（10文字以上）に変えてから使い始めてください。</p>
+    <p class="note">初回のパスワードのままです。安全のため、自分だけが知るパスワード（8文字以上）に変えてから使い始めてください。</p>
     <label for="cold">今のパスワード（メールで届いたもの）</label><input id="cold" type="password" autocomplete="current-password">
-    <label for="cnew">新しいパスワード（10文字以上）</label><input id="cnew" type="password" autocomplete="new-password">
+    <label for="cnew">新しいパスワード（8文字以上）</label><input id="cnew" type="password" autocomplete="new-password">
     <p id="cerr" class="note" style="color:var(--ng)" role="alert"></p>
     <button class="btn" style="width:100%">変更して始める</button>
   </form>

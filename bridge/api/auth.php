@@ -20,7 +20,7 @@ if($a==='setup'){ // 最初の運営アカウント：config.php の運営キー
   if(!admin_ok($b['key']??'')){ file_put_contents($rf,$n+1); out(['error'=>'運営キーが違います'],403); }
   $id=strtolower(trim((string)($b['id']??''))); $pw=(string)($b['password']??'');
   if(!$idok($id)) out(['error'=>'IDは半角の英小文字・数字・_ で3〜24文字にしてください'],400);
-  if(mb_strlen($pw)<10) out(['error'=>'パスワードは10文字以上にしてください'],400);
+  if(mb_strlen($pw)<8) out(['error'=>'パスワードは8文字以上にしてください'],400);
   lockrun(function()use($id,$pw){ $A=jload('accounts.json',['users'=>[]]); $A['users'][$id]=['role'=>'admin','hash'=>password_hash($pw,PASSWORD_DEFAULT),'at'=>date('Y-m-d H:i')]; jstore('accounts.json',$A); });
   sess(); session_regenerate_id(true); $_SESSION['u']=$id; out(['ok'=>true,'me'=>me()]);
 }
@@ -35,7 +35,7 @@ if($a==='logout'){ sess(); $_SESSION=[]; session_destroy(); out(['ok'=>true]); }
 if($a==='me') out(['me'=>me()]);
 if($a==='passwd'){ $m=need(); $u=$A['users'][$m['id']];
   if(!password_verify((string)($b['old']??''),$u['hash'])) out(['error'=>'今のパスワードが違います'],403);
-  if(mb_strlen((string)($b['new']??''))<10) out(['error'=>'新しいパスワードは10文字以上にしてください'],400);
+  if(mb_strlen((string)($b['new']??''))<8) out(['error'=>'新しいパスワードは8文字以上にしてください'],400);
   lockrun(function()use($m,$b){ $A=jload('accounts.json',['users'=>[]]); $A['users'][$m['id']]['hash']=password_hash((string)$b['new'],PASSWORD_DEFAULT); unset($A['users'][$m['id']]['must']); jstore('accounts.json',$A); });
   out(['ok'=>true,'me'=>me()]);
 }
