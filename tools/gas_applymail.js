@@ -4,7 +4,7 @@
    - AIは Gemini（スクリプトのプロパティ GEMINI_KEY）。無いときは決まった文章で下書きを作る
    - Zoomのときは、会議のURL・ID・パスコードを本文に入れる（申し込みごと meet_url、いつもの会議室 ZOOM_DEFAULT）
    ========================================================== */
-var AM_PURPOSES = ['面談日程の調整（候補日をお送りする）', '面談日時の確定のご連絡', '申し込みのお礼と今後の流れ', '書類のお願い（許可証・保険など）', 'その他（下の指示に書く）'];
+var AM_PURPOSES = ['面談日程の調整（候補日をお送りする）', '面談日時の確定のご連絡', '申し込みのお礼と今後の流れ', '書類のお願い（許可証・保険など）', 'その他（下の指示に書く）', '提携開始のお知らせ（ログインID・パスワード）'];
 function amIsOnline_(m) { return /オンライン|zoom|ズーム|画面越し/i.test(String(m || '')); }
 function amMe_(req) {
   var me = req._me || {}; if (me.r === 'staff') { var s = staffRow_(me); if (s && s.name) return String(s.name); }
@@ -16,7 +16,8 @@ function amCtx_(p, req) {
   return {
     company: String(p.name || ''), person: String(p.person || ''), kind: String(p.kind || ''), cats: cats.join('、') || String(p.fields || ''),
     area: String(p.area || ''), wish: String(p.meet_dates || ''), meeting: String(req.meeting || p.meeting || ''), meetDate: String(req.meet_date || p.meet_date || ''),
-    zoom: zoom, online: amIsOnline_(req.meeting || p.meeting), staff: amMe_(req) || String(p.staff || ''), status: String(p.apply_status || '')
+    zoom: zoom, online: amIsOnline_(req.meeting || p.meeting), staff: amMe_(req) || String(p.staff || ''), status: String(p.apply_status || ''),
+    loginId: String(p.login_id || ''), url: (prop_('SITE_URL') || 'https://iejimai123.jp/') + 'partner/', sepPass: req.sepPass !== false && req.sepPass !== 'false'
   };
 }
 function amSign_(c) {
@@ -28,11 +29,18 @@ function amDay_(s) {
 }
 function amZoomText_(c) { return c.zoom ? '【Zoom会議の参加方法】\n' + c.zoom + '\n※お時間になりましたら、上記からご参加ください。' : '【Zoom会議の参加方法】\n（ここにZoom会議のURL・ID・パスコードを入れてください）'; }
 /* AIが使えないときの下書き */
+function amLoginBlock_(c) {
+  return '【提携先ページ】\n' + c.url + '\nログインID：' + (c.loginId || '（未設定）') + '\nパスワード：' + (c.sepPass ? 'セキュリティのため、別のメールでお送りします' : '{{パスワード}}') + '\n※パスワードは、ログイン後に変更できます。';
+}
 function amTemplate_(c, purpose, hint) {
   var to = c.company + '\n' + (c.person ? c.person + ' 様' : 'ご担当者様') + '\n\n';
   var head = 'このたびは、家じまい123の提携・協業にお申し込みいただき、誠にありがとうございます。\n家じまい123 提携窓口' + (c.staff ? 'の' + c.staff : '') + 'でございます。\n\n';
   var body, subj;
-  if (/確定/.test(purpose)) {
+  if (/提携開始/.test(purpose)) {
+    subj = '【家じまい123】提携開始のお知らせと提携先ページのご案内';
+    head = 'このたびは、家じまい123と提携いただき、誠にありがとうございます。\n家じまい123 提携窓口' + (c.staff ? 'の' + c.staff : '') + 'でございます。\n\n';
+    body = '本日より提携を開始いたします。今後、お客様のご相談の中から、貴社に合う案件をご紹介いたします。\n\n貴社専用の「提携先ページ」をご用意しました。ご紹介した案件の確認、進み具合のご報告、お客様へのご連絡、請求書の作成などができます。\n\n' + amLoginBlock_(c) + '\n\n初めてログインされたら、基本料金（作業代など）のご登録をお願いいたします。\nご不明な点は、このメールにご返信ください。今後ともどうぞよろしくお願いいたします。';
+  } else if (/確定/.test(purpose)) {
     subj = '【家じまい123】面談日時のご案内';
     body = '面談の日時が決まりましたので、ご案内いたします。\n\n【日時】' + (c.meetDate ? amDay_(c.meetDate) + '〜（30分ほど）' : '（日時）') + '\n【方法】' + (c.meeting || '（方法）') + (c.online ? '\n\n' + amZoomText_(c) : '') + '\n\nご都合が悪くなった場合は、お手数ですがこのメールにご返信ください。\n当日はどうぞよろしくお願いいたします。';
   } else if (/お礼/.test(purpose)) {
@@ -79,12 +87,14 @@ function kApplyMailDraft_(req) {
     (c.online ? '\nZoom会議の情報：' + (c.zoom || '（未登録。本文に「（ここにZoom会議のURL・ID・パスコードを入れてください）」と書く）') : '') +
     '\n# 担当者からの指示（最優先で反映）\n' + (hint || 'なし') +
     '\n# 決まり\n- 書き出しは「会社名」改行「担当者名 様」。担当者名が不明なら「ご担当者様」\n- 名乗りは「家じまい123 提携窓口' + (c.staff ? 'の' + c.staff : '') + '」\n- 丁寧で、短く、読みやすく。1文を長くしない\n- 日付には曜日を正しく付ける（今日は ' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy年M月d日') + '）\n- 面談は30分ほど' +
+    (/提携開始/.test(purpose) ? '\n- 提携開始のお知らせ。次の【提携先ページ】の案内を、本文にそのまま一字一句変えずに入れる：\n' + amLoginBlock_(c) + '\n- 提携先ページでできること（紹介案件の確認・進み具合の報告・お客様への連絡・請求書の作成）と、最初に基本料金（作業代など）を登録してほしいことを伝える' : '') +
     (c.online && /確定/.test(purpose) ? '\n- Zoom会議の情報（URL・ID・パスコード）を、本文の中に【Zoom会議の参加方法】として必ずそのまま入れる' : '') +
     '\n- 候補日が指示にないときは「・（候補日1）」のように空欄の印を残す。事実を作らない\n- 紹介料や手数料の具体的な数字は書かない\n- 末尾の署名は書かない（こちらで付ける）\n- 前回の案と違う言い回しにする：' + String(req.prev || '').slice(0, 600) +
     '\n# 出力\nJSONで {"subject":"件名（【家じまい123】で始める）","body":"本文"} のみ';
   var a = amAi_(pr, req.prev ? 0.95 : 0.7);
   if (a && a.subject && a.body) { res.subject = String(a.subject).slice(0, 200); res.body = String(a.body).replace(/\s+$/, '') + amSign_(c); res.ai = true; }
   else { var t = amTemplate_(c, purpose, hint); res.subject = t.subject; res.body = t.body; res.note = prop_('GEMINI_KEY') ? 'AIが使えなかったため、決まった文章で下書きを作りました（' + ((a || {})._err || '') + '）' : 'AIの設定（GEMINI_KEY）がまだないため、決まった文章で下書きを作りました'; }
+  if (/提携開始/.test(purpose)) { if (!c.loginId) throw new Error('先に提携先ページのログインID・パスワードを設定してください'); if (res.body.indexOf('ログインID：' + c.loginId) < 0) res.body = res.body.replace(/\n\n――――――――――――/, '\n\n' + amLoginBlock_(c) + '\n\n――――――――――――'); res.sepPass = c.sepPass; }
   if (c.online && /確定/.test(purpose) && c.zoom && res.body.indexOf(c.zoom.split('\n')[0]) < 0) res.body = res.body.replace(/\n\n――――――――――――/, '\n\n' + amZoomText_(c) + '\n\n――――――――――――');
   return res;
 }
@@ -95,7 +105,7 @@ function amRules_(subject, body, c) {
   re = /([。、！？])\1+/g; while ((m = re.exec(all))) add(m[0], m[1], '句読点が重なっています');
   re = /(をを|がが|にに|はは|へへ|でで|とと)/g; while ((m = re.exec(all))) add(m[0], m[0].charAt(0), '助詞が重なっています（脱字・入力ミスの可能性）');
   re = /[\uFF61-\uFF9F]+/g; while ((m = re.exec(all))) add(m[0], '', '半角カタカナが入っています。全角にしてください');
-  re = /(〇〇|○○|ＸＸ|XX|＊＊|\*\*|（候補日\d）|（日時）|（方法）|ここにZoom会議)/g; while ((m = re.exec(all))) add(m[0], '', 'まだ埋めていない所があります');
+  re = /(〇〇|○○|ＸＸ|XX|＊＊|\*\*|（候補日\d）|（日時）|（方法）|ここにZoom会議|（未設定）)/g; while ((m = re.exec(all))) add(m[0], '', 'まだ埋めていない所があります');
   re = /(\d{1,2})月(\d{1,2})日\s*[（(]([日月火水木金土])[）)]/g;
   while ((m = re.exec(all))) {
     var now = new Date(), y = now.getFullYear(), d = new Date(y, +m[1] - 1, +m[2]);
@@ -128,11 +138,22 @@ function kApplyMailSend_(req) {
   var subject = String(req.subject || '').trim().slice(0, 200), body = String(req.body || '').trim().slice(0, 20000);
   if (!subject || !body) throw new Error('件名と本文を入れてください');
   if (/（候補日\d）|（日時）|（方法）|ここにZoom会議/.test(body)) throw new Error('まだ埋めていない所（「（候補日1）」などの印）が残っています。直してから送ってください');
+  var pw = '', sep = req.sepPass !== false && req.sepPass !== 'false', isLogin = /提携開始/.test(String(req.purpose || '')) || body.indexOf('{{パスワード}}') >= 0;
+  if (isLogin) {
+    if ((req._me || {}).r !== 'admin') throw new Error('ID・パスワードのお知らせは管理者だけが送れます');
+    pw = pvRead_('partner', p.id); if (!pw || !p.login_id) throw new Error('提携先ページのログインID・パスワードが設定されていません');
+  }
+  var logBody = body;
+  if (body.indexOf('{{パスワード}}') >= 0) body = body.split('{{パスワード}}').join(pw);
   sendMail_({ to: to, name: ISSUER.service, replyTo: REPLY_TO, subject: subject, body: body });
+  if (isLogin && sep) {
+    var c2 = amCtx_(p, req);
+    sendMail_({ to: to, name: ISSUER.service, replyTo: REPLY_TO, subject: '【家じまい123】提携先ページのパスワードのお知らせ', body: String(p.name || '') + '\n' + (p.person ? p.person + ' 様' : 'ご担当者様') + '\n\n先ほどお送りした「提携開始のお知らせ」の、提携先ページのパスワードをお知らせします。\n\nパスワード：' + pw + '\n\nログインIDとページの場所は、先ほどのメールをご覧ください。\nパスワードは、ログイン後に変更できます。このメールは、ほかの方に見られないよう大切に保管してください。' + amSign_(c2) });
+  }
   var who = amMe_(req) || '管理者';
-  kLogAdd_(p, 'メールを送った（' + who + '→' + to + '）件名：' + subject + '\n' + body.slice(0, 1500));
+  kLogAdd_(p, 'メールを送った（' + who + '→' + to + '）件名：' + subject + (isLogin ? (sep ? '（パスワードは別のメールで送信）' : '（パスワード入り）') : '') + '\n' + logBody.slice(0, 1500));
   if (req.meet_url != null && String(req.meet_url).trim()) p.meet_url = String(req.meet_url).trim().slice(0, 1000);
-  if (String(p.apply_status || '新規申込') === '新規申込') p.apply_status = '連絡済み';
+  if (!isLogin && String(p.apply_status || '新規申込') === '新規申込') p.apply_status = '連絡済み';
   if (/確定/.test(String(req.purpose || '')) && String(p.apply_status) !== '提携開始') p.apply_status = '面談予定';
   p.updated = kNow_(); kPut_('partner', p);
   return { ok: true, apply_status: p.apply_status };

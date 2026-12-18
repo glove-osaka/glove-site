@@ -38,7 +38,7 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
 (async()=>{await new Promise(r=>srv.listen(0,r));const port=srv.address().port;
  const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1280,height:900}});const pg=await ctx.newPage();
  const errs=[],calls=[];let probing=false;pg.on('pageerror',e=>errs.push('画面のエラー：'+e.message));pg.on('console',m=>{if(probing)return;if(/Content Security Policy|Refused/.test(m.text()))errs.push('守りの設定で止められた：'+m.text().slice(0,160));if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errs.push('記録：'+m.text())});
- await pg.route(/script\.google(usercontent)?\.com/,async r=>{let d={};try{d=JSON.parse(r.request().postData()||'{}')}catch(e){}calls.push(d.action);await r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(Object.assign({ok:true},answer(d.action,d)))})});
+ await pg.route(/script\.google(usercontent)?\.com/,async r=>{let d={};try{d=JSON.parse(r.request().postData()||'{}')}catch(e){}calls.push(d.action);(global.SENT=global.SENT||[]).push({a:d.action,r:d});await r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(Object.assign({ok:true},answer(d.action,d)))})});
  await pg.route(/fonts\.(googleapis|gstatic)\.com/,r=>r.fulfill({status:200,body:''}));
  await ctx.addInitScript(()=>{try{sessionStorage.setItem('ij-admin-session','test');localStorage.setItem('ij-help-admin','1');localStorage.setItem('ij-help-staff','1')}catch(e){}});
  await pg.goto(`http://127.0.0.1:${port}/kanri/`);await pg.waitForTimeout(800);
@@ -64,6 +64,21 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await pg.click('#amNext');await pg.waitForTimeout(400);await pg.click('#amSend');await pg.waitForTimeout(600);
   if(!calls.includes('kanri.applyMail.send'))errs.push('メール：送信が呼ばれない');
  }catch(e){errs.push('メールの確認で失敗：'+e.message)}}
+ if(ROLE==='admin'){try{
+  await pg.click('[data-v="partner"]');await pg.waitForTimeout(300);
+  const rows=await pg.$$('[data-list="partner"] tbody .row');let found=false;
+  for(const r of rows){await r.click();await pg.waitForTimeout(400);if(await pg.$('#ptMail')){found=true;break}await pg.keyboard.press('Escape');await pg.waitForTimeout(200)}
+  if(!found)errs.push('提携お知らせ：ボタンが見つからない');else{
+   await pg.click('#ptMail');await pg.waitForTimeout(500);
+   if((await pg.inputValue('#amPur')).indexOf('提携開始')<0)errs.push('提携お知らせ：用件が選ばれていない');
+   if(!(await pg.isVisible('#amSep')))errs.push('提携お知らせ：別メールの印が出ない');
+   await pg.fill('#amTo','a@example.com');await pg.click('#amNext');await pg.waitForTimeout(400);
+   if(!(await pg.isVisible('#amCPw')))errs.push('提携お知らせ：2通目の説明が出ない');
+   snap['提携お知らせ確認']=await pg.evaluate(()=>document.getElementById('amStep2').innerText.slice(0,600));
+   await pg.click('#amSend');await pg.waitForTimeout(500);
+   const last=(global.SENT||[]).filter(x=>x.a==='kanri.applyMail.send').pop();if(!last||!last.r.sepPass)errs.push('提携お知らせ：別メールの指定が送られない');
+  }
+ }catch(e){errs.push('提携お知らせの確認で失敗：'+e.message)}}
  probing=true;const inl=await pg.evaluate(async()=>{const e=document.createElement('script');e.textContent='window.__inl=1';document.body.appendChild(e);await new Promise(r=>setTimeout(r,100));return !!window.__inl});await pg.waitForTimeout(200);probing=false;if(inl)errs.push('混ぜ込んだ命令が動く状態です（守りの設定が効いていない）');
  const xss=await pg.evaluate(()=>window.__xss);if(xss)errs.push('危ない文字で命令が動いた（'+xss+'）');
  const bad=await pg.evaluate(()=>{const o=[];for(const k of ['open','close','print','alert','fetch','setTimeout','addEventListener','confirm','focus','scroll','stop','find'])if(typeof window[k]!=='function')o.push(k);return o});if(bad.length)errs.push('ブラウザの機能が上書きされた：'+bad.join(','));
