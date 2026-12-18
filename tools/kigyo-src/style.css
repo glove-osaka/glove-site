@@ -844,3 +844,5 @@ body.adm-on{overflow:hidden}
 .mbar a{white-space:nowrap}
 @media (max-width:360px){.mbar a{font-size:.9rem;gap:4px}.mbar .ic{display:none}}
 .as-go .btn{flex:1 1 auto}
+
+.col-list{display:grid;gap:18px}.col-card{display:block;text-decoration:none;color:inherit;padding:22px 24px}.col-card small{color:var(--muted,#5b6474)}.col-card h3{margin:.3em 0 .4em;font-size:1.2rem;line-height:1.5}.col-card .more{font-weight:700;color:var(--navy,#1E3460)}.col-body h2{margin:1.8em 0 .6em;font-size:1.3rem;line-height:1.5}.col-body ol,.col-body ul{padding-left:1.4em;line-height:1.9}.col-body .note{margin:2em 0}

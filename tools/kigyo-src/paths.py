@@ -10,6 +10,7 @@ def path(i):
     if i == 'top': return '/'
     if i.startswith('svc-'): return f'/services/{i[4:]}/'
     if i.startswith('sit-'): return f'/situations/{i[4:]}/'
+    if i.startswith('col-'): return f'/column/{i[4:]}/'
     return f'/{i}/'
 P = {i: path(i) for i in ids}
 # 1) どこから開いても同じに動くよう、相対の住所を一番上からに

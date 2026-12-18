@@ -2,6 +2,7 @@
 import json, html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import CASES, SITE, TAGS, GROUPS, CATS, SITS, FAQ, DIAG
+from columns import COLUMNS
 
 E = html.escape
 CAT = {c["id"]: c for c in CATS}
@@ -402,6 +403,27 @@ def privacy():
     body += '<section class="sec"><div class="wrap narrow"><p class="fine" style="margin-bottom:18px">項目をタップすると内容が表示されます。</p><div class="folds policy">' + ''.join(fold(h, f'<p>{t}</p>', cls="polf") for h, t in arts) + f'</div><p class="fine" style="margin-top:28px">制定日：2026年10月16日<br>改定日：2026年11月18日（メールの送信に使うサービスを変更）<br>{E(S["company"])}</p></div></section>'
     return page("privacy", f'個人情報の取り扱い｜{SITE["name"]}', body)
 
+# ---------- お知らせ・コラム ----------
+def jday(d):
+    y, m, dd = d.split("-")
+    return f"{int(y)}年{int(m)}月{int(dd)}日"
+
+def columns_list():
+    cards = ''.join(f'<a class="card col-card" href="#col-{c["id"]}"><small>{jday(c["date"])}</small><h3>{E(c["title"])}</h3><p>{E(c["lead"])}</p><span class="more">続きを読む</span></a>' for c in sorted(COLUMNS, key=lambda x: x["date"], reverse=True))
+    body = ph("お知らせ・コラム", "補助金・許認可・資金繰りなど、会社の手続きでつまずきやすい点を、公的機関の案内をもとにやさしくまとめています。", "doc", [("お知らせ・コラム", None)])
+    body += f'<section class="sec"><div class="wrap narrow"><div class="col-list">{cards}</div></div></section>{CTA}'
+    return page("column", f'お知らせ・コラム｜{SITE["name"]}', body)
+
+def column_page(c):
+    rel = ''.join(f'<li><a href="#svc-{x}">{E(CAT[x]["name"])}</a></li>' for x in c["cats"] if x in CAT)
+    src = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in c["sources"])
+    body = ph(c["title"], c["lead"], "doc", [("お知らせ・コラム", "column"), (c["title"], None)])
+    body += (f'<section class="sec"><div class="wrap narrow col-body"><p class="fine">{jday(c["date"])}　{E(SITE["name"])}</p>{c["body"]}'
+             f'<h2>関係するご相談の分野</h2><ul>{rel}</ul>'
+             f'<h2>出典（公的機関などの案内）</h2><ul class="fine">{src}</ul>'
+             f'<p class="fine">制度の内容は変わることがあります。最新の情報は、各制度の公募要領と担当の窓口の案内で確かめてください。</p></div></section>{CTA}')
+    return page("col-" + c["id"], f'{c["title"]}｜{SITE["name"]}', body)
+
 # ---------- 共通部品 ----------
 def header():
     dd = ''.join(f'<div><h4><a href="#svc-{g["cats"][0]}">{ic(g["icon"])}{E(g["name"])}</a></h4><ul>' + ''.join(f'<li><a href="#svc-{c}">{E(CAT[c]["name"])}</a></li>' for c in g["cats"]) + '</ul></div>' for g in GROUPS)
@@ -418,6 +440,7 @@ def header():
 <a href="#situations">困りごとから探す</a>
 <a href="#flow">流れ・費用</a>
 <a href="#faq">よくある質問</a>
+<a href="#column">コラム</a>
 <a href="#company">運営会社</a>
 <button type="button" class="nav-op" data-replay>オープニングを見る</button>
 <a class="cta" href="#contact">{ic("pen")}相談内容をまとめる</a>
@@ -429,7 +452,7 @@ def footer():
     return f'''<footer class="ft"><div class="wrap ft-in">
 <div><a class="brand" href="#top">{MARK}<span><b>{E(SITE["name"])}</b><small>{E(SITE["sub"])}</small></span></a>
 <div class="co"><span>受付時間 {E(SITE["hours"])}</span><span>全国対応・初回相談無料</span><span>運営会社　{E(SITE["company"])}</span><span>{E(SITE["addr"])}</span><span>電話 <a href="tel:{SITE["tel"].replace("-","")}">{E(SITE["tel"])}</a>　メール <a href="mailto:{SITE["mail"]}">{E(SITE["mail"])}</a></span></div></div>
-<details class="ftf" data-desk-open><summary><h4>窓口</h4></summary><ul><li><a href="#about">窓口について</a></li><li><a href="#flow">流れ・費用</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#diagnosis">4つの質問で整理する</a></li><li><a href="#contact">相談内容をまとめる</a></li><li><a href="hojokin/">補助金・助成金を調べる</a></li><li><a href="#partner">士業・提携先の募集</a></li><li><a href="#company">運営会社</a></li><li><a href="#privacy">個人情報の取り扱い</a></li></ul></details>
+<details class="ftf" data-desk-open><summary><h4>窓口</h4></summary><ul><li><a href="#about">窓口について</a></li><li><a href="#flow">流れ・費用</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#column">お知らせ・コラム</a></li><li><a href="#diagnosis">4つの質問で整理する</a></li><li><a href="#contact">相談内容をまとめる</a></li><li><a href="hojokin/">補助金・助成金を調べる</a></li><li><a href="#partner">士業・提携先の募集</a></li><li><a href="#company">運営会社</a></li><li><a href="#privacy">個人情報の取り扱い</a></li></ul></details>
 <details class="ftf" data-desk-open><summary><h4>サービス一覧</h4></summary><ul>{svc}</ul></details>
 <details class="ftf" data-desk-open><summary><h4>困りごとから探す</h4></summary><ul>{sit}</ul></details>
 </div><div class="ft-bottom"><div class="wrap"><span class="cp"><button type="button" class="replay" data-replay>オープニングをもう一度見る</button> <a class="replay" href="/kanri/" rel="nofollow" data-admin>管理者ログイン</a>　© {E(SITE["company"])}</span></div></div></footer>'''
@@ -444,7 +467,7 @@ def build():
     data = json.dumps({"cats": [{"id": c["id"], "name": c["name"], "lead": c["lead"], "items": c["items"], "flow": c["flow"]} for c in CATS],
                        "faq": [list(f) for f in FAQ], "sits": [{"id": x["id"], "name": x["name"], "cats": x["cats"]} for x in SITS], "tel": SITE["tel"],
                        "tags": {k: v[0] for k, v in TAGS.items()}, "mail": SITE["mail"], "site": SITE["name"], "formUrl": SITE["form_url"]}, ensure_ascii=False)
-    pages = [top(), about(), services()] + [svc(i, c) for i, c in enumerate(CATS)] + [situations()] + [sit(s) for s in SITS] + [diagnosis(), flowp(), faqp(), company(), partner(), contact(), privacy()]
+    pages = [top(), about(), services()] + [svc(i, c) for i, c in enumerate(CATS)] + [situations()] + [sit(s) for s in SITS] + [diagnosis(), flowp(), faqp(), columns_list()] + [column_page(c) for c in COLUMNS] + [company(), partner(), contact(), privacy()]
     pages[0] = pages[0].replace(' hidden>', '>', 1)
     out = f'''<title>{E(SITE["name"])}</title>
 <meta name="claude:viewport-fit-sides" content="cover">

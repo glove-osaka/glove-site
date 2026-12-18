@@ -360,10 +360,10 @@ var GUIDE_APPLY={'新規申込':'担当者を決め、申し込んだ方へ面�
 
 /* ---------- 画面の切り替え ---------- */
 var VIEW='dash',TB={case:'case',ref:'ref',apply:'partner',partner:'partner',staff:'staff',home:'partner'};
-function go(v){VIEW=v;document.querySelectorAll('.view').forEach(function(x){x.hidden=x.id!=='v-'+v});
+function go(v){VIEW=v;document.querySelectorAll('[data-ed]').forEach(function(e){var w=e.dataset.ed;if(w!==v&&!e.hidden)closeEd(w)});document.querySelectorAll('.view').forEach(function(x){x.hidden=x.id!=='v-'+v});
  document.querySelectorAll('#tabs button[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-current',b.dataset.v===v?'page':'false')});
  if(v==='dash')dash();if(v==='home')home();if(TB[v]&&v!=='home'){closeEd(v);load(v)}if(v==='log')loadLog();if(v==='cust')loadCust();if(v==='keiyaku')list();window.scrollTo(0,0)}
-$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='logout'){logout();return}if(b.id==='sound'){soundToggle();return}if(b.id==='helpBtn'){openHelp();return}if(b.dataset.v)go(b.dataset.v)});
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='logout'){logout();return}if(b.id==='sound'){soundToggle();return}if(b.id==='helpBtn'){openHelp();return}if(b.dataset.v){RET=null;go(b.dataset.v)}});
 
 /* ---------- 今やること（管理者） ---------- */
 var STEPS=['未対応','内容確認','対応選定','対応先取次','取次先対応中','提案見積中','実行中','対応完了','支払い','手数料入金','分配','完了'],ASTEPS=['新規申込','連絡済み','面談日調整中','面談予定','面談済み・確認中','契約書送付済み','提携開始'];
@@ -491,7 +491,7 @@ function collect(t){var o={};(SPEC[t]||[]).forEach(function(s){var e=$('e_'+t+'_
  return o}
 
 /* ---------- 1件の画面 ---------- */
-var CUR={};
+var CUR={},RET=null;
 function edBox(v){return document.querySelector('[data-ed="'+v+'"]')}
 function closeEd(v){var ed=edBox(v);if(!ed)return;ed.hidden=true;ed.innerHTML='';var l=document.querySelector('[data-list="'+v+'"]');if(l)l.hidden=false;document.querySelectorAll('#v-'+v+' .bar,#v-'+v+' .chips-sum,#v-'+v+' .howto').forEach(function(b){b.hidden=false})}
 function showEd(v,html){var ed=edBox(v);var l=document.querySelector('[data-list="'+v+'"]');if(l)l.hidden=true;document.querySelectorAll('#v-'+v+' .bar,#v-'+v+' .chips-sum,#v-'+v+' .howto').forEach(function(b){b.hidden=true});
@@ -526,6 +526,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
    h+=sub('1. 対応（自社だけで対応します。取次ぎはしません）',work(OPTS.applyStatus||ASTEPS.concat(['見送り']),o,true)+'<div class="grid"><div class="fld"><label for="wMeeting">面談の方法</label><select id="wMeeting">'+opt(o.meeting||'',['オンライン（画面越し）','お電話','当社へご来社（大阪市北区の打ち合わせ専用事務所）','貴社へ訪問'],'選んでください')+'</select></div><div class="fld"><label for="wMeet">決まった面談の日時</label><input type="datetime-local" id="wMeet" value="'+esc(String(o.meet_date||'').replace(' ','T').slice(0,16))+'"></div></div>');
    h+=sub('2. 確認すること（'+esc(kd)+'）',checksHtml([['共通',CK_APPLY['共通']],[kd,CK_APPLY[kd]||[]]],o));
   }
+  if(isNew&&RET)h+='<div class="note">登録すると「取引中」の提携先になり、続けて <b>'+esc(RET.name)+' 様</b> の相談の取次ぎ画面が開きます。紹介料の取り決めは、取次ぎの画面の「業務提携契約書を送る」から書面にできます。</div>';
   h+=sub((ap&&!isNew?'3. ':'')+'会社の情報','<div class="grid">'+SPEC.partner.map(function(s){return input(t,s,o[s[0]]||'')}).join('')+'</div>');
  }
  if(t==='staff'){h+='<h2>'+(isNew?'担当者を登録する':esc(o.name))+'</h2>'+sub('担当者の情報','<div class="grid">'+SPEC.staff.map(function(s){return input(t,s,o[s[0]]||'')}).join('')+'</div>');}
@@ -534,11 +535,11 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
   h+=sub('1. 分類（何を頼むか）',tree('tc',o,false));
   if(!o.id)h+=sub('2. 取次ぎ先','<div class="fld"><label for="rPid">取次ぎ先<span class="req">必須</span></label><select id="rPid"></select></div><div class="fld" id="rOtherBox" hidden><label for="rPname">取次ぎ先の名前（「その他」を選んだ時）</label><input type="text" id="rPname"></div>');
   h+=sub((o.id?'2. ':'3. ')+'進み具合','<div class="grid">'+SPEC.ref.map(function(s){return input(t,s,o[s[0]]||'')}).join('')+'</div>');
-  if(o.id)h+='<div class="btns"><button type="button" class="btn gold" id="eSendRef">取次ぎ先に内容を送る（確認してから）</button></div>';
+  if(o.id)h+='<div class="btns"><button type="button" class="btn gold" id="eSendRef">取次ぎ先に内容を送る（確認してから）</button>'+(o.partner_id&&isAdm()?'<button type="button" class="btn o" id="eRefTeikei">この取次ぎ先に業務提携契約書を送る</button>':'')+'</div>';
  }
  h+='<p class="err" id="errE" role="alert"></p><div class="btns sticky-btns"><button class="btn" type="button" id="eSave">'+(t==='partner'&&!isNew&&!isAdm()?'（担当者は保存できません）':'保存する')+'</button><button class="btn o" type="button" data-close="'+v+'">一覧に戻る</button></div>';
  if(t==='case'&&!isNew){
-  h+=sub('振り分け（お客様が選んだ内容ごとの取次ぎ先）',(o.suggest&&o.suggest.length?'<ul class="ul">'+o.suggest.map(function(x){return '<li><b>'+esc(x.service)+'</b>　'+(x.assigned?'<span class="tag done">取次ぎ済み：'+esc(x.assigned)+'</span>':'')+'<div class="asg">'+x.partners.concat(x.builtins||[]).map(function(p){return '<button type="button" class="small-btn'+(p.builtin?' o':'')+'" data-assign="'+esc(p.id)+'" data-svc="'+esc(x.service)+'">'+esc(p.name)+'</button>'}).join('')+'</div></li>'}).join('')+'</ul>':'<p class="hint">お客様が選んだ内容がありません。下の「＋ 取次ぎを追加」から選んでください。</p>'),'route');
+  h+=sub('振り分け（お客様が選んだ内容ごとの取次ぎ先）',(o.suggest&&o.suggest.length?'<ul class="ul">'+o.suggest.map(function(x){return '<li><b>'+esc(x.service)+'</b>　'+(x.assigned?'<span class="tag done">取次ぎ済み：'+esc(x.assigned)+'</span>':'')+'<div class="asg">'+x.partners.concat(x.builtins||[]).map(function(p){return '<button type="button" class="small-btn'+(p.builtin?' o':'')+'" data-assign="'+esc(p.id)+'" data-svc="'+esc(x.service)+'">'+esc(p.name)+'</button>'}).join('')+'</div></li>'}).join('')+'</ul>':'<p class="hint">お客様が選んだ内容がありません。下の「＋ 取次ぎを追加」から選んでください。</p>')+(isAdm()?'<div class="btns"><button type="button" class="small-btn gold" id="eNewPartner">＋ 新しい取次先を登録して、この相談を取り次ぐ</button></div><p class="hint">一覧にない会社へ取り次ぐときに使います。登録と同時に「取引中」になり、続けて取次ぎの画面が開きます。</p>':''),'route');
   h+=sub('取次ぎ',(r.refs.length?'<ul class="ul">'+r.refs.map(function(x){return '<li><button type="button" class="lnk" data-open="ref" data-id="'+esc(x.id)+'">'+esc(x.partner_name)+'</button>　'+esc(x.service)+'　<span class="tag st-'+esc(x.status)+'">'+esc(x.status)+'</span> '+(x.sent_at?'<span class="tag done">送信済み</span>':'<button type="button" class="small-btn gold" data-sendref="'+esc(x.id)+'">取次ぎ先に送る</button>')+'</li>'}).join('')+'</ul>':'<p class="hint">まだありません</p>')+'<button type="button" class="small-btn" id="eAddRef">＋ 取次ぎを追加</button>');
   h+=sub('お客様への進捗報告','<p class="hint">'+(o.report_days<0?'まだ一度も報告していません。':'前回の報告：'+(o.report_days?o.report_days+'日前':'今日')+'（これまで '+esc(o.reports||0)+' 回）')+'</p><button type="button" class="small-btn" id="eReport">報告の文章をつくる</button>');
   h+=sub('電子契約',conList(r.contracts)+'<button type="button" class="small-btn" id="eSendK">契約書を送る（秘密保持・買取など）</button>');
@@ -574,12 +575,16 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
  if(b.id==='eSave'){var t=CUR.t,o=collect(t==='partner'?'partner':t);o.id=CUR.row.id||'';
   if(t==='ref'){o.case_id=CUR.row.case_id;o.partner_id=CUR.row.partner_id||($('rPid')||{}).value||'';o.partner_name=($('rPname')||{}).value||'';o.service=(o.cat2||'')+(o.cat3?'：'+o.cat3:'')||CUR.row.service||'';if(!o.partner_id){$('errE').textContent='取次ぎ先を選んでください。';return}}
   if(t==='case'&&!o.cat1&&o.cat2)o.cat1=cbCat(o.cat2);
+  var RT=(t==='partner'&&!o.id&&RET)?RET:null;if(RT){o.apply_status='提携開始';o.active='取引中';o.source=o.source||'相談からの登録'}
   b.disabled=true;$('errE').textContent='';api('kanri.save',{table:t,row:o}).then(function(r){toast('保存しました');
    if(CUR.v==='home'){closeEd('home');home();return}
+   if(RT){RET=null;api('kanri.get',{table:'case',id:RT.id}).then(function(cr){CUR={v:'ref',t:'ref',row:{case_id:RT.id,case_name:RT.name,status:'依頼済み',date:new Date().toISOString().slice(0,10),cat1:RT.cat1,cat2:RT.cat2,cat3:RT.cat3,partner_id:r.id},partners:cr.partners||[],builtins:cr.builtins||[]};go('ref');showEd('ref','');render('ref',{row:CUR.row,refs:[],contracts:[]});var s=$('rPid');if(s){refPick();s.value=r.id;s.onchange()}toast('取次先を登録しました。内容を確かめて「保存する」を押してください')}).catch(function(x){toast('取次先は登録しました。相談の画面から振り分けてください');go('case');openEd('case',RT.id)});return}
    if(t==='ref'){if(!o.id&&confirm('取次ぎを保存しました。続けて、取次ぎ先に相談の内容を送りますか？（送る前に確認の画面が出ます）')){openSend(r.id);}if(r.reportSuggested){go('case');openEd('case',r.caseId);if(o.id)openReport(r.caseId,true)}else openEd('ref',r.id);return}
    openEd(CUR.v,r.id);if(t==='case'&&r.reportSuggested)openReport(r.id,true)}).catch(function(x){$('errE').textContent=x.message;b.disabled=false})}
  if(b.id==='eNoteBtn'){var tx=$('eNote').value.trim();if(!tx)return;b.disabled=true;api('kanri.note',{table:CUR.t,id:CUR.row.id,text:tx}).then(function(){toast('記録しました');openEd(CUR.v,CUR.row.id)}).catch(function(x){$('errE').textContent=x.message;b.disabled=false})}
  if(b.dataset.assign){var c3=CUR.row,svc=b.dataset.svc;CUR={v:'ref',t:'ref',row:{case_id:c3.id,case_name:c3.name,status:'依頼済み',date:new Date().toISOString().slice(0,10),cat1:cbCat(svc)||c3.cat1,cat2:svc,partner_id:b.dataset.assign},partners:CUR.partners,builtins:CUR.builtins};if(VIEW!=='ref')go('ref');showEd('ref','');render('ref',{row:CUR.row,refs:[],contracts:[]});var s=$('rPid');if(s){refPick();s.value=b.dataset.assign;s.onchange()}return}
+ if(b.id==='eNewPartner'){var cc=CUR.row;RET={id:cc.id,name:cc.name,cat1:cc.cat1,cat2:cc.cat2,cat3:cc.cat3};go('partner');CUR={v:'partner',t:'partner',row:{kind:'協力企業',apply_status:'提携開始',fields:cc.cat2||''}};showEd('partner','');render('partner',{row:CUR.row,refs:[],contracts:[]});return}
+ if(b.id==='eRefTeikei'){var rp=CUR.row;api('kanri.get',{table:'partner',id:rp.partner_id}).then(function(pr){var p=pr.row||{};prefill({link:'partner:'+p.id,label:p.name,name:p.person||'',company:p.name,email:p.email,tpl:p.kind==='士業'?'shigyo':'teikei'})}).catch(function(x){$('errE').textContent='この取次ぎ先は提携先の一覧にないため、契約書は「電子契約」の画面から送ってください。'});return}
  if(b.id==='eAddRef'){var c=CUR.row;CUR={v:'ref',t:'ref',row:{case_id:c.id,case_name:c.name,status:'依頼済み',date:new Date().toISOString().slice(0,10),cat1:c.cat1,cat2:c.cat2,cat3:c.cat3},partners:CUR.partners,builtins:CUR.builtins};if(VIEW!=='ref')go('ref');showEd('ref','');render('ref',{row:CUR.row,refs:[],contracts:[]})}
  if(b.id==='eSendRef'){openSend(CUR.row.id)}
  if(b.dataset.sendref){openSend(b.dataset.sendref)}
