@@ -12,5 +12,6 @@ return [
   'pop_pass'      => 'ここにメールのパスワード',   // bridge@glove-japan.com のパスワード
   'followup_days' => [3, 7, 14],
   'daily_limit'   => 20,    // 打診メールの1日の上限（迷惑メール扱いを防ぐため、少しずつ増やす）
+  'partner_2fa'   => true,  // 創業パートナーのログインに、メールで届く確認コードも使う
   'ai_daily'      => 100,   // AIを使える回数（1人1日）
 ];

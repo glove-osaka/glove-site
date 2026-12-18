@@ -570,7 +570,8 @@ $("#qf").onsubmit=e=>{e.preventDefault();const n=$("#qName").value.trim(),c=$("#
   if(!n||!c||!/\S+@\S+\.\S+/.test(m)||!$("#qAgree").checked){$("#qMsg").textContent=tt("qErr");return}
   const x={id:"m"+Date.now(),pending:1,quick:1,c,city:{ja:"",en:"",zh:""},ind:"svc",dir:[c==="JP"?"out":"in"],pur:["partner"],name:{ja:n,en:n,zh:n},d:{ja:"",en:"",zh:""},mail:m,lang:L,from:(location.hash||"").slice(1),at:new Date().toLocaleString()};
   sendJoin({...x,agree:1}).then(ok=>{$("#qMsg").textContent=ok?tt("qDone"):t(UI.sendErr);if(ok)$("#qf").reset()})};
-async function sendJoin(x){
+(function(){try{const r=new URLSearchParams(location.search).get("ref");if(r&&/^[A-Za-z0-9]{4,8}$/.test(r))sessionStorage.setItem("gb_ref",r.toUpperCase())}catch(e){}})();
+async function sendJoin(x){try{const r=sessionStorage.getItem("gb_ref");if(r)x.ref=r}catch(e){}
   if(!/glove-japan\.com$/.test(location.hostname)){mine.unshift(x);try{localStorage.setItem(K,JSON.stringify(mine))}catch(err){}render();return true} // 見本（プレビュー）のときだけ、この画面に残す
   try{const r=await fetch("api/join.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(x)});return r.ok}catch(e){return false}}
 let D="out";
