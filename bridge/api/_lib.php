@@ -10,7 +10,7 @@ function dataf(){ return __DIR__.'/../../../bridge_private/mail_data.json'; }
 function load(){ $f=dataf(); if(!is_file($f)) return ['cases'=>[],'seen'=>[],'log'=>[]]; $j=json_decode(file_get_contents($f),true); return is_array($j)?$j:['cases'=>[],'seen'=>[],'log'=>[]]; }
 function store($d){ $f=dataf(); $t=$f.'.tmp'; file_put_contents($t,json_encode($d,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT),LOCK_EX); rename($t,$f); }
 function lockrun($fn){ $h=fopen(__DIR__.'/../../../bridge_private/.lock','c'); flock($h,LOCK_EX); try{ return $fn(); } finally { flock($h,LOCK_UN); fclose($h); } }
-function admin_ok($k){ $c=cfg(); return is_string($k) && strlen($c['admin_key'])>=12 && hash_equals($c['admin_key'],$k); }
+function admin_ok($k){ $c=cfg(); return is_string($k) && strlen($c['admin_key'])>=8 && hash_equals($c['admin_key'],$k); }
 function same_site(){ $o=$_SERVER['HTTP_ORIGIN']??($_SERVER['HTTP_REFERER']??''); return $o==='' || preg_match('#^https?://(www\.)?glove-japan\.com#',$o); }
 function tag($id){ return '[GB-'.$id.']'; }
 function send_mail($to,$subject,$body,$id){
