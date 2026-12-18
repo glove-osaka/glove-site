@@ -4,7 +4,7 @@
 return [
   'anthropic_key' => 'ここにAIのキー',            // AIのキー（sk-ant- で始まる文字）
   'model'         => 'claude-sonnet-5-5',
-  'admin_key'     => 'ここに運営キー',             // 運営画面で使う合言葉（12文字以上、自由に決めてください）
+  'admin_key'     => 'ここに運営キー',             // 運営画面で使う合言葉（8文字以上、自由に決めてください）
   'from'          => 'bridge@glove-japan.com',
   'from_name'     => 'GLOVE Business Bridge',
   'pop_host'      => 'sv17329.xserver.jp',

@@ -11,12 +11,13 @@ if($a==='status'){
   else { $c=require $f; $k=(string)($c['admin_key']??'');
     if(!is_array($c)) {$ready=false;$why='設定ファイルの形が崩れています';}
     elseif(strpos($k,'ここに')===0 || $k==='') {$ready=false;$why='運営キーがまだ「ここに運営キー」のままです';}
-    elseif(mb_strlen($k)<12) {$ready=false;$why='運営キーが短すぎます（いま'.mb_strlen($k).'文字。12文字以上にしてください）';} }
+    elseif(mb_strlen($k)<8) {$ready=false;$why='運営キーが短すぎます（いま'.mb_strlen($k).'文字。8文字以上にしてください）';} }
   out(['ready'=>$ready,'why'=>$why,'setup'=>$ready&&!$hasAdmin,'me'=>me()]);
 }
 if($a==='setup'){ // 最初の運営アカウント：config.php の運営キーを知っている人だけが作れます
   if($hasAdmin) out(['error'=>'運営アカウントはすでにあります'],409);
-  if(!admin_ok($b['key']??'')) out(['error'=>'運営キーが違います'],403);
+  $ip=preg_replace('/[^0-9a-f:.]/i','',$_SERVER['REMOTE_ADDR']??'x'); $rf=sys_get_temp_dir().'/gbsetup_'.md5($ip.date('Ymd')); $n=(int)@file_get_contents($rf); if($n>=5) out(['error'=>'失敗が続いたため、明日またお試しください'],429);
+  if(!admin_ok($b['key']??'')){ file_put_contents($rf,$n+1); out(['error'=>'運営キーが違います'],403); }
   $id=strtolower(trim((string)($b['id']??''))); $pw=(string)($b['password']??'');
   if(!$idok($id)) out(['error'=>'IDは半角の英小文字・数字・_ で3〜24文字にしてください'],400);
   if(mb_strlen($pw)<10) out(['error'=>'パスワードは10文字以上にしてください'],400);
