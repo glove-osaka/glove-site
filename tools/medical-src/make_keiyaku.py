@@ -141,6 +141,7 @@ API = "/* 電子契約：通信と、設定前のお試し表示（この端末�
     if (action === "admin.partnerAdd") { var r0 = d.row || {}; if (PTL.some(function (p) { return p.name === r0.name; })) return Promise.reject(new Error("「" + r0.name + "」はもう登録されています")); r0.by = ME.name; r0.state = "登録済み"; r0.since = new Date().toISOString().slice(0, 10); PTL.push(r0); savePt(PTL); return wait({ ok: true, partners: PTL.filter(function (p) { return p.by === ME.name; }) }); }
     if (action === "admin.partnerInvite") return wait({ ok: true });
     if (action === "admin.logout") return wait({ ok: true });
+    if (action.indexOf("admin.jinzai") === 0) return (window.JZ_DEMO ? Promise.resolve() : new Promise(function (ok, ng) { var sc = document.createElement("script"); sc.src = "../jinzai/demo.js"; sc.onload = ok; sc.onerror = function () { ng(new Error("見本を読み込めませんでした")); }; document.head.appendChild(sc); })).then(function () { return window.JZ_DEMO(action, d); });
     if (action === "admin.forgot") return wait({ ok: true });
     if (action === "admin.reset") return d.code && d.pass ? wait({ ok: true, id: "demo" }) : Promise.reject(new Error("確認コードとパスワードを入れてください"));
     if (action === "admin.templates") return wait({ ok: true, templates: TEMPLATES, fields: FIELDS });
@@ -384,6 +385,51 @@ $('dl').addEventListener('click',function(){{$('err4').textContent='';if(pdf){{s
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(CLIENT.replace("</body>", "<script>window.FORM_HELP={\"code\": {\"t\": \"メールに届いた6けたの数字を入れて、「確認する」を押します。\", \"ex\": \"届かないときは、迷惑メールのフォルダも見てください。10分たっても届かなければ、もう一度送ってください\", \"req\": true}, \"f_company\": {\"t\": \"事業所名・法人名を、正式な名前で入れます。\", \"ex\": \"例：株式会社○○\"}, \"f_address\": {\"t\": \"住所を、都道府県から入れます。\", \"ex\": \"例：大阪府大阪市○○区○○1-2-3\"}, \"f_rep\": {\"t\": \"代表者のお名前を入れます。\", \"ex\": \"例：山田 太郎\"}, \"f_name\": {\"t\": \"お名前を入れます。\", \"ex\": \"例：山田 花子\"}, \"f_kana\": {\"t\": \"お名前のふりがなを、ひらがなで入れます。\", \"ex\": \"例：やまだ はなこ\"}, \"f_title\": {\"t\": \"役職を入れます。\", \"ex\": \"例：施設長、事務長\"}, \"f_phone\": {\"t\": \"日中につながる電話番号を入れます。\", \"ex\": \"例：06-1234-5678\"}, \"f_birth\": {\"t\": \"生年月日を選びます。\", \"ex\": \"18歳以上の方が登録できます\"}, \"f_bank\": {\"t\": \"紹介料の振込先です。5つをまとめて書いてください。\", \"ex\": \"例：○○銀行 ○○支店 普通 1234567 ヤマダ ハナコ\"}, \"sealName\": {\"t\": \"印に入れる名字です（4文字まで）。\", \"ex\": \"自動で入っています。変えたいときだけ直してください\", \"req\": false}};window.FORM_NOBAR=true;</script>\n<script src=\"../assets/guide.js\" data-mode=\"site\"></script>\n</body>", 1))
 
 # ---------- 管理画面（サイト版：お試し表示と、Googleアカウントでの入口） ----------
+JZ_ADMIN_VIEW = '''<div data-view="jinzai" hidden>
+<details class="howto"><summary>この画面の使い方（人材スカウト）</summary><div><ol><li><b>受付の開始</b>：特定募集情報等提供事業の届出（e-Gov）を出してから「受付を始める」を押します。押すまでは、サイトで登録もスカウトもできません。</li><li><b>資格証の確認</b>：「確認待ち」の登録者の「資格証を見る」で写真を開き、名前と資格が合っていれば「確認済みにする」。読めない・合わないときは「差し戻す」（本人にメールが届きます）。</li><li><b>不適切な登録・求人</b>：「止める」で会員企業から見えなくなります。求人票は「非公開にする」。</li><li>支援会は場の提供だけです。特定の方を企業に薦めたり、面接を取り持ったりしないでください（職業紹介になります）。</li></ol></div></details>
+<section class="card"><div class="todo-h"><h2>人材スカウト</h2><span id="jzOpenSt" class="tg"></span><button type="button" class="small-btn" id="jzOpenBtn"></button><button type="button" class="small-btn" id="jzReload">最新にする</button></div>
+<p class="hint" id="jzSum"></p><p class="err" id="jzErr" role="alert"></p>
+<div class="filters"><label>表示 <select id="jzV"><option value="w">登録者</option><option value="s">スカウト・応募</option><option value="j">求人票</option></select></label><label>状態 <select id="jzF"><option value="">すべて</option><option value="lic">資格証の確認待ち</option><option value="公開">公開中</option><option value="非公開">非公開</option><option value="停止">停止</option></select></label><label>さがす <input type="text" id="jzQ" placeholder="番号・名前・会社・職種"></label></div>
+<div class="tbl"><table class="list"><thead id="jzHead"></thead><tbody id="jzBody"><tr><td>読み込み中…</td></tr></tbody></table></div>
+<div id="jzImg" hidden style="margin-top:16px"><p><b id="jzImgT"></b> <button type="button" class="small-btn" id="jzImgX">閉じる</button></p><img id="jzImgI" alt="資格証の写真" style="max-width:100%;border:1px solid var(--line);border-radius:8px"></div>
+</section>
+</div>
+'''
+JZ_ADMIN_JS = r'''<script>
+(function(){var JD=null;
+function m(s){return s?(new Date(s).getMonth()+1)+'/'+new Date(s).getDate():''}
+function load(){$('jzErr').textContent='';api('admin.jinzai').then(function(r){JD=r;draw()}).catch(function(e){$('jzErr').textContent=e.message})}
+function draw(){if(!JD)return;var v=$('jzV').value,f=$('jzF').value,q=$('jzQ').value.trim().toLowerCase(),W=JD.workers,mo=new Date().toISOString().slice(0,7);
+ $('jzOpenSt').textContent=JD.open?'受付中':'停止中（準備中）';$('jzOpenSt').className='tg'+(JD.open?'':' yel');$('jzOpenBtn').textContent=JD.open?'受付を止める':'受付を始める';
+ var pub=W.filter(function(w){return w.status==='公開'}).length,lic=W.filter(function(w){return w.license==='確認待ち'}).length,sm=JD.scouts.filter(function(s){return s.kind==='scout'&&String(s.created).slice(0,7)===mo}).length,ac=JD.scouts.filter(function(s){return s.status==='承諾'}).length,hi=JD.scouts.filter(function(s){return s.hired}).length;
+ $('jzSum').innerHTML='登録者 <b>'+W.length+'</b> 人（公開中 '+pub+'）　資格証の確認待ち <b'+(lic?' style="color:#B3261E"':'')+'>'+lic+'</b>　今月のスカウト '+sm+' 件　連絡先のやりとり '+ac+' 件　採用の報告 '+hi+' 件　会員企業 '+JD.members.length+' 社';
+ $('jzF').disabled=v!=='w';
+ var hit=function(a){return!q||a.join(' ').toLowerCase().indexOf(q)>=0};
+ if(v==='w'){$('jzHead').innerHTML='<tr><th>番号・登録日</th><th>お名前・連絡先</th><th>職種・資格</th><th>地域・働き方</th><th>状態</th><th>資格証</th><th>操作</th></tr>';
+  var L=W.filter(function(w){if(f==='lic')return w.license==='確認待ち';if(f)return w.status===f;return true}).filter(function(w){return hit([w.id,w.name,w.email,w.quals.join(' '),w.areas])});
+  $('jzBody').innerHTML=L.length?L.map(function(w){return'<tr><td><b>'+esc(w.id)+'</b><br><small>'+m(w.created)+' 登録・スカウト '+w.scouts+'件</small></td><td>'+esc(w.name)+'<br><small>'+esc(w.email)+(w.phone?'<br>'+esc(w.phone):'')+'</small></td><td>'+esc(w.quals.join('、'))+'<br><small>'+esc(w.exp||'')+'</small></td><td><small>'+esc(w.areas)+'<br>'+esc(w.styles.join('、'))+'</small></td><td><span class="tg'+(w.status==='公開'?'':' yel')+'">'+esc(w.status)+'</span></td><td>'+(w.license==='確認済み'?'<span class="tg">確認済み</span>':w.license==='確認待ち'?'<span class="tg red">確認待ち</span>':w.license==='差し戻し'?'<span class="tg yel">差し戻し</span>':'―')+(w.hasLicense?'<br><button type="button" class="small-btn" data-jimg="'+esc(w.id)+'">資格証を見る</button>':'')+(w.hasLicense&&w.license!=='確認済み'?'<br><button type="button" class="small-btn fw-b" data-jlic="'+esc(w.id)+'" data-v="確認済み">確認済みにする</button><br><button type="button" class="small-btn" data-jlic="'+esc(w.id)+'" data-v="差し戻し">差し戻す</button>':'')+'</td><td style="white-space:nowrap">'+(w.status!=='停止'?'<button type="button" class="small-btn" data-jst="'+esc(w.id)+'" data-v="停止">止める</button>':'<button type="button" class="small-btn" data-jst="'+esc(w.id)+'" data-v="公開">止めるのをやめる</button>')+'</td></tr>'}).join(''):'<tr><td colspan="7">'+(W.length?'条件に合う登録者はいません':'まだ登録はありません')+'</td></tr>'}
+ if(v==='s'){$('jzHead').innerHTML='<tr><th>番号・日時</th><th>種類</th><th>会員企業</th><th>登録者</th><th>状態</th><th>文章</th></tr>';
+  var S=JD.scouts.filter(function(s){return hit([s.id,s.company,s.jz,s.message])});
+  $('jzBody').innerHTML=S.length?S.map(function(s){return'<tr><td><b>'+esc(s.id)+'</b><br><small>'+dt(s.created)+'</small></td><td>'+(s.kind==='apply'?'求人への声かけ':'スカウト')+'</td><td>'+esc(s.company)+'</td><td>'+esc(s.jz)+'</td><td><span class="tg'+(s.status==='承諾'?'':s.status==='辞退'?' yel':' pt')+'">'+(s.status==='承諾'?'連絡先を開示':s.status==='辞退'?'断られた':'返事待ち')+'</span>'+(s.hired?'<br><span class="tg">採用の報告 '+m(s.hired)+'</span>':'')+'</td><td><small style="white-space:pre-wrap">'+esc(String(s.message||'').slice(0,160))+'</small></td></tr>'}).join(''):'<tr><td colspan="6">まだありません</td></tr>'}
+ if(v==='j'){$('jzHead').innerHTML='<tr><th>番号</th><th>会員企業</th><th>求人</th><th>条件</th><th>状態</th><th>操作</th></tr>';
+  var J=JD.jobs.filter(function(j){return hit([j.id,j.company,j.title,j.qual,j.area])});
+  $('jzBody').innerHTML=J.length?J.map(function(j){return'<tr><td><b>'+esc(j.id)+'</b><br><small>'+m(j.updated)+' 更新</small></td><td>'+esc(j.company)+'</td><td><b>'+esc(j.title)+'</b><br><small>'+esc(j.qual)+'／'+esc(j.style)+'</small></td><td><small>'+esc(j.area)+'<br>'+esc(j.wage)+'<br>'+esc(j.hours)+'／'+esc(j.holidays)+'</small></td><td><span class="tg'+(j.status==='公開'?'':' yel')+'">'+esc(j.status)+'</span></td><td><button type="button" class="small-btn" data-jjob="'+esc(j.id)+'" data-v="'+(j.status==='公開'?'非公開':'公開')+'">'+(j.status==='公開'?'非公開にする':'公開に戻す')+'</button></td></tr>'}).join(''):'<tr><td colspan="6">まだありません</td></tr>'}
+}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.closest('[data-view="jinzai"]'))return;
+ if(b.id==='jzReload')load();
+ if(b.id==='jzImgX')$('jzImg').hidden=true;
+ if(b.id==='jzOpenBtn'){var on=!JD.open;if(!confirm(on?'人材スカウトの受付を始めますか？\n特定募集情報等提供事業の届出（e-Gov）を出してから始めてください。':'受付を止めますか？\n止めると、登録者もスカウトもサイトで使えなくなります（登録内容は残ります）。'))return;api('admin.jinzaiOpen',{open:on}).then(load).catch(function(x){$('jzErr').textContent=x.message})}
+ if(b.dataset.jimg){b.disabled=true;api('admin.jinzaiLicense',{id:b.dataset.jimg}).then(function(r){b.disabled=false;$('jzImgT').textContent=b.dataset.jimg+' の資格証';$('jzImgI').src=r.image;$('jzImg').hidden=false;$('jzImg').scrollIntoView({block:'start',behavior:'smooth'})}).catch(function(x){b.disabled=false;$('jzErr').textContent=x.message})}
+ if(b.dataset.jlic){var d={id:b.dataset.jlic,license:b.dataset.v};if(b.dataset.v==='差し戻し'){var rs=prompt('差し戻す理由（本人へのメールに入ります）','文字が読めませんでした');if(rs===null)return;d.reason=rs}api('admin.jinzaiSet',d).then(load).catch(function(x){$('jzErr').textContent=x.message})}
+ if(b.dataset.jst){if(b.dataset.v==='停止'&&!confirm(b.dataset.jst+' を止めますか？\n会員企業から見えなくなり、本人も「公開」に戻せなくなります。'))return;api('admin.jinzaiSet',{id:b.dataset.jst,status:b.dataset.v}).then(load).catch(function(x){$('jzErr').textContent=x.message})}
+ if(b.dataset.jjob)api('admin.jinzaiJob',{id:b.dataset.jjob,status:b.dataset.v}).then(load).catch(function(x){$('jzErr').textContent=x.message});
+});
+['jzV','jzF'].forEach(function(i){$(i).addEventListener('change',draw)});$('jzQ').addEventListener('input',draw);
+document.querySelector('.tab[data-v="jinzai"]').addEventListener('click',function(){if(!JD)load();else draw()});
+})();
+</script>
+'''
+
 ADMIN_BODY = f'''
 <div class="demo" id="demoBar" hidden>お試し表示です（メールは送られず、この端末の中だけで動きます）</div>
 <header class="top"><div class="in"><span class="brand">{MARK}<span><b>医療介護支援会</b><small>管理画面（担当者用）</small></span></span></div></header>
@@ -419,7 +465,7 @@ ADMIN_BODY = f'''
 <div id="panel" hidden>
 <div class="adm-top"><label class="actor" id="actorW">操作する人 <select id="actorSel" aria-label="操作する人"></select></label><button type="button" class="small-btn" id="logout">ログアウト</button></div>
 <section class="card todo" id="todo"><div class="todo-h"><h2>今やること</h2><span class="hint" id="todoAt"></span><button type="button" class="small-btn" id="tourBtn">はじめての方へ：操作の案内</button></div><ol class="todo-l" id="todoList"><li class="hint">読み込み中…</li></ol></section>
-<nav class="tabs" role="tablist"><button type="button" role="tab" class="tab on adm-only" data-v="inbox">案件管理<span class="cnt" id="newCnt" hidden></span></button><button type="button" role="tab" class="tab" data-v="keiyaku">電子契約</button><button type="button" role="tab" class="tab adm-only" data-v="roster">会員・相談者の名簿</button><button type="button" role="tab" class="tab" data-v="route" id="tabRoute">設定（提携先・担当者）</button><button type="button" role="tab" class="tab adm-only" data-v="log">対応ログ</button><button type="button" class="small-btn adm-only" id="snd" aria-pressed="true" style="margin-left:auto">警告音：オン</button></nav>
+<nav class="tabs" role="tablist"><button type="button" role="tab" class="tab on adm-only" data-v="inbox">案件管理<span class="cnt" id="newCnt" hidden></span></button><button type="button" role="tab" class="tab" data-v="keiyaku">電子契約</button><button type="button" role="tab" class="tab adm-only" data-v="roster">会員・相談者の名簿</button><button type="button" role="tab" class="tab" data-v="route" id="tabRoute">設定（提携先・担当者）</button><button type="button" role="tab" class="tab adm-only" data-v="log">対応ログ</button><button type="button" role="tab" class="tab adm-only" data-v="jinzai">人材スカウト</button><button type="button" class="small-btn adm-only" id="snd" aria-pressed="true" style="margin-left:auto">警告音：オン</button></nav>
 <div data-view="inbox">
 <details class="howto" id="howInbox"><summary>この画面の使い方（案件管理）</summary><div>
 <ol><li><b>赤い印の案件から</b>対応します。新しい受付ほど上に出ます。</li><li>案件の「受付の内容を見る」を押して、内容を読みます。</li><li>読んだら「状態」を進め、「振分け先」「担当」「次の対応予定日」を入れて<b>「保存」</b>を押します。</li><li>お客様に伝えることがあれば「お客様へ報告を作る」を押します。文面は自動で作られます。<b>送るかどうかは自分で決めます</b>（電話で伝えた・今回は送らない、も選べます）。</li><li>いちばん上の<b>種別</b>（企業・事業者／働く方／利用者・ご本人／ご家族／提携・協業の申込み／要望・ご意見／会員登録）を押すと、その種別だけを管理できます。状態・振分け先・対応の種類は種別ごとに変わります。</li><li>その下の数字のボタンを押すと、その状態の案件だけを表示します。</li></ol>
@@ -444,13 +490,13 @@ ADMIN_BODY = f'''
 <div data-view="log" hidden>
 <details class="howto"><summary>この画面の使い方（対応ログ）</summary><div><ol><li>管理画面でしたこと（案件の状態・メモ・報告・提携先への送付、契約書の送付・入金確認・退会、提携先や担当者の登録、ログイン）が、<b>いつ・だれが・何をしたか</b>で自動的に残ります。</li><li>サイトからの受付、毎月の請求書の自動送付、相手が契約書を承認したことも残ります。</li><li>「操作した人」は、画面右上の<b>「操作する人」</b>で選んだ名前です。操作の前に、自分の名前を選んでください。</li><li>番号を押すと、その案件へ移ります。「表計算ソフト用に保存」で、いま出ている記録をファイルに保存できます。</li><li>記録は消したり書き換えたりできません（Googleの台帳「対応履歴」に保存されます）。</li></ol></div></details>
 <section class="card">
-<div class="filters"><label>期間 <select id="lgP"><option value="1">今日（24時間）</option><option value="7" selected>7日</option><option value="30">30日</option><option value="">すべて</option></select></label><label>区分 <select id="lgA"><option value="">すべて</option><option>案件</option><option>受付</option><option>電子契約</option><option>設定</option><option>ログイン</option></select></label><label>操作した人 <select id="lgW"><option value="">すべて</option></select></label><label>さがす <input type="text" id="lgQ" placeholder="番号・名前・内容"></label><button type="button" class="small-btn" id="lgReload">最新にする</button><button type="button" class="small-btn" id="lgCsv">表計算ソフト用に保存</button></div>
+<div class="filters"><label>期間 <select id="lgP"><option value="1">今日（24時間）</option><option value="7" selected>7日</option><option value="30">30日</option><option value="">すべて</option></select></label><label>区分 <select id="lgA"><option value="">すべて</option><option>案件</option><option>受付</option><option>電子契約</option><option>設定</option><option>ログイン</option><option>人材</option></select></label><label>操作した人 <select id="lgW"><option value="">すべて</option></select></label><label>さがす <input type="text" id="lgQ" placeholder="番号・名前・内容"></label><button type="button" class="small-btn" id="lgReload">最新にする</button><button type="button" class="small-btn" id="lgCsv">表計算ソフト用に保存</button></div>
 <p class="hint" id="lgCount"></p>
 <div class="tbl"><table class="list lgt"><thead><tr><th>日時</th><th>区分</th><th>番号</th><th>したこと</th><th>内容</th><th>操作した人</th></tr></thead><tbody id="logBody"><tr><td colspan="6">読み込み中…</td></tr></tbody></table></div>
 <p class="err" id="errLog" role="alert"></p>
 </section>
 </div>
-<div data-view="route" hidden>
+{JZ_ADMIN_VIEW}<div data-view="route" hidden>
 <details class="howto"><summary>この画面の使い方（設定）</summary><div><ol><li><b>担当者</b>：案件の「担当」で選べる名前を登録します。</li><li><b>提携先の登録</b>：振分け先にする提携企業・専門家を、大分類・中分類・小分類・連絡先とあわせて登録します。案件では、分類を選ぶと当てはまる提携先だけが一覧に出ます。<b>メールを登録した提携先には、案件の「提携先へ送る」で案件を送れます。</b>登録済みの提携先は、一覧の「直す」「削除」で変えられます（その場で保存されます）。</li><li>新しい受付は、相談の内容から分類を自動で決め、当てはまる提携先がいれば振分け先に自動で入ります。</li><li>担当者は「担当者を保存する」を押すと反映されます。</li></ol></div></details>
 <section class="card" id="meSec">
 <h2>あなたのアカウント</h2>
@@ -790,7 +836,7 @@ function drawLog(){var pd=+$('lgP').value||0,ar=$('lgA').value,q=$('lgQ').value.
  $('lgW').innerHTML='<option value="">すべて</option>'+Object.keys(ws).sort().map(function(w){return'<option'+(w===cw?' selected':'')+'>'+esc(w)+'</option>'}).join('');var ac=$('lgW').value;
  LROWS=LOGS.filter(function(x){if(pd&&now-new Date(x.ts)>pd*864e5)return false;if(ar&&x.area!==ar)return false;if(ac&&(x.actor||'（記録なし）')!==ac)return false;return!q||[x.no,x.kind,x.text,x.staff,x.actor].join(' ').toLowerCase().indexOf(q)>=0});
  $('lgCount').textContent='表示中 '+LROWS.length+' 件'+(LROWS.length>500?'（画面には新しい500件まで。すべてはファイルに保存できます）':'');
- var AC={'案件':'','受付':'k4','電子契約':'k2','設定':'k3','ログイン':'k5'};
+ var AC={'案件':'','受付':'k4','電子契約':'k2','設定':'k3','ログイン':'k5','人材':'k2'};
  $('logBody').innerHTML=LROWS.slice(0,500).map(function(x){var t=String(x.text||''),f=t.split('\n')[0];
   return'<tr><td style="white-space:nowrap">'+dt(x.ts)+'</td><td><span class="kd '+(AC[x.area]||'')+'">'+esc(x.area||'')+'</span></td><td style="white-space:nowrap">'+(x.no?(/^IKK-/.test(x.no)?esc(x.no):'<button type="button" class="lnk" data-go="'+esc(x.no)+'">'+esc(x.no)+'</button>'):'―')+'</td><td><b>'+esc(x.kind)+'</b></td><td>'+(t.indexOf('\n')>=0||t.length>70?'<details><summary>'+esc(f.slice(0,70))+(f.length>70?'…':'')+'</summary><pre class="lg-pre">'+esc(t)+'</pre></details>':esc(t))+'</td><td>'+esc(x.actor||'―')+(x.staff&&x.staff!==x.actor?'<span class="sm">担当 '+esc(x.staff)+'</span>':'')+'</td></tr>'}).join('')||'<tr><td colspan="6">'+(LOGS.length?'条件に合う記録はありません':'まだ記録はありません')+'</td></tr>'}
 ['lgP','lgA','lgW'].forEach(function(id){$(id).addEventListener('change',drawLog)});$('lgQ').addEventListener('input',drawLog);$('lgReload').addEventListener('click',loadLog);
@@ -1129,10 +1175,10 @@ $('pSend').addEventListener('click',function(){var b=this,row={name:$('pName').v
 </html>
 """
 open(os.path.join(OUT, "partner.html"), "w", encoding="utf-8").write(PARTNER_PAGE)
-open(os.path.join(OUT, "admin.html"), "w", encoding="utf-8").write(HEAD("管理画面") + ADMIN_BODY + '<script src="config.js"></script>\n<script src="api.js"></script>\n' + ADM_DATA + ZONE_DATA + ZONE_JS + ADMIN_JS + ADM_HELP + "</body>\n</html>\n")
+open(os.path.join(OUT, "admin.html"), "w", encoding="utf-8").write(HEAD("管理画面") + ADMIN_BODY + '<script src="config.js"></script>\n<script src="api.js"></script>\n' + ADM_DATA + ZONE_DATA + ZONE_JS + ADMIN_JS.replace("\n})();\n</script>\n", "\n" + JZ_ADMIN_JS.replace("<script>", "").replace("</script>", "") + "})();\n</script>\n") + ADM_HELP + "</body>\n</html>\n")
 
 # ---------- Apps Script 一式 ----------
-gs = "/* このファイルは make_keiyaku.py が作りました。直すときは元のファイルを直してください */\n" + TEXTS + CORE + "\n" + open(os.path.join(HERE, "keiyaku_gas_main.js"), encoding="utf-8").read()
+gs = "/* このファイルは make_keiyaku.py が作りました。直すときは元のファイルを直してください */\n" + TEXTS + CORE + "\n" + open(os.path.join(HERE, "keiyaku_gas_main.js"), encoding="utf-8").read() + "\n" + open(os.path.join(HERE, "jinzai_gas.js"), encoding="utf-8").read()
 open(os.path.join(GAS, "コード.gs"), "w", encoding="utf-8").write(gs)
 shim = ("<script>window.IN_GAS=true;\n(function(){" + TEXTS + CORE +
         "window.KEIYAKU_CORE={TEMPLATES:TEMPLATES,FIELDS:FIELDS,normCond:normCond,buildBody:buildBody,yen:yen,MEMBER_LABEL:MEMBER_LABEL,teikeiText:teikeiText,teikeiCheck:teikeiCheck,normTeikei:normTeikei};})();\n"

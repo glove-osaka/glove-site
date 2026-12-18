@@ -21,6 +21,8 @@
 | keiyaku_core.js / keiyaku_gas_main.js | 会費計算・契約書の組み立て／受付の仕組み（Apps Script）本体 |
 | keiyaku_config.js | 受付の仕組みのURL（お客様用・管理画面用） |
 | gas/ | Apps Script に貼る完成品（コード.gs・admin.html・appsscript.json・設定のしかた.txt） |
+| jinzai_gas.js | 人材スカウトの受付の仕組み（make_keiyaku.py がコード.gs の最後に足す） |
+| jinzai_pages.py / jinzai/ | 人材スカウトのページ（/jinzai/ 説明・働く方・会員企業）と画面の動き。demo_shim.js＋demo_tail.js で「?demo=1」の見本を作る（本番と同じ処理を端末の中で動かす） |
 | gyakutai/ | 高齢者虐待の相談先検索のデータ（8府県・294市町村） |
 
 ## 作り直すとき
@@ -53,6 +55,8 @@
 - 立場とは別の窓口：提携・協業の申し込み（kyoryoku/teikei.html・大/中/小分類＋詳細、data.py の PARTNER_TAX）、要望の窓口（kyoryoku/youbou.html・名前なし可）
 - 特定商取引法に基づく表記（member/tokushoho.html）、登録番号 T1120001257469（会社概要・振込案内の請求書）
 - 会員規約の全文ページ（member/kiyaku.html）、個人会員の紹介コード自動発行（SK-○○○○○）
+
+- 人材スカウト（/jinzai/）：働く方は無料・名前を伏せて登録（メールの6けたでログイン、見せたくない勤務先、資格証の確認、6か月ごとの確認）。会員企業（入金確認済みの事業所・法人・協賛）は無料でスカウト（毎月30件・同じ方へ1回）と求人票。承諾したときだけ連絡先を開示。管理画面「人材スカウト」タブ。届出（特定募集情報等提供事業）を出すまで「受付を始める」は押さない（スクリプト プロパティ JZ_OPEN）
 
 ## 残っていること
 | 項目 | 担当 |

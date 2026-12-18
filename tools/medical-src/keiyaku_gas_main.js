@@ -126,7 +126,7 @@ function routeSet_(d) {
 /* 対応ログ：だれが・いつ・何をしたかを「対応履歴」シートに残す（案件・電子契約・設定・ログイン・自動の送信） */
 var HIST_HEAD = ["日時", "受付番号・契約番号", "種類", "内容", "担当", "操作した人", "区分"], ACTOR_ = "";
 function histSheet_() { var sh = sheetOf_(HIST, HIST_HEAD); if (sh.getLastColumn() < HIST_HEAD.length) sh.getRange(1, 1, 1, HIST_HEAD.length).setValues([HIST_HEAD]); return sh; }
-function areaOf_(no, kind) { no = String(no || ""); if (/^IKK-/.test(no)) return "電子契約"; if (/^(IK|IKT|IKY|IKM)[A-Z]*-/.test(no)) return /^受付/.test(kind) ? "受付" : "案件"; return /ログイン|パスワード/.test(kind) ? "ログイン" : "設定"; }
+function areaOf_(no, kind) { no = String(no || ""); if (/^IKK-/.test(no)) return "電子契約"; if (/^(IK|IKT|IKY|IKM)[A-Z]*-/.test(no)) return /^受付/.test(kind) ? "受付" : "案件"; if (/^(JZ|SC|KY)-/.test(no)) return "人材"; return /ログイン|パスワード/.test(kind) ? "ログイン" : "設定"; }
 function hist_(no, kind, text, staff, actor, area) { try { histSheet_().appendRow([new Date(), no || "", kind, String(text || "").slice(0, 3000), staff || "", actor != null ? actor : ACTOR_, area || areaOf_(no, kind)]); } catch (e) { } }
 function logRows_(d) {
   var sh = histSheet_(), last = sh.getLastRow(); if (last < 2) return [];
@@ -320,6 +320,8 @@ function alertCheck() {
   // 以前は「知らせた記録」を受付ごと・日ごとに1つずつ残していたため、たまり続けていた。古い形の記録は消す
   Object.keys(pr.getProperties()).forEach(function (k) { if (k.indexOf("al_") === 0) pr.deleteProperty(k); });
   // 知らせた記録は1つにまとめ、今も遅れている受付の分だけ残す（たまらない）
+  // 人材スカウトの「まだ探していますか」は1日1回だけ
+  try { if (pr.getProperty("JZ_DAY") !== today) { pr.setProperty("JZ_DAY", today); jzDaily_(); } } catch (e) { Logger.log(e); }
   var sent = parse_(pr.getProperty("ALERTED"), {}), keep = {};
   caseRows_().forEach(function (c) {
     if (isDone_(c)) return;
@@ -376,6 +378,7 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents || "{}"), a = String(d.action || "");
     if (d.kind === "inbox") { lock.waitLock(20000); return json(inbox_(d)); }
     if (a.indexOf("admin.") === 0) return json(adminPost_(a, d));
+    if (a.indexOf("jz.") === 0 || a.indexOf("co.") === 0) { lock.waitLock(20000); return json(jinzai_(a, d)); }
     if (a.indexOf("client.") !== 0) return json({ ok: false, error: "この操作はできません" });
     lock.waitLock(20000);
     if (a === "client.apply") return json(apply_(d));
@@ -728,6 +731,7 @@ function adminDo_(a, d, S) {
     if (a === "admin.preview") return { ok: true, cond: normCond(d.cond), body: buildBody(d.template, d.cond, d.note, d.party) };
     if (a === "admin.issue") { d._issuer = S.name; var ri = issue_(d), ti = tplOf(d.template), pp = d.party || {}; hist_(ri.id, d.draft ? "契約書の下書きを送った" : "契約書を送った", (ti && ti.base ? memberTitle(ti.mtype) : ti ? ti.title : "") + "\n" + (pp.company ? pp.company + " " : "") + (pp.name || "") + "（" + (pp.email || "") + "）", "", null, "電子契約"); return ri; }
     if (a === "admin.list") return { ok: true, rows: rows_().reverse().filter(function (r) { return S.role === "admin" || String(r.issuer || "") === S.name; }).slice(0, 300).map(function (r) { return { id: r.id, title: r.title, party_name: r.party_name, party_company: r.party_company, party_email: r.party_email, status: r.status, template: r.template, paid: r.paid ? new Date(r.paid).toISOString() : "", created: r.created ? new Date(r.created).toISOString() : "", viewed: r.viewed ? new Date(r.viewed).toISOString() : "", signed: r.signed ? new Date(r.signed).toISOString() : "", draft: r.draft, refcode: r.refcode || "", typeLabel: (function () { var c = parse_(r.cond, null); return c && MEMBER_LABEL[c.type] || ""; })(), pay: (function () { var c = parse_(r.cond, null); return c ? c.pay : ""; })(), phone: (parse_(r.values, {}) || {}).phone || "", billed: parse_(r.billed, []).slice(-1)[0] || "", stopped: r.stopped ? new Date(r.stopped).toISOString() : "", case_no: String(r.case_no || ""), feedback: parse_(r.feedback, null), prev: String(r.prev || ""), issuer: String(r.issuer || "") }; }) };
+    if (a.indexOf("admin.jinzai") === 0) return jzAdmin_(a, d);
     var o = find_("id", d.id); if (!o) throw new Error("見つかりません");
     if (S.role !== "admin" && String(o.issuer || "") !== S.name) throw new Error("自分が送った契約書だけを見たり操作したりできます");
     if (a === "admin.get") return getForEdit_(o);

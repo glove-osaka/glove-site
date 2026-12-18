@@ -1,5 +1,5 @@
 /* このファイルは make_keiyaku.py が作りました。直すときは元のファイルを直してください */
-var CASE_SEGS = [{"key": "kigyo", "name": "企業・事業者", "match": ["企業・事業者"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "ヒアリング・面談", "振分け済み", "提携先対応中", "提案・見積り中", "契約・導入の準備中", "完了", "見送り"], "need": ["振分け済み", "提携先対応中", "提案・見積り中", "契約・導入の準備中"], "mk": ["電話した", "メールした", "訪問・面談した", "課題を聞き取った", "提携先へ紹介した", "提携先と打ち合わせた", "提案書・見積りを送った", "補助金・制度の情報を送った", "会員制度を案内した", "先方の返事待ち", "提携先の返事待ち", "完了の連絡をした", "その他"], "note": "提携先へ会社の情報を渡す前に、先方の了承を取ってください。", "done": ["完了", "見送り"]}, {"key": "hataraku", "name": "医療・介護で働く方", "match": ["医療・介護で働く方"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "お話を伺っている", "専門家・窓口へつないだ", "継続して相談中", "完了", "見送り"], "need": ["専門家・窓口へつないだ"], "mk": ["電話した", "メールした", "面談した（オンライン含む）", "悩み・状況を聞き取った", "公的な相談窓口を案内した", "専門家（社労士・弁護士など）へつないだ", "求人・資格・研修の情報を送った", "ご本人の返事待ち", "完了の連絡をした", "その他"], "note": "お名前を伏せた相談もあります。勤務先へは、ご本人の同意なく連絡しないでください。", "done": ["完了", "見送り"]}, {"key": "honnin", "name": "利用者・ご本人", "match": ["利用者・ご本人"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "会員施設の確認", "状況の聞き取り", "振分け済み", "提携先対応中", "利用・手続きの準備中", "完了", "見送り"], "need": ["振分け済み", "提携先対応中", "利用・手続きの準備中"], "mk": ["電話した", "メールした", "面談・訪問した", "状況を聞き取った", "通っている病院・施設に確認した", "施設へ会員制度を案内した", "会員の病院・施設を紹介した", "地域包括支援センターなど公的窓口を案内した", "提携先へ紹介した", "資料・見積りを送った", "ご本人の返事待ち", "提携先の返事待ち", "完了の連絡をした", "その他"], "note": "通っている病院・施設が会員かを必ず確かめてください（会員でなければ「会員施設の確認」に記録）。提携先へ情報を渡す前に、ご本人の同意を取ってください。", "done": ["完了", "見送り"]}, {"key": "kazoku", "name": "ご家族", "match": ["ご家族"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "会員施設の確認", "状況の聞き取り", "振分け済み", "提携先対応中", "利用・手続きの準備中", "完了", "見送り"], "need": ["振分け済み", "提携先対応中", "利用・手続きの準備中"], "mk": ["電話した", "メールした", "面談・訪問した", "ご家族から状況を聞き取った", "ご本人の意向を確かめた", "ケアマネジャーと連絡をとった", "通っている病院・施設に確認した", "施設へ会員制度を案内した", "会員の病院・施設を紹介した", "地域包括支援センターなど公的窓口を案内した", "提携先へ紹介した", "資料・見積りを送った", "ご家族の返事待ち", "提携先の返事待ち", "完了の連絡をした", "その他"], "note": "ご本人が通っている病院・施設が会員かを必ず確かめてください（会員でなければ「会員施設の確認」に記録）。ご本人の情報を提携先へ渡すときは、ご本人（または代理の方）の同意を確かめてください。", "done": ["完了", "見送り"]}, {"key": "none", "name": "立場の選択なし", "match": ["分からない・近いものがない"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "振分け済み", "提携先対応中", "提案・見積り中", "完了", "見送り"], "need": ["振分け済み", "提携先対応中", "提案・見積り中"], "mk": ["電話した", "メールした", "面談した", "状況を聞き取った", "公的な窓口を案内した", "提携先へ紹介した", "見積り・資料を送った", "お客様の返事待ち", "提携先の返事待ち", "完了の連絡をした", "その他"], "note": "まずお話を伺い、どの種別の相談か確かめてから進めてください。", "done": ["完了", "見送り"]}, {"key": "teikei", "name": "提携・協業の申込み", "match": ["提携・協業の申し込み"], "route": "self", "word": "お申し込み", "steps": ["新規受付", "内容確認中", "面談日の調整中", "面談済み", "社内で検討中", "契約の手続き中", "提携開始", "見送り"], "done": ["提携開始", "見送り"], "need": [], "mk": ["電話した", "メールした", "面談日を決めた", "事務所（大阪市北区）で面談した", "オンラインで面談した", "先方を訪問した", "会社案内・資料を受け取った", "社内で検討した", "提携の契約書を送った", "先方の返事待ち", "結果を連絡した", "その他"], "note": "提携・協業の申込みは、提携先へは振り分けず当会で対応します。提携開始になったら「提携先一覧に登録する」を押してください。"}, {"key": "youbou", "name": "要望・ご意見", "match": ["要望・ご意見"], "route": "self", "word": "ご意見", "steps": ["新規受付", "内容確認中", "社内で検討中", "対応を決めた", "対応済み", "見送り"], "done": ["対応済み", "見送り"], "need": [], "mk": ["内容を社内で共有した", "電話した", "メールした", "サービス・サイトに反映した", "お礼・結果を連絡した", "その他"], "note": "要望・ご意見は当会で対応します。お返事が要らない方もいるので、連絡は内容を見て判断してください。"}, {"key": "kaiin", "name": "会員登録の申込み", "match": ["会員登録"], "route": "self", "word": "お申し込み", "steps": ["新規受付", "内容確認中", "契約書を送った", "入金待ち", "登録完了", "見送り"], "done": ["登録完了", "見送り"], "need": [], "mk": ["電話した", "メールした", "契約書を送った", "入金を確認した", "登録完了を連絡した", "その他"], "note": "契約書の状況と入金は「電子契約」の画面で確かめられます。"}];
+var CASE_SEGS = [{"key": "kigyo", "name": "企業・事業者", "match": ["企業・事業者"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "ヒアリング・面談", "振分け済み", "提携先対応中", "提案・見積り中", "契約・導入の準備中", "完了", "見送り"], "need": ["振分け済み", "提携先対応中", "提案・見積り中", "契約・導入の準備中"], "mk": ["電話した", "メールした", "訪問・面談した", "課題を聞き取った", "提携先へ紹介した", "提携先と打ち合わせた", "提案書・見積りを送った", "補助金・制度の情報を送った", "会員制度を案内した", "人材スカウトを案内した", "先方の返事待ち", "提携先の返事待ち", "完了の連絡をした", "その他"], "note": "提携先へ会社の情報を渡す前に、先方の了承を取ってください。", "done": ["完了", "見送り"]}, {"key": "hataraku", "name": "医療・介護で働く方", "match": ["医療・介護で働く方"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "お話を伺っている", "専門家・窓口へつないだ", "継続して相談中", "完了", "見送り"], "need": ["専門家・窓口へつないだ"], "mk": ["電話した", "メールした", "面談した（オンライン含む）", "悩み・状況を聞き取った", "公的な相談窓口を案内した", "専門家（社労士・弁護士など）へつないだ", "求人・資格・研修の情報を送った", "人材スカウトを案内した", "ご本人の返事待ち", "完了の連絡をした", "その他"], "note": "お名前を伏せた相談もあります。勤務先へは、ご本人の同意なく連絡しないでください。", "done": ["完了", "見送り"]}, {"key": "honnin", "name": "利用者・ご本人", "match": ["利用者・ご本人"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "会員施設の確認", "状況の聞き取り", "振分け済み", "提携先対応中", "利用・手続きの準備中", "完了", "見送り"], "need": ["振分け済み", "提携先対応中", "利用・手続きの準備中"], "mk": ["電話した", "メールした", "面談・訪問した", "状況を聞き取った", "通っている病院・施設に確認した", "施設へ会員制度を案内した", "会員の病院・施設を紹介した", "地域包括支援センターなど公的窓口を案内した", "提携先へ紹介した", "資料・見積りを送った", "ご本人の返事待ち", "提携先の返事待ち", "完了の連絡をした", "その他"], "note": "通っている病院・施設が会員かを必ず確かめてください（会員でなければ「会員施設の確認」に記録）。提携先へ情報を渡す前に、ご本人の同意を取ってください。", "done": ["完了", "見送り"]}, {"key": "kazoku", "name": "ご家族", "match": ["ご家族"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "会員施設の確認", "状況の聞き取り", "振分け済み", "提携先対応中", "利用・手続きの準備中", "完了", "見送り"], "need": ["振分け済み", "提携先対応中", "利用・手続きの準備中"], "mk": ["電話した", "メールした", "面談・訪問した", "ご家族から状況を聞き取った", "ご本人の意向を確かめた", "ケアマネジャーと連絡をとった", "通っている病院・施設に確認した", "施設へ会員制度を案内した", "会員の病院・施設を紹介した", "地域包括支援センターなど公的窓口を案内した", "提携先へ紹介した", "資料・見積りを送った", "ご家族の返事待ち", "提携先の返事待ち", "完了の連絡をした", "その他"], "note": "ご本人が通っている病院・施設が会員かを必ず確かめてください（会員でなければ「会員施設の確認」に記録）。ご本人の情報を提携先へ渡すときは、ご本人（または代理の方）の同意を確かめてください。", "done": ["完了", "見送り"]}, {"key": "none", "name": "立場の選択なし", "match": ["分からない・近いものがない"], "route": "partner", "word": "ご相談", "steps": ["新規受付", "内容確認中", "振分け済み", "提携先対応中", "提案・見積り中", "完了", "見送り"], "need": ["振分け済み", "提携先対応中", "提案・見積り中"], "mk": ["電話した", "メールした", "面談した", "状況を聞き取った", "公的な窓口を案内した", "提携先へ紹介した", "見積り・資料を送った", "お客様の返事待ち", "提携先の返事待ち", "完了の連絡をした", "その他"], "note": "まずお話を伺い、どの種別の相談か確かめてから進めてください。", "done": ["完了", "見送り"]}, {"key": "teikei", "name": "提携・協業の申込み", "match": ["提携・協業の申し込み"], "route": "self", "word": "お申し込み", "steps": ["新規受付", "内容確認中", "面談日の調整中", "面談済み", "社内で検討中", "契約の手続き中", "提携開始", "見送り"], "done": ["提携開始", "見送り"], "need": [], "mk": ["電話した", "メールした", "面談日を決めた", "事務所（大阪市北区）で面談した", "オンラインで面談した", "先方を訪問した", "会社案内・資料を受け取った", "社内で検討した", "提携の契約書を送った", "先方の返事待ち", "結果を連絡した", "その他"], "note": "提携・協業の申込みは、提携先へは振り分けず当会で対応します。提携開始になったら「提携先一覧に登録する」を押してください。"}, {"key": "youbou", "name": "要望・ご意見", "match": ["要望・ご意見"], "route": "self", "word": "ご意見", "steps": ["新規受付", "内容確認中", "社内で検討中", "対応を決めた", "対応済み", "見送り"], "done": ["対応済み", "見送り"], "need": [], "mk": ["内容を社内で共有した", "電話した", "メールした", "サービス・サイトに反映した", "お礼・結果を連絡した", "その他"], "note": "要望・ご意見は当会で対応します。お返事が要らない方もいるので、連絡は内容を見て判断してください。"}, {"key": "kaiin", "name": "会員登録の申込み", "match": ["会員登録"], "route": "self", "word": "お申し込み", "steps": ["新規受付", "内容確認中", "契約書を送った", "入金待ち", "登録完了", "見送り"], "done": ["登録完了", "見送り"], "need": [], "mk": ["電話した", "メールした", "契約書を送った", "入金を確認した", "登録完了を連絡した", "その他"], "note": "契約書の状況と入金は「電子契約」の画面で確かめられます。"}];
 var FIELD_LIST = ["経営・業務の改善", "採用・定着・研修", "補助金・助成金の情報", "共同購入・固定費の見直し", "専門家への相談", "事業承継・連携", "職場・働き方の相談", "資格・研修・キャリア", "福利厚生・暮らしの優待", "病院・施設・在宅サービスの相談先", "退院・入居前後の暮らしの準備", "医療費・介護費の制度", "家族の介護と仕事の両立", "お金の管理・成年後見", "買い物・移動などの生活支援", "引越し・住み替え・家財の整理", "終活・相続・遺品整理", "その他・まだ分からない", "提携・協業の申し込み", "要望・ご意見", "会員登録（事業所会員）", "会員登録（法人会員）", "会員登録（協賛会員）", "会員登録（個人会員（営業協力者））"];
 var ROUTE_AUTO = {"経営・業務の改善": ["経営・管理の支援", "経営コンサルティング"], "採用・定着・研修": ["人材・採用・教育", "採用・人材サービス"], "補助金・助成金の情報": ["経営・管理の支援", "補助金・資金"], "共同購入・固定費の見直し": ["固定費の見直し", "契約の見直し"], "専門家への相談": ["経営・管理の支援", "士業・専門家"], "事業承継・連携": ["経営・管理の支援", "経営コンサルティング"], "職場・働き方の相談": ["経営・管理の支援", "士業・専門家"], "資格・研修・キャリア": ["働く方の福利厚生・キャリア", "キャリア"], "福利厚生・暮らしの優待": ["働く方の福利厚生・キャリア", "福利厚生"], "病院・施設・在宅サービスの相談先": ["医療・介護サービスの連携", "介護"], "退院・入居前後の暮らしの準備": ["医療・介護サービスの連携", "医療"], "医療費・介護費の制度": ["医療・介護サービスの連携", "介護"], "家族の介護と仕事の両立": ["医療・介護サービスの連携", "介護"], "お金の管理・成年後見": ["暮らし・生活の支援（利用者・ご家族向け）", "お金・法律"], "買い物・移動などの生活支援": ["暮らし・生活の支援（利用者・ご家族向け）", "生活サービス"], "引越し・住み替え・家財の整理": ["暮らし・生活の支援（利用者・ご家族向け）", "住まい"], "終活・相続・遺品整理": ["暮らし・生活の支援（利用者・ご家族向け）", "お金・法律"]};
 var KIYAKU_TEXT = "医療介護支援会　会員規約（事業所・法人・協賛会員）\n\n第1条（目的と適用）\n1　この規約は、株式会社グローブ（以下「当社」）が運営する「医療介護支援会」（以下「本会」）の会員制サービスの利用条件を定めるものです。\n2　この規約は、事業所会員・法人会員・協賛会員（以下あわせて「会員」）に適用します。個人会員には「個人会員規約」を適用します。\n\n第2条（本会の性格）\n本会は、当社が提供する会員制のサービスです。中小企業等協同組合法その他の法令に基づく組合や社団ではなく、会員が本会の出資者や構成員となるものではありません。契約・会費・入退会・個人情報の管理は、当社が行います。\n\n第3条（会員の種類）\n1　事業所会員：病院・診療所・介護事業所・薬局など1つの事業所\n2　法人会員：複数の事業所を運営する法人\n3　協賛会員：医療・介護に関わる方へサービスを提供する企業で、当社の審査を通過したもの\n\n第4条（入会の申込みと契約の成立）\n1　入会を希望する方は、本会のウェブサイトから申し込み、当社が送る電子契約でこの規約を確認し、必要事項の記入と押印をして承認します。\n2　入会の契約は、申込者が電子契約で承認した時に成立します。\n3　当社は、申込者が次のいずれかに当たる場合、入会をお断りすることがあります。理由は開示しないことがあります。\n　(1) 申込内容に偽りや誤りがある\n　(2) 過去にこの規約に反して退会させられたことがある\n　(3) 反社会的勢力に当たる、または関わりがある\n　(4) その他、当社が会員とすることが適当でないと判断した\n\n第5条（会費）\n1　会費（税込）は次のとおりとします。年間払いは、いずれも月額の10か月分とします。\n　(1) 事業所会員：月額5,500円（職員5名まで）。職員が5名を超える場合は1名につき500円を加算\n　(2) 法人会員：1か所目5,500円、2か所目から1か所につき5,000円（いずれも職員5名まで）。5名を超える職員1名につき500円を加算\n　(3) 協賛会員：月額33,000円（年間払い330,000円）\n2　職員の数は、入会時と更新時に会員が申告した人数とします。契約期間中に事業所や職員が増えた場合は、会員は当社に速やかに知らせ、翌月分から変更後の会費とします。\n3　会費は、入会の翌月1日から発生します。入会した月の会費はかかりません。\n\n第6条（会費の支払い）\n1　会費は前払いとし、当社が指定する銀行口座への振込みで支払うものとします。振込手数料は会員の負担とします。\n2　当社は、毎月1日に翌月分の会費の請求書をメールで送ります。入会時は、入会の手続きが終わった時に請求書を送ります。\n3　月払いの会員は、毎月10日までに翌月分の会費を支払います。入会時は、入会日から7日以内に翌月分を支払います。\n4　年間払いの会員は、12か月分の会費を、入会時は入会日から7日以内に、更新時は新しい12か月が始まる月の前月10日までに支払います。\n5　支払日が金融機関の休業日の場合は、その前の営業日までに支払うものとします。\n\n第7条（入会金と創設会員）\n1　創設会員は、事業所会員・法人会員の数が合わせて100社に達するまでに入会した会員とします。\n2　創設会員の入会金は免除します。創設会員以外の入会金は、別に定めて公表します。\n\n第8条（紹介特典）\n創設会員の募集期間中に、会員の紹介で事業所会員または法人会員が3社入会した場合、その会員の会費を1年分免除します。免除は、3社目の入会を確認した月の翌月分から適用します。年間払いで支払済みの会費がある場合は、次の更新時から免除します。\n\n第9条（契約期間と更新）\n1　契約期間は、会費が発生する月の1日から1年間とします。月払いの会員も同じです。\n2　期間が終わる1か月前までに会員または当社から解約の申し出がない場合、契約は同じ条件で1年間更新され、以後も同様とします。\n3　当社は、更新の2か月前までに、会員に更新日と解約の申し出の期限をメールで知らせます。\n\n第10条（解約）\n1　会員は、契約期間が終わる1か月前までに当社所定の方法で申し出ることで、期間の終了をもって解約できます。\n2　月払いの会員が契約期間の途中で解約する場合、契約期間の残りの月数分の会費を、解約日の属する月の末日までに支払うものとします。\n3　年間払いの会員が契約期間の途中で解約する場合、支払済みの会費は返金しません。\n4　第2項と第3項は、次条の場合には適用しません。\n\n第11条（効果が出なかった場合の途中解約）\n1　入会後、当社が提案する経費の削減などを会員が実施したにもかかわらず、会費が発生してから3か月の時点で、その効果の額が同じ期間に支払った会費の額を下回る場合、会員は残りの月数分の会費を支払うことなく解約できます。\n2　会員が当社の提案に同意しなかった場合、または同意した提案を実施しなかった場合は、前項を適用しません。\n3　効果の額は、会員が提出する請求書などの資料をもとに、当社と会員が確認して決めます。\n\n第12条（サービスの内容と範囲）\n1　当社は、会員に対し、本会のウェブサイトに示す支援（情報の提供、相談内容の整理、専門家・提携先へのおつなぎ、経費の見直しの提案など）を提供します。\n2　当社は、診断・治療などの医療の判断、法律・税務・労務の専門的な判断、補助金などの申請書類の作成、職業紹介、事業の売買の仲介は行いません。これらは、資格や許可を持つ専門家・提携先が担当します。\n3　当社は、患者・利用者の個人情報を受け取りません。会員は、当社への相談に患者・利用者を特定できる情報を含めないものとします。\n4　提携先が提供するサービスの契約は、会員と提携先の間で結ばれ、当社はその当事者になりません。\n5　当社は、提案や情報によって経費の削減や売上などの特定の結果が生じることを保証しません（第11条の途中解約を除きます）。\n\n第13条（手数料と紹介料の開示）\n1　当社は、会員が提携先のサービスを利用した場合に、提携先から手数料を受け取ることがあります。その場合は、提案の時にその旨を知らせます。\n2　当社は、弁護士・税理士・社会保険労務士・行政書士などの専門家から紹介料を受け取りません。\n3　当社は、会員を紹介した個人会員に、その会員の会費・手数料の一部を紹介料として支払います。紹介料は当社の受け取る会費・手数料から支払うもので、会員の会費に上乗せするものではありません。\n\n第14条（協賛会員の特則）\n1　協賛会員の入会には、当社の審査が必要です。\n2　協賛会員の紹介・掲載は、広告であることを明示して行います。当社は、他の会員に協賛会員の商品・サービスの購入を強いません。\n\n第15条（禁止事項）\n会員は、次の行為をしてはなりません。\n　(1) 他の会員・提携先・当社の信用を傷つける行為\n　(2) 本会で知った他の会員の情報を、その会員の同意なく営業や第三者への提供に使う行為\n　(3) 本会の名称を、当社の承諾なく宣伝に使う行為\n　(4) 法令や公序良俗に反する行為\n\n第16条（会費の滞納と退会）\n1　会費の支払いが期日から1か月以上遅れた場合、当社はサービスの提供を止めることがあります。\n2　会員がこの規約に重大な違反をし、当社が求めても改めない場合、当社は契約を解除できます。この場合、支払済みの会費は返金せず、未払いの会費はただちに支払うものとします。\n\n第17条（個人情報）\n当社は、会員の個人情報を、本会のウェブサイトに示す「個人情報の取り扱い」に従って取り扱います。会員の同意なく、提携先や個人会員に会員の情報を渡しません。\n\n第18条（反社会的勢力の排除）\n会員と当社は、自らとその役員が暴力団などの反社会的勢力でないこと、反社会的勢力と関わりを持たないことを確約します。相手がこれに反した場合、催告なく契約を解除できます。\n\n第19条（責任の範囲）\n当社は、本会のサービスに関して会員に生じた損害について、当社の故意または重大な過失による場合を除き、損害が生じた月の会費の額を上限として責任を負います。\n\n第20条（規約の変更）\n1　当社は、会員の利益になる場合、または変更の必要性・内容の相当性などに照らして合理的な場合に、この規約を変更できます。\n2　変更するときは、効力が生じる日の1か月前までに、変更の内容と効力が生じる日を、本会のウェブサイトとメールで知らせます。\n3　会費の値上げは、次の更新時から適用します。\n\n第21条（準拠法と管轄）\nこの規約は日本の法律に従います。この規約に関する紛争は、大阪地方裁判所を第一審の専属的合意管轄裁判所とします。";
@@ -264,7 +264,7 @@ function routeSet_(d) {
 /* 対応ログ：だれが・いつ・何をしたかを「対応履歴」シートに残す（案件・電子契約・設定・ログイン・自動の送信） */
 var HIST_HEAD = ["日時", "受付番号・契約番号", "種類", "内容", "担当", "操作した人", "区分"], ACTOR_ = "";
 function histSheet_() { var sh = sheetOf_(HIST, HIST_HEAD); if (sh.getLastColumn() < HIST_HEAD.length) sh.getRange(1, 1, 1, HIST_HEAD.length).setValues([HIST_HEAD]); return sh; }
-function areaOf_(no, kind) { no = String(no || ""); if (/^IKK-/.test(no)) return "電子契約"; if (/^(IK|IKT|IKY|IKM)[A-Z]*-/.test(no)) return /^受付/.test(kind) ? "受付" : "案件"; return /ログイン|パスワード/.test(kind) ? "ログイン" : "設定"; }
+function areaOf_(no, kind) { no = String(no || ""); if (/^IKK-/.test(no)) return "電子契約"; if (/^(IK|IKT|IKY|IKM)[A-Z]*-/.test(no)) return /^受付/.test(kind) ? "受付" : "案件"; if (/^(JZ|SC|KY)-/.test(no)) return "人材"; return /ログイン|パスワード/.test(kind) ? "ログイン" : "設定"; }
 function hist_(no, kind, text, staff, actor, area) { try { histSheet_().appendRow([new Date(), no || "", kind, String(text || "").slice(0, 3000), staff || "", actor != null ? actor : ACTOR_, area || areaOf_(no, kind)]); } catch (e) { } }
 function logRows_(d) {
   var sh = histSheet_(), last = sh.getLastRow(); if (last < 2) return [];
@@ -458,6 +458,8 @@ function alertCheck() {
   // 以前は「知らせた記録」を受付ごと・日ごとに1つずつ残していたため、たまり続けていた。古い形の記録は消す
   Object.keys(pr.getProperties()).forEach(function (k) { if (k.indexOf("al_") === 0) pr.deleteProperty(k); });
   // 知らせた記録は1つにまとめ、今も遅れている受付の分だけ残す（たまらない）
+  // 人材スカウトの「まだ探していますか」は1日1回だけ
+  try { if (pr.getProperty("JZ_DAY") !== today) { pr.setProperty("JZ_DAY", today); jzDaily_(); } } catch (e) { Logger.log(e); }
   var sent = parse_(pr.getProperty("ALERTED"), {}), keep = {};
   caseRows_().forEach(function (c) {
     if (isDone_(c)) return;
@@ -514,6 +516,7 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents || "{}"), a = String(d.action || "");
     if (d.kind === "inbox") { lock.waitLock(20000); return json(inbox_(d)); }
     if (a.indexOf("admin.") === 0) return json(adminPost_(a, d));
+    if (a.indexOf("jz.") === 0 || a.indexOf("co.") === 0) { lock.waitLock(20000); return json(jinzai_(a, d)); }
     if (a.indexOf("client.") !== 0) return json({ ok: false, error: "この操作はできません" });
     lock.waitLock(20000);
     if (a === "client.apply") return json(apply_(d));
@@ -866,6 +869,7 @@ function adminDo_(a, d, S) {
     if (a === "admin.preview") return { ok: true, cond: normCond(d.cond), body: buildBody(d.template, d.cond, d.note, d.party) };
     if (a === "admin.issue") { d._issuer = S.name; var ri = issue_(d), ti = tplOf(d.template), pp = d.party || {}; hist_(ri.id, d.draft ? "契約書の下書きを送った" : "契約書を送った", (ti && ti.base ? memberTitle(ti.mtype) : ti ? ti.title : "") + "\n" + (pp.company ? pp.company + " " : "") + (pp.name || "") + "（" + (pp.email || "") + "）", "", null, "電子契約"); return ri; }
     if (a === "admin.list") return { ok: true, rows: rows_().reverse().filter(function (r) { return S.role === "admin" || String(r.issuer || "") === S.name; }).slice(0, 300).map(function (r) { return { id: r.id, title: r.title, party_name: r.party_name, party_company: r.party_company, party_email: r.party_email, status: r.status, template: r.template, paid: r.paid ? new Date(r.paid).toISOString() : "", created: r.created ? new Date(r.created).toISOString() : "", viewed: r.viewed ? new Date(r.viewed).toISOString() : "", signed: r.signed ? new Date(r.signed).toISOString() : "", draft: r.draft, refcode: r.refcode || "", typeLabel: (function () { var c = parse_(r.cond, null); return c && MEMBER_LABEL[c.type] || ""; })(), pay: (function () { var c = parse_(r.cond, null); return c ? c.pay : ""; })(), phone: (parse_(r.values, {}) || {}).phone || "", billed: parse_(r.billed, []).slice(-1)[0] || "", stopped: r.stopped ? new Date(r.stopped).toISOString() : "", case_no: String(r.case_no || ""), feedback: parse_(r.feedback, null), prev: String(r.prev || ""), issuer: String(r.issuer || "") }; }) };
+    if (a.indexOf("admin.jinzai") === 0) return jzAdmin_(a, d);
     var o = find_("id", d.id); if (!o) throw new Error("見つかりません");
     if (S.role !== "admin" && String(o.issuer || "") !== S.name) throw new Error("自分が送った契約書だけを見たり操作したりできます");
     if (a === "admin.get") return getForEdit_(o);
@@ -936,4 +940,353 @@ function sendInvite_(o, fin) {
   var url = P("SIGN_URL") + "?t=" + o.token, draft = o.draft === "yes";
   var html = "<div style='font-family:sans-serif;font-size:16px;line-height:1.8;color:#14211F'><p>" + esc_(o.party_company ? o.party_company + "　" : "") + esc_(o.party_name) + " 様</p><p>" + esc_(ISSUER.service) + "です。" + (draft ? "「" + esc_(o.title) + "」の下書き（確認用）をお送りします。内容をご確認のうえ、画面のボタンからお返事をお願いします。" : (fin ? "先日ご確認いただいた内容のまま、" : "") + "「" + esc_(o.title) + "」をお送りします。下のボタンから内容をご確認のうえ、記入・押印・承認をお願いします。") + "</p><p><a href='" + url + "' style='display:inline-block;background:#0E5A63;color:#fff;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:bold'>契約書を開く</a></p><p style='font-size:14px;color:#3A4A48'>開くと、このメールアドレスに6けたの認証コードが届きます。リンクの有効期限は" + VALID_DAYS + "日です。<br>契約番号：" + esc_(o.id) + "</p><p style='font-size:14px'>" + esc_(ISSUER.service) + "（運営 " + esc_(ISSUER.name) + "）<br>" + ISSUER.tel + "（受付 " + ISSUER.hours + "）</p></div>";
   sendMail_({ to: o.party_email, name: ISSUER.service, replyTo: P("NOTIFY_TO"), subject: "【" + ISSUER.service + "】" + o.title + (draft ? "（下書き）" : fin ? "（正式な契約書）" : "") + "のご案内", htmlBody: html, body: "契約書を開く：" + url });
+}
+
+
+/* ================================================================
+   人材スカウト（働く人の登録・会員企業のスカウト・求人と応募）
+   支援会は「場の提供」だけを行う（特定募集情報等提供事業）。
+   個別の推薦・面接の取り持ち・雇用のあっせんはしない（職業紹介にならないように）。
+   ================================================================ */
+var JZ = "人材", JZ_COLS = ["id", "email", "name", "phone", "quals", "exp", "styles", "areas", "wage", "start", "pr", "block", "status", "license_file", "license_ok", "created", "updated", "confirmed", "notice", "hired", "log"];
+var KY = "求人", KY_COLS = ["id", "cid", "company", "title", "qual", "style", "area", "wage", "hours", "holidays", "body", "status", "created", "updated"];
+var SC = "スカウト", SC_COLS = ["id", "kind", "cid", "company", "jz", "job", "message", "status", "created", "answered", "hired", "log"];
+var JZ_SCOUT_MONTH = 30;      // 会員企業1社が1か月に送れるスカウトの上限
+var JZ_CONFIRM_DAYS = 180;    // 「まだ探していますか」の確認の間隔
+var JZ_GRACE_DAYS = 14;       // 確認に返事がないとき、非公開にするまでの日数
+
+function jzOpen_() { return P("JZ_OPEN") === "1"; }
+function jzUrl_(f) { return "https://119cm.net/jinzai/" + f; }
+function tbl_(name, cols) {
+  var sh = sheetOf_(name, cols);
+  if (sh.getLastColumn() < cols.length) sh.getRange(1, 1, 1, cols.length).setValues([cols]);
+  return sh;
+}
+function tRows_(name, cols) {
+  var v = tbl_(name, cols).getDataRange().getValues(), out = [];
+  for (var i = 1; i < v.length; i++) { var o = { _row: i + 1 }; cols.forEach(function (c, j) { o[c] = v[i][j]; }); out.push(o); }
+  return out;
+}
+function tSave_(name, cols, o) {
+  // 電話番号などの「数字だけ」の文字は、表計算ソフトが数に変えて先頭の0が消えるため、文字として保存する
+  var sh = tbl_(name, cols), line = cols.map(function (c) { var v = o[c]; v = v == null ? "" : (typeof v === "object" && !(v instanceof Date) ? JSON.stringify(v) : v); return typeof v === "string" && /^[0-9０-９+＋=\-][0-9０-９\-ー－\s]*$/.test(v) ? "'" + v : v; });
+  if (o._row) sh.getRange(o._row, 1, 1, cols.length).setValues([line]); else { sh.appendRow(line); o._row = sh.getLastRow(); }
+}
+function tNewId_(prefix, rows) {
+  var d = Utilities.formatDate(new Date(), "Asia/Tokyo", "yyMMdd"), n = rows.filter(function (r) { return String(r.id).indexOf(prefix + d) === 0; }).length + 1;
+  return prefix + d + "-" + ("00" + n).slice(-3);
+}
+function jzCut_(x, m) { return String(x == null ? "" : x).trim().slice(0, m || 120); }
+function jzList_(x, n, m) { return (Array.isArray(x) ? x : []).map(function (v) { return jzCut_(v, m || 60); }).filter(Boolean).slice(0, n || 10); }
+function jzNorm_(s) { return String(s || "").replace(/[\s　]/g, "").replace(/株式会社|有限会社|合同会社|一般社団法人|社会福祉法人|医療法人社団|医療法人|特定非営利活動法人|NPO法人|（株）|\(株\)|（有）|\(有\)/g, "").toLowerCase(); }
+/* 自己PRに書かれたメールアドレス・電話番号は伏せる（名前を伏せたまま見せるため） */
+function jzMask_(t) { return String(t || "").replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "（連絡先は伏せました）").replace(/[0０][0-9０-９]{1,4}[-ー−‐\s]?[0-9０-９]{1,4}[-ー−‐\s]?[0-9０-９]{3,4}/g, "（連絡先は伏せました）"); }
+function jzLog_(o, msg) { o.log = (o.log ? o.log + "\n" : "") + Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyy-MM-dd HH:mm") + "　" + msg; }
+function jzMailOk_(m) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(m || "")); }
+function jzFoot_() { return "\n\n" + ISSUER.service + "（運営 " + ISSUER.name + "）\n" + P("NOTIFY_TO") + "\n※支援会は求人・求職の場を用意しています。職業紹介（雇用のあっせん）は行っていません。"; }
+
+/* ---- 会員企業かどうか（電子契約で会員申込書を締結し、退会していない事業所・法人・協賛会員） ---- */
+function jzMembers_() {
+  return rows_().filter(function (r) {
+    if (String(r.status) !== "締結済み" || r.stopped || !r.paid) return false;   // 入金を確認した（登録完了の）会員だけ
+    if (String(r.template).indexOf("kaiin") !== 0) return false;
+    var c = parse_(r.cond, null), t = c && c.type;
+    return ["jigyosho", "hojin", "kyosan"].indexOf(t) >= 0;
+  }).map(function (r) {
+    var v = parse_(r.values, {}) || {};
+    return { cid: r.id, company: String(r.party_company || v.company || ""), person: String(v.name || r.party_name || ""), email: String(r.party_email || ""), phone: String(v.phone || ""), address: String(v.address || "") };
+  });
+}
+function jzMember_(cid) { return jzMembers_().filter(function (m) { return m.cid === cid; })[0] || null; }
+
+/* ---- メールの6けたの数字でログイン（働く人・会員企業の共通） ---- */
+function jzOtp_(kind, email) {
+  if (!jzMailOk_(email)) throw new Error("メールアドレスを正しく入れてください");
+  var cache = CacheService.getScriptCache(), k = kind + "_" + email.toLowerCase(), n1 = +(cache.get("jzn_" + k) || 0), n2 = +(cache.get("jzn_all") || 0);
+  if (n1 >= 5 || n2 >= 300) throw new Error("確認コードを送る回数が多すぎます。1時間ほどおいてお試しください。");
+  cache.put("jzn_" + k, String(n1 + 1), 3600); cache.put("jzn_all", String(n2 + 1), 3600);
+  var code = ("00000" + Math.floor(Math.random() * 1000000)).slice(-6);
+  cache.put("jzc_" + k, code, 900); cache.remove("jzt_" + k);
+  return code;
+}
+function jzVerify_(kind, email, code) {
+  var cache = CacheService.getScriptCache(), k = kind + "_" + String(email || "").toLowerCase(), t = +(cache.get("jzt_" + k) || 0);
+  if (t >= 8) throw new Error("間違いが続いたため、しばらく入力できません。確認コードを送り直してください。");
+  var c = cache.get("jzc_" + k);
+  if (!c || c !== String(code || "").replace(/\D/g, "")) { cache.put("jzt_" + k, String(t + 1), 1800); throw new Error("確認コードが違います。メールの6けたの数字を入れてください。"); }
+  cache.remove("jzc_" + k); cache.remove("jzt_" + k);
+  var s = newToken_(); cache.put("jzs_" + s, JSON.stringify({ kind: kind, email: String(email).toLowerCase() }), 21600);
+  return s;
+}
+function jzSess_(d, kind) {
+  var cache = CacheService.getScriptCache(), v = d.sess && cache.get("jzs_" + d.sess), s = parse_(v, null);
+  if (!s || s.kind !== kind) { var e = new Error("ログインの有効期限が切れました。もう一度メールの確認コードで入ってください。"); e.needLogin = true; throw e; }
+  cache.put("jzs_" + d.sess, v, 21600);
+  return s;
+}
+
+/* ---- 入口 ---- */
+function jinzai_(a, d) {
+  try {
+    if (a === "jz.status") return { ok: true, open: jzOpen_() };
+    if (!jzOpen_()) throw new Error("人材スカウトは、受付の開始準備中です。開始までお待ちください。");
+    if (a === "jz.otp") {
+      var em = jzCut_(d.email, 120).toLowerCase(), code = jzOtp_("w", em);
+      sendMail_({ to: em, name: ISSUER.service, subject: "【" + ISSUER.service + "】人材スカウトの確認コード " + code, body: "人材スカウトの確認コードは " + code + " です（15分間有効）。\n開いている画面に入れてください。\n\nお心当たりがない場合は、このメールを破棄してください。" + jzFoot_() });
+      return { ok: true };
+    }
+    if (a === "jz.verify") { var s = jzVerify_("w", d.email, d.code), w = jzFind_(String(d.email).toLowerCase()); if (w) { w.confirmed = new Date(); w.notice = ""; tSave_(JZ, JZ_COLS, w); } return { ok: true, sess: s }; }
+    if (a === "co.otp") {
+      var ce = jzCut_(d.email, 120).toLowerCase(), m = jzMembers_().filter(function (x) { return x.email.toLowerCase() === ce; })[0];
+      if (!m) throw new Error("このメールアドレスは、登録が完了した会員（事業所・法人・協賛）として見つかりません。会員登録のときのメールアドレスを入れてください（会費の入金を確認したあとに使えます）。");
+      var cc = jzOtp_("c", ce);
+      sendMail_({ to: ce, name: ISSUER.service, subject: "【" + ISSUER.service + "】人材スカウト（会員企業）の確認コード " + cc, body: m.company + "　" + m.person + " 様\n\n人材スカウト（会員企業）の確認コードは " + cc + " です（15分間有効）。\n開いている画面に入れてください。" + jzFoot_() });
+      return { ok: true };
+    }
+    if (a === "co.verify") { return { ok: true, sess: jzVerify_("c", d.email, d.code) }; }
+    if (a.indexOf("jz.") === 0) return jzWorker_(a, d, jzSess_(d, "w"));
+    if (a.indexOf("co.") === 0) {
+      var S = jzSess_(d, "c"), mem = jzMembers_().filter(function (x) { return x.email.toLowerCase() === S.email; })[0];
+      if (!mem) throw new Error("会員の契約が確認できなくなりました。支援会にお問い合わせください。");
+      return jzCompany_(a, d, mem);
+    }
+    throw new Error("不明な操作です");
+  } catch (err) { return { ok: false, error: String(err && err.message || err), needLogin: !!(err && err.needLogin) }; }
+}
+
+/* ---- 働く人 ---- */
+function jzFind_(email) { return tRows_(JZ, JZ_COLS).filter(function (r) { return String(r.email).toLowerCase() === email && r.status !== "退会"; })[0] || null; }
+function jzView_(w, full) {
+  var o = { id: w.id, quals: parse_(w.quals, []), exp: String(w.exp || ""), styles: parse_(w.styles, []), areas: String(w.areas || ""), wage: String(w.wage || ""), start: String(w.start || ""), pr: String(w.pr || ""), licensed: w.license_ok === "確認済み", updated: iso_(w.updated) };
+  if (full) { o.name = String(w.name || ""); o.email = String(w.email || ""); o.phone = String(w.phone || ""); o.block = parse_(w.block, []); o.status = String(w.status || ""); o.license = String(w.license_ok || ""); o.hasLicense = !!w.license_file; }
+  return o;
+}
+function jzWorker_(a, d, S) {
+  var w = jzFind_(S.email);
+  if (a === "jz.me") return { ok: true, me: w ? jzView_(w, true) : null, email: S.email };
+  if (a === "jz.save") {
+    var p = d.profile || {}, isNew = !w;
+    if (!jzCut_(p.name, 40)) throw new Error("お名前を入れてください");
+    var quals = jzList_(p.quals, 8, 40); if (!quals.length) throw new Error("職種・資格を1つ以上選んでください");
+    var areas = jzCut_(p.areas, 300); if (!areas) throw new Error("働きたい地域を1つ以上選んでください");
+    if (isNew) { var all = tRows_(JZ, JZ_COLS); w = { id: tNewId_("JZ-", all), email: S.email, created: new Date(), status: "公開", license_ok: "" }; }
+    w.name = jzCut_(p.name, 40); w.phone = jzCut_(p.phone, 20); w.quals = quals; w.exp = jzCut_(p.exp, 20); w.styles = jzList_(p.styles, 10, 30);
+    w.areas = areas; w.wage = jzCut_(p.wage, 60); w.start = jzCut_(p.start, 30); w.pr = jzMask_(jzCut_(p.pr, 600)); w.block = jzList_(p.block, 10, 80);
+    if ((p.status === "公開" || p.status === "非公開") && w.status !== "停止") w.status = p.status;
+    w.updated = new Date(); w.confirmed = new Date(); w.notice = "";
+    if (d.license && /^data:image\/(jpeg|png);base64,/.test(d.license) && d.license.length < 3000000) {
+      var blob = Utilities.newBlob(Utilities.base64Decode(d.license.split(",")[1]), d.license.indexOf("png") > 0 ? "image/png" : "image/jpeg", w.id + "_資格証");
+      var f = jzFolder_().createFile(blob); if (w.license_file) { try { DriveApp.getFileById(w.license_file).setTrashed(true); } catch (x) { } }
+      w.license_file = f.getId(); w.license_ok = "確認待ち"; jzLog_(w, "資格証の写真を受け取った");
+    }
+    jzLog_(w, isNew ? "登録" : "内容を更新"); tSave_(JZ, JZ_COLS, w);
+    if (isNew) {
+      hist_(w.id, "人材スカウトに登録", quals.join("、") + "　" + areas, "", "本人", "人材");
+      sendMail_({ to: P("NOTIFY_TO"), name: ISSUER.service, subject: "［人材スカウト］新しい登録 " + w.id, body: quals.join("、") + "\n" + areas + (w.license_ok ? "\n資格証の写真あり（管理画面の「人材」で確認してください）" : "") });
+      sendMail_({ to: S.email, name: ISSUER.service, subject: "【" + ISSUER.service + "】人材スカウトに登録しました", body: w.name + " 様\n\n人材スカウトへのご登録ありがとうございます（登録番号 " + w.id + "）。\n会員の病院・介護事業所などから、お名前と連絡先を伏せた状態でスカウトが届きます。\nスカウトを「受ける」を押したときだけ、お名前と連絡先が相手に伝わります。\n\n届いたスカウト・求人の確認、内容の変更、非公開や退会：\n" + jzUrl_("touroku.html") + jzFoot_() });
+    } else if (w.license_ok === "確認待ち" && d.license) {
+      sendMail_({ to: P("NOTIFY_TO"), name: ISSUER.service, subject: "［人材スカウト］資格証の確認 " + w.id, body: "資格証の写真が届きました。管理画面の「人材」で確認してください。" });
+    }
+    return { ok: true, me: jzView_(w, true) };
+  }
+  if (!w) throw new Error("まだ登録がありません。先に登録してください。");
+  if (w.status === "停止" && a !== "jz.leave") throw new Error("この登録は、支援会が利用を止めています。お問い合わせは " + P("NOTIFY_TO") + " へ。");
+  if (a === "jz.scouts") {
+    var jobs = tRows_(KY, KY_COLS), list = tRows_(SC, SC_COLS).filter(function (s) { return s.jz === w.id; }).reverse().map(function (s) {
+      var j = jobs.filter(function (x) { return x.id === s.job; })[0], m = s.status === "承諾" || s.kind === "apply" ? jzMember_(s.cid) : null;
+      return { id: s.id, kind: s.kind, company: String(s.company), message: String(s.message || ""), status: String(s.status), created: iso_(s.created), job: j ? jzJobView_(j) : null, hired: !!s.hired, contact: m ? { person: m.person, email: m.email, phone: m.phone, address: m.address } : null };
+    });
+    return { ok: true, list: list };
+  }
+  if (a === "jz.reply") {
+    var s = tRows_(SC, SC_COLS).filter(function (x) { return x.id === d.id && x.jz === w.id; })[0];
+    if (!s || s.kind !== "scout") throw new Error("スカウトが見つかりません");
+    if (s.status !== "送信済み") throw new Error("このスカウトには、もう返事をしています");
+    var m2 = jzMember_(s.cid); if (!m2) throw new Error("この会員企業は、現在スカウトを使えません");
+    s.status = d.accept ? "承諾" : "辞退"; s.answered = new Date(); jzLog_(s, d.accept ? "本人が受けた（連絡先を開示）" : "本人が断った"); tSave_(SC, SC_COLS, s);
+    hist_(s.id, d.accept ? "スカウトを受けた" : "スカウトを断った", w.id + " ← " + s.company, "", "本人", "人材");
+    if (d.accept) {
+      sendMail_({ to: m2.email, name: ISSUER.service, replyTo: w.email, subject: "【" + ISSUER.service + "】スカウトが受け入れられました（" + w.id + "）", body: m2.company + "　" + m2.person + " 様\n\n送ったスカウトを、登録者が「受ける」を選びました。ここからは直接ご連絡ください。\n\n登録番号：" + w.id + "\nお名前：" + w.name + "\nメール：" + w.email + "\n電話：" + (w.phone || "（未登録）") + "\n職種・資格：" + parse_(w.quals, []).join("、") + "\n\nこのメールに返信すると、ご本人に届きます。\n採用が決まったら、人材スカウトの画面で「採用が決まった」を押してください。\n" + jzUrl_("kigyo.html") + jzFoot_() });
+      sendMail_({ to: w.email, name: ISSUER.service, replyTo: m2.email, subject: "【" + ISSUER.service + "】" + m2.company + " にあなたの連絡先を伝えました", body: w.name + " 様\n\n" + m2.company + " からのスカウトを受けました。先方から直接ご連絡があります。\n\n" + m2.company + "\n担当：" + m2.person + "\nメール：" + m2.email + "\n電話：" + (m2.phone || "") + "\n\nこのメールに返信すると、先方に届きます。" + jzFoot_() });
+    }
+    return { ok: true };
+  }
+  if (a === "jz.jobs") {
+    var mems = jzMembers_().map(function (x) { return x.cid; }), f = d.filter || {}, bl = parse_(w.block, []).map(jzNorm_).filter(Boolean);
+    var out = tRows_(KY, KY_COLS).filter(function (j) {
+      if (j.status !== "公開" || mems.indexOf(j.cid) < 0) return false;
+      if (bl.some(function (b) { var n = jzNorm_(j.company); return n && (n.indexOf(b) >= 0 || b.indexOf(n) >= 0); })) return false;
+      if (f.qual && String(j.qual).indexOf(f.qual) < 0) return false;
+      if (f.pref && String(j.area).indexOf(f.pref) < 0) return false;
+      if (f.style && String(j.style).indexOf(f.style) < 0) return false;
+      return true;
+    }).reverse().slice(0, 100).map(jzJobView_);
+    var applied = tRows_(SC, SC_COLS).filter(function (x) { return x.jz === w.id && x.kind === "apply"; }).map(function (x) { return x.job; });
+    out.forEach(function (j) { j.applied = applied.indexOf(j.id) >= 0; });
+    return { ok: true, list: out };
+  }
+  if (a === "jz.apply") {
+    var job = tRows_(KY, KY_COLS).filter(function (x) { return x.id === d.job && x.status === "公開"; })[0];
+    if (!job) throw new Error("この求人は、現在募集していません");
+    var mem = jzMember_(job.cid); if (!mem) throw new Error("この求人は、現在募集していません");
+    var sc = tRows_(SC, SC_COLS);
+    if (sc.some(function (x) { return x.jz === w.id && x.job === job.id && x.kind === "apply"; })) throw new Error("この求人には、もう「話を聞きたい」を送っています");
+    var cache = CacheService.getScriptCache(), na = +(cache.get("jza_" + w.id) || 0); if (na >= 10) throw new Error("今日はたくさん送っています。明日またお試しください。");
+    cache.put("jza_" + w.id, String(na + 1), 86400);
+    var o = { id: tNewId_("SC-", sc), kind: "apply", cid: job.cid, company: job.company, jz: w.id, job: job.id, message: jzCut_(d.message, 400), status: "承諾", created: new Date(), answered: new Date() };
+    jzLog_(o, "本人が求人に「話を聞きたい」を送った（連絡先の開示に同意）"); tSave_(SC, SC_COLS, o);
+    hist_(o.id, "求人に「話を聞きたい」", w.id + " → " + job.company + "（" + job.title + "）", "", "本人", "人材");
+    sendMail_({ to: mem.email, name: ISSUER.service, replyTo: w.email, subject: "【" + ISSUER.service + "】求人「" + job.title + "」に、話を聞きたい方がいます", body: mem.company + "　" + mem.person + " 様\n\n人材スカウトの求人「" + job.title + "」に、登録者から「話を聞きたい」が届きました。直接ご連絡ください。\n\n登録番号：" + w.id + "\nお名前：" + w.name + "\nメール：" + w.email + "\n電話：" + (w.phone || "（未登録）") + "\n職種・資格：" + parse_(w.quals, []).join("、") + "\n経験：" + (w.exp || "") + "\nひとこと：" + (o.message || "（なし）") + "\n\nこのメールに返信すると、ご本人に届きます。" + jzFoot_() });
+    return { ok: true };
+  }
+  if (a === "jz.hired") { return jzHired_(d.id, function (s) { return s.jz === w.id; }, "本人"); }
+  if (a === "jz.leave") {
+    if (w.license_file) { try { DriveApp.getFileById(w.license_file).setTrashed(true); } catch (x) { } }
+    var keepId = w.id; JZ_COLS.forEach(function (c) { if (["id", "created", "_row"].indexOf(c) < 0) w[c] = ""; });
+    w.status = "退会"; w.updated = new Date(); jzLog_(w, "本人が退会（登録情報を消去）"); tSave_(JZ, JZ_COLS, w);
+    hist_(keepId, "人材スカウトを退会", "登録情報を消去", "", "本人", "人材");
+    return { ok: true };
+  }
+  throw new Error("不明な操作です");
+}
+function jzFolder_() {
+  var id = P("JZ_FOLDER");
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) { } }
+  var f = DriveApp.createFolder("医療介護支援会 人材スカウト 資格証（非公開）"); PropertiesService.getScriptProperties().setProperty("JZ_FOLDER", f.getId()); return f;
+}
+function jzJobView_(j) { return { id: j.id, company: String(j.company), title: String(j.title), qual: String(j.qual), style: String(j.style), area: String(j.area), wage: String(j.wage), hours: String(j.hours), holidays: String(j.holidays), body: String(j.body), status: String(j.status), updated: iso_(j.updated) }; }
+function jzHired_(id, own, who) {
+  var s = tRows_(SC, SC_COLS).filter(function (x) { return x.id === id && own(x); })[0];
+  if (!s) throw new Error("見つかりません");
+  if (s.status !== "承諾") throw new Error("連絡先をやりとりした相手だけ、採用の報告ができます");
+  if (s.hired) return { ok: true };
+  s.hired = new Date(); jzLog_(s, who + "が採用決定を報告"); tSave_(SC, SC_COLS, s);
+  hist_(s.id, "採用が決まった（報告）", s.jz + " ／ " + s.company, "", who, "人材");
+  return { ok: true };
+}
+
+/* ---- 会員企業 ---- */
+function jzCompany_(a, d, mem) {
+  var NG = function (j) { return jzNorm_(j); };
+  if (a === "co.me") {
+    var month = Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyyMM"), used = tRows_(SC, SC_COLS).filter(function (s) { return s.cid === mem.cid && s.kind === "scout" && Utilities.formatDate(new Date(s.created), "Asia/Tokyo", "yyyyMM") === month; }).length;
+    return { ok: true, company: mem.company, person: mem.person, left: Math.max(0, JZ_SCOUT_MONTH - used), limit: JZ_SCOUT_MONTH };
+  }
+  if (a === "co.search") {
+    var f = d.filter || {}, me = NG(mem.company), sc = tRows_(SC, SC_COLS).filter(function (s) { return s.cid === mem.cid; });
+    var list = tRows_(JZ, JZ_COLS).filter(function (w) {
+      if (w.status !== "公開") return false;
+      var bl = parse_(w.block, []).map(NG).filter(Boolean);
+      if (me && bl.some(function (b) { return me.indexOf(b) >= 0 || b.indexOf(me) >= 0; })) return false;   // 今の勤務先などには表示しない
+      if (f.qual && parse_(w.quals, []).indexOf(f.qual) < 0) return false;
+      if (f.pref && String(w.areas).indexOf(f.pref) < 0) return false;
+      if (f.style && parse_(w.styles, []).indexOf(f.style) < 0) return false;
+      if (f.licensed && w.license_ok !== "確認済み") return false;
+      return true;
+    }).reverse().slice(0, 200).map(function (w) {
+      var v = jzView_(w, false), mine = sc.filter(function (s) { return s.jz === w.id; }).slice(-1)[0];
+      v.sent = mine ? String(mine.status) : ""; return v;
+    });
+    return { ok: true, list: list };
+  }
+  if (a === "co.scout") {
+    var w = tRows_(JZ, JZ_COLS).filter(function (x) { return x.id === d.jz && x.status === "公開"; })[0];
+    if (!w) throw new Error("この方は、現在スカウトを受け付けていません");
+    var bl2 = parse_(w.block, []).map(NG).filter(Boolean), me2 = NG(mem.company);
+    if (me2 && bl2.some(function (b) { return me2.indexOf(b) >= 0 || b.indexOf(me2) >= 0; })) throw new Error("この方は、現在スカウトを受け付けていません");
+    var msg = jzCut_(d.message, 800); if (msg.length < 20) throw new Error("スカウトの文章を20文字以上で書いてください（仕事の内容・条件など）");
+    var all = tRows_(SC, SC_COLS), month = Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyyMM");
+    if (all.some(function (s) { return s.cid === mem.cid && s.jz === w.id && s.kind === "scout"; })) throw new Error("この方には、もうスカウトを送っています（同じ方へは1回だけです）");
+    var used = all.filter(function (s) { return s.cid === mem.cid && s.kind === "scout" && Utilities.formatDate(new Date(s.created), "Asia/Tokyo", "yyyyMM") === month; }).length;
+    if (used >= JZ_SCOUT_MONTH) throw new Error("今月送れるスカウトの数（" + JZ_SCOUT_MONTH + "件）に達しました。来月またお送りください。");
+    var job = d.job ? tRows_(KY, KY_COLS).filter(function (x) { return x.id === d.job && x.cid === mem.cid; })[0] : null;
+    var o = { id: tNewId_("SC-", all), kind: "scout", cid: mem.cid, company: mem.company, jz: w.id, job: job ? job.id : "", message: msg, status: "送信済み", created: new Date() };
+    jzLog_(o, "会員企業がスカウトを送った"); tSave_(SC, SC_COLS, o);
+    hist_(o.id, "スカウトを送った", mem.company + " → " + w.id, "", mem.company, "人材");
+    sendMail_({ to: w.email, name: ISSUER.service, subject: "【" + ISSUER.service + "】" + mem.company + " からスカウトが届きました", body: w.name + " 様\n\n人材スカウトで、" + mem.company + " からスカウトが届きました。\nあなたのお名前と連絡先は、まだ先方に伝わっていません。\n\n" + (job ? "求人：" + job.title + "\n" : "") + "メッセージ：\n" + msg + "\n\n内容を見て「受ける」「断る」を選んでください（受けたときだけ、お名前と連絡先が先方に伝わります）。\n" + jzUrl_("touroku.html") + jzFoot_() });
+    return { ok: true, left: JZ_SCOUT_MONTH - used - 1 };
+  }
+  if (a === "co.sent") {
+    var jz = tRows_(JZ, JZ_COLS), jobs = tRows_(KY, KY_COLS);
+    var list2 = tRows_(SC, SC_COLS).filter(function (s) { return s.cid === mem.cid; }).reverse().map(function (s) {
+      var w2 = jz.filter(function (x) { return x.id === s.jz; })[0], j = jobs.filter(function (x) { return x.id === s.job; })[0];
+      var r = { id: s.id, kind: s.kind, jz: s.jz, status: String(s.status), created: iso_(s.created), message: String(s.message || ""), job: j ? String(j.title) : "", hired: !!s.hired, profile: w2 && w2.status !== "退会" ? jzView_(w2, false) : null };
+      if (s.status === "承諾" && w2 && w2.status !== "退会") r.contact = { name: String(w2.name), email: String(w2.email), phone: String(w2.phone || "") };
+      return r;
+    });
+    return { ok: true, list: list2 };
+  }
+  if (a === "co.jobs") { return { ok: true, list: tRows_(KY, KY_COLS).filter(function (j) { return j.cid === mem.cid && j.status !== "削除"; }).reverse().map(jzJobView_) }; }
+  if (a === "co.jobSave") {
+    var p = d.job || {}, rows = tRows_(KY, KY_COLS), j2 = p.id ? rows.filter(function (x) { return x.id === p.id && x.cid === mem.cid; })[0] : null;
+    if (p.id && !j2) throw new Error("求人が見つかりません");
+    if (p.remove) { j2.status = "削除"; j2.updated = new Date(); tSave_(KY, KY_COLS, j2); return { ok: true }; }
+    var need = { title: "求人のタイトル", qual: "募集する職種・資格", style: "働き方", area: "勤務地", wage: "給与", hours: "勤務時間", holidays: "休日" };
+    Object.keys(need).forEach(function (k) { if (!jzCut_(p[k], 10)) throw new Error(need[k] + "を入れてください"); });
+    if (rows.filter(function (x) { return x.cid === mem.cid && x.status === "公開"; }).length >= 20 && !j2) throw new Error("公開できる求人は20件までです");
+    if (!j2) j2 = { id: tNewId_("KY-", rows), cid: mem.cid, created: new Date() };
+    j2.company = mem.company; j2.title = jzCut_(p.title, 60); j2.qual = jzCut_(p.qual, 60); j2.style = jzCut_(p.style, 60); j2.area = jzCut_(p.area, 120);
+    j2.wage = jzCut_(p.wage, 120); j2.hours = jzCut_(p.hours, 120); j2.holidays = jzCut_(p.holidays, 120); j2.body = jzCut_(p.body, 1500);
+    j2.status = p.status === "非公開" ? "非公開" : "公開"; j2.updated = new Date(); tSave_(KY, KY_COLS, j2);
+    hist_(j2.id, "求人票を保存", mem.company + "：" + j2.title + "（" + j2.status + "）", "", mem.company, "人材");
+    return { ok: true, job: jzJobView_(j2) };
+  }
+  if (a === "co.hired") { return jzHired_(d.id, function (s) { return s.cid === mem.cid; }, mem.company); }
+  if (a === "co.report") {
+    var t = jzCut_(d.text, 600); if (!t) throw new Error("内容を書いてください");
+    sendMail_({ to: P("NOTIFY_TO"), name: ISSUER.service, replyTo: mem.email, subject: "［人材スカウト］会員企業からの連絡", body: mem.company + "　" + mem.person + "\n対象：" + jzCut_(d.target, 40) + "\n\n" + t });
+    return { ok: true };
+  }
+  throw new Error("不明な操作です");
+}
+
+/* ---- 1日1回：6か月ごとの「まだ探していますか」 ---- */
+function jzDaily_() {
+  if (!jzOpen_()) return;
+  var now = Date.now(), D = 864e5;
+  tRows_(JZ, JZ_COLS).forEach(function (w) {
+    if (w.status !== "公開" || !w.email) return;
+    var last = new Date(w.confirmed || w.updated || w.created).getTime();
+    if (!w.notice && now - last > JZ_CONFIRM_DAYS * D) {
+      w.notice = new Date(); jzLog_(w, "まだ探しているかの確認メールを送った"); tSave_(JZ, JZ_COLS, w);
+      sendMail_({ to: w.email, name: ISSUER.service, subject: "【" + ISSUER.service + "】人材スカウト：今もお仕事を探していますか？", body: w.name + " 様\n\n人材スカウトにご登録いただいてから、しばらくたちました。\n今もお仕事を探している場合は、" + JZ_GRACE_DAYS + "日以内に下の画面にログインしてください（ログインするだけで、そのまま公開が続きます）。\nログインがない場合は、会員企業から見えないように自動で非公開にします。\n\n" + jzUrl_("touroku.html") + jzFoot_() });
+    } else if (w.notice && now - new Date(w.notice).getTime() > JZ_GRACE_DAYS * D) {
+      w.status = "非公開"; w.notice = ""; jzLog_(w, "返事がないため自動で非公開にした"); tSave_(JZ, JZ_COLS, w);
+      sendMail_({ to: w.email, name: ISSUER.service, subject: "【" + ISSUER.service + "】人材スカウトを非公開にしました", body: w.name + " 様\n\nご返事がなかったため、登録を非公開にしました（会員企業からは見えません）。\nまた探すときは、画面にログインして「公開」に戻してください。\n" + jzUrl_("touroku.html") + jzFoot_() });
+    }
+  });
+}
+
+/* ---- 管理画面（管理者のみ） ---- */
+function jzAdmin_(a, d) {
+  if (a === "admin.jinzai") {
+    var sc = tRows_(SC, SC_COLS);
+    return { ok: true, open: jzOpen_(), limit: JZ_SCOUT_MONTH,
+      workers: tRows_(JZ, JZ_COLS).filter(function (w) { return w.status !== "退会"; }).reverse().map(function (w) { var v = jzView_(w, true); v.created = iso_(w.created); v.scouts = sc.filter(function (s) { return s.jz === w.id; }).length; v.log = String(w.log || ""); return v; }),
+      scouts: sc.reverse().slice(0, 500).map(function (s) { return { id: s.id, kind: s.kind, company: String(s.company), jz: s.jz, job: s.job, status: String(s.status), created: iso_(s.created), answered: iso_(s.answered), hired: iso_(s.hired), message: String(s.message || "") }; }),
+      jobs: tRows_(KY, KY_COLS).filter(function (j) { return j.status !== "削除"; }).reverse().map(function (j) { var v = jzJobView_(j); v.cid = j.cid; return v; }),
+      members: jzMembers_().map(function (m) { return { cid: m.cid, company: m.company, person: m.person, email: m.email }; }) };
+  }
+  if (a === "admin.jinzaiSet") {
+    var w = tRows_(JZ, JZ_COLS).filter(function (x) { return x.id === d.id; })[0]; if (!w) throw new Error("見つかりません");
+    if (d.license === "確認済み" || d.license === "差し戻し") { w.license_ok = d.license; jzLog_(w, "資格証を" + d.license + "にした（" + ACTOR_ + "）");
+      if (d.license === "差し戻し") sendMail_({ to: w.email, name: ISSUER.service, subject: "【" + ISSUER.service + "】資格証の写真を確認できませんでした", body: w.name + " 様\n\n送っていただいた資格証の写真を確認できませんでした。" + (d.reason ? "\n理由：" + jzCut_(d.reason, 200) : "") + "\nお手数ですが、文字がはっきり読める写真を、画面から送り直してください。\n" + jzUrl_("touroku.html") + jzFoot_() }); }
+    if (d.status === "公開" || d.status === "非公開" || d.status === "停止") { w.status = d.status; jzLog_(w, "状態を「" + d.status + "」にした（" + ACTOR_ + "）"); }
+    w.updated = new Date(); tSave_(JZ, JZ_COLS, w); hist_(w.id, "人材の登録を変更", (d.license ? "資格証：" + d.license : "") + (d.status ? " 状態：" + d.status : ""), "", null, "人材");
+    return { ok: true };
+  }
+  if (a === "admin.jinzaiLicense") {
+    var w2 = tRows_(JZ, JZ_COLS).filter(function (x) { return x.id === d.id; })[0]; if (!w2 || !w2.license_file) throw new Error("資格証の写真がありません");
+    var f = DriveApp.getFileById(w2.license_file), b = f.getBlob(); return { ok: true, image: "data:" + b.getContentType() + ";base64," + Utilities.base64Encode(b.getBytes()) };
+  }
+  if (a === "admin.jinzaiJob") {
+    var j = tRows_(KY, KY_COLS).filter(function (x) { return x.id === d.id; })[0]; if (!j) throw new Error("見つかりません");
+    j.status = d.status === "公開" ? "公開" : "非公開"; j.updated = new Date(); tSave_(KY, KY_COLS, j); hist_(j.id, "求人票の公開を変更", j.company + "：" + j.title + " → " + j.status, "", null, "人材");
+    return { ok: true };
+  }
+  if (a === "admin.jinzaiOpen") {
+    PropertiesService.getScriptProperties().setProperty("JZ_OPEN", d.open ? "1" : "0"); hist_("", "人材スカウトの受付", d.open ? "開始した" : "止めた", "", null, "人材");
+    return { ok: true, open: jzOpen_() };
+  }
+  throw new Error("不明な操作です");
 }

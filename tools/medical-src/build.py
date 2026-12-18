@@ -304,7 +304,7 @@ def footer(p):
 <div><a class="brand" href="{p}index.html">{ic("plus", "ic brand-mark")}<span><b>{SITE["name"]}</b><small>みんなで使い、みんなで育てる</small></span></a>
 <div class="co"><span>運営会社　{SITE["company"]}</span><span>{SITE["addr"]}</span><span>メール　{SITE["mail"]}</span><span>対応地域　{SITE["area"]}</span></div></div>
 <details class="fcol" open><summary><h4>支援会について</h4></summary><ul>
-<li><a href="{p}about/index.html">支援会とは</a></li><li><a href="{p}status/index.html">提供状況</a></li><li><a href="{p}member/index.html">会員制度</a></li><li><a href="{p}flow/index.html">相談の流れ・費用</a></li><li><a href="{p}faq/index.html">よくある質問</a></li><li><a href="{p}kyoryoku/teikei.html">提携・協業の申し込み</a></li><li><a href="{p}kyoryoku/youbou.html">要望の窓口</a></li><li><a href="{p}soudan/index.html">緊急時・公的な相談窓口</a></li><li><a href="{p}company/index.html">運営会社</a></li><li><a href="{p}contact/index.html">相談を送る</a></li><li><a href="{p}privacy/index.html">個人情報の取り扱い</a></li><li><a href="{p}terms/index.html">利用規約・免責事項</a></li><li><a href="{p}member/tokushoho.html">特定商取引法に基づく表記</a></li></ul></details>
+<li><a href="{p}about/index.html">支援会とは</a></li><li><a href="{p}status/index.html">提供状況</a></li><li><a href="{p}member/index.html">会員制度</a></li><li><a href="{p}flow/index.html">相談の流れ・費用</a></li><li><a href="{p}faq/index.html">よくある質問</a></li><li><a href="{p}jinzai/index.html">人材スカウト（無料）</a></li><li><a href="{p}kyoryoku/teikei.html">提携・協業の申し込み</a></li><li><a href="{p}kyoryoku/youbou.html">要望の窓口</a></li><li><a href="{p}soudan/index.html">緊急時・公的な相談窓口</a></li><li><a href="{p}company/index.html">運営会社</a></li><li><a href="{p}contact/index.html">相談を送る</a></li><li><a href="{p}privacy/index.html">個人情報の取り扱い</a></li><li><a href="{p}terms/index.html">利用規約・免責事項</a></li><li><a href="{p}member/tokushoho.html">特定商取引法に基づく表記</a></li></ul></details>
 <details class="fcol" open><summary><h4>立場から選ぶ</h4></summary><ul>{"".join(f'<li><a href="{p}roles/{r["id"]}.html">{r["name"]}</a></li>' for r in ROLES)}<li><a href="{p}roles/index.html">4つの立場の一覧</a></li></ul></details>
 <details class="fcol" open><summary><h4>支援メニュー</h4></summary><ul>{"".join(f'<li><a href="{p}support/index.html#{c["id"]}">{c["name"]}</a></li>' for c in CATS)}<li><a href="{p}support/index.html">すべての支援メニュー</a></li></ul>
 <h4 style="margin-top:22px">関連する窓口</h4><ul><li><a href="{SITE["iejimai"]}">家じまい相談窓口</a></li><li><a href="{SITE["kigyo"]}">企業支援 総合相談窓口</a></li><li><a href="{SITE["globe"]}">株式会社グローブ</a></li></ul></details>
@@ -560,6 +560,10 @@ ROLE_PHOTO = {
     "hataraku": ("hataraku.jpg", "明るい施設の廊下で、職員が高齢の方の歩行に付き添い、ほかの職員がタブレットや書類を確認しながら働いている様子", "働く人を、<br>みんなで支える。"),
 }
 
+JZ_BAND = {
+    "hataraku": '<div class="block"><div class="card" style="border:2px solid var(--pine)"><span class="eyebrow">無料・名前を伏せて登録</span><h2 style="margin-top:6px">人材スカウト</h2><p>医師・看護師・介護士などの資格を持つ方、医療・介護で働きたい方が登録できます。会員の病院・介護事業所から、名前を伏せたままスカウトが届きます。今の職場には表示しない設定もできます。</p><div class="btns" style="flex-wrap:wrap"><a class="btn btn-p" href="../jinzai/touroku.html">登録する（無料）</a><a class="btn btn-o" href="../jinzai/index.html">しくみを見る</a></div></div></div>',
+    "kigyo": '<div class="block"><div class="card" style="border:2px solid var(--pine)"><span class="eyebrow">会員は無料</span><h2 style="margin-top:6px">人材スカウト</h2><p>会員の病院・介護事業所は、登録した有資格者・働きたい方を職種・地域・働き方でさがし、スカウトを送れます。求人票も無料で出せます。紹介料・成功報酬はかかりません。</p><div class="btns" style="flex-wrap:wrap"><a class="btn btn-p" href="../jinzai/kigyo.html">会員企業のログイン</a><a class="btn btn-o" href="../jinzai/index.html">しくみを見る</a></div></div></div>',
+}
 def build_roles():
     doors = "".join(f'''<a class="door" href="{r["id"]}.html">{emb(r["icon"], True)}<span class="no">入口 {i+1}</span><h3>{r["name"]}</h3><p>{r["lead"]}</p><span class="more">この立場で選ぶ</span></a>''' for i, r in enumerate(ROLES))
     body = ph("立場から選ぶ", "あなたの立場を選ぶと、関係する相談・支援・優待・協力の方法をご案内します。", [("立場から選ぶ", None)], "head-1.jpg", "users") + f'''
@@ -590,6 +594,7 @@ def build_roles():
 {photo}<div class="block"><h2>{ic("search")}{"お手伝いできること" if r["id"] == "honnin" else "ご家族にお手伝いできること" if r["id"] == "kazoku" else "関係する支援メニュー"}</h2>{'<p style="margin:-6px 0 16px">気になることがあれば、どれからでもお気軽にご相談ください。小さなことでも大丈夫です。</p>' if soft else ''}<ul class="svcs{' soft' if soft else ''}">{sups}</ul></div>
 <div class="block">{acc("heart", ("わたしたちが大切にしていること" if soft else "5つの価値を、" + r["name"] + "へ"), "応援・補助・支援・協力・優待", vrows)}</div>
 {housing if r["id"] == "kazoku" else ""}
+{JZ_BAND.get(r["id"], "")}
 <div class="block"><h2>{ic("chat")}よくいただくご相談</h2><ul class="checks">{"".join(f"<li>{ic('check')}<span>{t}</span></li>" for t in r["topics"])}</ul>{extra}</div>
 <div class="block"><h2>{ic("chat")}よくある質問</h2>{faq_html(ROLE_FAQ[r["id"]])}</div>
 <div class="block"><h3 class="voices-h">こんなご相談をお受けしています</h3><p class="fine">よくあるご相談をもとに作成した<b>参考事例</b>です。結果は状況により異なります。</p>{cases}</div>
@@ -971,7 +976,7 @@ f.addEventListener('submit',function(e){e.preventDefault();if(sending||!check())
  var rec={no:receipt(),ts:new Date().toISOString(),entry:C.site,name:v('nm')||C.noName,company:v('co'),email:v('mail'),tel:v('tel')||'（未入力）',body:body,status:'新規受付',fields:[C.field].concat(C.customFields&&window[C.customFields]?window[C.customFields]():[])};
  fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({kind:'inbox'},rec,{elapsed:Date.now()-t0,catLabel:C.site+'：'+C.title+(kind?'／'+kind:'')}))})
  .then(function(r){return r.json()}).then(function(j){if(!j||j.ok!==true)throw new Error('x');
-  f.hidden=true;var d=document.getElementById('sdone');d.hidden=false;d.innerHTML='<div class="done-box" role="status"><b>受け付けました</b><p>受付番号：'+(j.no||rec.no)+'</p><p>'+(v('mail')?C.doneMail:C.doneNoMail)+'</p></div>';window.scrollTo(0,d.getBoundingClientRect().top+scrollY-140)})
+  f.hidden=true;var d=document.getElementById('sdone');d.hidden=false;d.innerHTML='<div class="done-box" role="status"><b>受け付けました</b><p>受付番号：'+(j.no||rec.no)+'</p><p>'+(v('mail')?C.doneMail:C.doneNoMail)+'</p></div>';if(/医療・介護で働く方/.test(body))d.innerHTML+='<p class="note-box" style="margin-top:16px">転職・復職を考えている方へ：<a href="../jinzai/index.html">人材スカウト（無料）</a>に登録すると、名前を伏せたまま、会員の病院・介護事業所からスカウトを受けられます。</p>';window.scrollTo(0,d.getBoundingClientRect().top+scrollY-140)})
  .catch(function(){sending=false;b.disabled=false;b.textContent=C.btn;need('送信できませんでした。時間をおいてもう一度お試しいただくか、'+C.mail+' へメールでお送りください。')})});
 })();</script>"""
 
@@ -1214,7 +1219,8 @@ def build_company():
     page("company/index.html", "運営会社", f"医療介護支援会の運営会社の概要です。所在地、設立、許認可、支援会へのお問い合わせ方法、対応地域と、連携している家じまい相談窓口・企業支援 総合相談窓口をご案内します。", "<main id=\"main\">" + body + "</main>", cur="company")
 
 def doc_page(path, title, lead, img, icon, cards, desc):
-    h = "".join(acc(icon, t, "", f'<p style="white-space:pre-line">{b}</p>') for t, b in cards)
+    h = "".join(acc(icon, t, "", f'<p style="white-space:pre-line">{b}</p>', aid="jinzai" if "人材スカウト" in t else "") for t, b in cards)
+    h += '<script>if(location.hash){var _d=document.getElementById(location.hash.slice(1));if(_d&&_d.tagName==="DETAILS")_d.open=true}</script>'
     body = ph(title, lead, [(title, None)], img, icon) + f'<div class="wrap doc" style="padding-block:64px 88px;max-width:900px"><p class="fine" style="margin-bottom:18px">項目を押すと、内容が開きます。</p><div class="acc-group">{h}</div></div>'
     page(path, title, desc, "<main id=\"main\">" + body + "</main>")
 
@@ -1225,6 +1231,7 @@ def build_legal():
         ("2. 取得する個人情報", "ウェブ受付で、お名前または事業所名（伏せることもできます）、メールアドレス、電話番号（任意）、都道府県、ご相談の内容など、ご相談への対応に必要な情報をお預かりします。"),
         ("3. 病気や介護の状況などの情報（要配慮個人情報）", "受付フォームには、病名・症状・服薬・要介護度・障害名などは書かないようお願いしています。ご相談の対応にどうしても必要な場合は、ご本人の同意をいただいたうえで改めてお伺いし、その対応のためだけに利用します。受付フォームに病名などが書かれて届いた場合は、ご相談への対応に必要な範囲でのみ扱い、不要な部分は速やかに削除します。\nウェブ受付では、マイナンバー、口座番号、カード番号はお預かりしません（会員登録で必要な情報は、次の「会員登録と電子契約でお預かりする情報」のとおりです）。"),
         ("3-2. 会員登録と電子契約でお預かりする情報", "会員登録と電子契約では、次の情報をお預かりします。\n・事業所・法人・協賛会員：事業所名・法人名、代表者と担当者のお名前、所在地、電話番号、メールアドレス、会員の種類、事業所と職員の数、お支払い方法、押印の画像、承認した日時と端末の情報\n・個人会員（営業協力者）：お名前・ふりがな、住所、電話番号、メールアドレス、生年月日、紹介料の振込口座、本人確認書類の写真、押印の画像、承認した日時と端末の情報\n利用の目的は、ご本人であることの確認、契約の締結と管理、会費の請求と入金の確認、紹介料の計算とお支払い、法令に基づく帳簿の保存です。本人確認書類は、マイナンバーカードは表面のみをお預かりします。裏面（個人番号）は撮影しないでください。"),
+        ("3-3. 人材スカウトでお預かりする情報", "人材スカウトでは、次の情報をお預かりします。\n・働く方：お名前、メールアドレス、電話番号（任意）、職種・資格、経験年数、希望の働き方・地域・給与、働き始めの時期、ひとこと、見せたくない勤務先、資格証の写真（任意）\n・会員企業：送ったスカウトの文章、求人票の内容\n会員企業に見せるのは、お名前・連絡先・資格証の写真・見せたくない勤務先を除いた内容だけです。お名前・メールアドレス・電話番号は、ご本人がスカウトを「受ける」を選んだとき、または求人に「話を聞きたい」を送ったときに、その相手の会員企業にだけ提供します（この操作が、第三者への提供への同意になります）。資格証の写真は、資格の確認のためだけに使い、会員企業には見せません。\n登録は、退会されたときに消去します。6か月ごとに続けるかを確かめ、返事がない場合は非公開にします。支援会は職業紹介（あっせん）を行わず、求人・求職の情報を載せる場を提供しています（職業安定法の特定募集情報等提供事業）。人材スカウトに関するご相談・苦情は、" + SITE["mail"] + "で受け付けます。"),
         ("4. 利用の目的", "・ご相談・要望・協力の申し出の内容の確認と、ご返信\n・対応できるかどうかの検討\n・ご本人の同意を得たうえでの、専門家・提携先へのおつなぎ\n・会員登録・電子契約の手続き、会費の請求と入金の確認、紹介料のお支払い\n・サービスの改善（個人を特定しない形での集計）"),
         ("5. 第三者への提供", "ご本人の同意がある場合、または法令に基づく場合を除き、第三者へ提供しません。専門家・提携先へおつなぎする際は、提供する相手・目的・範囲・費用を事前にご説明し、同意をいただいてから提供します。ご本人の同意なく、勤務先へ相談の内容を伝えることはありません。"),
         ("6. 業務の委託と、使用しているサービス", "受付の内容と電子契約の書類（契約書・押印の画像・本人確認書類の写真）は、Google LLC（アメリカ合衆国）が提供するサービス（Google Apps Script、Google スプレッドシート、Google ドライブ、Gmail）を使って受信・保存しています。受付の控え・認証コード・請求書などの自動メールは、エックスサーバー株式会社（日本）のサーバーから info@119cm.net の名前で送信しています。このサイトでは、文字の表示に Google Fonts を使用しています。\nアメリカ合衆国の個人情報の保護に関する制度は、個人情報保護委員会のウェブサイトでご確認いただけます。"),
@@ -1392,6 +1399,8 @@ def build_sitemap():
     x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-11-12</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(x)
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jinzai_pages.py"), encoding="utf-8").read())
+
 if __name__ == "__main__":
     import json as _j
     _gy = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gyakutai", "gyakutai.json"), encoding="utf-8"))
@@ -1404,7 +1413,7 @@ if __name__ == "__main__":
             pth = os.path.join(OUT, d)
             shutil.rmtree(pth) if os.path.isdir(pth) else os.remove(pth)
     build_top(); build_about(); build_roles(); build_support(); build_status(); build_member(); build_kiyaku(); build_tokushoho(); build_apply(); build_flow(); build_faq()
-    build_kyoryoku(); build_soudan(); build_company(); build_legal(); build_contact(); build_404(); build_sitemap()
+    build_kyoryoku(); build_soudan(); build_company(); build_legal(); build_contact(); build_jinzai(); build_404(); build_sitemap()
     # 自動メールの送信口（Apps Script → ここ → Xサーバーから info@119cm.net で送る）。元は medical-src/api_mail.php
     os.makedirs(OUT + "/api", exist_ok=True)
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "api_mail.php"), OUT + "/api/mail.php")
