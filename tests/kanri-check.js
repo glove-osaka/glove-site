@@ -26,6 +26,10 @@ function answer(a,d){switch(a){
  case 'kanri.customers':return{rows:[{name:X,phone:X,email:X,area:X,relation:X,staff:X,last:T,open:1,signed:1,cats:[X],cases:[Object.assign({},rows.case[0])],contracts:[con]}]};
  case 'staff.home':return{me:{n:X},perms:['case','ref','contract','partner'],applyUrl:'https://iejimai123.jp/kyoryoku/?ref=x',contracts:{draft:1,waiting:1,signed:1},partners:[Object.assign({},rows.partner[1],{next_date:'2026-11-01',refs:1,refsOpen:1,source:X})],sent:[{t:'2026-11-18',company:X,to:X,person:X}]};
  case 'kanri.price':return{saved:true,updated:'2026-12-16 10:00',items:[{name:X,unit:X,price:3000,tax:'税込',note:X,avg:2500,avgN:2}],hist:[{t:'2026-12-16 10:00',who:X,what:X+'\n金額：a → b'}],touch:[{t:'2026-12-16 10:00:00',act:X,target:X,res:X}]};
+ case 'kanri.applyMail.draft':return{to:'a@example.com',subject:'【家じまい123】'+X,body:X+' 様\n12月22日（火）14時はいかがでしょうか。。\n'+X,ai:true,purposes:[X]};
+ case 'kanri.applyMail.check':return{issues:[{before:'。。',after:'。',reason:X,by:'しくみ'},{before:'12月22日（火）',after:'12月22日（火）',reason:X,by:'AI'}],ai:true,note:X};
+ case 'kanri.applyMail.send':return{apply_status:'連絡済み'};
+ case 'kanri.zoomDefault':return{};
  case 'kanri.refx':return{ref:Object.assign({},rows.ref[0],{pg:[],files:[],invoices:[]})};
  default:return{};
 }}
@@ -47,6 +51,19 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const er=await pg.evaluate(()=>[...document.querySelectorAll('.err')].filter(e=>e.offsetParent&&e.textContent.trim()).map(e=>e.textContent.trim().slice(0,80)));if(er.length)errs.push(v+'：画面にエラー表示：'+er.join(' / '));
   if(['case','ref','apply','partner','staff'].includes(v)){const r=await pg.$(`[data-list="${v}"] tbody .row`);if(r){await r.click();await pg.waitForTimeout(500);snap[v+':1件']=await pg.evaluate(v=>{const e=document.querySelector('[data-ed="'+v+'"]');return e?e.innerText.replace(/\s+/g,' ').slice(0,6000):''},v);const c=await pg.$(`[data-close="${v}"]`);if(c&&await c.isVisible())await c.click();}else errs.push('一覧に行がない：'+v)}
  }
+ if(ROLE!=='staff'){try{
+  await pg.click('[data-v="apply"]');await pg.waitForTimeout(300);const r=await pg.$('[data-list="apply"] tbody .row');await r.click();await pg.waitForTimeout(500);
+  pg.on('dialog',d=>d.accept());
+  await pg.click('#eApplyMail');await pg.waitForTimeout(500);
+  const body=await pg.inputValue('#amBody');if(!body.includes('いかがでしょうか'))errs.push('メール：下書きが入らない');
+  if(!(await pg.isVisible('#amRegen')))errs.push('メール：作り直すボタンが出ない');
+  await pg.click('#amChk');await pg.waitForTimeout(400);const fx=await pg.$('[data-amfix]');if(!fx)errs.push('メール：直すボタンがない');else{await fx.click();if((await pg.inputValue('#amBody')).includes('。。'))errs.push('メール：直すボタンが効かない')}
+  await pg.fill('#amTo','a@example.com');await pg.click('#amNext');await pg.waitForTimeout(500);if(!(await pg.isVisible('#amStep2')))errs.push('メール：確認画面が出ない');
+  snap['メール確認']=await pg.evaluate(()=>document.getElementById('amStep2').innerText.slice(0,1500));
+  await pg.click('#amBack');if(!(await pg.isVisible('#amStep1')))errs.push('メール：戻れない');
+  await pg.click('#amNext');await pg.waitForTimeout(400);await pg.click('#amSend');await pg.waitForTimeout(600);
+  if(!calls.includes('kanri.applyMail.send'))errs.push('メール：送信が呼ばれない');
+ }catch(e){errs.push('メールの確認で失敗：'+e.message)}}
  probing=true;const inl=await pg.evaluate(async()=>{const e=document.createElement('script');e.textContent='window.__inl=1';document.body.appendChild(e);await new Promise(r=>setTimeout(r,100));return !!window.__inl});await pg.waitForTimeout(200);probing=false;if(inl)errs.push('混ぜ込んだ命令が動く状態です（守りの設定が効いていない）');
  const xss=await pg.evaluate(()=>window.__xss);if(xss)errs.push('危ない文字で命令が動いた（'+xss+'）');
  const bad=await pg.evaluate(()=>{const o=[];for(const k of ['open','close','print','alert','fetch','setTimeout','addEventListener','confirm','focus','scroll','stop','find'])if(typeof window[k]!=='function')o.push(k);return o});if(bad.length)errs.push('ブラウザの機能が上書きされた：'+bad.join(','));

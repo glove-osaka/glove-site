@@ -35,6 +35,6 @@ function treeWire(pfx,onchange){var a=$(pfx+'1'),b=$(pfx+'2'),c=$(pfx+'3l');if(!
  b.onchange=function(){c.innerHTML=a.value&&b.value?cb3(a.value,b.value).map(function(x){return '<option value="'+esc(x)+'">'}).join(''):'';if(onchange)onchange()};$(pfx+'3').oninput=onchange||null}
 function collect(t){var o={};(SPEC[t]||[]).forEach(function(s){var e=$('e_'+t+'_'+s[0]);if(!e)return;if(s[2]==='areapick'){o[s[0]]=AreaPick.value(e);return}if(s[2]==='cats'){o[s[0]]=bnVal(e);return}if(s[2]==='svc'){var v=[].map.call(e.querySelectorAll('input:checked'),function(i){return i.value});var ot=$(e.id+'_o').value.split(/[、,，]+/).map(function(x){return x.trim()}).filter(String);o[s[0]]=v.concat(ot).join('、')}else o[s[0]]=e.value.trim()});
  ['cat1','cat2','cat3','cat_note'].forEach(function(k,i){var e=$('tc'+(i<3?i+1:'n'));if(e)o[k]=e.value.trim()});
- var w=function(id,k){var e=$(id);if(e)o[k]=e.value.trim()};w('wSt',t==='partner'?'apply_status':'status');w('wStaff','staff');w('wNext','next_action');w('wDate','next_date');w('wMeet','meet_date');w('wMeeting','meeting');
+ var w=function(id,k){var e=$(id);if(e)o[k]=e.value.trim()};w('wSt',t==='partner'?'apply_status':'status');w('wStaff','staff');w('wNext','next_action');w('wDate','next_date');w('wMeet','meet_date');w('wMeeting','meeting');w('wMeetUrl','meet_url');
  var cks=document.querySelectorAll('[data-ck]');if(cks.length)o.checks=JSON.stringify([].filter.call(cks,function(i){return i.checked}).map(function(i){return i.value}));
  return o}

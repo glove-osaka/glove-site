@@ -34,7 +34,7 @@
     h += '<div class="ap-row">' + chip('全国', st('全国')) + '</div>';
     h += '<div class="ap-row">' + REG.map(function (r) { return chip(r[0], st(r[0])); }).join('') + '</div>';
     var C = window.AreaCities || null, any = function (pf) { return C && C[pf] ? C[pf].some(function (x) { return st(pf + x); }) : false; };
-    h += '<details class="ap-pref"' + (REG.some(function (r) { return r[1].some(function (x) { return st(x) || any(x); }); }) ? ' open' : '') + '><summary>都道府県ごとに選ぶ（中分類）</summary>' +
+    h += '<details class="ap-pref"><summary>都道府県ごとに選ぶ（中分類）</summary>' + /* いつも閉じた状態で表示（選んだ内容は下の「対応：…」に出る） */
       REG.map(function (r) { var gsel = r[1].some(function (x) { return st(x) || any(x); }); return '<details class="ap-grp"' + (gsel ? ' open' : '') + '><summary>' + esc(r[0]) + '<small>（' + r[1].length + '）</small></summary><div class="ap-row">' + r[1].map(function (x) { return chip(x, st(x)); }).join('') + '</div>' +
         (C ? r[1].map(function (x) { return '<details class="ap-city" data-pf="' + esc(x) + '"' + (any(x) ? ' open' : '') + '><summary>' + esc(x) + 'の市区町村を選ぶ（小分類）</summary><div class="ap-row ap-cities">' + (any(x) ? cities(x, st) : '') + '</div></details>'; }).join('') : '') + '</details>'; }).join('') + '<button type="button" class="ap-close">▲ 都道府県の一覧を閉じる</button></details>';
     h += '<input type="text" class="ap-memo" placeholder="自由記入（例：大阪市内は当日対応、離島は相談）" value="' + esc(p.memo) + '">';
