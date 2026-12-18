@@ -201,7 +201,7 @@ document.querySelectorAll(".demo button").forEach(b=>b.onclick=()=>{MODE="demo";
 const show=id=>["#lf","#sf","#cf"].forEach(x=>$(x).style.display=x===id?"block":"none");
 let SRV=false;
 (async()=>{if(!/glove-japan\.com$/.test(location.hostname))return;
-  try{const j=await api("auth",{action:"status"});if(!j.ready){$("#srvState").textContent="本番の準備中です（サーバーの設定がまだです）。いまは見本だけ見られます。";return}
+  try{const j=await api("auth",{action:"status"});if(!j.ready){$("#srvState").textContent="本番の準備中です（"+(j.why||"サーバーの設定がまだです")+"）。いまは見本だけ見られます。";return}
     SRV=true;$("#demoBox").style.display="none";$("#srvState").textContent="";
     if(j.setup){show("#sf");return}
     if(j.me){await enter(j.me)}}catch(e){$("#srvState").textContent="サーバーにつながりませんでした。いまは見本だけ見られます。"}})();

@@ -6,8 +6,13 @@ $A=jload('accounts.json',['users'=>[]]);
 $hasAdmin=false; foreach($A['users'] as $x) if($x['role']==='admin'&&empty($x['off'])) $hasAdmin=true;
 $idok=fn($s)=>is_string($s)&&preg_match('/^[a-z0-9_]{3,24}$/',$s);
 if($a==='status'){
-  $f=pdir().'config.php'; $ready=is_file($f); if($ready){ $c=require $f; $ready=strlen((string)$c['admin_key'])>=12 && strpos((string)$c['admin_key'],'ここに')!==0; }
-  out(['ready'=>$ready,'setup'=>$ready&&!$hasAdmin,'me'=>me()]);
+  $f=pdir().'config.php'; $why=''; $ready=is_file($f);
+  if(!$ready) $why='設定ファイルが見つかりません';
+  else { $c=require $f; $k=(string)($c['admin_key']??'');
+    if(!is_array($c)) {$ready=false;$why='設定ファイルの形が崩れています';}
+    elseif(strpos($k,'ここに')===0 || $k==='') {$ready=false;$why='運営キーがまだ「ここに運営キー」のままです';}
+    elseif(mb_strlen($k)<12) {$ready=false;$why='運営キーが短すぎます（いま'.mb_strlen($k).'文字。12文字以上にしてください）';} }
+  out(['ready'=>$ready,'why'=>$why,'setup'=>$ready&&!$hasAdmin,'me'=>me()]);
 }
 if($a==='setup'){ // 最初の運営アカウント：config.php の運営キーを知っている人だけが作れます
   if($hasAdmin) out(['error'=>'運営アカウントはすでにあります'],409);
