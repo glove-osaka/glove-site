@@ -30,7 +30,7 @@ function amDay_(s) {
 function amZoomText_(c) { return c.zoom ? '【Zoom会議の参加方法】\n' + c.zoom + '\n※お時間になりましたら、上記からご参加ください。' : '【Zoom会議の参加方法】\n（ここにZoom会議のURL・ID・パスコードを入れてください）'; }
 /* AIが使えないときの下書き */
 function amLoginBlock_(c) {
-  return '【提携先ページ】\n' + c.url + '\nログインID：' + (c.loginId || '（未設定）') + '\nパスワード：' + (c.sepPass ? 'セキュリティのため、別のメールでお送りします' : '{{パスワード}}') + '\n※パスワードは、ログイン後に変更できます。';
+  return '【提携先ページ】\n' + c.url + '\nログインID：' + (c.loginId || '（未設定）') + '\nパスワード：' + (c.sepPass ? 'セキュリティのため、別のメールでお送りします' : '{{パスワード}}') + '\n※パスワードは、ログイン後に変更できます。\n※ログインしなくても、見本の案件で使い方を練習できます：' + c.url + '?renshu=1';
 }
 function amTemplate_(c, purpose, hint) {
   var to = c.company + '\n' + (c.person ? c.person + ' 様' : 'ご担当者様') + '\n\n';

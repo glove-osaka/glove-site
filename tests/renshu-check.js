@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');const path=require('path');const http=require('http');const fs=require('fs');
+const root='/home/claude/iej';
+const srv=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':'text/html'});r.end(fs.readFileSync(f))}).listen(8765);
+(async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1280,height:900}});const errs=[];pg.on('pageerror',e=>errs.push('JS:'+e.message));pg.on('dialog',d=>d.accept());
+let net=[];pg.on('request',q=>{if(/script\.google/.test(q.url()))net.push(q.url())});
+await pg.goto('http://localhost:8765/partner/');await pg.waitForTimeout(500);
+if(!(await pg.isVisible('a[href="?renshu=1"]')))errs.push('ログイン画面に練習ボタンがない');
+await pg.click('a[href="?renshu=1"]');await pg.waitForTimeout(800);
+const T=async()=>await pg.$eval('#rsTasks',e=>e.innerText.split('\n')[0]);
+try{await pg.keyboard.press('Escape');
+await pg.click('[data-ref="R-練習1"]');await pg.waitForTimeout(600);
+await pg.selectOption('#pg1','連絡');await pg.selectOption('#pg2',{index:1});await pg.selectOption('#pg3',{index:1});await pg.click('#pGo');await pg.waitForTimeout(800);
+await pg.selectOption('#mTpl','first');await pg.click('#mGo');await pg.waitForTimeout(800);
+await pg.setInputFiles('#fFile',{name:'shashin.txt',mimeType:'text/plain',buffer:Buffer.from('x')});await pg.click('#fGo');await pg.waitForTimeout(800);
+const kr=await pg.$$('#kRows .kr input');await kr[0].fill('家財整理');await kr[2].fill('100000');await pg.click('#kPrev');await pg.waitForTimeout(500);await pg.keyboard.press('Escape');await pg.click('#viewClose').catch(()=>{});
+const kr2=await pg.$$('#kRows .kr input');await kr2[0].fill('家財整理');await kr2[2].fill('100000');await pg.click('#kGo');await pg.waitForTimeout(800);
+const ir=await pg.$$('#iRows .ir input');await ir[0].fill('遺品整理 一式');await ir[2].fill('式');await ir[3].fill('90000');await pg.click('#iGo');await pg.waitForTimeout(900);
+await pg.click('[data-v="inv"]');await pg.waitForTimeout(500);await pg.click('#invAll [data-ipd]');await pg.waitForTimeout(600);
+await pg.click('[data-v="price"]');await pg.waitForTimeout(600);await pg.click('#prGo');await pg.waitForTimeout(600);
+await pg.click('[data-v="set"]');await pg.waitForTimeout(500);await pg.fill('#sBank','練習銀行');await pg.click('#sGo');await pg.waitForTimeout(600);
+}catch(e){errs.push('操作で失敗：'+e.message.slice(0,200))}
+console.log(await T());await pg.screenshot({path:'/tmp/rs.png'});
+if(net.length)errs.push('本番へ通信した：'+net.length);
+console.log(JSON.stringify(errs,null,1));await b.close();srv.close()})();
