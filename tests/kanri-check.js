@@ -13,7 +13,7 @@ const rows={
  partner:[row('P-1',{kind:'協力企業',apply_status:'提携開始',active:'取引中',categories:'作業・サービスの提供＞片付け＞遺品整理：'+X,meet_date:'2026-11-12'}),row('P-2',{kind:'協力企業',apply_status:'新規申込',active:''})],
  staff:[row('S-1',{active:'在籍',role:X})],
 };
-const opts={caseStatus:['新規','連絡済み','対応中','完了','見送り'],refStatus:['進行中','完了'],applyStatus:['新規申込','提携開始'],staff:[X]};
+const opts={caseStatus:['新規','連絡済み','対応中','完了','見送り'],refStatus:['進行中','完了'],applyStatus:['新規申込','連絡済み','面談日調整中','面談予定','面談済み・確認中','契約書送付済み','提携開始','見送り'],staff:[X]};
 const con={id:'K-1',title:X,status:'締結済み',party_name:X,party_email:'a@example.com',created:T,signed:T,link:'partner:P-1',draft:'',terms:'{}'};
 function answer(a,d){switch(a){
  case 'admin.me':return ROLE==='staff'?{me:{r:'staff',n:X,id:'s1'},perms:['case','ref','contract','partner']}:{me:{r:'admin',n:X,id:'nakajima'}};
@@ -30,6 +30,7 @@ function answer(a,d){switch(a){
  case 'kanri.applyMail.check':return{issues:[{before:'。。',after:'。',reason:X,by:'しくみ'},{before:'12月22日（火）',after:'12月22日（火）',reason:X,by:'AI'}],ai:true,note:X};
  case 'kanri.applyMail.send':return{apply_status:'連絡済み'};
  case 'kanri.zoomDefault':return{};
+ case 'kanri.nextOpts':return{applyNext:{[d.status]:d.reset?undefined:d.items}};
  case 'kanri.refx':return{ref:Object.assign({},rows.ref[0],{pg:[],files:[],invoices:[]})};
  default:return{};
 }}
@@ -79,6 +80,22 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
    const last=(global.SENT||[]).filter(x=>x.a==='kanri.applyMail.send').pop();if(!last||!last.r.sepPass)errs.push('提携お知らせ：別メールの指定が送られない');
   }
  }catch(e){errs.push('提携お知らせの確認で失敗：'+e.message)}}
+ if(ROLE==='admin'){try{
+  await pg.keyboard.press('Escape');await pg.click('[data-v="apply"]');await pg.waitForTimeout(300);await (await pg.$('[data-list="apply"] tbody .row')).click();await pg.waitForTimeout(500);
+  const n=await pg.$$eval('#wNextSel option',o=>o.length);if(n<5)errs.push('次にやること：選択肢が少ない '+n);
+  await pg.selectOption('#wNextSel','__free');if(!(await pg.isVisible('#wNext')))errs.push('次にやること：自由記入欄が出ない');
+  await pg.fill('#wNext','てすと');await pg.selectOption('#wNextSel',{index:2});if(await pg.isVisible('#wNext'))errs.push('次にやること：自由記入欄が消えない');
+  const v1=await pg.inputValue('#wNext');await pg.focus('#wSt');await pg.selectOption('#wSt','面談済み・確認中');await pg.waitForTimeout(200);
+  const v2=await pg.inputValue('#wNext');if(v1===v2||v2!=='許可・登録証の写しを受け取る')errs.push('次にやること：進み具合に連動しない '+v2);
+  await pg.click('#nxEdit');await pg.waitForTimeout(200);if(!(await pg.isVisible('#nxDlg')))errs.push('次にやること：編集画面が出ない');
+  const c0=await pg.$$eval('#nxRows li',l=>l.length);await pg.fill('#nxNew','新しい項目');await pg.click('#nxAdd');
+  const c1=await pg.$$eval('#nxRows li',l=>l.length);if(c1!==c0+1)errs.push('次にやること：追加できない');
+  await pg.click('[data-nxup="'+(c1-1)+'"]');const sec=await pg.$eval('[data-nxi="'+(c1-2)+'"]',e=>e.value);if(sec!=='新しい項目')errs.push('次にやること：並べ替えできない');
+  await pg.click('[data-nxdel="0"]');await pg.click('#nxSave');await pg.waitForTimeout(400);
+  const last=(global.SENT||[]).filter(x=>x.a==='kanri.nextOpts').pop();if(!last||last.r.items.indexOf('新しい項目')<0)errs.push('次にやること：保存されない');
+  const opts=await pg.$$eval('#wNextSel option',o=>o.map(x=>x.textContent));if(opts.indexOf('新しい項目')<0)errs.push('次にやること：保存後に反映されない');
+  await pg.click('#nxClose');
+ }catch(e){errs.push('次にやることの確認で失敗：'+e.message)}}
  probing=true;const inl=await pg.evaluate(async()=>{const e=document.createElement('script');e.textContent='window.__inl=1';document.body.appendChild(e);await new Promise(r=>setTimeout(r,100));return !!window.__inl});await pg.waitForTimeout(200);probing=false;if(inl)errs.push('混ぜ込んだ命令が動く状態です（守りの設定が効いていない）');
  const xss=await pg.evaluate(()=>window.__xss);if(xss)errs.push('危ない文字で命令が動いた（'+xss+'）');
  const bad=await pg.evaluate(()=>{const o=[];for(const k of ['open','close','print','alert','fetch','setTimeout','addEventListener','confirm','focus','scroll','stop','find'])if(typeof window[k]!=='function')o.push(k);return o});if(bad.length)errs.push('ブラウザの機能が上書きされた：'+bad.join(','));

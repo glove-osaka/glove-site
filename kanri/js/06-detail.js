@@ -17,7 +17,7 @@ function work(list,o,isApply){var st=isApply?o.apply_status||'新規申込':o.st
  return '<div class="grid">'+
   '<div class="fld"><label for="wSt">'+(isApply?'進み具合':'状態')+'</label><select id="wSt">'+opt(st,list)+'</select></div>'+
   '<div class="fld"><label for="wStaff">担当者</label><select id="wStaff">'+opt(o.staff||'',(OPTS.staff||[]).concat(o.staff&&(OPTS.staff||[]).indexOf(o.staff)<0?[o.staff]:[]),'（まだ決めていない）')+'</select>'+((OPTS.staff||[]).length?'':'<small class="hint">「担当者」の画面で名簿を作ると選べます</small>')+'</div>'+
-  '<div class="fld"><label for="wNext">次にやること</label><input type="text" id="wNext" list="wNextL" value="'+esc(o.next_action||'')+'" placeholder="選ぶか、書き込みます"><datalist id="wNextL">'+nx.map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist></div>'+
+  (isApply?nxField(st,o.next_action||''):'<div class="fld"><label for="wNext">次にやること</label><input type="text" id="wNext" list="wNextL" value="'+esc(o.next_action||'')+'" placeholder="選ぶか、書き込みます"><datalist id="wNextL">'+nx.map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist></div>')+
   '<div class="fld"><label for="wDate">期日</label><input type="date" id="wDate" value="'+esc(String(o.next_date||'').slice(0,10))+'"></div></div>'}
 function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  if(t==='case'){
