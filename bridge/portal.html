@@ -50,17 +50,35 @@ header .in{max-width:1240px;margin:auto;padding:0 18px;min-height:62px;display:f
   <form class="card" id="lf">
     <h2>ログイン</h2>
     <p class="note">会員企業さまは、発行されたIDとパスワードで自社ページに入れます。</p>
+    <div id="srvState" class="note" style="margin-bottom:8px"></div>
     <label for="lid">ID</label><input id="lid" autocomplete="username">
     <label for="lpw">パスワード</label><input id="lpw" type="password" autocomplete="current-password">
     <p id="lerr" class="note" style="color:var(--ng)" role="alert"></p>
     <button class="btn" style="width:100%">ログイン</button>
-    <div class="demo">
-      <div class="note">見本用のIDです。押すと入力されます。</div>
-      <button type="button" data-u="yukiguni"><span>雪国酒造（日本の会員）</span><span>yukiguni</span></button>
-      <button type="button" data-u="lioncity"><span>Lion City Select（シンガポールの会員）</span><span>lioncity</span></button>
-      <button type="button" data-u="partner_vn"><span>Saigon Bridge（ベトナムの創業パートナー）</span><span>partner_vn</span></button>
-      <button type="button" data-u="admin"><span>株式会社グローブ（運営）</span><span>admin</span></button>
+    <div class="demo" id="demoBox">
+      <div class="note">見本（架空の会社）を見る：押すとすぐに入れます。保存はこのブラウザの中だけです。</div>
+      <button type="button" data-u="yukiguni"><span>雪国酒造（日本の会員・見本）</span><span>会員</span></button>
+      <button type="button" data-u="lioncity"><span>Lion City Select（シンガポールの会員・見本）</span><span>会員</span></button>
+      <button type="button" data-u="partner_vn"><span>Saigon Bridge（ベトナムの創業パートナー・見本）</span><span>パートナー</span></button>
+      <button type="button" data-u="admin"><span>株式会社グローブ（運営・見本）</span><span>運営</span></button>
     </div>
+  </form>
+  <form class="card" id="sf" style="display:none">
+    <h2>最初の運営アカウントを作る</h2>
+    <p class="note">この画面は最初の1回だけ出ます。サーバーの設定ファイルに書いた「運営キー」と、これから使うIDとパスワードを入れてください。パスワードはサーバーに暗号化して保存され、このページには残りません。</p>
+    <label for="skey">運営キー（設定ファイルに書いたもの）</label><input id="skey" type="password" autocomplete="off">
+    <label for="sid">運営のID（半角の英小文字・数字、3文字以上）</label><input id="sid" autocomplete="username" placeholder="例：glove">
+    <label for="spw">パスワード（10文字以上）</label><input id="spw" type="password" autocomplete="new-password">
+    <p id="serr" class="note" style="color:var(--ng)" role="alert"></p>
+    <button class="btn" style="width:100%">運営アカウントを作る</button>
+  </form>
+  <form class="card" id="cf" style="display:none">
+    <h2>パスワードを変えてください</h2>
+    <p class="note">初回のパスワードのままです。安全のため、自分だけが知るパスワード（10文字以上）に変えてから使い始めてください。</p>
+    <label for="cold">今のパスワード（メールで届いたもの）</label><input id="cold" type="password" autocomplete="current-password">
+    <label for="cnew">新しいパスワード（10文字以上）</label><input id="cnew" type="password" autocomplete="new-password">
+    <p id="cerr" class="note" style="color:var(--ng)" role="alert"></p>
+    <button class="btn" style="width:100%">変更して始める</button>
   </form>
 </section>
 
@@ -88,7 +106,7 @@ header .in{max-width:1240px;margin:auto;padding:0 18px;min-height:62px;display:f
 .sig{font:700 22px "Noto Serif JP",serif;color:var(--or2)}
 </style>
 <section id="app">
-  <p class="note" id="demoNote">見本のため、ここでの操作はこのブラウザの中にだけ保存され、実際のメールは送られません。翻訳は実際に動きます。</p>
+  <p class="warn" id="demoNote" style="display:none">見本の表示です。出てくる会社は架空で、操作はこのブラウザの中にだけ保存されます。実際のメールは送られません。</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="view"></div>
 </section>
@@ -101,7 +119,8 @@ const now=()=>new Date().toLocaleString("ja-JP",{month:"numeric",day:"numeric",h
 const LN={ja:"日本語",en:"英語",zh:"中国語",ko:"韓国語",vi:"ベトナム語",th:"タイ語",id:"インドネシア語",pt:"ポルトガル語",tr:"トルコ語",de:"ドイツ語",fr:"フランス語",es:"スペイン語",ar:"アラビア語"};
 const LNEN={ja:"Japanese",en:"English",zh:"Simplified Chinese",ko:"Korean",vi:"Vietnamese",th:"Thai",id:"Indonesian",pt:"Brazilian Portuguese",tr:"Turkish",de:"German",fr:"French",es:"Spanish",ar:"Arabic"};
 const ST=["依頼の預かり","打診中","返信あり","交渉中","契約手続き","提携成立"];
-const USERS={yukiguni:{pw:"demo1234",role:"member",org:"m1"},lioncity:{pw:"demo1234",role:"member",org:"m2"},admin:{pw:"admin1234",role:"admin"},partner_vn:{pw:"demo1234",role:"partner",pid:"p1"}};
+const DEMO={yukiguni:{role:"member",org:"m1"},lioncity:{role:"member",org:"m2"},admin:{role:"admin"},partner_vn:{role:"partner",pid:"p1"}};
+let MODE="demo",REV=0; // MODE: demo（見本・このブラウザだけ）／server（本番・サーバーに保存）
 const K="gb_portal_v15";
 function seed(){return{
 partners:{p1:{name:"Saigon Bridge Co.（見本）",country:"ベトナム",lang:"vi",area:"ホーチミン・リユース",start:"2026-11-01",excl:true}},
@@ -131,10 +150,20 @@ contracts:[
  {id:"K1",cs:"A2",title:"商品売買基本契約書（日本酒ギフト）",body:"第1条（目的）売主 雪国酒造（以下「甲」）は、買主 Lion City Select Pte. Ltd.（以下「乙」）に対し、純米吟醸3本セットを継続して販売する。\n第2条（価格）1セットあたり4,500円（税別）とする。\n第3条（最低数量）初回発注は50セットとする。\n第4条（引渡し）甲は2026年12月15日までに出荷する。送料は甲の負担とする。\n第5条（支払）乙は納品月の翌月末日までに支払う。",sign:{m1:null,m2:null}}
 ]}}
 let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S)S=seed();
-Object.entries(S.issued||{}).forEach(([id,u])=>USERS[id]={pw:u.pw,role:"member",org:u.org});
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+/* 本番の最初のデータ：架空の見本を除き、候補企業の台帳（実在の会社）だけを残す */
+function prodSeed(){const d=seed(),o={};Object.entries(d.orgs).forEach(([k,x])=>{if(!x.member&&!/\.example$/i.test(x.email||"")&&!/（見本）/.test(x.name))o[k]=x});return {partners:{},pinv:[],orgs:o,cases:[],msgs:[],contracts:[],charges:[],sent:[]}}
+async function api(f,data){const r=await fetch("api/"+f+".php",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(data||{})});const j=await r.json().catch(()=>({error:"サーバーにつながりませんでした"}));if(r.status===401&&j.login&&U&&MODE==="server"){alertBox("ログインの有効期限が切れました。もう一度ログインしてください");logout(true)}if(!r.ok||j.error){const e=new Error(j.error||"サーバーの誤り");e.code=r.status;throw e}return j}
+let saveT=null,saving=false,again=false;
+const save=()=>{if(MODE==="demo"){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}return}clearTimeout(saveT);saveT=setTimeout(push,700)};
+async function push(){if(saving){again=true;return}saving=true;
+  try{const j=await api("state",{action:"save",rev:REV,state:S});REV=j.rev;if(U?.role==="admin")S.rev=REV}
+  catch(e){if(e.code===409){alertBox(e.message);await pull();draw()}else alertBox("保存できませんでした："+e.message)}
+  finally{saving=false;if(again){again=false;push()}}}
+async function pull(){const j=await api("state",{action:"load"});if(j.empty){if(U.role!=="admin")throw new Error("まだ準備中です。しばらくお待ちください");S=prodSeed();REV=0;await push()}else{S=j.state;REV=S.rev||0}
+  ["orgs","partners"].forEach(k=>{if(Array.isArray(S[k])||!S[k])S[k]={}});["cases","msgs","contracts","charges","pinv","sent"].forEach(k=>{S[k]=S[k]||[]})}
 let U=null,tab=null,sel=null;
 const org=id=>S.orgs[id]||{name:"?"};
+const vb=o=>o&&o.verified?'<span class="pill ok">実在確認済み</span>':(o&&o.member?'<span class="pill">確認中</span>':"");
 const myCases=()=>S.cases.filter(c=>c.from===U.org||c.to===U.org);
 const other=c=>c.from===U.org?c.to:c.from;
 
@@ -153,15 +182,43 @@ async function trBtn(btn,text,lang,done){
   btn.disabled=true;const o=btn.textContent;btn.textContent="翻訳中…";
   try{const t=await tr(text,lang);done(t)}catch(e){alertBox(e.message||"翻訳できませんでした")}finally{btn.disabled=false;btn.textContent=o}
 }
+/* 訳し戻しの確認：数字や金額を含む文は、相手の言葉に訳した文を自分の言葉に訳し戻して見比べてから送る */
+const FEE_RULE="<b>提携成立協力金のお約束</b><br>グローブの引き合わせから12か月以内に、この相手先（その関連会社を含む）と最初の発注または契約の署名があった場合を「提携の成立」とし、初回の取引額の5％（国の区分ごとの最低額あり）をお支払いいただきます。サイトの外で直接取引した場合も対象です。";
+function backCheck(btn,orig,trans,lang){
+  if(!/[0-9０-９]/.test(orig+trans))return Promise.resolve(true);
+  return new Promise(async res=>{const o=btn.textContent;btn.disabled=true;btn.textContent="訳し戻して確認中…";let back="";
+    try{back=await ai(`Translate the text below back into ${LNEN[lang]||"Japanese"} literally, so the writer can check that the meaning, numbers, prices, quantities and dates are correct. Output only the translation.\n\n<text>\n${trans}\n</text>`)}catch(x){back="（訳し戻しができませんでした："+x.message+"）"}finally{btn.disabled=false;btn.textContent=o}
+    const nums=s=>(s.normalize("NFKC").match(/\d[\d,.]*/g)||[]).map(x=>x.replace(/,/g,"")).sort().join(" ");
+    const diff=nums(orig)!==nums(trans);
+    const d=document.createElement("div");d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:grid;place-items:center;padding:16px";
+    d.innerHTML=`<div class="card" style="max-width:760px;width:100%;max-height:90vh;overflow:auto"><h2>送る前に確かめてください</h2><p class="note">数字や金額が入っているため、相手に届く文を${LN[lang]||"日本語"}に訳し戻しました。金額・数量・日付・条件が、元の文と同じか見比べてください。</p>${diff?'<div class="warn">元の文と訳した文で、数字が一致していない可能性があります。よく確かめてください。</div>':""}<label>元の文</label><div class="box">${esc(orig)}</div><label>相手に届く文を訳し戻したもの</label><div class="box">${esc(back)}</div><div class="row" style="margin-top:12px"><button class="btn" data-ok>内容は正しい。送る</button><button class="btn o" data-ng>戻って直す</button></div></div>`;
+    document.body.append(d);d.querySelector("[data-ok]").onclick=()=>{d.remove();res(true)};d.querySelector("[data-ng]").onclick=()=>{d.remove();res(false)};});
+}
 function alertBox(m){const d=document.createElement("div");d.className="warn";d.style.cssText="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;max-width:90vw";d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),5000)}
 
 /* ログイン */
-document.querySelectorAll(".demo button").forEach(b=>b.onclick=()=>{$("#lid").value=b.dataset.u;$("#lpw").value=USERS[b.dataset.u].pw});
-$("#lf").onsubmit=e=>{e.preventDefault();const u=USERS[$("#lid").value.trim()];if(!u||u.pw!==$("#lpw").value){$("#lerr").textContent="IDかパスワードが違います。";return}U={...u,id:$("#lid").value.trim()};start()};
+document.querySelectorAll(".demo button").forEach(b=>b.onclick=()=>{MODE="demo";try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.orgs)S=seed();U={...DEMO[b.dataset.u],id:b.dataset.u};start()});
+const show=id=>["#lf","#sf","#cf"].forEach(x=>$(x).style.display=x===id?"block":"none");
+let SRV=false;
+(async()=>{if(!/glove-japan\.com$/.test(location.hostname))return;
+  try{const j=await api("auth",{action:"status"});if(!j.ready){$("#srvState").textContent="本番の準備中です（サーバーの設定がまだです）。いまは見本だけ見られます。";return}
+    SRV=true;$("#demoBox").style.display="none";$("#srvState").textContent="";
+    if(j.setup){show("#sf");return}
+    if(j.me){await enter(j.me)}}catch(e){$("#srvState").textContent="サーバーにつながりませんでした。いまは見本だけ見られます。"}})();
+async function enter(me){MODE="server";U={...me};if(me.must){show("#cf");return}
+  try{await pull()}catch(e){$("#lerr").textContent=e.message;return}start()}
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#lerr").textContent="";
+  if(!SRV){$("#lerr").textContent="本番のログインはまだ使えません。下の「見本を見る」をお使いください。";return}
+  try{const j=await api("auth",{action:"login",id:$("#lid").value.trim(),password:$("#lpw").value});$("#lpw").value="";await enter(j.me)}catch(x){$("#lerr").textContent=x.message}};
+$("#sf").onsubmit=async e=>{e.preventDefault();$("#serr").textContent="";
+  try{const j=await api("auth",{action:"setup",key:$("#skey").value,id:$("#sid").value.trim(),password:$("#spw").value});$("#skey").value=$("#spw").value="";show("#lf");await enter(j.me)}catch(x){$("#serr").textContent=x.message}};
+$("#cf").onsubmit=async e=>{e.preventDefault();$("#cerr").textContent="";
+  try{const j=await api("auth",{action:"passwd",old:$("#cold").value,new:$("#cnew").value});$("#cold").value=$("#cnew").value="";show("#lf");await enter(j.me)}catch(x){$("#cerr").textContent=x.message}};
+function logout(quiet){if(MODE==="server"&&!quiet)api("auth",{action:"logout"}).catch(()=>{});U=null;$("#app").style.display="none";$("#login").style.display="grid";show("#lf");$("#who").textContent="";if(MODE==="server"){S=seed();MODE="demo"}}
 function start(){
   $("#login").style.display="none";$("#app").style.display="block";
   $("#who").innerHTML=`${esc(U.role==="admin"?"株式会社グローブ（運営）":U.role==="partner"?(S.partners?.[U.pid]?.name||"")+"（創業パートナー）":org(U.org).name)} <button class="btn o s" id="out">ログアウト</button>`;
-  $("#out").onclick=()=>{U=null;$("#app").style.display="none";$("#login").style.display="grid";$("#who").textContent=""};
+  $("#out").onclick=()=>logout();$("#demoNote").style.display=MODE==="demo"?"block":"none";
   tab=U.role==="partner"?"pmem":"cases";sel=null;draw();if(U.role==="admin")syncMail(true);
 }
 function tabs(){
@@ -224,6 +281,7 @@ function bindReply(c,me){const o=org(other(c)),lang=org(me).lang;let pv=null;
   $("#mpre").onclick=e=>{const t=$("#mb").value.trim();if(!t)return;trBtn(e.target,t,o.lang,x=>{pv={src:t,tr:x};$("#mprev").innerHTML=`<div class="box"><span class="pill or">${LN[o.lang]}訳（この文が届きます）</span>\n${esc(x)}</div>`})};
   $("#msend").onclick=async e=>{const t=$("#mb").value.trim();if(!t)return;const m={id:Date.now(),cs:c.id,from:me,at:now(),lang,body:t,tr:{}};
     if(o.lang!==lang){if(pv&&pv.src===t)m.tr[o.lang]=pv.tr;else{let ok=false;await trBtn(e.target,t,o.lang,x=>{m.tr[o.lang]=x;ok=true});if(!ok)return}}
+    if(m.tr[o.lang]&&!(await backCheck(e.target,t,m.tr[o.lang],lang)))return;
     m.relay=o.member?"相手のページに届きました":"グローブから相手先へメールで送信";S.msgs.push(m);if(c.st===2)c.st=3;c.log.push({at:now(),t:`${org(me).name}さまが返信（${m.relay}）`});save();draw()};}
 function memCases(v){
   const cs=myCases();if(!sel&&cs[0])sel=cs[0].id;const c=S.cases.find(x=>x.id===sel);
@@ -235,6 +293,7 @@ function memCases(v){
   else if(mine&&c.st===1){const n=(c.sends||[]).length;act=`<div class="okbox">相手先へご連絡済みです（${n}回目／最大4回）。返事がない場合は、3日後・7日後・14日後に追いかけのメールを送ります。返事が届いたら、ここに表示します。</div>`}
   if(c.prop)act+=`<details style="margin-top:12px"><summary class="note" style="cursor:pointer">お預かりした提案の内容</summary><div class="box">${esc(mine?c.prop.orig:(c.prop.tr||c.prop.orig))}</div>${mine&&c.prop.tr?`<div class="box"><span class="pill or">${esc(LN[c.prop.tl]||"")}訳</span>\n${esc(c.prop.tr)}</div>`:""}</details>`;
   if(c.st>=2&&!c.closed)act+=`<h3 style="margin-top:16px">相手先とのやり取り</h3><div id="thr">${thread(c,U.org)}</div>${c.st<5?replyBox(c,U.org):""}`;
+  if(c.st>=2&&!c.closed)act+=`<div class="box" style="font-size:13px;margin-top:12px"><b>安全な取引のために</b><br>取引と支払いは会員同士の責任で行っていただきます。初めての相手への前払いは、信用状（L/C）、第三者が代金を預かるエスクロー、少量の試し注文などで損を防いでください。相手の会社名の横に「実在確認済み」の印があるかもご確認ください。</div>`;
   if(c.st>=4&&S.contracts.some(k=>k.cs===c.id))act+=`<div class="row" style="margin-top:10px"><button class="btn o" id="goK">契約書を見る</button></div>`;
   if(c.st===5)act+=`<div class="okbox" style="margin-top:12px">提携が成立しました。おめでとうございます。ご契約に沿って、提携成立協力金のご請求書をお送りします。</div>`;
   d.innerHTML=`<div class="card"><h2>${esc(c.title)}</h2>${flow(c.st)}<p><b style="color:var(--head)">何で提携したいか：</b>${esc(c.want)}</p>${act}<div class="log">${c.log.map(l=>`<div>${esc(l.at)}　${esc(l.t)}</div>`).join("")}</div></div>`;
@@ -247,7 +306,7 @@ function memMail(v){
   v.innerHTML=`<div class="grid2"><div class="list">${cs.map(x=>{const n=S.msgs.filter(m=>m.cs===x.id&&m.from!==U.org&&!m.read?.[U.org]).length;return `<button data-c="${x.id}" aria-current="${x.id===sel}"><b>${esc(org(other(x)).name)}</b><span class="note">${esc(x.title)}</span>${n?` <span class="pill or">新着 ${n}</span>`:""}</button>`}).join("")||'<p class="note">相手先から返事が届いた相談が、ここに並びます。</p>'}</div><div id="det"></div></div>`;
   v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel=b.dataset.c;draw()});
   if(!c)return;const o=org(other(c)),d=$("#det");
-  d.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(o.name)}</h2><span class="pill">相手の言葉：${LN[o.lang]}</span></div><p class="note">${esc(c.title)}</p><div id="thr">${thread(c,U.org)}</div>${c.st<5?replyBox(c,U.org):""}</div>`;
+  d.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(o.name)} ${vb(o)}</h2><span class="pill">相手の言葉：${LN[o.lang]}</span></div><p class="note">${esc(c.title)}</p><div id="thr">${thread(c,U.org)}</div>${c.st<5?replyBox(c,U.org):""}</div>`;
   bindThread(d,c,U.org);save();if(c.st<5)bindReply(c,U.org);
 }
 
@@ -260,7 +319,7 @@ function memContract(v){
    ${lang!=="ja"?(k.tr?.[lang]?`<div class="box"><span class="pill or">${LN[lang]}訳（参考）</span>\n${esc(k.tr[lang])}</div>`:`<button class="btn o s" data-ktr="${k.id}">${LN[lang]}訳を表示（参考）</button>`):""}
    <table style="margin-top:14px"><tr><th>当事者</th><th>署名</th></tr>${[a,b].map(x=>`<tr><td>${esc(org(x).name)}</td><td>${k.sign[x]?`<span class="sig">${esc(k.sign[x].name)}</span><br><span class="note">${esc(k.sign[x].at)}</span>`:'<span class="note">未署名</span>'}</td></tr>`).join("")}</table>
    ${k.sign[U.org]?"":`<div class="card" style="margin-top:14px"><label for="sn${k.id}">署名する方のお名前</label><input id="sn${k.id}" placeholder="例：代表取締役 山田太郎"><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="sa${k.id}" style="width:18px;min-height:18px;height:18px;accent-color:var(--or)">上の契約内容を確認し、同意します</label><button class="btn" data-sign="${k.id}" style="margin-top:8px">同意して署名する</button></div>`}
-   <p class="note">本番では、自社で作った電子契約システムとつないで、本人確認と押印の記録を残します。</p></div>`}).join(""):'<p class="note">まだ契約書はありません。商談がまとまると、運営が下書きを作ってここに届けます。</p>';
+   <p class="note">本番では、自社で作った電子契約システムとつないで、本人確認と押印の記録を残します。</p><div class="box" style="font-size:13px;margin-top:12px"><b>安全な取引のために</b><br>取引と支払いは会員同士の責任で行っていただきます。初めての相手への前払いは、信用状（L/C）、第三者が代金を預かるエスクロー、少量の試し注文などで損を防いでください。相手の会社名の横に「実在確認済み」の印があるかもご確認ください。</div></div>`}).join(""):'<p class="note">まだ契約書はありません。商談がまとまると、運営が下書きを作ってここに届けます。</p>';
   v.querySelectorAll("[data-ktr]").forEach(b=>b.onclick=()=>{const k=S.contracts.find(x=>x.id===b.dataset.ktr),l=org(U.org).lang;trBtn(b,k.body,l,t=>{k.tr=k.tr||{};k.tr[l]=t;save();draw()})});
   v.querySelectorAll("[data-sign]").forEach(b=>b.onclick=()=>{const id=b.dataset.sign,k=S.contracts.find(x=>x.id===id),n=$("#sn"+id).value.trim();if(!n||!$("#sa"+id).checked){alertBox("お名前と同意のチェックが必要です");return}
     k.sign[U.org]={name:n,at:now()};const c=S.cases.find(x=>x.id===k.cs);c.log.push({at:now(),t:`${org(U.org).name}さまが契約書に署名`});if(k.sign[c.from]&&k.sign[c.to]){c.st=5;c.log.push({at:now(),t:"契約が成立しました。提携成立協力金の請求に進みます"})}save();draw()});
@@ -277,7 +336,7 @@ function memProfile(v){const o=org(U.org);const my=(S.charges||[]).filter(x=>x.o
   $("#ps").onclick=()=>{o.name=$("#pn").value.trim()||o.name;o.country=$("#pc").value.trim();o.email=$("#pe").value.trim();o.lang=$("#pl").value;o.appeal=$("#pa").value.trim();save();$("#pok").textContent="保存しました"};
   v.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{o.plan=b.dataset.pl;charge(U.org,"プラン変更",PLANS[o.plan].n+"に変更");save();draw()});}
 function memNew(v){const me=org(U.org);
-  const cands=Object.entries(S.orgs).filter(([k])=>k!==U.org);
+  const cands=Object.entries(S.orgs).filter(([k,o])=>k!==U.org&&o.member);
   v.innerHTML=`<div class="card" style="max-width:820px"><h2>新しく提携の相談をする</h2>
   <ol class="note" style="margin:0 0 12px 18px;padding:0"><li>アピールポイントと、何で提携したいかを書く</li><li>「メールを作る」を押すと、AIが文面を整えます</li><li>「翻訳する」で相手の言葉にします</li><li>「依頼する」で株式会社グローブがお預かりし、相手先へ連絡します（初回の連絡は無料）</li></ol>
   <label for="nt">相談の題名</label><input id="nt" placeholder="例：日本酒の東南アジアでの販売">
@@ -290,6 +349,8 @@ function memNew(v){const me=org(U.org);
   <label for="nb">相手先へ届ける文面（${LN[me.lang]}・自分で手直しもできます）</label><textarea id="nb" rows="10"></textarea>
   <div class="row" style="margin-top:10px"><label for="ntl" style="margin:0">翻訳する言葉</label><select id="ntl" style="max-width:200px">${Object.entries(LN).map(([k,l])=>`<option value="${k}" ${k==="en"?"selected":""}>${l}</option>`).join("")}</select><button class="btn o" id="ntr">翻訳する</button><button class="btn o" id="ntr2">「こんな感じで」に合わせて訳し直す</button></div>
   <label for="nbt">翻訳した文面（この文が相手に届きます・手直しできます）</label><textarea id="nbt" rows="10"></textarea>
+  <div class="box" style="font-size:14px">${FEE_RULE}</div>
+  <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" id="nag" style="width:18px;min-height:18px;height:18px;margin-top:3px;accent-color:var(--or)">上の「提携成立協力金のお約束」と<a href="legal.html" target="_blank" rel="noopener">利用規約</a>に同意します</label>
   <button class="btn" id="ns" style="margin-top:12px">依頼する</button></div>`;
   $("#nto").onchange=()=>{const o=org($("#nto").value);if(o.lang)$("#ntl").value=o.lang};
   const brief=()=>{const to=$("#nto").value?org($("#nto").value):null;return `Sender: ${me.name} (${me.country})
@@ -308,33 +369,48 @@ Conditions / notes: ${$("#nx").value||"none"}`};
   const trn=(btn,hint)=>{const t=$("#nb").value.trim();if(!t){alertBox("先に文面を作ってください");return}TRHINT=hint?$("#nh").value.trim():"";trBtn(btn,t,$("#ntl").value,x=>{$("#nbt").value=x;TRHINT=""})};
   $("#ntr").onclick=e=>trn(e.target,false);
   $("#ntr2").onclick=e=>trn(e.target,true);
-  $("#ns").onclick=()=>{const t=$("#nt").value.trim(),w=$("#nw").value.trim(),b=$("#nb").value.trim();if(!t||!w||!b){alertBox("題名・提携したいこと・文面が必要です");return}
+  $("#ns").onclick=async e=>{const t=$("#nt").value.trim(),w=$("#nw").value.trim(),b=$("#nb").value.trim();if(!t||!w||!b){alertBox("題名・提携したいこと・文面が必要です");return}
     if(!$("#nbt").value.trim()&&$("#ntl").value!==me.lang){alertBox("「翻訳する」を押してから依頼してください");return}
+    if(!$("#nag").checked){alertBox("提携成立協力金のお約束と利用規約への同意が必要です");return}
+    if($("#nbt").value.trim()&&!(await backCheck(e.target,b,$("#nbt").value.trim(),me.lang)))return;
     me.appeal=$("#na").value.trim();
-    const c={id:"A"+(S.cases.length+1)+"-"+Date.now()%1000,from:U.org,to:$("#nto").value||null,title:t,st:0,want:w,prop:{orig:b,tr:$("#nbt").value.trim()||null,tl:$("#ntl").value},sends:[],log:[{at:now(),t:"ご依頼をお預かりしました（初回の連絡は無料）"}]};S.cases.unshift(c);save();tab="cases";sel=c.id;draw()};
+    const c={id:"A"+(S.cases.length+1)+"-"+Date.now()%1000,from:U.org,to:$("#nto").value||null,title:t,st:0,want:w,feeAgreed:now(),prop:{orig:b,tr:$("#nbt").value.trim()||null,tl:$("#ntl").value},sends:[],log:[{at:now(),t:"ご依頼をお預かりしました（初回の連絡は無料）"},{at:now(),t:"提携成立協力金のお約束に同意"}]};S.cases.unshift(c);save();tab="cases";sel=c.id;draw()};
 }
 
 /* ===== 運営：案件の管理 ===== */
 const SITE="https://glove-japan.com/bridge/";
 const CC={"シンガポール":"sg","香港":"hk","台湾":"tw","中国":"cn","韓国":"kr","ベトナム":"vn","タイ":"th","マレーシア":"my","フィリピン":"ph","インドネシア":"id","カンボジア":"kh","モンゴル":"mn","バングラデシュ":"bd","スリランカ":"lk","トルコ":"tr","ポーランド":"pl","ブラジル":"br","ペルー":"pe","インド":"in","アメリカ":"us","カナダ":"ca","イギリス":"uk","ドイツ":"de","フランス":"fr","アラブ首長国連邦":"ae","オーストラリア":"au"};
 const CN={JP:"日本",CN:"中国",TW:"台湾",KR:"韓国",VN:"ベトナム",TH:"タイ",SG:"シンガポール",MY:"マレーシア",PH:"フィリピン",ID:"インドネシア",KH:"カンボジア",MN:"モンゴル",BD:"バングラデシュ",LK:"スリランカ",TR:"トルコ",PL:"ポーランド",BR:"ブラジル",PE:"ペルー",IN:"インド",HK:"香港",US:"アメリカ",CA:"カナダ",GB:"イギリス",FR:"フランス",DE:"ドイツ",AE:"アラブ首長国連邦",AU:"オーストラリア",XX:"その他"};
-function apps(){try{return JSON.parse(localStorage.getItem("gb_members")||"[]")}catch(e){return []}}
-function saveApps(a){try{localStorage.setItem("gb_members",JSON.stringify(a))}catch(e){}}
+let APPS=null;
+function apps(){if(MODE==="server")return APPS||[];try{return JSON.parse(localStorage.getItem("gb_members")||"[]")}catch(e){return []}}
+function saveApps(a){if(MODE==="server")return;try{localStorage.setItem("gb_members",JSON.stringify(a))}catch(e){}}
+async function markApp(x,st){if(MODE==="server")await api("apps",{action:"mark",id:x.id,st});x.pending=0;x.done=1;if(st==="ng")x.rejected=1}
 function admApps(v){
+  if(MODE==="server"&&APPS===null){v.innerHTML='<p class="note">読み込み中…</p>';api("apps",{action:"list"}).then(j=>{APPS=j.list;draw()}).catch(e=>{v.innerHTML=`<div class="warn">${esc(e.message)}</div>`});return}
   const A=apps(),P=A.filter(x=>x.pending&&!x.done);
-  v.innerHTML=`<div class="card"><h2>登録の申し込み</h2><p class="note">トップページの「1分で無料登録」や会員登録から届いた申し込みです。確認して承認すると会員になり、ログイン用のIDを、その会社が使った言葉のメールで送ります。</p>
-  ${P.length?`<table class="stack"><thead><tr><th>会社名</th><th>国</th><th>言葉</th><th>メール</th><th>入口</th><th>申し込み</th><th></th></tr></thead><tbody>${P.map(x=>`<tr><td data-l="会社名">${esc(x.name?.ja||"")}${x.quick?'<br><span class="pill or">1分登録</span>':""}<br><span class="note">${esc(x.d?.ja||"")}</span></td><td data-l="国">${esc(CN[x.c]||x.c)}</td><td data-l="言葉">${LN[x.lang]||"日本語"}</td><td data-l="メール">${esc(x.mail||"（未入力）")}</td><td data-l="入口">${x.from?esc("#"+x.from+" の紹介リンク"):"直接"}</td><td data-l="申し込み">${esc(x.at||"")}</td><td><div class="row"><button class="btn s" data-ok="${esc(x.id)}">承認してIDを発行</button><button class="btn o s" data-ng="${esc(x.id)}">見送る</button></div></td></tr>`).join("")}</tbody></table>`:'<p class="note">いまは申し込みはありません。トップページの「1分で無料登録」から試せます。</p>'}
-  <div id="issued"></div></div>`;
-  v.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>{const A=apps(),x=A.find(y=>y.id===b.dataset.ok);if(!x)return;
-    const id=(x.name?.en||"member").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,12)||"member"+String(Date.now()).slice(-4),pw=Math.random().toString(36).slice(2,10);
-    const key="r"+Date.now();S.orgs[key]={name:x.name?.ja||id,country:CN[x.c]||x.c,lang:x.lang||"en",email:x.mail||"",member:true};USERS[id]={pw,role:"member",org:key};
-    S.issued=S.issued||{};S.issued[id]={pw,org:key};save();x.done=1;x.pending=0;saveApps(A);
+  const M=Object.entries(S.orgs).filter(([,o])=>o.member);
+  v.innerHTML=`<div class="card"><h2>登録の申し込み</h2><p class="note">トップページの登録から届いた申し込みです。<b>承認の前に、会社が実在するかを確かめてください</b>（会社のサイト、登記・法人番号、代表者名）。承認すると会員になり、ID と初回パスワードを発行します。</p>
+  ${P.length?`<table class="stack"><thead><tr><th>会社名</th><th>国</th><th>言葉</th><th>メール</th><th>会社のサイト・登記番号</th><th>申し込み</th><th></th></tr></thead><tbody>${P.map(x=>`<tr><td data-l="会社名">${esc(x.name?.ja||x.name?.en||x.name||"")}${x.quick?'<br><span class="pill or">1分登録</span>':""}<br><span class="note">${esc(x.d?.ja||x.d?.en||x.d||"")}</span></td><td data-l="国">${esc(CN[x.c]||x.c)}</td><td data-l="言葉">${LN[x.lang]||"日本語"}</td><td data-l="メール">${esc(x.mail||"（未入力）")}</td><td data-l="確認">${x.web?`<a href="${esc(/^https?:/.test(x.web)?x.web:"https://"+x.web)}" target="_blank" rel="noopener noreferrer">${esc(x.web)}</a>`:'<span class="note">サイトなし</span>'}<br><span class="note">${esc(x.reg||"登記番号なし")}</span></td><td data-l="申し込み">${esc(x.at||"")}</td><td><div class="row"><button class="btn s" data-ok="${esc(x.id)}">承認してIDを発行</button><button class="btn o s" data-ng="${esc(x.id)}">見送る</button></div></td></tr>`).join("")}</tbody></table>`:'<p class="note">いまは申し込みはありません。</p>'}
+  <div id="issued"></div></div>
+  <div class="card" style="margin-top:18px"><h2>会員の実在確認</h2><p class="note">実在が確かめられた会社には「実在確認済み」の印が付き、相手先の会員にも表示されます。確かめた方法（法人番号、登記の写し、テレビ会議で代表者と面談など）を書き残してください。</p>
+  <table class="stack"><thead><tr><th>会員</th><th>国</th><th>確かめた方法</th><th>状態</th></tr></thead><tbody>${M.map(([k,o])=>`<tr><td data-l="会員">${esc(o.name)}</td><td data-l="国">${esc(o.country||"")}</td><td data-l="方法"><input data-vn="${k}" value="${esc(o.verifyNote||"")}" placeholder="例：法人番号 1234…を確認、代表者と面談"></td><td data-l="状態"><label style="display:flex;gap:6px;align-items:center;font-weight:500;margin:0"><input type="checkbox" data-vf="${k}" ${o.verified?"checked":""} style="width:18px;min-height:18px;height:18px;accent-color:var(--or)">実在確認済み</label></td></tr>`).join("")}</tbody></table></div>`;
+  v.querySelectorAll("[data-vn]").forEach(i=>i.onchange=()=>{S.orgs[i.dataset.vn].verifyNote=i.value.trim();save()});
+  v.querySelectorAll("[data-vf]").forEach(i=>i.onchange=()=>{const o=S.orgs[i.dataset.vf];if(i.checked&&!o.verifyNote){alertBox("先に「確かめた方法」を書いてください");i.checked=false;return}o.verified=i.checked;o.verifiedAt=i.checked?now():"";save()});
+  v.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const A=apps(),x=A.find(y=>y.id===b.dataset.ok);if(!x)return;
+    const nm=x.name?.ja||x.name?.en||(typeof x.name==="string"?x.name:"");
+    const id=(((x.name?.en||nm).toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,14))||"member")+String(Date.now()).slice(-3);
+    const key="r"+Date.now();let pw;b.disabled=true;
+    try{
+      S.orgs[key]={name:nm||id,country:CN[x.c]||x.c,lang:x.lang||"en",email:x.mail||"",member:true,plan:"free",web:x.web||"",reg:x.reg||"",joined:now()};
+      if(MODE==="server"){await push();const j=await api("auth",{action:"issue",id,role:"member",org:key});pw=j.password}else pw="（見本のためパスワードは発行しません）";
+      await markApp(x,"ok");saveApps(A);save();
+    }catch(e){alertBox(e.message);b.disabled=false;return}
     const lang=x.lang||"en";
-    const ja=`${x.name?.ja} ご担当者様\n\nGLOVE Business Bridgeへのご登録ありがとうございます。審査が完了しました。\nログインID：${id}\n初回パスワード：${pw}\nログイン後、自社ページで会社の紹介と、探している取引先を追加してください。日本企業からの提案は、貴社の言葉に翻訳してお届けします。\n\n株式会社グローブ　GLOVE Business Bridge事務局`;
-    $("#issued").innerHTML=`<div class="okbox" style="margin-top:16px">${esc(x.name?.ja)} を会員にしました。ID：<b>${esc(id)}</b>（見本のため、このブラウザでのみログインできます）</div><label>お知らせメール（日本語）</label><div class="box">${esc(ja)}</div>${lang!=="ja"?`<button class="btn o s" id="trMail">${LN[lang]}に翻訳する</button><div id="trOut"></div>`:""}`;
+    const ja=`${nm} ご担当者様\n\nGLOVE Business Bridgeへのご登録ありがとうございます。審査が完了しました。\nログインページ：${SITE}portal.html\nログインID：${id}\n初回パスワード：${pw}\n最初のログインで、ご自身だけが知るパスワードに変えていただきます。\nログイン後、自社ページで会社の紹介と、探している取引先を追加してください。日本企業からの提案は、貴社の言葉に翻訳してお届けします。\n\n株式会社グローブ　GLOVE Business Bridge事務局`;
+    $("#issued").innerHTML=`<div class="okbox" style="margin-top:16px">${esc(nm)} を会員にしました。ID：<b>${esc(id)}</b>${MODE==="server"?"<br>初回パスワードはこの画面でしか表示されません。下のお知らせメールで、すぐにお送りください。":"（見本のため、ログインはできません）"}</div><label>お知らせメール（日本語）</label><div class="box">${esc(ja)}</div>${lang!=="ja"?`<button class="btn o s" id="trMail">${LN[lang]}に翻訳する</button><div id="trOut"></div>`:""}`;
     const tb=$("#trMail");if(tb)tb.onclick=()=>trBtn(tb,ja,lang,t=>{$("#trOut").innerHTML=`<label>${LN[lang]}訳（この文を送ります）</label><div class="box">${esc(t)}</div>`});
     tabs()});
-  v.querySelectorAll("[data-ng]").forEach(b=>b.onclick=()=>{const A=apps(),x=A.find(y=>y.id===b.dataset.ng);if(x){x.pending=0;x.done=1;x.rejected=1;saveApps(A)}draw()});
+  v.querySelectorAll("[data-ng]").forEach(b=>b.onclick=async()=>{const A=apps(),x=A.find(y=>y.id===b.dataset.ng);if(x){try{await markApp(x,"ng")}catch(e){alertBox(e.message);return}saveApps(A)}draw()});
 }
 function admCases(v){
   if(!sel&&S.cases[0])sel=S.cases[0].id;const c=S.cases.find(x=>x.id===sel);
@@ -398,7 +474,7 @@ function pinfo(pid){return (S.partners||{})[pid]||{name:"?",country:""}}
 
 /* 目標：開始から3か月で15社、6か月で30社。届かなければ解除か、同じ地域・業種に別の会社を加える（独占がなくなる） */
 const GOALS=[{m:3,n:15},{m:6,n:30}];
-function goal(pid){const p=pinfo(pid);const n=Object.values(S.orgs).filter(o=>o.member&&o.partner===pid).length;
+function goal(pid){const p=pinfo(pid);const n=Object.values(S.orgs).filter(o=>o.member&&o.partner===pid&&(o.plan||"free")!=="free").length; // 会費を支払っている会員だけ
   const st=new Date(p.start||Date.now());const now0=new Date();const mon=(now0-st)/864e5/30.4;
   const g=GOALS.map(x=>{const due=new Date(st);due.setMonth(due.getMonth()+x.m);const days=Math.ceil((due-now0)/864e5);return {...x,due,days,ok:n>=x.n,miss:days<0&&n<x.n}});
   const next=g.find(x=>!x.ok&&x.days>=0);return {n,g,next,miss:g.some(x=>x.miss),mon}}
@@ -411,7 +487,7 @@ function pMem(v){const P=pinfo(U.pid);const L=Object.entries(S.orgs).filter(([,o
   $("#pma").onclick=()=>{const n=$("#pmn").value.trim(),e=$("#pme").value.trim();if(!n||!/\S+@\S+\.\S+/.test(e)){alertBox("会社名とメールアドレスを入れてください");return}
     S.orgs["m"+Date.now()]={name:n,country:P.country,lang:$("#pml").value,email:e,member:true,partner:U.pid,plan:$("#pmp").value};save();draw()};}
 function pBill(v){const P=pinfo(U.pid);const L=(S.pinv||[]).filter(x=>x.pid===U.pid);const M=Object.entries(S.orgs).filter(([,o])=>o.member&&o.partner===U.pid);
-  v.innerHTML=`<div class="card"><h2>請求</h2><p class="note">会員への請求書は貴社の名前で発行されます。入金されると、60％が貴社、40％がシステム利用料として自動で分けて記録されます。</p>
+  v.innerHTML=`<div class="card"><h2>請求</h2><p class="note">会員への請求書は貴社の名前で発行し、代金は貴社の口座で受け取ります。入金を記録すると、60％が貴社の収益、40％がグローブへのシステム利用料として計算されます。</p>
   <table class="stack"><thead><tr><th>日付</th><th>会員</th><th>内容</th><th>金額</th><th>貴社の収益（60％）</th><th>入金</th></tr></thead><tbody>${L.map(x=>`<tr><td data-l="日付">${esc(x.at)}</td><td data-l="会員">${esc(org(x.org).name)}</td><td data-l="内容">${esc(x.kind)}<br><span class="note">${esc(x.note||"")}</span></td><td data-l="金額">${fmt(x.amt,x.cur)}</td><td data-l="収益">${fmt(Math.round(x.amt*SPLIT.partner),x.cur)}</td><td data-l="入金">${x.paid?'<span class="pill ok">入金済み</span>':`<button class="btn o s" data-pp="${x.id}">入金を確認した</button>`}</td></tr>`).join("")||'<tr><td colspan="6" class="note">まだ請求はありません。</td></tr>'}</tbody></table></div>
   <div class="card" style="margin-top:18px"><h3>請求書を作る</h3><div class="f2"><div><label for="pbo">会員</label><select id="pbo">${M.map(([k,o])=>`<option value="${k}">${esc(o.name)}</option>`).join("")}</select></div><div><label for="pbk">内容</label><select id="pbk"><option>会費</option><option>提携成立協力金</option><option>返信の確認料</option></select></div><div><label for="pba">金額</label><input id="pba" inputmode="numeric" placeholder="例：3000000"></div><div><label for="pbc">通貨</label><input id="pbc" value="USD"></div></div><label for="pbn">メモ</label><input id="pbn" placeholder="例：1月分"><button class="btn" id="pbs" style="margin-top:10px">請求書を発行して送る</button></div>`;
   v.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{const x=S.pinv.find(y=>y.id===b.dataset.pp);x.paid=true;x.paidAt=now();save();draw()});
@@ -421,13 +497,24 @@ function sumBy(L){const g={};L.forEach(x=>{const c=x.cur||"";g[c]=g[c]||{t:0,p:0
 function pRev(v){const L=(S.pinv||[]).filter(x=>x.pid===U.pid&&x.paid);const g=sumBy(L);
   v.innerHTML=`<div class="card"><h2>収益と精算</h2><p class="note">入金済みの売上から計算しています。毎月の最低額はありません。</p>
   <table class="stack"><thead><tr><th>通貨</th><th>入金の合計</th><th>貴社の収益（60％）</th><th>システム利用料（40％）</th></tr></thead><tbody>${Object.entries(g).map(([c,x])=>`<tr><td data-l="通貨">${esc(c)}</td><td data-l="合計">${fmt(x.t,c)}</td><td data-l="収益"><b>${fmt(x.p,c)}</b></td><td data-l="利用料">${fmt(x.o+x.h,c)}<br><span class="note">サイト運営費30％：${fmt(x.o,c)}／本部10％：${fmt(x.h,c)}</span></td></tr>`).join("")||'<tr><td colspan="4" class="note">まだ入金はありません。</td></tr>'}</tbody></table>
-  <p class="note" style="margin-top:12px">本番では、会員の支払いをサイトで受け取り、決済手数料を引いた後の60％を貴社へ自動で送金します。システム利用料40％にかかる現地の源泉税は貴社の負担となり、その額を差し引いて精算します。</p></div>`;}
+  <p class="note" style="margin-top:12px">会員からの代金は、貴社が現地で受け取ります（グローブは代金を預かりません）。毎月、入金額の40％をシステム利用料としてグローブへお支払いください。システム利用料にかかる現地の源泉税は貴社の負担です。</p></div>`;}
 function admPset(v){const P=S.partners||{};
   v.innerHTML=`<div class="card"><h2>パートナー精算</h2><p class="note">各国の創業パートナーの売上と、システム利用料（40％＝サイト運営費30％＋本部10％）です。</p>
   <table class="stack"><thead><tr><th>パートナー</th><th>国・担当</th><th>会員数</th><th>入金の合計</th><th>パートナーへ（60％）</th><th>グローブへ（40％）</th><th>未入金の請求</th><th>独占の条件</th></tr></thead><tbody>${Object.entries(P).map(([pid,p])=>{const G=goal(pid);const L=(S.pinv||[]).filter(x=>x.pid===pid);const g=sumBy(L.filter(x=>x.paid));const n=Object.values(S.orgs).filter(o=>o.member&&o.partner===pid).length;
    return `<tr><td data-l="パートナー">${esc(p.name)}</td><td data-l="国">${esc(p.country)}／${esc(p.area||"")}</td><td data-l="会員数">${n}社</td><td data-l="合計">${Object.entries(g).map(([c,x])=>fmt(x.t,c)).join("<br>")||"0"}</td><td data-l="60％">${Object.entries(g).map(([c,x])=>fmt(x.p,c)).join("<br>")||"0"}</td><td data-l="40％">${Object.entries(g).map(([c,x])=>fmt(x.o+x.h,c)).join("<br>")||"0"}</td><td data-l="未入金">${L.filter(x=>!x.paid).length}件</td><td data-l="独占">${G.miss?`<span class="pill ng">目標未達</span><div class="row" style="margin-top:6px"><button class="btn o s" data-pex="${pid}">独占を外す</button><button class="btn o s" data-pend="${pid}">契約を解除</button></div>`:p.ended?'<span class="pill ng">解除済み</span>':p.excl===false?'<span class="pill">独占なし</span>':`<span class="pill ok">独占中</span><br><span class="note">${G.next?`次の目標：${G.next.n}社まであと${G.next.n-G.n}社（残り${G.next.days}日）`:"目標達成"}</span>`}</td></tr>`}).join("")}</tbody></table>
   <p class="note">目標：開始から3か月で会員15社、6か月で30社。届かない場合は、契約の解除か、同じ地域・業種に別の会社を加えます（独占がなくなります）。</p>
-  <p class="note">見本のパートナー画面は ID：partner_vn ／ パスワード：demo1234 で開けます。</p></div>`;
+  <p class="note">会員数は「会費を支払っている会員」（無料プランを除く）で数えます。</p></div>
+  <div class="card" style="margin-top:18px"><h3>創業パートナーを登録して、IDを発行する</h3><p class="note">1か国の中では「地域で分ける」か「業種で分ける」のどちらかに揃えます（重なりを防ぐため）。契約書に署名をもらってから登録してください。</p>
+  <div class="f2"><div><label for="npn">会社名</label><input id="npn"></div><div><label for="npc">国</label><input id="npc" placeholder="例：アメリカ"></div>
+  <div><label for="npl">言葉</label><select id="npl">${Object.entries(LN).map(([k,l])=>`<option value="${k}" ${k==="en"?"selected":""}>${l}</option>`).join("")}</select></div><div><label for="npt">分け方</label><select id="npt"><option>地域</option><option>業種</option></select></div>
+  <div><label for="npa">担当（地域名または業種名）</label><input id="npa" placeholder="例：カリフォルニア州"></div><div><label for="npi">ログインID（半角英小文字・数字）</label><input id="npi" placeholder="例：partner_us1"></div></div>
+  <button class="btn" id="npb" style="margin-top:12px">登録してIDを発行</button><div id="npo"></div></div>`;
+  $("#npb").onclick=async()=>{const n=$("#npn").value.trim(),c=$("#npc").value.trim(),a=$("#npa").value.trim(),id=$("#npi").value.trim().toLowerCase();if(!n||!c||!a||!id){alertBox("すべて入れてください");return}
+    const same=Object.values(S.partners||{}).filter(p=>p.country===c&&!p.ended);if(same.length>=5){alertBox("この国はすでに5社です");return}
+    if(same.some(p=>p.split&&p.split!==$("#npt").value)){alertBox(`${c}は「${same[0].split}」で分けています。分け方を揃えてください`);return}
+    const pid="p"+Date.now();S.partners[pid]={name:n,country:c,lang:$("#npl").value,area:a,split:$("#npt").value,start:new Date().toISOString().slice(0,10),excl:true};
+    let pw="（見本のためパスワードは発行しません）";try{if(MODE==="server"){await push();pw=(await api("auth",{action:"issue",id,role:"partner",pid})).password}save()}catch(e){delete S.partners[pid];alertBox(e.message);return}
+    $("#npo").innerHTML=`<div class="okbox" style="margin-top:12px">${esc(n)} を登録しました。ID：<b>${esc(id)}</b> ／ 初回パスワード：<b>${esc(pw)}</b><br>このパスワードは今しか表示されません。パートナーへ安全な方法でお伝えください。最初のログインで変えてもらいます。</div>`};
   v.querySelectorAll("[data-pex]").forEach(b=>b.onclick=()=>{const p=S.partners[b.dataset.pex];p.excl=false;p.log=(p.log||[]).concat({at:now(),t:"目標未達のため独占を外した"});save();draw()});
   v.querySelectorAll("[data-pend]").forEach(b=>b.onclick=()=>{const p=S.partners[b.dataset.pend];p.ended=true;p.excl=false;p.log=(p.log||[]).concat({at:now(),t:"目標未達のため契約を解除"});save();draw()});}
 

@@ -1,0 +1,50 @@
+<?php
+// ログイン：パスワードはサーバーで確かめます（ページの中には書きません）
+require __DIR__.'/_lib.php';
+post_only(); $b=body(); $a=$b['action']??'';
+$A=jload('accounts.json',['users'=>[]]);
+$hasAdmin=false; foreach($A['users'] as $x) if($x['role']==='admin'&&empty($x['off'])) $hasAdmin=true;
+$idok=fn($s)=>is_string($s)&&preg_match('/^[a-z0-9_]{3,24}$/',$s);
+if($a==='status'){
+  $f=pdir().'config.php'; $ready=is_file($f); if($ready){ $c=require $f; $ready=strlen((string)$c['admin_key'])>=12 && strpos((string)$c['admin_key'],'ここに')!==0; }
+  out(['ready'=>$ready,'setup'=>$ready&&!$hasAdmin,'me'=>me()]);
+}
+if($a==='setup'){ // 最初の運営アカウント：config.php の運営キーを知っている人だけが作れます
+  if($hasAdmin) out(['error'=>'運営アカウントはすでにあります'],409);
+  if(!admin_ok($b['key']??'')) out(['error'=>'運営キーが違います'],403);
+  $id=strtolower(trim((string)($b['id']??''))); $pw=(string)($b['password']??'');
+  if(!$idok($id)) out(['error'=>'IDは半角の英小文字・数字・_ で3〜24文字にしてください'],400);
+  if(mb_strlen($pw)<10) out(['error'=>'パスワードは10文字以上にしてください'],400);
+  lockrun(function()use($id,$pw){ $A=jload('accounts.json',['users'=>[]]); $A['users'][$id]=['role'=>'admin','hash'=>password_hash($pw,PASSWORD_DEFAULT),'at'=>date('Y-m-d H:i')]; jstore('accounts.json',$A); });
+  sess(); session_regenerate_id(true); $_SESSION['u']=$id; out(['ok'=>true,'me'=>me()]);
+}
+if($a==='login'){
+  $ip=preg_replace('/[^0-9a-f:.]/i','',$_SERVER['REMOTE_ADDR']??'x'); $rf=sys_get_temp_dir().'/gblogin_'.md5($ip.floor(time()/900));
+  $n=(int)@file_get_contents($rf); if($n>=8) out(['error'=>'失敗が続いたため、15分ほど待ってからお試しください'],429);
+  $id=strtolower(trim((string)($b['id']??''))); $u=$A['users'][$id]??null;
+  if(!$u||!empty($u['off'])||!password_verify((string)($b['password']??''),$u['hash'])){ file_put_contents($rf,$n+1); usleep(400000); out(['error'=>'IDかパスワードが違います'],401); }
+  sess(); session_regenerate_id(true); $_SESSION['u']=$id; out(['ok'=>true,'me'=>me()]);
+}
+if($a==='logout'){ sess(); $_SESSION=[]; session_destroy(); out(['ok'=>true]); }
+if($a==='me') out(['me'=>me()]);
+if($a==='passwd'){ $m=need(); $u=$A['users'][$m['id']];
+  if(!password_verify((string)($b['old']??''),$u['hash'])) out(['error'=>'今のパスワードが違います'],403);
+  if(mb_strlen((string)($b['new']??''))<10) out(['error'=>'新しいパスワードは10文字以上にしてください'],400);
+  lockrun(function()use($m,$b){ $A=jload('accounts.json',['users'=>[]]); $A['users'][$m['id']]['hash']=password_hash((string)$b['new'],PASSWORD_DEFAULT); unset($A['users'][$m['id']]['must']); jstore('accounts.json',$A); });
+  out(['ok'=>true,'me'=>me()]);
+}
+// --- ここから運営だけ ---
+$m=need('admin');
+if($a==='list'){ $o=[]; foreach($A['users'] as $id=>$x){ unset($x['hash']); $o[$id]=$x; } out(['users'=>$o]); }
+if($a==='issue'){ // 会員・パートナーのIDを発行。初回パスワードはこの1回だけ表示します
+  $id=strtolower(trim((string)($b['id']??''))); $role=$b['role']??'member';
+  if(!$idok($id)) out(['error'=>'IDは半角の英小文字・数字・_ で3〜24文字にしてください'],400);
+  if(!in_array($role,['member','partner'],true)) out(['error'=>'種類が違います'],400);
+  if(isset($A['users'][$id])) out(['error'=>'このIDはすでに使われています'],409);
+  $pw=substr(strtr(base64_encode(random_bytes(12)),'+/=','xyz'),0,12);
+  lockrun(function()use($id,$role,$b,$pw){ $A=jload('accounts.json',['users'=>[]]); $A['users'][$id]=['role'=>$role,'org'=>$role==='member'?(string)($b['org']??''):null,'pid'=>$role==='partner'?(string)($b['pid']??''):null,'hash'=>password_hash($pw,PASSWORD_DEFAULT),'must'=>true,'at'=>date('Y-m-d H:i')]; jstore('accounts.json',$A); });
+  out(['ok'=>true,'id'=>$id,'password'=>$pw]);
+}
+if($a==='off'||$a==='on'){ $id=(string)($b['id']??''); if($id===$m['id']) out(['error'=>'自分は止められません'],400);
+  lockrun(function()use($id,$a){ $A=jload('accounts.json',['users'=>[]]); if(isset($A['users'][$id])){ if($a==='off') $A['users'][$id]['off']=true; else unset($A['users'][$id]['off']); jstore('accounts.json',$A);} }); out(['ok'=>true]); }
+out(['error'=>'不明な操作'],400);

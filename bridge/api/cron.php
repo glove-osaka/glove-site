@@ -3,7 +3,7 @@
 //  1) 返事のない相手へ、初回から3日後・7日後・14日後に追いかけメール（最大3回）
 //  2) 受信箱を見て、件名の [GB-案件番号] で返事を取り込む（配信停止の返事なら以後送らない）
 require __DIR__.'/_lib.php';
-if(PHP_SAPI!=='cli'){ $c=cfg(); if(!hash_equals((string)$c['cron_key'],(string)($_GET['key']??''))) out(['error'=>'キーが違います'],403); }
+if(PHP_SAPI!=='cli') out(['error'=>'サーバーの中からだけ動きます'],403); // アドレスに合言葉を含めない
 $c=cfg(); $days=$c['followup_days']??[3,7,14];
 $res=lockrun(function()use($c,$days){
   $d=load(); $did=[];

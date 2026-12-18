@@ -19,3 +19,11 @@ function send_mail($to,$subject,$body,$id){
   $h="From: $from\r\nReply-To: {$c['from']}\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64";
   return mail($to, mb_encode_mimeheader($sub,'UTF-8'), chunk_split(base64_encode($body)), $h, '-f'.$c['from']);
 }
+// ===== ログインと会員データ（サーバー保存） =====
+function pdir(){ return __DIR__.'/../../../bridge_private/'; }
+function jload($n,$def){ $f=pdir().$n; if(!is_file($f)) return $def; $j=json_decode(file_get_contents($f),true); return is_array($j)?$j:$def; }
+function jstore($n,$d){ $f=pdir().$n; $t=$f.'.tmp'; file_put_contents($t,json_encode($d,JSON_UNESCAPED_UNICODE),LOCK_EX); @chmod($t,0600); rename($t,$f); }
+function sess(){ if(session_status()!==PHP_SESSION_ACTIVE){ session_name('gbsess'); session_set_cookie_params(['lifetime'=>0,'path'=>'/bridge/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']); session_start(); } }
+function me(){ sess(); $u=$_SESSION['u']??null; if(!$u) return null; $A=jload('accounts.json',['users'=>[]]); $a=$A['users'][$u]??null; if(!$a||!empty($a['off'])) return null; return ['id'=>$u,'role'=>$a['role'],'org'=>$a['org']??null,'pid'=>$a['pid']??null,'must'=>!empty($a['must'])]; }
+function need($roles=null){ $m=me(); if(!$m) out(['error'=>'ログインしてください','login'=>true],401); if($roles && !in_array($m['role'],(array)$roles,true)) out(['error'=>'この操作はできません'],403); return $m; }
+function post_only(){ if($_SERVER['REQUEST_METHOD']!=='POST') out(['error'=>'POSTのみ'],405); if(!same_site()) out(['error'=>'このサイトからのみ使えます'],403); }
