@@ -1267,6 +1267,7 @@ select.flash{animation:flash 1s ease}
 .desk-head{display:grid;gap:8px;margin-bottom:18px}
 .desk-head h2{font-size:clamp(1.15rem,2.4vw,1.6rem);color:#0E2A52;margin:0}
 .desk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.desk-wide{grid-column:1/-1;border-top-color:#0E2A52;background:linear-gradient(90deg,#fff,#F4F1EA)}.desk-wide small{font-weight:400;font-size:.8em;color:var(--gold-ink);margin-left:.4em}
 @media (max-width:1000px){.desk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.desk-grid{grid-template-columns:1fr}}
 .desk{display:grid;gap:6px;align-content:start;padding:16px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);text-decoration:none;color:#0E2A52;box-shadow:0 6px 18px rgba(14,42,82,.06);transition:transform .2s,border-color .2s}
@@ -1562,7 +1563,8 @@ const RELATED_DEFAULT = [
   { name: "買取大吉 大阪勝山南店", relation: "株式会社グローブが運営する買取専門店（買取大吉フランチャイズ加盟店）", url: "https://www.kaitori-daikichi.jp/store/katsuyamaminami/", published: true },
   { name: "医療介護総合支援会", relation: "医療・介護に関わる企業・働く方・ご本人・ご家族の総合窓口", url: "https://119cm.net/", published: true },
   { name: "企業支援 総合相談窓口", relation: "許認可・補助金・資金繰り・採用・承継など、会社の困りごとを提携行政書士・専門家と連携して整理する総合窓口", url: "https://bsd.osaka/", published: true },
-  { name: "家じまい相談窓口", relation: "家財・住まい・相続・身元保証の総合相談", url: "https://iejimai123.jp/", published: true }
+  { name: "家じまい相談窓口", relation: "家財・住まい・相続・身元保証の総合相談", url: "https://iejimai123.jp/", published: true },
+  { name: "GLOVE Business Bridge", relation: "日本全国と海外の企業をつなぐ、会員制のビジネスマッチング（株式会社グローブ運営）", url: "https://glove-japan.com/bridge/", published: true }
 ];
 
 /* 事業写真の説明（画面の読み上げ・画像検索用） */
@@ -1638,7 +1640,8 @@ const BUSINESSES = [
    flow:["ご相談・商材の確認","対象市場・販路の検討","取引条件・物流の調整","輸出・販売開始"], faq:[],
    groups:[["輸出・販売",[["海外販路開拓支援","S"],["リユース品・中古品の輸出","P"],["日本製品の海外販売支援","P"]]],
            ["物流・手続き",[["国際輸送の手配","P"],["通関手続きの取次","P"],["輸入相談","P"]]]],
-   notice:"通関業務など許可が必要な業務は、許可を持つ提携事業者が行います。" },
+   notice:"通関業務など許可が必要な業務は、許可を持つ提携事業者が行います。",
+   relatedKey:"GLOVE Business Bridge", extLinkLabel:"GLOVE Business Bridge へ（海外・全国の企業とつながる）", extUrl:"https://glove-japan.com/bridge/" },
  { id:"hr", no:"07", en:"HR & RECRUITMENT", ja:"人材支援・採用支援", icon:"people",
    lead:"採用から定着まで、人に関わる課題を支える。",
    overview:"求人・採用広報の企画、採用サイトの制作、研修や職場環境の改善まで、企業の人材戦略を支援します。有料職業紹介・労働者派遣など許可が必要な業務は、許可を持つ事業者へおつなぎします。",
@@ -1678,7 +1681,8 @@ const BUSINESSES = [
    flow:["ご相談","目的・対象国の整理","調査・候補先のご提案","交渉・取引開始の支援"], faq:[],
    groups:[["国際連携",[["海外企業とのマッチング","S"],["海外市場調査支援","P"],["海外技術・商材の導入支援","P"]]],
            ["体制づくり",[["海外パートナー網の構築","D"],["国際取引の専門家紹介","R"]]]],
-   notice:"国際ネットワークは構築を進めている段階です。対応できる国・地域や内容は、ご相談時に個別にご案内します。" },
+   notice:"国際ネットワークは構築を進めている段階です。対応できる国・地域や内容は、ご相談時に個別にご案内します。",
+   relatedKey:"GLOVE Business Bridge", extLinkLabel:"GLOVE Business Bridge へ（海外・全国の企業とつながる）", extUrl:"https://glove-japan.com/bridge/" },
  { id:"alliance", no:"11", en:"BUSINESS ALLIANCE", ja:"事業連携・協業支援", icon:"node",
    lead:"企業同士の強みを結び、新たな価値を生み出す。",
    overview:"業種や地域の異なる企業同士を結び、業務提携・共同事業・販売網の共有などの協業を支援します。株式会社グローブの各事業と提携企業のネットワークを活かし、一社では難しい取り組みを形にします。販売代理店の募集・支援もこの領域で行います。",
@@ -1688,7 +1692,8 @@ const BUSINESSES = [
    flow:["ご相談・目的の確認","連携候補の選定","面談・条件協議","提携・共同事業の開始"], faq:[],
    groups:[["マッチング",[["ビジネスマッチング","S"],["企業間取引支援","S"]]],
            ["提携・共同事業",[["業務提携の支援","S"],["共同事業の企画","S"]]],
-           ["販売網",[["販売代理店開拓","S"],["販売代理店支援","S"],["販路の共有・相互送客","S"]]]] },
+           ["販売網",[["販売代理店開拓","S"],["販売代理店支援","S"],["販路の共有・相互送客","S"]]]],
+   relatedKey:"GLOVE Business Bridge", extLinkLabel:"GLOVE Business Bridge へ（海外・全国の企業とつながる）", extUrl:"https://glove-japan.com/bridge/" },
  { id:"newbiz", no:"12", en:"NEW BUSINESS DEVELOPMENT", ja:"新規事業開発", icon:"chip",
    lead:"新たなビジネスを生み出し、育てる。",
    overview:"新規事業の構想づくりから、市場調査、実証、資金調達、立ち上げ後の拡大までを伴走します。リユースを起点に医療・介護支援や家じまい支援など新しい事業の立ち上げに取り組んできた、株式会社グローブ自身の経験を活かします。",
@@ -2358,6 +2363,7 @@ function pageHome() {
     <a class="desk" href="https://iejimai123.jp/" target="_blank" rel="noopener"><b>家じまい相談窓口</b><span>家財整理・空き家・相続・身元保証まで、住まいの悩みを一つの窓口で</span><i>サイトを見る →</i></a>
     <a class="desk" href="https://bsd.osaka/" target="_blank" rel="noopener"><b>企業支援 総合相談窓口</b><span>許認可・補助金・資金繰り・採用・承継など、会社の困りごとを整理</span><i>サイトを見る →</i></a>
     <a class="desk" href="https://www.kaitori-daikichi.jp/store/katsuyamaminami/" target="_blank" rel="noopener"><b>買取大吉 大阪勝山南店</b><span>ブランド品・貴金属・時計など、個人のお客様の買取・査定</span><i>店舗ページを見る →</i></a>
+    <a class="desk desk-wide" href="/bridge/"><b>GLOVE Business Bridge <small>日本 × 世界のビジネスマッチング</small></b><span>日本全国と海外の企業が、言葉の壁をこえて出会い、提携できる会員制のサイトです。英語・中国語・韓国語に対応しています。</span><i>サイトを見る →</i></a>
   </div>
 </div></section>
 
