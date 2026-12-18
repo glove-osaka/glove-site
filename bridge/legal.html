@@ -179,7 +179,7 @@ function set(l){A.forEach(a=>a.classList.toggle("on",a.dataset.l===l));B.forEach
 B.forEach(b=>b.onclick=()=>set(b.dataset.l));
 let l="";try{l=localStorage.getItem("gb_lang")||""}catch(e){}
 if(!l){const n=((navigator.languages&&navigator.languages[0])||navigator.language||"ja").toLowerCase();l=n.startsWith("ja")?"ja":n.startsWith("zh")?"zh":n.startsWith("ko")?"ko":"en"}
-set(["ja","en","zh","ko"].includes(l)?l:"ja");
+set(["ja","en","zh","ko"].includes(l)?l:"en");
 const h=location.hash.slice(1);if(h){const map={terms:"terms",privacy:"privacy",company:"company"};const cur=document.documentElement.lang;const id=cur==="ja"?h:(map[h]?h+"-"+cur:h);setTimeout(()=>document.getElementById(id)?.scrollIntoView(),50)}})();
 </script>
 </body>
