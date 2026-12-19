@@ -407,6 +407,7 @@ table.info th{width:11em;background:var(--navy-soft);font-weight:700}
 .ft .co{margin-top:18px;display:grid;gap:2px;font-size:.94rem;line-height:1.8}
 .ft-bottom{border-top:1px solid rgba(255,255,255,.14)}
 .ft-bottom .wrap{padding-block:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:#B9C5D8;font-size:.88rem}
+.ft-staff .wrap{display:flex;justify-content:flex-end;padding-block:0 12px}.ft-staff a{font-size:.72rem;color:rgba(255,255,255,.42);text-decoration:none}.ft-staff a:hover,.ft-staff a:focus-visible{color:rgba(255,255,255,.75);text-decoration:underline}
 @media (max-width:900px){.ft-in{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ft-in{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

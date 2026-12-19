@@ -122,6 +122,9 @@ function buildItems(){
   }).join('');
 }
 function catName(id){return id === 'partner' ? '提携のご相談' : CATN[id]}
+// 受付の仕組み・管理画面の分類は、表示名を「補助金・助成金」に変える前の名前のまま。送る値だけ前の名前にそろえる
+const CAT_KEY = {subsidy: '補助金・公的支援'};
+function catKey(id){return CAT_KEY[id] || catName(id)}
 function summary(){
   const rows = [
     ['分野', selCats().map(catName).join('、')],
@@ -175,7 +178,7 @@ $('#cSubmit').addEventListener('click', async () => {
   if ($('#cHp').value) return;
   const d = new Date(), pad = n => String(n).padStart(2, '0');
   const no = 'K' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-  const body = new URLSearchParams({no, text: $('#cOut').value, name: $('#cName').value, company: $('#cCo').value, tel: $('#cTel').value, mail: $('#cMail').value, cats: selCats().map(catName).join('、'), share: $('#cAg2').checked ? '同意' : 'あとで', ua: navigator.userAgent.slice(0, 120)});
+  const body = new URLSearchParams({no, text: $('#cOut').value, name: $('#cName').value, company: $('#cCo').value, tel: $('#cTel').value, mail: $('#cMail').value, cats: selCats().map(catKey).join('、'), share: $('#cAg2').checked ? '同意' : 'あとで', ua: navigator.userAgent.slice(0, 120)});
   btn.disabled = true; btn.lastChild.textContent = '送信しています…';
   try{
     await fetch(D.formUrl, {method: 'POST', mode: 'no-cors', body});

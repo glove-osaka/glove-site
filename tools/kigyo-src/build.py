@@ -54,7 +54,7 @@ OPENING = ('<div class="opn" id="op" hidden role="dialog" aria-modal="true" aria
  '<p class="op-start-t">企業支援 総合相談窓口</p><p class="op-start-s">はじめに、短い映像（約17秒）をご覧ください。</p>'
  '<div class="op-start-b"><button type="button" class="op-sb on" id="opSound">音ありで見る</button><button type="button" class="op-sb" id="opMute">音なしで見る</button></div>'
  '<button type="button" class="op-sk" id="opSkip0">映像をとばして、ホームページへ</button></div></div>'
- '<div class="op-text"><p class="ln ln1">許可、補助金、資金、人。</p><p class="ln ln2">会社の困りごとを、<br>ひとつの窓口で。</p></div>'
+ '<div class="op-text"><p class="ln ln1">許認可、補助金、資金、人。</p><p class="ln ln2">会社の困りごとを、<br>ひとつの窓口で。</p></div>'
  '<div class="op-dim" aria-hidden="true"></div>'
  '<div class="op-title">' + MARK + '<p class="op-name"><span>企業支援</span><span>総合相談窓口</span></p><span class="op-rule" aria-hidden="true"></span>'
  '<button class="op-go" id="opGo" type="button">ホームページへ進む</button></div>'
@@ -114,7 +114,7 @@ def top():
     body = f'''
 <section class="hero"><picture class="hero-media"><source srcset="top-01.webp" type="image/webp"><img src="top-01.jpg" width="1024" height="559" alt="大阪の街を見渡すオフィスの窓辺に立つ経営者" fetchpriority="high" decoding="async"></picture><div class="wrap hero-in"><div class="hero-copy">
 <span class="lbl">企業向けの総合相談窓口</span>
-<h1>許可、補助金、資金、人。<br><span>会社の困りごと</span>を、<br>ひとつの窓口で。</h1>
+<h1>許認可、補助金、資金、人。<br><span>会社の困りごと</span>を、<br>ひとつの窓口で。</h1>
 <p class="lead">何から相談すればよいか分からない段階から、内容を整理し、提携行政書士をはじめとする専門家・提携事業者へおつなぎします。</p>
 <ul class="hero-tags"><li>初回相談無料</li><li>全国対応・オンライン相談可</li><li>平日10:00〜18:00</li><li>契約は電子契約で来社不要</li></ul>
 <div class="btns"><a class="btn btn-g" href="#contact">{ic("pen")}相談内容をまとめる</a><a class="btn btn-w" href="#t-scenes">{ic("chat")}よくある相談場面を見る</a></div>
@@ -133,12 +133,12 @@ def top():
 {tiles}
 <p style="margin-top:20px"><a class="more" href="#situations">すべての場面を見る</a></p></div>
 <figure class="scene-fig"><picture><source srcset="top-03.webp" type="image/webp"><img src="top-03.jpg" width="1024" height="572" alt="夕暮れの街を見ながら、机の資料を前に考えごとをする経営者" loading="lazy" decoding="async"></picture>
-<figcaption><b>期限のある手続きほど、早めのご相談を。</b><span>許可の更新、補助金の締切、資金の支払い。順番を決めるところからお手伝いします。</span></figcaption></figure></div>
+<figcaption><b>期限のある手続きほど、早めのご相談を。</b><span>許認可の更新、補助金の締切、資金の支払い。順番を決めるところからお手伝いします。</span></figcaption></figure></div>
 </div></section>
 <section class="sec"><div class="wrap stmt">
 <figure class="stmt-art stmt-photo"><picture><source srcset="top-04.webp" type="image/webp"><img src="top-04.jpg" width="1600" height="893" alt="工場で、導入した工作機械の前に立ち、記録を確かめる従業員" loading="lazy" decoding="async"></picture><figcaption class="vt">申請で終わらない。<br>成長まで支える。</figcaption><span class="cap">補助金で入れた設備が、現場で動き出すまで。</span></figure>
 <div><span class="eyebrow">私たちの考え</span><h2>手続きは、会社が前に進むための入り口です。</h2>
-<div class="body"><p>許可を取る、補助金を申請する。その先には、設備を入れる、人を雇う、新しいお客様に届けるという本来の目的があります。</p><p>窓口は、目の前の手続きだけでなく、その先の目的まで見渡して、必要な専門家と提携先を順番に組み合わせます。</p></div>
+<div class="body"><p>許認可を取る、補助金を申請する。その先には、設備を入れる、人を雇う、新しいお客様に届けるという本来の目的があります。</p><p>窓口は、目の前の手続きだけでなく、その先の目的まで見渡して、必要な専門家と提携先を順番に組み合わせます。</p></div>
 <p style="margin-top:20px"><a class="more" href="#about">窓口について詳しく</a></p></div>
 </div></section>
 <section class="sec band" id="t-services"><div class="wrap">
@@ -165,7 +165,7 @@ def tiers_html():
 <div class="tiers">
 <div class="tier">{ic("chat")}<span class="k">窓口</span><h3>{E(SITE["company"])}</h3><p>ご相談の受付と整理、専門家・提携先の選定とおつなぎ、経営・集客・業務改善の支援を行います。</p></div>
 <div class="tier">{ic("seal")}<span class="k">取次</span><h3>提携行政書士・各専門家</h3><p>許認可・補助金の書類作成と申請は行政書士が、税務・労務・登記・法律・知財は各専門家が担当します。</p></div>
-<div class="tier">{ic("hand")}<span class="k">提携</span><h3>提携事業者</h3><p>設備・システムの導入、通信・電気の見直し、物流、人材サービスなどを、許可を持つ事業者が担当します。</p></div>
+<div class="tier">{ic("hand")}<span class="k">提携</span><h3>提携事業者</h3><p>設備・システムの導入、通信・電気の見直し、物流、人材サービスなどを、許認可を持つ事業者が担当します。</p></div>
 </div></div></section>'''
 
 FLOW6 = [("相談内容を送る","分野と状況をフォームに入力。分からない項目は空欄で構いません。","send"),
@@ -197,7 +197,7 @@ def about():
     body += f'''<section class="sec"><div class="wrap stmt">
 <div class="stmt-art" aria-hidden="true"><span class="vt">ともに考え、<br>ともに進む。</span></div>
 <div><span class="eyebrow">私たちの考え</span><h2>専門家を探す手間を、窓口が引き受けます。</h2>
-<div class="body"><p>会社の悩みは、一つの専門分野で終わらないことがほとんどです。新しい事業を始めるには許可が要り、設備には資金が要り、人を雇えば労務の手続きが要ります。</p>
+<div class="body"><p>会社の悩みは、一つの専門分野で終わらないことがほとんどです。新しい事業を始めるには許認可が要り、設備には資金が要り、人を雇えば労務の手続きが要ります。</p>
 <p>この窓口は、そうした悩みを最初にまとめて受け止め、行政書士をはじめとする専門家と提携事業者の中から、必要な相手を必要な順番でおつなぎします。運営は{E(SITE["company"])}です。</p></div></div></div></section>
 {tiers_html()}
 <section class="sec band"><div class="wrap">
@@ -337,7 +337,7 @@ def partner():
 <li>{emb("hand")}<div><b>お客様と直接ご契約</b><span>窓口は契約の間に入らず、費用は専門家・事業者から直接ご請求いただきます。</span></div></li>
 <li>{emb("lock")}<div><b>紹介料の授受なし（専門家）</b><span>士業の方との間で、紹介の対価のやり取りは行いません。</span></div></li>
 <li>{emb("doc")}<div><b>手数料は書面で取り決め（事業者）</b><span>士業以外の事業者の方とは、紹介の手数料を事前に書面で取り決め、お客様にもお伝えします。</span></div></li>
-<li>{emb("shield")}<div><b>資格・許可の範囲で対応</b><span>資格・許可が必要な業務は、それを持つ方が担当してください。</span></div></li>
+<li>{emb("shield")}<div><b>資格・許認可の範囲で対応</b><span>資格・許認可が必要な業務は、それを持つ方が担当してください。</span></div></li>
 <li>{emb("clock")}<div><b>早めのご連絡</b><span>おつなぎしたお客様へ、担当の方から直接ご連絡をお願いします。</span></div></li>
 </ul>
 <a class="btn btn-p" href="#contact" data-cat="partner" style="margin-top:30px">{ic("pen")}提携について相談する</a></div></section>'''
@@ -455,7 +455,7 @@ def footer():
 <details class="ftf" data-desk-open><summary><h4>窓口</h4></summary><ul><li><a href="#about">窓口について</a></li><li><a href="#flow">流れ・費用</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#column">お知らせ・コラム</a></li><li><a href="#diagnosis">4つの質問で整理する</a></li><li><a href="#contact">相談内容をまとめる</a></li><li><a href="hojokin/">補助金・助成金を調べる</a></li><li><a href="#partner">士業・提携先の募集</a></li><li><a href="#company">運営会社</a></li><li><a href="#privacy">個人情報の取り扱い</a></li></ul></details>
 <details class="ftf" data-desk-open><summary><h4>サービス一覧</h4></summary><ul>{svc}</ul></details>
 <details class="ftf" data-desk-open><summary><h4>困りごとから探す</h4></summary><ul>{sit}</ul></details>
-</div><div class="ft-bottom"><div class="wrap"><span class="cp"><button type="button" class="replay" data-replay>オープニングをもう一度見る</button> <a class="replay" href="/kanri/" rel="nofollow" data-admin>管理者ログイン</a>　© {E(SITE["company"])}</span></div></div></footer>'''
+</div><div class="ft-bottom"><div class="wrap"><span class="cp"><button type="button" class="replay" data-replay>オープニングをもう一度見る</button> © {E(SITE["company"])}</span></div></div><div class="ft-staff"><div class="wrap"><a href="/kanri/" rel="nofollow" data-admin>関係者用</a></div></div></footer>'''
 
 def build():
     css = open(os.path.join(os.path.dirname(__file__), "style.css"), encoding="utf-8").read()
