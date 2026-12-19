@@ -6,15 +6,20 @@
   function api(a, d) { return window.keiyakuApi(a, d); }
   var DESC = {
     '家財・持ち物の整理': '家の中や外のお片付けや整理・不用品の処分・価値があるか分からない物の鑑定と売りたい物の買取・遺品整理・生前整理',
-    '暮らし・住み替え': '施設への入居や引越し、次の住まい探し、退去の手続き、毎月の支出の見直し',
+    '暮らし・住み替え': '自分に合った施設やサポートの相談、施設探し、施設への入居や引越し、次の住まい探し、退去の手続き、毎月の支出の見直し（電気・ガス、インターネット・食事）',
     '住まい・不動産': '空き家の管理、売却や活用、自宅を活かした資金づくり、修繕・建替え・解体',
     '相続・各種手続き': '相続や遺言、名義変更などの手続き（専門家へおつなぎします）',
     'シニアライフサポート': '身元保証・身元引受、見守り、緊急連絡先の代行、亡くなった後の手続き、終活・生活の支え',
     '業者選び・家族のサポート': '業者選びと連絡の調整、ご家族の話し合いの手伝い、将来への備え'
   };
   // 提携先ページでの見せ方（中の名前はそのまま。1つの項目を、分かりやすい言葉に分けて見せる）
-  var LABEL = { '家財整理・不用品買取': ['不用品回収', 'お片付け代行', '鑑定と買取'] };
-  function lab(s) { return LABEL[s] || [s]; }
+  // SHOW：分野ごとに [見せる言葉, 中の名前] の順で並べる。ない分野は中の名前をそのまま出す
+  var SHOW = {
+    '家財・持ち物の整理': [['不用品回収', '家財整理・不用品買取'], ['お片付け代行', '家財整理・不用品買取'], ['鑑定と買取', '家財整理・不用品買取'], ['生前整理', '生前整理'], ['遺品整理', '遺品整理']],
+    '暮らし・住み替え': [['施設探し', '次の住まい探し'], ['住まい探し', '次の住まい探し'], ['毎月の支出の見直し', '毎月の支出の見直し'], ['引越し・施設入居', '引越し・施設入居'], ['退去・住まいの整理', '退去・住まいの整理'], ['引越し後のインフラ整備', '引越し・施設入居']]
+  };
+  function show(k, keys) { return SHOW[k] ? SHOW[k].filter(function (x) { return keys.indexOf(x[1]) >= 0; }) : keys.map(function (s) { return [s, s]; }); }
+  function lab(s) { var o = []; Object.keys(SHOW).forEach(function (k) { SHOW[k].forEach(function (x) { if (x[1] === s) o.push(x[0]); }); }); return o.length ? o : [s]; }
   var D = null;
   window.introView = function () {
     var v = $('v-intro'); v.innerHTML = '<section class="card"><p class="hint">読み込み中…</p></section>';
@@ -29,7 +34,7 @@
       '<li>貴金属・ブランド品・時計などの買取は、業務提携契約書のとおり家じまい123（買取大吉）で承ります。</li></ul>' +
       '<div class="tbl"><table class="list"><thead><tr><th>分野</th><th>ご案内できるサービス</th><th>内容</th></tr></thead><tbody>' +
       Object.keys(r.catalog || {}).map(function (k) {
-        return '<tr><td><b>' + esc(k) + '</b></td><td>' + [].concat.apply([], r.catalog[k].map(function (s) { return lab(s).map(function (t) { return mine.indexOf(s) >= 0 ? '<span class="tag done" title="家じまい123からは提案しません">' + esc(t) + '（貴社の業務）</span>' : esc(t); }); })).join('、') + '</td><td><small>' + esc(DESC[k] || '') + '</small></td></tr>';
+        return '<tr><td><b>' + esc(k) + '</b></td><td>' + show(k, r.catalog[k]).map(function (x) { return mine.indexOf(x[1]) >= 0 ? '<span class="tag done" title="家じまい123からは提案しません">' + esc(x[0]) + '（貴社の業務）</span>' : esc(x[0]); }).join('、') + '</td><td><small>' + esc(DESC[k] || '') + '</small></td></tr>';
       }).join('') + '</tbody></table></div>' +
       '<p class="hint">お客様へは「家じまい123なら、ほかのお困りごともまとめて相談できます」とお伝えください。相談は無料です。</p></section>';
     var site = (window.KEIYAKU_SITE_URL || 'https://iejimai123.jp/'), url = site + 'contact/?p=' + encodeURIComponent(r.code || ''), tp = r.tier || { count: 0, plus: 0 }, ts = (r.tiers || []).slice().sort(function (a, b) { return a.min - b.min; });
