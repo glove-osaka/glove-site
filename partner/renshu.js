@@ -95,6 +95,7 @@
         case 'pt.invsend': S.invoices.forEach(function (v) { if (v.id === d.id) v.status = '送付済み'; }); save(); return wait({});
         case 'pt.invpaid': S.invoices.forEach(function (v) { if (v.id === d.id) v.status = '入金済み'; }); save(); return wait({});
         case 'pt.profile': S.partner.reg_no = d.reg_no; S.partner.bank = d.bank; save(); return wait({});
+        case 'pt.docs': return wait({ list: [] });
         case 'pt.introList': S.intros = S.intros || []; return wait({ list: S.intros.slice().reverse(), rate: S.intros.length >= 5 ? '12' : '10', base: '10', tier: { count: S.intros.length, plus: S.intros.length >= 5 ? 2 : 0 }, tiers: [{ min: 5, plus: 2 }, { min: 10, plus: 5 }], code: 'P-000000-0000', mine: ['遺品整理', '生前整理', '家財整理・不用品買取'], curYm: d0(0).slice(0, 7), total: { unpaid: 0, claimed: 0, paid: 0 },
           catalog: { '家財・持ち物の整理': ['家財整理・不用品買取', '生前整理', '遺品整理'], '暮らし・住み替え': ['次の住まい探し', '毎月の支出の見直し', '引越し・施設入居', '退去・住まいの整理'], '住まい・不動産': ['空き家管理', '不動産の売却・活用', '自宅を活かした資金づくり', '修繕・建替え・解体'], '相続・各種手続き': ['相続・遺言', '各種手続き'], 'シニアライフサポート': ['身元保証・身元引受', '見守り・緊急連絡先代行', '死後事務の手配', '終活・生活支援'], '業者選び・家族のサポート': ['業者選び・連絡調整', 'ご家族への支援', '将来への備え', 'その他のご相談'] } });
         case 'pt.claimDoc': return fail('練習では請求書はありません（本番では、請求すると請求書が出ます）');

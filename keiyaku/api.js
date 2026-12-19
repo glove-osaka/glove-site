@@ -47,6 +47,7 @@
     { key: "tk_senior", title: "業務提携契約書（シニアライフサポート・葬儀・供養）", genre: "シニアライフサポート・葬儀・供養", audience: "partner", items: false, defaultFields: ["company", "name", "title", "address", "phone"], requireId: false, terms: [{ key: "rate", label: "紹介手数料の率（売上に対する％）", hint: "例：10", def: "（未記入）", required: true, num: true }] },
     { key: "tk_seikatsu", title: "業務提携契約書（暮らしの費用の見直し・その他のサービス）", genre: "暮らしの費用・その他", audience: "partner", items: false, defaultFields: ["company", "name", "title", "address", "phone"], requireId: false, terms: [{ key: "rate", label: "紹介手数料の率（売上に対する％）", hint: "例：10", def: "（未記入）", required: true, num: true }] },
     { key: "tk_shigyo", title: "業務提携契約書（士業：相互の紹介）", genre: "士業", audience: "partner", items: false, defaultFields: ["company", "name", "title", "address", "phone"], requireId: false },
+    { key: "mimawari", title: "空き家の見回り契約書（月額）", audience: "customer", items: false, defaultFields: ["name", "address", "phone"], requireId: false, terms: [{ key: "place", label: "見回りをする建物の所在地", hint: "例", def: "", required: true }, { key: "fee", label: "月額料金", hint: "例：5,500円（消費税込み）", def: "", required: true }] },
     { key: "nda_p", title: "秘密保持契約書（業務提携用）", audience: "partner", items: false, defaultFields: ["company", "name", "title", "address", "phone"], requireId: false }
   ];
   var SAMPLE = "株式会社グローブ（以下「甲」という。）と 見本 太郎（以下「乙」という。）は、甲が運営する家じまい123でのご相談に関し、次のとおり秘密保持契約を結ぶ。\n\n第1条（秘密情報）\n本契約で秘密情報とは、ご相談の内容、乙およびその家族の氏名・住所・健康や介護の状況・資産・住まいに関する情報など、相談を通じて甲が知った一切の情報をいう。\n\n第2条（秘密の保持）\n甲は、秘密情報を厳重に管理し、乙の事前の同意なく第三者に開示・漏えいしない。\n\n（お試し表示のため、文面は一部だけを表示しています）";

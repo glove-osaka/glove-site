@@ -47,6 +47,7 @@ function answer(a,d){switch(a){
  case 'kanri.claims':return{list:[{id:'TC-1',date:'2026-12-01',n:2,sub:10000,total:11000,status:'請求済み',partner_id:'P-1',partner_name:X,bank:{bank:X,branch:X,type:'普通',number:'1234567',holder:X}}]};
  case 'kanri.claimPaid':return{total:11000};
  case 'kanri.custNote':return{cust_note:JSON.stringify(d.cust)};
+ case 'kanri.docs':return{list:d.set?d.list:[{t:'チラシ',url:'https://example.com/a.pdf',note:'',cat:'チラシ'}]};
  case 'kanri.pgLink':return{url:d.stop?'':'https://iejimai123.jp/susumi/?t='+'a'.repeat(40)};
  case 'kanri.matome':return d.save?{matome:Object.assign({},d.matome,{at:'2026-12-20'}),url:'https://iejimai123.jp/susumi/?t='+'a'.repeat(40)}:{matome:{},draft:[{svc:'家財整理・不用品買取',amount:200000,tax:'ex'}],url:''};
  case 'kanri.review':return{url:'https://g.page/r/TEST/review',to:'c@example.com',subject:'【家じまい123】ご相談のお礼とクチコミのお願い',body:'様\n▼ご投稿はこちら\nhttps://g.page/r/TEST/review',sent:''};
@@ -155,6 +156,8 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const cp=(global.SENT||[]).filter(x=>x.a==='kanri.claimPaid').pop();if(!cp||!cp.r.confirmed||cp.r.claim_id!=='TC-1')errs.push('請求：支払い済みが送られない');
   await pg.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
   await pg.evaluate(()=>{window.go&&go('dash')});await pg.waitForTimeout(2200);
+  if(await pg.$('#acBar')){await pg.waitForTimeout(1600);if(await pg.$('#dcOpen')){await pg.click('#dcOpen');await pg.waitForTimeout(400);await pg.click('#dcAdd');await pg.fill('#dcRows .dc-row:nth-child(2) .dc-t','パンフ');await pg.fill('#dcRows .dc-row:nth-child(2) .dc-u','http://x');await pg.click('#dcSave');await pg.waitForTimeout(200);if(!(await pg.$eval('#dcErr',e=>e.textContent)).includes('https'))errs.push('資料室：httpを止めない');await pg.fill('#dcRows .dc-row:nth-child(2) .dc-u','https://example.com/b');await pg.click('#dcSave');await pg.waitForTimeout(300);const dc=(global.SENT||[]).filter(x=>x.a==='kanri.docs'&&x.r.set).pop();if(!dc||dc.r.list.length!==2)errs.push('資料室：保存が送られない');}else errs.push('資料室：ボタンが出ない');
+   }
   if(await pg.$('#acBar')){await pg.click('#acSc');await pg.waitForTimeout(400);snap['成績']=await pg.$eval('#acBody',e=>e.innerText.slice(0,300));await pg.click('#acClose');
    await pg.click('#acOff');await pg.waitForTimeout(1500);snap['相殺']=await pg.$eval('#acBody',e=>e.innerText.slice(0,300));await pg.click('[data-offgo]');await pg.waitForTimeout(400);const of=(global.SENT||[]).filter(x=>x.a==='kanri.offset'&&x.r.run).pop();if(!of||!of.r.confirmed)errs.push('相殺：精算が送られない');await pg.click('#acClose');
    await pg.click('#acCsv');await pg.click('#acCsvGo');await pg.waitForTimeout(300);await pg.click('#acClose');}else if(ROLE==='admin')errs.push('経理の道具が出ない');
