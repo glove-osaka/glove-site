@@ -68,7 +68,8 @@
       '<div class="fld"><label for="tkCn">お客様のお名前（空でも大丈夫です）</label><input type="text" id="tkCn" maxlength="20" placeholder="例：佐藤（「様」は自動で付きます）"></div></div>' +
       '<p class="err" id="tkErr" role="alert"></p>' +
       '<h4 style="margin:14px 0 6px">LINEで送る（短い文）</h4><textarea id="tkLine" rows="7" readonly></textarea>' +
-      '<div class="btns"><button type="button" class="btn" id="tkLineGo" style="background:#06C755;border-color:#06C755">LINEで送る（送る相手を選べます）</button> <button type="button" class="btn o" data-tkcopy="tkLine">文面をコピーする</button></div>' +
+      '<div class="btns"><button type="button" class="btn" id="tkLineGo" style="background:#06C755;border-color:#06C755">個人のLINEで送る</button> <button type="button" class="btn" id="tkOaGo" style="background:#fff;color:#067A36;border:2px solid #06C755">貴社の公式LINEで送る</button> <button type="button" class="btn o" data-tkcopy="tkLine">文面をコピーする</button></div>' +
+      '<p class="hint"><b>個人のLINE</b>：LINEが開くので、送る相手を選んで送ります。<br><b>公式LINE</b>：文面をコピーして、LINE公式アカウントのチャット画面を開きます。お客様のトークを選んで、貼り付けて送ってください（スマホでは「LINE公式アカウント」アプリでも同じように送れます）。</p>' +
       '<h4 style="margin:18px 0 6px">メールで送る（ていねいな文）</h4><p><small>件名：</small><b id="tkSub"></b></p><textarea id="tkBody" rows="14" readonly></textarea>' +
       '<div class="fld"><label for="tkTo">お客様のメールアドレス</label><input type="email" id="tkTo" maxlength="120" placeholder="例：sato@example.com"></div>' +
       '<label class="chk" style="display:block;margin:8px 0"><input type="checkbox" id="tkOk"> お客様から、このご案内をメールで送ってよいと同意をいただきました（必須）</label>' +
@@ -79,6 +80,12 @@
   document.addEventListener('change', function (e) { if (e.target && e.target.name === 'tkCoSel') redraw(); });
   document.addEventListener('click', function (e) {
     var b = e.target; if (!b) return;
+    if (b.id === 'tkOaGo') {
+      var oo = cur(); if (!oo.ok) return redraw();
+      var tx = tpl(oo).line, w = window.open('https://chat.line.biz/', '_blank', 'noopener');
+      var done = function () { alert('文面をコピーしました。開いたチャット画面でお客様のトークを選び、貼り付けて送ってください。'); };
+      try { navigator.clipboard.writeText(tx).then(done, function () { var t = document.getElementById('tkLine'); t.select(); document.execCommand('copy'); done(); }); } catch (x) { var t2 = document.getElementById('tkLine'); t2.select(); document.execCommand('copy'); done(); }
+    }
     if (b.id === 'tkLineGo') { var o = cur(); if (!o.ok) return redraw(); window.open('https://line.me/R/share?text=' + encodeURIComponent(tpl(o).line), '_blank', 'noopener'); }
     if (b.id === 'tkMailGo') {
       var o2 = cur(), er = document.getElementById('tkMErr'), to = document.getElementById('tkTo').value.trim(); er.textContent = '';
