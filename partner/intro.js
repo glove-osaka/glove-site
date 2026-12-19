@@ -74,7 +74,7 @@
       '<div class="fld"><label for="cnNg">嫌がること・避けたい話題</label><input type="text" id="cnNg" maxlength="300" placeholder="例：家を「処分」と言われるのを嫌がる。売る話は息子さんがいるときに"></div>' +
       '<div class="fld"><label for="cnTips">うまく進めるコツ</label><input type="text" id="cnTips" maxlength="500" placeholder="例：先に仏壇の扱いを決めると安心される。見積りは2社くらいで比べたい"></div></fieldset>' +
       '<div class="fld"><label for="inNote">家じまい123への申し送り（連絡のしかたなど・お客様には見せません）</label><textarea id="inNote" rows="2" maxlength="1000" placeholder="例：平日の午前中がつながりやすい"></textarea></div>' +
-      '<label style="display:block;margin:10px 0"><input type="checkbox" id="inOk"> お客様から、家じまい123へ紹介し、連絡先を伝えることの同意をいただきました（必須）</label>' +
+      '<label style="display:block;margin:10px 0"><input type="checkbox" id="inOk"> お客様から、家じまい123へ紹介し、お名前・連絡先・ご相談の内容と上の「注意点」を伝えること、また家じまい123がおつなぎする専門の会社とそれらを共有することに、同意をいただきました（必須）</label>' +
       '<p class="err" id="inErr" role="alert"></p><div class="btns"><button type="button" class="btn" id="inGo">家じまい123へ紹介する</button></div></section>';
     h += '<section class="card"><h2>紹介したお客様と取次手数料</h2>' +
       moneyHtml(r) + claimHtml(r) + claimsHtml(r) +

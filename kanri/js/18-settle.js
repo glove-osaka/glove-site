@@ -9,7 +9,9 @@ function settleInit(o){
  box.innerHTML=pbh+'<p><b>紹介用URL</b>（このURLから相談したお客様は、自動でこの提携先からの紹介になります）<br><code style="word-break:break-all">'+esc(url)+'</code>　<a href="'+esc((window.KEIYAKU_SITE_URL||'https://iejimai123.jp/')+'partner/card.html?p='+encodeURIComponent(o.id))+'" target="_blank" rel="noopener">紹介カードを開く</a></p>'+
   '<h4 style="margin:14px 0 6px">月の精算書</h4><div class="grid"><div class="fld"><label for="stYm">月</label><select id="stYm">'+opts+'</select></div></div>'+
   '<div class="btns"><button type="button" class="small-btn" id="stCalc">この月の精算を計算する</button></div><div id="stOut"></div>'+
+  '<h4 style="margin:14px 0 6px">お客様への案内メールの1日の上限</h4><div class="grid"><div class="fld"><label for="gmMine">この提携先の上限（通）</label><input type="text" id="gmMine" inputmode="numeric"></div><div class="fld"><label for="gmAll">全体の決まり（通）</label><input type="text" id="gmAll" inputmode="numeric"></div></div><div class="btns"><button type="button" class="small-btn" id="gmSave">上限を保存</button></div>'+
   '<h4 style="margin:14px 0 6px">紹介実績に応じた率の加算（すべての提携先に共通）</h4><div id="stTier"><p class="hint">読み込み中…</p></div>';
+ api('kanri.gmLimit',{partner_id:o.id}).then(function(r){$('gmMine').value=r.mine;$('gmAll').value=r.all}).catch(function(){});
  api('kanri.tiers',{}).then(function(r){stTierDraw(r.tiers||[])}).catch(function(e){$('stTier').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
 }
 function stTierDraw(t){
@@ -34,6 +36,7 @@ document.addEventListener('click',function(e){var b=e.target;if(!CUR||!CUR.row)r
  if(b.id==='stSend'){$('stErr').textContent='';var to=$('stTo').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){$('stErr').textContent='送り先のメールアドレスをご確認ください';return}
   if(!confirm(to+' へ、'+b.dataset.ym.replace('-','年')+'月分の精算書を送ります。よろしいですか？'))return;b.disabled=true;
   api('kanri.settleSend',{partner_id:CUR.row.id,ym:b.dataset.ym,to:to,body:$('stBody').value,confirmed:true}).then(function(){toast('精算書を送りました')}).catch(function(x){$('stErr').textContent=x.message;b.disabled=false})}
+ if(b.id==='gmSave'){b.disabled=true;var pid=CUR.row.id,mi=$('gmMine').value.trim(),al=$('gmAll').value.trim();api('kanri.gmLimit',{set:true,n:al}).then(function(){return api('kanri.gmLimit',{set:true,partner_id:pid,n:mi})}).then(function(r){toast('上限を保存しました');$('gmMine').value=r.mine;$('gmAll').value=r.all}).catch(function(x){toast(x.message)}).then(function(){b.disabled=false})}
  if(b.id==='stTierSave'){var mins=document.querySelectorAll('.stMin'),pl=document.querySelectorAll('.stPlus'),t=[];
   for(var i=0;i<mins.length;i++){if(mins[i].value.trim())t.push({min:mins[i].value.trim(),plus:pl[i].value.trim()})}
   b.disabled=true;api('kanri.tiers',{set:true,tiers:t}).then(function(r){toast('加算の決まりを保存しました');stTierDraw(r.tiers||[])}).catch(function(x){toast(x.message);b.disabled=false})}

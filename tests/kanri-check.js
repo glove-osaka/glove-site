@@ -38,6 +38,8 @@ function answer(a,d){switch(a){
  case 'kanri.tiers':return{tiers:d.set?d.tiers:[{min:5,plus:2},{min:10,plus:5}]};
  case 'kanri.settle':return{ym:d.ym,fees:[{id:'FEE-1',date:'2026-11-30',total:11000,status:X}],pays:[{id:'TP-1',date:'2026-11-20',name:X,case_name:X,amount:5000,status:'未払い'}],fTot:11000,pSub:5000,pTax:500,pTot:5500,net:5500,text:X+'\n本文',to:'p@example.com'};
  case 'kanri.settleSend':return{};
+ case 'kanri.backup':return d.info?{last:'2026-12-18 10:00',by:X}:{name:'bk.xlsx',b64:'UEsDBA==',last:'2026-12-20 01:00'};
+ case 'kanri.gmLimit':return{all:20,mine:d.set?Number(d.n):20};
  case 'kanri.scores':return{list:[{id:'P-1',name:X,intro:3,ref:5,won:2,lost:1,open:2,rate:67,speed:1.5,score:93}]};
  case 'kanri.acct':return{csv:'日付,借方\r\n2026-11-01,売掛金',n:1};
  case 'kanri.monthly':return{body:X+'のまとめ'};
@@ -147,6 +149,7 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   if(await pg.$('#acBar')){await pg.click('#acSc');await pg.waitForTimeout(400);snap['成績']=await pg.$eval('#acBody',e=>e.innerText.slice(0,300));await pg.click('#acClose');
    await pg.click('#acOff');await pg.waitForTimeout(1500);snap['相殺']=await pg.$eval('#acBody',e=>e.innerText.slice(0,300));await pg.click('[data-offgo]');await pg.waitForTimeout(400);const of=(global.SENT||[]).filter(x=>x.a==='kanri.offset'&&x.r.run).pop();if(!of||!of.r.confirmed)errs.push('相殺：精算が送られない');await pg.click('#acClose');
    await pg.click('#acCsv');await pg.click('#acCsvGo');await pg.waitForTimeout(300);await pg.click('#acClose');}else if(ROLE==='admin')errs.push('経理の道具が出ない');
+  if(ROLE==='admin'){await pg.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());go('dash')});await pg.waitForTimeout(2000);if(!(await pg.$('#v-dash .bk-go')))errs.push('控え：ボタンが出ない');else{await pg.click('#v-dash .bk-go');await pg.waitForTimeout(400);const bk=(global.SENT||[]).filter(x=>x.a==='kanri.backup'&&!x.r.info).pop();if(!bk)errs.push('控え：ダウンロードが呼ばれない');snap['控え']=await pg.$eval('#v-dash .bk-box',e=>e.innerText.slice(0,200));}}
   snap['口コミの欄']=await pg.$eval('#rvBox',e=>e.innerText.slice(0,400));
   snap['精算の欄']=await pg.$eval('#settleBox',e=>e.innerText.slice(0,800));
  }catch(e){errs.push('紹介の確認で失敗：'+e.message)}}
