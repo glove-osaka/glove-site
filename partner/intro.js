@@ -65,7 +65,15 @@
         return '<label style="display:inline-block;margin:4px 14px 4px 0' + (m ? ';opacity:.5' : '') + '"><input type="checkbox" class="inSvc" value="' + esc(s) + '"' + (m ? ' disabled title="貴社の業務です"' : '') + '> ' + esc(lab(s).join('・')) + (m ? '（貴社の業務）' : '') + '</label>';
       }).join('') + '</fieldset>' +
       '<div class="fld"><label for="inWorry">お困りごと・お客様のご様子</label><textarea id="inWorry" rows="4" maxlength="2000"></textarea></div>' +
-      '<div class="fld"><label for="inNote">家じまい123への申し送り（お客様には見せません）</label><textarea id="inNote" rows="2" maxlength="1000" placeholder="例：平日の午前中がつながりやすい"></textarea></div>' +
+      '<fieldset style="border:2px solid #E5DAC6;border-radius:12px;padding:12px 14px;margin:14px 0;background:#FFFBF3"><legend style="font-weight:700;padding:0 6px">このお客様の注意点（成約につながるための共有・お客様には見せません）</legend>' +
+      '<p class="hint" style="margin:0 0 8px">ここに書いたことは、家じまい123と、おつなぎする専門の会社だけが見ます。最初の連絡のしかたを合わせられるので、話がまとまりやすくなります。病気や家庭の事情など、くわしい個人の事情は必要なことだけにしてください。</p>' +
+      '<div class="grid"><div class="fld"><label for="cnDec">決める人（必須）</label><select id="cnDec"><option value="">選んでください</option><option>ご本人</option><option>配偶者</option><option>お子さま</option><option>ご兄弟・ご親族</option><option>ご本人とご家族で相談して決める</option><option>まだ分からない</option></select></div>' +
+      '<div class="fld"><label for="cnDecW">決める人について補足</label><input type="text" id="cnDecW" maxlength="100" placeholder="例：最後は東京の長男が決める。費用は長男が出す"></div></div>' +
+      '<div class="fld"><label for="cnPers">人柄・話し方</label><input type="text" id="cnPers" maxlength="300" placeholder="例：ていねいな説明が好き。急かされるのが苦手。耳が少し遠いのでゆっくり話す"></div>' +
+      '<div class="cn-q" style="margin:-4px 0 8px">' + ['ていねいな説明が好き', '話は短く要点だけ', 'じっくり考えて決める', '費用をよく比べる', '電話より会って話したい', '書類で残したい'].map(function (t) { return '<button type="button" class="small-btn" data-cnq="' + esc(t) + '" style="margin:2px">＋' + esc(t) + '</button>'; }).join('') + '</div>' +
+      '<div class="fld"><label for="cnNg">嫌がること・避けたい話題</label><input type="text" id="cnNg" maxlength="300" placeholder="例：家を「処分」と言われるのを嫌がる。売る話は息子さんがいるときに"></div>' +
+      '<div class="fld"><label for="cnTips">うまく進めるコツ</label><input type="text" id="cnTips" maxlength="500" placeholder="例：先に仏壇の扱いを決めると安心される。見積りは2社くらいで比べたい"></div></fieldset>' +
+      '<div class="fld"><label for="inNote">家じまい123への申し送り（連絡のしかたなど・お客様には見せません）</label><textarea id="inNote" rows="2" maxlength="1000" placeholder="例：平日の午前中がつながりやすい"></textarea></div>' +
       '<label style="display:block;margin:10px 0"><input type="checkbox" id="inOk"> お客様から、家じまい123へ紹介し、連絡先を伝えることの同意をいただきました（必須）</label>' +
       '<p class="err" id="inErr" role="alert"></p><div class="btns"><button type="button" class="btn" id="inGo">家じまい123へ紹介する</button></div></section>';
     h += '<section class="card"><h2>紹介したお客様と取次手数料</h2>' +
@@ -79,6 +87,7 @@
         }).join('') + '</tbody></table></div>' : '<p class="hint">まだ紹介したお客様はいません。</p>') + '</section>';
     $('v-intro').innerHTML = h; if (window.talkInit) window.talkInit();
     $('inGo').onclick = send;
+    [].forEach.call(document.querySelectorAll('[data-cnq]'), function (b) { b.onclick = function () { var i = $('cnPers'), t = b.dataset.cnq; if (i.value.indexOf(t) < 0) i.value = (i.value ? i.value + '。' : '') + t; }; });
     if ($('clGo')) $('clGo').onclick = function () {
       var b = this, ids = [].slice.call(document.querySelectorAll('.inClaim:checked')).map(function (x) { return x.value; });
       $('clErr').textContent = ''; if (!ids.length) { $('clErr').textContent = '請求する分に印を付けてください'; return; }
@@ -108,7 +117,9 @@
   function send() {
     var b = $('inGo'); $('inErr').textContent = '';
     var f = { name: $('inName').value, relation: $('inRel').value, phone: $('inTel').value, email: $('inMail').value, contact_pref: $('inPref').value, area: $('inArea').value,
-      services: [].slice.call(document.querySelectorAll('.inSvc:checked')).map(function (x) { return x.value; }), worries: $('inWorry').value, note: $('inNote').value, consent: $('inOk').checked };
+      services: [].slice.call(document.querySelectorAll('.inSvc:checked')).map(function (x) { return x.value; }), worries: $('inWorry').value, note: $('inNote').value, consent: $('inOk').checked,
+      cust: { dec: $('cnDec').value, decw: $('cnDecW').value, pers: $('cnPers').value, ng: $('cnNg').value, tips: $('cnTips').value } };
+    if (!f.cust.dec) { $('inErr').textContent = '「決める人」を選んでください（分からないときは「まだ分からない」）'; $('cnDec').focus(); return; }
     if (!f.name.trim()) { $('inErr').textContent = 'お客様のお名前を入れてください'; return; }
     if (!f.phone.trim() && !f.email.trim()) { $('inErr').textContent = '電話番号かメールアドレスのどちらかを入れてください'; return; }
     if (!f.consent) { $('inErr').textContent = 'お客様の同意をいただいたら、印を付けてください'; return; }

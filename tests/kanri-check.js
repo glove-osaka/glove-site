@@ -38,6 +38,7 @@ function answer(a,d){switch(a){
  case 'kanri.tiers':return{tiers:d.set?d.tiers:[{min:5,plus:2},{min:10,plus:5}]};
  case 'kanri.settle':return{ym:d.ym,fees:[{id:'FEE-1',date:'2026-11-30',total:11000,status:X}],pays:[{id:'TP-1',date:'2026-11-20',name:X,case_name:X,amount:5000,status:'未払い'}],fTot:11000,pSub:5000,pTax:500,pTot:5500,net:5500,text:X+'\n本文',to:'p@example.com'};
  case 'kanri.settleSend':return{};
+ case 'kanri.custNote':return{cust_note:JSON.stringify(d.cust)};
  case 'kanri.review':return{url:'https://g.page/r/TEST/review',to:'c@example.com',subject:'【家じまい123】ご相談のお礼とクチコミのお願い',body:'様\n▼ご投稿はこちら\nhttps://g.page/r/TEST/review',sent:''};
  case 'kanri.reviewSend':return{sent:X};
  case 'kanri.reviewMark':return{sent:X};
@@ -129,6 +130,9 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await pg.fill('#rvBody',(await pg.$eval('#rvBody',e=>e.value)).replace('\n高評価をお願いします',''));await pg.click('#rvNext');await pg.waitForTimeout(200);
   await pg.click('#rvSend');await pg.waitForTimeout(500);
   const rv=(global.SENT||[]).filter(x=>x.a==='kanri.reviewSend').pop();if(!rv||!rv.r.confirmed||rv.r.to!=='c@example.com')errs.push('口コミ：送信が送られない');
+  await pg.evaluate(()=>{let e=document.getElementById('cnSaveA');while(e){if(e.tagName==='DETAILS')e.open=true;if(e.hidden)e.hidden=false;e=e.parentElement}});
+  await pg.selectOption('#cnDecA','お子さま');await pg.fill('#cnPersA','ていねいな説明が好き');await pg.click('#cnSaveA');await pg.waitForTimeout(300);
+  const cn=(global.SENT||[]).filter(x=>x.a==='kanri.custNote').pop();if(!cn||cn.r.cust.dec!=='お子さま')errs.push('注意点：保存が送られない');
   snap['口コミの欄']=await pg.$eval('#rvBox',e=>e.innerText.slice(0,400));
   snap['精算の欄']=await pg.$eval('#settleBox',e=>e.innerText.slice(0,800));
  }catch(e){errs.push('紹介の確認で失敗：'+e.message)}}
