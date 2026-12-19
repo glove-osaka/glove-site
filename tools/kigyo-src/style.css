@@ -849,3 +849,8 @@ body.adm-on{overflow:hidden}
 .col-list{display:grid;gap:18px}.col-card{display:block;text-decoration:none;color:inherit;padding:22px 24px}.col-card small{color:var(--muted,#5b6474)}.col-card h3{margin:.3em 0 .4em;font-size:1.2rem;line-height:1.5}.col-card .more{font-weight:700;color:var(--navy,#1E3460)}.col-body h2{margin:1.8em 0 .6em;font-size:1.3rem;line-height:1.5}.col-body ol,.col-body ul{padding-left:1.4em;line-height:1.9}.col-body .note{margin:2em 0}
 
 table.price th small{display:block;font-weight:400;color:var(--muted);font-size:.86rem;margin-top:2px}table.price .pv{display:block;font-size:1.25rem;color:var(--navy);margin:2px 0 4px}@media (prefers-color-scheme:dark){table.price .pv{color:#9db4e8}}
+.as-plist{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.as-plist li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.as-plist b{display:block;color:var(--ink)}
+.as-plist small{display:block;font-size:.82rem;color:var(--muted);line-height:1.6;margin-top:2px}
+.as-price .as-note a{color:var(--navy)}

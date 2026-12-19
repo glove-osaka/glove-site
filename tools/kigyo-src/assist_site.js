@@ -31,6 +31,32 @@ function aFaq(text, cats){
 }
 function aSits(cats){ const ids = cats.map(x => x.c.id); return ASIT.map(s => ({s, n: s.cats.filter(c => ids.includes(c)).length})).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 2).map(x => x.s); }
 const AE = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 料金のご案内：料金表（相談の流れ・費用のページ）と同じ内容だけを答える。金額はすべて税込 */
+const APRICE_RE = /値引|割引|費用|料金|いくら|幾ら|値段|金額|価格|円|無料|有料|見積|成功報酬|手数料|紹介料|月額|払/;
+const APRICE = [
+  {k: /初回|最初|はじめ|初めて|無料/, t: '初回のご相談（60分まで）', p: '無料', d: '状況をうかがい、分野と進める順番を整理します。オンライン面談・お電話でも同じです。'},
+  {k: /2回目|２回目|二回目|以降|追加|相談料|延長/, t: '2回目以降のご相談', p: '60分ごとに5,500円（税込）', d: '進め方の見直し、見積書・提案書の見方、取次ぎ先とのやり取りの整理などです。'},
+  {k: /補助金|助成金|給付金|採択|成功報酬|申請/, t: '補助金の準備', p: '1件22,000円（税込）', d: '使えそうな制度の選び出し、締切から逆算した日程、事業内容の整理、そろえる書類の一覧づくり、行政書士へのおつなぎまでです。採択されても、窓口の成功報酬はいただきません。申請書類の作成・提出は行政書士の業務（雇用関係の助成金は社会保険労務士）で、費用は専門家から直接ご案内します。採択は審査で決まるため、お約束はできません。'},
+  {k: /資金繰り|融資|借入|銀行|金融機関|収支計画|事業計画|キャッシュ/, t: '資金繰り表づくり', p: '33,000円（税込）', d: '12か月分の資金繰り表を一緒に作ります（社内用・金融機関向け）。3年分の収支計画と説明の資料を加える場合は88,000円（税込）です。窓口は融資の仲介をしません。作る作業の料金で、融資が通ったときの報酬はいただきません。'},
+  {k: /継続|顧問|毎月|月額|月々|定期|ずっと|サポート/, t: '継続サポート', p: '月1回は月11,000円、月2回は月33,000円（税込）', d: '月1回のご相談（60分）、メールでのご相談、許認可の更新・補助金の締切などの期限の管理です。月2回のプランは、資金繰り表の毎月の更新や、複数の専門家・取次ぎ先の進行の管理も行います。どちらもいつでも解約できます。'},
+  {k: /紹介|専門家|士業|行政書士|税理士|社労士|社会保険労務士|司法書士|弁護士|提携|おつなぎ|取次/, t: '専門家・提携先へのおつなぎ', p: '無料', d: 'ご紹介の費用はいただきません。専門家・提携先の費用は窓口の料金に含まれず、各専門家・提携先から直接お見積り・ご請求があります。窓口が上乗せすることはありません。'}
+];
+function aPrice(t){
+  if (!APRICE_RE.test(t)) return '';
+  let rows = APRICE.filter(x => x.k.test(t));
+  const notes = [];
+  if (/手数料|紹介料|マージン|キックバック|リベート/.test(t)) notes.push('士業の専門家からは、紹介料を受け取りません。士業以外の提携事業者から手数料を受け取る場合は、ご依頼の前にお伝えします。お客様のお見積りに上乗せすることはありません。');
+  if (/値引|割引|安く|まけ|サービスして/.test(t)) notes.push('料金は料金表のとおりです。');
+  if (/官公署|役所に出す|役所へ出す|届出書|許可申請書/.test(t)) notes.push('官公署に出す書類は、窓口では扱いません。専門家（行政書士など）におつなぎします。');
+  if (!rows.length && !notes.length) rows = APRICE.slice(0, 2);
+  const list = rows.map(x => `<li><b>${AE(x.t)}：${AE(x.p)}</b><small>${AE(x.d)}</small></li>`).join('');
+  return `<div class="as-sec as-price"><b>料金のご案内</b>
+    ${list ? `<ul class="as-plist">${list}</ul>` : ''}
+    ${notes.map(n => `<p class="as-note">${AE(n)}</p>`).join('')}
+    <p class="as-note">金額はすべて税込です。ご依頼の前に、作業の範囲と金額を書面（電子契約）でご確認いただき、範囲を超える作業は実施の前にご相談します。料金表にないご依頼は、初回の無料相談で内容をうかがい、お見積りします。</p>
+    <p class="as-note">料金の詳しい表は<a href="/flow/">「相談の流れ・費用」</a>にあります。ご相談は<a href="#contact">相談内容をまとめる</a>、お電話 <a href="tel:${AE((D.tel || '').replace(/[^\d]/g, ''))}">${AE(D.tel || '')}</a>（平日10:00〜18:00）、メール <a href="mailto:info@bsd.osaka">info@bsd.osaka</a> から。</p></div>`;
+}
 const ast = document.createElement('div');
 ast.innerHTML = `<button type="button" class="as-fab" id="asFab" aria-haspopup="dialog" aria-controls="asPanel"><span aria-hidden="true">🧭</span>相談アシスト</button>
 <div class="as-panel" id="asPanel" role="dialog" aria-modal="false" aria-labelledby="asTtl" hidden>
@@ -56,9 +82,10 @@ function asRun(){
   if (!t){ asOut.innerHTML = ''; return; }
   const cats = aScore(t), faq = aFaq(t, cats), sits = aSits(cats);
   const pick = cats.length ? cats : [{c: D.cats.find(c => c.id === 'other'), hit: []}];
-  asOut.innerHTML = `<div class="as-sec"><b>${cats.length ? '合いそうな分野' : '当てはまる分野が見つかりませんでした'}</b>
+  const priceHtml = aPrice(t);
+  asOut.innerHTML = priceHtml + `${(cats.length || !priceHtml) ? `<div class="as-sec"><b>${cats.length ? '合いそうな分野' : '当てはまる分野が見つかりませんでした'}</b>
     ${cats.length ? '' : '<p class="as-note">「その他の企業相談」としてお受けできます。4つの質問で整理することもできます。</p>'}
-    <ul class="as-cats">${pick.map((x, i) => `<li><a href="#svc-${x.c.id}"><span class="as-n">${i + 1}</span><span><b>${AE(x.c.name)}</b>${x.c.lead ? `<small>${AE(x.c.lead)}</small>` : ''}${x.hit.length ? `<small class="as-why">「${AE(x.hit.slice(0, 3).join('」「'))}」から</small>` : ''}</span><span aria-hidden="true">›</span></a></li>`).join('')}</ul></div>
+    <ul class="as-cats">${pick.map((x, i) => `<li><a href="#svc-${x.c.id}"><span class="as-n">${i + 1}</span><span><b>${AE(x.c.name)}</b>${x.c.lead ? `<small>${AE(x.c.lead)}</small>` : ''}${x.hit.length ? `<small class="as-why">「${AE(x.hit.slice(0, 3).join('」「'))}」から</small>` : ''}</span><span aria-hidden="true">›</span></a></li>`).join('')}</ul></div>` : ''}
     ${sits.length ? `<div class="as-sec"><b>近い相談場面</b><ul class="as-links">${sits.map(s => `<li><a href="#${s.id}">${AE(s.name)}</a></li>`).join('')}</ul></div>` : ''}
     ${faq.length ? `<div class="as-sec"><b>関係しそうな質問</b>${faq.map(f => `<details class="as-faq"><summary>${AE(f.q)}</summary><p>${AE(f.a)}</p></details>`).join('')}</div>` : ''}
     ${pick.some(x => ['subsidy', 'finance'].includes(x.c.id)) || /補助金|助成金/.test(t) ? `<div class="as-sec"><b>使える補助金・助成金を調べる</b><p class="as-note">会社の情報を入れると、対象となる可能性を理由付きで判定します（無料）。</p><a class="btn btn-o" href="/hojokin/">公的支援マッチで調べる</a></div>` : ''}

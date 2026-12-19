@@ -35,7 +35,7 @@
 
 
   /* ---- お試し表示 ---- */
-  var ISSUER = { name: "株式会社グローブ", service: "企業支援 総合相談窓口", tel: "06-6355-0779", hours: "平日 10:00〜18:00（土日祝休み）" };
+  var ISSUER = { name: "株式会社グローブ", service: "企業支援 総合相談窓口", tel: "0120-659-470", hours: "平日 10:00〜18:00（土日祝休み）" };
   var FIELDS = { name: { label: "お名前", type: "text", required: true }, kana: { label: "ふりがな", type: "text" }, address: { label: "ご住所", type: "text" }, phone: { label: "お電話番号", type: "tel" }, birth: { label: "生年月日", type: "date" }, company: { label: "会社名・屋号", type: "text" }, title: { label: "役職", type: "text" }, bank: { label: "お振込先（銀行名・支店・口座番号・名義）", type: "textarea" } };
   var TPL = [
     { key: "nda", title: "秘密保持契約書", items: false, defaultFields: ["name", "address", "phone"], requireId: false },
