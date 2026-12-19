@@ -47,6 +47,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  }
  h+='<p class="err" id="errE" role="alert"></p><div class="btns sticky-btns"><button class="btn" type="button" id="eSave">'+(t==='partner'&&!isNew&&!isAdm()?'（担当者は保存できません）':'保存する')+'</button><button class="btn o" type="button" data-close="'+v+'">一覧に戻る</button></div>';
  if(t==='case'&&!isNew){
+  if(o.status==='完了'&&isAdm())h+=sub('クチコミのお願い（Googleビジネスプロフィール）','<div id="rvBox"><p class="hint">読み込み中…</p></div>');
   if(r.intro)h+=sub('提携先からの紹介・独占業務・取次手数料','<div id="introBox"><p class="hint">読み込み中…</p></div>','intro');
   h+=sub('振り分け（お客様が選んだ内容ごとの取次ぎ先）',(o.suggest&&o.suggest.length?'<ul class="ul">'+o.suggest.map(function(x){return '<li><b>'+esc(x.service)+'</b>　'+(x.exclusive?'<span class="tag" style="background:#fdecc8">紹介元の独占業務（ほかへ取り次げません）</span> ':'')+(x.assigned?'<span class="tag done">取次ぎ済み：'+esc(x.assigned)+'</span>':'')+'<div class="asg">'+x.partners.concat(x.builtins||[]).map(function(p){return '<button type="button" class="small-btn'+(p.builtin?' o':'')+'" data-assign="'+esc(p.id)+'" data-svc="'+esc(x.service)+'">'+esc(p.name)+'</button>'}).join('')+'</div></li>'}).join('')+'</ul>':'<p class="hint">お客様が選んだ内容がありません。下の「＋ 取次ぎを追加」から選んでください。</p>'),'route');
   h+=sub('取次ぎ',(r.refs.length?'<ul class="ul">'+r.refs.map(function(x){return '<li><button type="button" class="lnk" data-open="ref" data-id="'+esc(x.id)+'">'+esc(x.partner_name)+'</button>　'+esc(x.service)+'　<span class="tag st-'+esc(x.status)+'">'+esc(x.status)+'</span> '+(x.sent_at?'<span class="tag done">送信済み</span>':'<button type="button" class="small-btn gold" data-sendref="'+esc(x.id)+'">取次ぎ先に送る</button>')+'</li>'}).join('')+'</ul>':'<p class="hint">まだありません</p>')+'<button type="button" class="small-btn" id="eAddRef">＋ 取次ぎを追加</button>');
@@ -74,7 +75,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  if(t==='case')treeWire('tc');
  if(t==='ref'){treeWire('tc',refPick);refPick();if(!isNew)loadRefx(o.id)}
  if(t==='partner'&&!isNew&&isAdm()&&o.apply_status==='提携開始'&&window.feeInit)feeInit(o);if(t==='partner'&&!isNew&&isAdm()&&o.apply_status==='提携開始'&&window.settleInit)settleInit(o);
- if(t==='partner'&&!isNew&&isAdm()&&window.priceInit)priceInit(o);if(t==='case'&&!isNew&&r.intro&&window.introInit)introInit(o,r.intro);
+ if(t==='partner'&&!isNew&&isAdm()&&window.priceInit)priceInit(o);if(t==='case'&&!isNew&&r.intro&&window.introInit)introInit(o,r.intro);if(t==='case'&&!isNew&&o.status==='完了'&&isAdm()&&window.reviewInit)reviewInit(o);
  if(t==='partner'&&!isNew&&!isAdm()){edBox(v).querySelectorAll('input,select,textarea').forEach(function(i){i.disabled=true});$('eSave').disabled=true}}
 function refPick(){var s=$('rPid');if(!s)return;var svc=($('tc2')||{}).value||'',cur=s.value,ps=CUR.partners||[],bl=CUR.builtins||[];
  var fit=ps.filter(function(p){return svc&&split(p.fields).indexOf(svc)>=0}),rest=ps.filter(function(p){return fit.indexOf(p)<0});

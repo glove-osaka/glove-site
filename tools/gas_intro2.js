@@ -141,3 +141,55 @@ function ptPayoutBank_(p, req) {
   if (p.email) { try { sendMail_({ to: String(p.email), name: ISSUER.service, replyTo: REPLY_TO, subject: '【家じまい123】振込先口座を' + (old ? '変更' : '登録') + 'しました', body: (p.person ? p.person + ' 様\n\n' : '') + body + '\n\nお心当たりがない場合は、すぐに 0120-659-470 へご連絡ください。' + amSign_({ staff: '' }) }); } catch (e) { } }
   return { ok: true, bank: b };
 }
+
+/* ⑨ クチコミのお願い（完了した案件だけ。確認してから送る） 2026-12-19 */
+var RV_SUBJECT = '【家じまい123】ご相談のお礼とクチコミのお願い';
+var RV_NG = /割引|値引|特典|プレゼント|謝礼|お礼の品|クーポン|ポイント|キャッシュバック|星5|星５|★5|★５|5つ星|５つ星|高評価|満点/;
+function rvUrlOk_(u) { return /^https:\/\/(g\.page\/r\/|search\.google\.com\/local\/writereview|www\.google\.com\/maps|maps\.app\.goo\.gl\/|goo\.gl\/maps\/|g\.co\/kgs\/)/.test(String(u || '')); }
+function rvBody_(c, url) {
+  return (c.name ? c.name + ' 様\n\n' : '') + 'このたびは「家じまい123」へご相談いただき、誠にありがとうございました。\n\n' +
+    '今後のサービスの改善と、同じお悩みをお持ちの方の参考にさせていただくため、よろしければ率直なご感想を、Googleのクチコミでお聞かせいただけますと幸いです。\n\n' +
+    '・良かった点も、分かりにくかった点も、短いひと言で構いません。\n・ご住所・お名前・くわしいご事情など、個人の情報は書かないようお願いいたします。\n・ご投稿は任意です。投稿されなくても、今後のご相談には何も変わりはありません。\n\n' +
+    '▼ご投稿はこちら\n' + (url || '（クチコミ投稿用のURLが、まだ設定されていません）') + '\n\n今後もお困りのことがありましたら、いつでもお気軽にご連絡ください。';
+}
+function rvRules_(subject, body, url) {
+  var iss = [];
+  if (!url) iss.push('クチコミ投稿用のURLが、まだ設定されていません');
+  else if (body.indexOf(url) < 0) iss.push('本文にクチコミ投稿用のURLが入っていません');
+  var m = (subject + '\n' + body).match(RV_NG); if (m) iss.push('「' + m[0] + '」は使えません（特典や高い評価をお願いする言葉は、Googleの決まりで禁止されています）');
+  return iss;
+}
+function kReview_(req) {
+  if ((req._me || {}).r !== 'admin') throw new Error('管理者だけができる操作です');
+  if (req.setUrl !== undefined) {
+    var u = String(req.setUrl || '').trim();
+    if (u && !rvUrlOk_(u)) throw new Error('Googleのクチコミ投稿用URLを入れてください（例：https://g.page/r/…/review）');
+    PropertiesService.getScriptProperties().setProperty('REVIEW_URL', u);
+  }
+  var url = prop_('REVIEW_URL') || '', out = { ok: true, url: url };
+  if (req.case_id) {
+    var c = kFind_('case', req.case_id); if (!c) throw new Error('案件が見つかりません');
+    out.to = String(c.email || ''); out.status = String(c.status || ''); out.subject = RV_SUBJECT; out.body = rvBody_(c, url) + amSign_({ staff: '' }).replace(/^\n\n/, '\n\n'); out.sent = String(c.review_sent || '');
+  }
+  return out;
+}
+function kReviewSend_(req) {
+  if ((req._me || {}).r !== 'admin') throw new Error('管理者だけができる操作です');
+  if (!req.confirmed) throw new Error('確認してから送ってください');
+  var c = kFind_('case', req.case_id); if (!c) throw new Error('案件が見つかりません');
+  if (String(c.status) !== '完了') throw new Error('クチコミのお願いは、状態が「完了」の案件だけに送れます');
+  if (c.review_sent && !req.again) throw new Error('この方には、すでにお願いを送っています（' + c.review_sent + '）');
+  var url = prop_('REVIEW_URL') || '', to = String(req.to || '').trim(), subject = String(req.subject || RV_SUBJECT).trim().slice(0, 200), body = String(req.body || '').slice(0, 20000);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) throw new Error('送り先のメールアドレスをご確認ください');
+  var iss = rvRules_(subject, body, url); if (iss.length) throw new Error(iss.join('／'));
+  sendMail_({ to: to, name: ISSUER.service, replyTo: REPLY_TO, subject: subject, body: body });
+  c.review_sent = kNow_(); kLogAdd_(c, 'クチコミのお願いをメールで送った（' + to + '）'); c.updated = kNow_(); kPut_('case', c);
+  return { ok: true, sent: c.review_sent };
+}
+function kReviewMark_(req) {
+  if ((req._me || {}).r !== 'admin') throw new Error('管理者だけができる操作です');
+  var c = kFind_('case', req.case_id); if (!c) throw new Error('案件が見つかりません');
+  if (String(c.status) !== '完了') throw new Error('状態が「完了」の案件だけです');
+  c.review_sent = kNow_(); kLogAdd_(c, 'クチコミのお願いを、メール以外（' + String(req.how || 'LINE・手渡しなど').slice(0, 40) + '）で伝えた'); c.updated = kNow_(); kPut_('case', c);
+  return { ok: true, sent: c.review_sent };
+}
