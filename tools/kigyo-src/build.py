@@ -292,9 +292,20 @@ def flowp():
 <section class="sec band"><div class="wrap"><div class="sec-h"><span class="eyebrow">費用</span><h2>費用は、だれに払うかで3つに分かれます</h2><p>費用がかかる場合は、ご依頼の前に必ず内容と金額をご説明します。</p></div>
 <div class="grid g3">
 <div class="card fee">{emb("chat")}<h3>窓口でのご相談</h3><p>状況をうかがい、分野と順番を整理する段階です。</p><p class="fee-v">初回のご相談は無料です</p></div>
-<div class="card fee">{emb("doc")}<h3>窓口の支援業務</h3><p>社内用・金融機関向けの資金繰り表づくり、制作、業務改善などです。官公署に出す書類は扱いません。</p><p class="fee-v">作業の範囲を決め、事前にお見積り</p></div>
-<div class="card fee">{emb("seal")}<h3>専門家・提携先へのご依頼</h3><p>書類作成・申請、税務、登記、工事、導入などです。</p><p class="fee-v">各専門家・提携先から直接お見積り・ご請求</p></div>
+<div class="card fee">{emb("doc")}<h3>窓口の支援業務</h3><p>社内用・金融機関向けの資金繰り表づくり、制作、業務改善などです。官公署に出す書類は扱いません。</p><p class="fee-v">下の料金表のとおり（事前にお見積り）</p></div>
+<div class="card fee">{emb("seal")}<h3>専門家・提携先へのご依頼</h3><p>書類作成・申請、税務、登記、工事、導入などです。</p><p class="fee-v">各専門家・提携先から直接お見積り・ご請求（窓口の上乗せはありません）</p></div>
 </div>
+
+<div class="sec-h" style="margin-top:48px"><span class="eyebrow">料金表</span><h2>窓口の支援業務の料金</h2><p>金額はすべて税込です。専門家・提携先の費用は含みません。</p></div>
+<div class="tbl-wrap"><table class="info price"><tbody>
+<tr><th scope="row">初回のご相談<small>60分まで</small></th><td><b class="pv">無料</b>状況をうかがい、分野と進める順番を整理します。オンライン面談・お電話でも同じです。</td></tr>
+<tr><th scope="row">2回目以降のご相談<small>60分ごと</small></th><td><b class="pv">5,500円</b>進め方の見直し、見積書・提案書の見方、取次ぎ先とのやり取りの整理など。</td></tr>
+<tr><th scope="row">補助金の準備<small>1件</small></th><td><b class="pv">22,000円</b>使えそうな制度の選び出し、締切から逆算した日程、事業内容の整理、そろえる書類の一覧づくり、行政書士へのおつなぎまで。<br><span class="fine">採択されても、窓口からの追加の費用（成功報酬）はいただきません。申請書類の作成・提出は行政書士の業務で、費用は行政書士から直接ご案内します。</span></td></tr>
+<tr><th scope="row">資金繰り表づくり<small>社内用・金融機関向け</small></th><td><b class="pv">33,000円</b>12か月分の資金繰り表を一緒に作ります。<br><b class="pv">88,000円</b>資金繰り表に、3年分の収支計画と説明の資料を加えます。<br><span class="fine">融資の仲介（媒介）は行いません。官公署に出す書類は扱いません。</span></td></tr>
+<tr><th scope="row">継続サポート<small>月額・いつでも解約可</small></th><td><b class="pv">月 11,000円</b>月1回のご相談（60分）、メールでのご相談、許可の更新・補助金の締切などの期限の管理。<br><b class="pv">月 33,000円</b>上の内容に加え、月2回のご相談、資金繰り表の毎月の更新、複数の専門家・取次ぎ先の進行の管理。</td></tr>
+<tr><th scope="row">専門家・提携先へのおつなぎ</th><td><b class="pv">無料</b>ご紹介の費用はいただきません。</td></tr>
+</tbody></table></div>
+<p class="fine" style="margin-top:12px">ご依頼の前に、作業の範囲と金額を書面（電子契約）でご確認いただきます。範囲を超える作業は、実施の前にご相談します。</p>
 <ul class="pledges two">
 <li>{emb("doc")}<div><b>事前にお見積り</b><span>何をどこまで行うかを決めてから始めます。</span></div></li>
 <li>{emb("cut")}<div><b>不要な作業を増やさない</b><span>自社でできる作業は整理してお伝えし、必要な費用だけにします。</span></div></li>
@@ -314,7 +325,7 @@ def company():
     rows = [("窓口の名称", SITE["name"]), ("英語表記", f'{SITE["en"]}（BSD）'), ("運営会社", f'{SITE["company"]}（GLOVE）'), ("代表取締役", SITE["rep"]), ("設立", SITE["founded"]),
             ("所在地", SITE["addr"]), ("電話", SITE["tel"]), ("ファクス", SITE["fax"]), ("メール", SITE["mail"]),
             ("許認可", SITE["kobutsu"]),
-            ("受付時間", SITE["hours"]), ("対応地域", "全国（遠方の方は画面越しのオンライン面談）"), ("相談料", "初回のご相談は無料")]
+            ("受付時間", SITE["hours"]), ("対応地域", "全国（遠方の方は画面越しのオンライン面談）"), ("相談料", "初回のご相談（60分まで）は無料。2回目以降は60分ごとに5,500円（税込）")]
     def cell(k, v):
         if k == "電話": return f'<a href="tel:{v.replace("-","")}">{E(v)}</a>'
         if k == "メール": return f'<a href="mailto:{v}">{E(v)}</a>'
