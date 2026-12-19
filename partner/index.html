@@ -135,6 +135,15 @@
 <div class="fld"><label for="sBank">振込先（銀行名・支店名・種類・口座番号・名義）</label><textarea id="sBank" rows="3" placeholder="例：〇〇銀行 〇〇支店 普通 1234567 カ）〇〇"></textarea></div>
 <p class="err" id="errS" role="alert"></p><button type="button" class="btn" id="sGo">保存する</button>
 <h3 style="margin-top:22px">登録されている会社の情報</h3><dl class="kv" id="sInfo"></dl><p class="hint">会社名・住所・電話・メールを変えたいときは、家じまい123にご連絡ください。</p></section>
+<section class="card" id="pbCard"><h2>取次手数料の振込先口座</h2>
+<p class="hint">家じまい123から貴社へお支払いする「取次手数料」の振込先です。登録すると、「お客様を紹介する」の画面から取次手数料を請求できるようになります。変えたときは、貴社と家じまい123の両方に確認のメールが届きます。</p>
+<p id="pbNow" class="note"></p>
+<div class="fld"><label for="pbBank">銀行名（必須）</label><input type="text" id="pbBank" maxlength="40" placeholder="例：〇〇銀行、〇〇信用金庫、ゆうちょ銀行" autocomplete="off"></div>
+<div class="fld"><label for="pbBranch">支店名（必須）</label><input type="text" id="pbBranch" maxlength="40" placeholder="例：〇〇支店（ゆうちょ銀行は振込用の店名。例：〇一八）" autocomplete="off"></div>
+<div class="fld"><label for="pbType">口座の種類（必須）</label><select id="pbType"><option value="">選んでください</option><option>普通</option><option>当座</option><option>貯蓄</option></select></div>
+<div class="fld"><label for="pbNum">口座番号（必須・数字7けた）</label><input type="text" id="pbNum" maxlength="8" inputmode="numeric" autocomplete="off"></div>
+<div class="fld"><label for="pbHolder">口座名義（必須・通帳のとおりカタカナで）</label><input type="text" id="pbHolder" maxlength="60" placeholder="例：カ）ヤマダシヨウテン" autocomplete="off"></div>
+<p class="err" id="pbErr" role="alert"></p><button type="button" class="btn" id="pbGo">振込先口座を保存する</button></section>
 </div>
 
 <dialog id="pwDlg" class="rep" aria-labelledby="pwT"><h2 id="pwT">パスワードを変える</h2>
@@ -160,8 +169,8 @@
 </main>
 <script src="../keiyaku/config.js"></script>
 <script src="../keiyaku/api.js"></script>
-<script src="renshu.js?v=20261219c"></script>
-<script src="intro.js?v=20261219c"></script>
+<script src="renshu.js?v=20261219d"></script>
+<script src="intro.js?v=20261219d"></script>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)},api=window.keiyakuApi;
@@ -318,7 +327,14 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-ip],
 function refresh(){home();if(CUR&&!$('v-ref').hidden)openRef(CUR.id)}
 
 /* ---- 設定 ---- */
-function setView(){var go2=function(){var p=H.partner;$('sReg').value=p.reg_no||'';$('sBank').value=p.bank||'';$('sInfo').innerHTML=kv('会社名',p.name)+kv('ご担当者',p.person)+kv('住所',p.address)+kv('電話',p.phone)+kv('メール',p.email)};if(H)go2();else home().then(go2)}
+function setView(){var go2=function(){var p=H.partner;$('sReg').value=p.reg_no||'';$('sBank').value=p.bank||'';pbShow(p.payout_bank);$('sInfo').innerHTML=kv('会社名',p.name)+kv('ご担当者',p.person)+kv('住所',p.address)+kv('電話',p.phone)+kv('メール',p.email)};if(H)go2();else home().then(go2)}
+function pbShow(b){var n=$('pbNow');if(!n)return;if(b&&b.number){n.innerHTML='今の振込先：<b>'+esc(b.bank)+' '+esc(b.branch)+' '+esc(b.type)+' ****'+esc(String(b.number).slice(-4))+' '+esc(b.holder)+'</b><br><small>登録・変更した日時：'+esc(b.t||'')+'</small>';$('pbBank').value=b.bank;$('pbBranch').value=b.branch;$('pbType').value=b.type;$('pbNum').value='';$('pbNum').placeholder='変えるときだけ、全部入れ直してください';$('pbHolder').value=b.holder}else n.innerHTML='<b>まだ登録されていません。</b>取次手数料を請求する前に登録してください。'}
+$('pbGo').addEventListener('click',function(){var e=$('pbErr');e.textContent='';var num=$('pbNum').value.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/[^0-9]/g,'');
+ var d={bank:$('pbBank').value.trim(),branch:$('pbBranch').value.trim(),type:$('pbType').value,number:num,holder:$('pbHolder').value.trim()};
+ if(!d.bank)return e.textContent='銀行名を入れてください';if(!d.branch)return e.textContent='支店名を入れてください';if(!d.type)return e.textContent='口座の種類を選んでください';
+ if(!/^\d{1,8}$/.test(num))return e.textContent='口座番号を数字で入れてください';if(!d.holder)return e.textContent='口座名義を入れてください';
+ if(!confirm('次の口座を、取次手数料の振込先にします。よろしいですか？\n\n'+d.bank+' '+d.branch+' '+d.type+' '+num+'\n'+d.holder))return;
+ var b=this;b.disabled=true;api('pt.payoutBank',{bank:d}).then(function(r){toast('振込先口座を保存しました');if(H&&H.partner)H.partner.payout_bank=r.bank;pbShow(r.bank)}).catch(function(x){e.textContent=x.message}).then(function(){b.disabled=false})});
 $('sGo').addEventListener('click',function(){$('errS').textContent='';api('pt.profile',{reg_no:$('sReg').value,bank:$('sBank').value}).then(function(){toast('保存しました');home()}).catch(function(e){$('errS').textContent=e.message})});
 
 /* ---- 基本料金 ---- */

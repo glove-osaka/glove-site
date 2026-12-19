@@ -4,7 +4,9 @@ function settleInit(o){
  var box=$('settleBox');if(!box)return;var now=new Date(),opts='';
  for(var i=0;i<13;i++){var d=new Date(now.getFullYear(),now.getMonth()-i,1),ym=stYm(d);opts+='<option value="'+ym+'"'+(i===1?' selected':'')+'>'+ym.replace('-','年')+'月</option>'}
  var url=(window.KEIYAKU_SITE_URL||'https://iejimai123.jp/')+'contact/?p='+encodeURIComponent(o.id);
- box.innerHTML='<p><b>紹介用URL</b>（このURLから相談したお客様は、自動でこの提携先からの紹介になります）<br><code style="word-break:break-all">'+esc(url)+'</code>　<a href="'+esc((window.KEIYAKU_SITE_URL||'https://iejimai123.jp/')+'partner/card.html?p='+encodeURIComponent(o.id))+'" target="_blank" rel="noopener">紹介カードを開く</a></p>'+
+ var pb=null;try{pb=JSON.parse(o.payout_bank||'null')}catch(e){}
+ var pbh='<p><b>取次手数料の振込先口座</b>（提携先が提携先ページで登録）<br>'+(pb&&pb.number?esc(pb.bank)+'　'+esc(pb.branch)+'　'+esc(pb.type)+'　<b>'+esc(pb.number)+'</b>　'+esc(pb.holder)+'<br><small>登録・変更：'+esc(pb.t||'')+'（変更の記録は下の「やりとりの記録」にあります）</small>':'<span class="err">まだ登録されていません（提携先が登録するまで、取次手数料の請求はできません）</span>')+'</p>';
+ box.innerHTML=pbh+'<p><b>紹介用URL</b>（このURLから相談したお客様は、自動でこの提携先からの紹介になります）<br><code style="word-break:break-all">'+esc(url)+'</code>　<a href="'+esc((window.KEIYAKU_SITE_URL||'https://iejimai123.jp/')+'partner/card.html?p='+encodeURIComponent(o.id))+'" target="_blank" rel="noopener">紹介カードを開く</a></p>'+
   '<h4 style="margin:14px 0 6px">月の精算書</h4><div class="grid"><div class="fld"><label for="stYm">月</label><select id="stYm">'+opts+'</select></div></div>'+
   '<div class="btns"><button type="button" class="small-btn" id="stCalc">この月の精算を計算する</button></div><div id="stOut"></div>'+
   '<h4 style="margin:14px 0 6px">紹介実績に応じた率の加算（すべての提携先に共通）</h4><div id="stTier"><p class="hint">読み込み中…</p></div>';

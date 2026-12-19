@@ -89,6 +89,7 @@
     var l = claimable(r), tot = l.reduce(function (a, y) { return a + (Number(y.x.amount) || 0); }, 0);
     var h = '<div class="note" style="margin:10px 0"><b>取次手数料の請求</b><br><small>取次手数料は毎月末日で締めます。前の月までの分を、ここから請求してください。請求した分がお支払いの対象として確定し、翌月末日までにお振込みします。今月の分は、月末で締めてから請求できます（締め日の翌日から1年以内に請求してください）。</small>';
     if (!l.length) return h + '<p class="hint" style="margin:6px 0 0">今、請求できる取次手数料はありません。</p></div>';
+    if (!r.bankOk) return h + '<p class="err" style="margin:6px 0 0">請求できる取次手数料が ' + esc(yen(tot)) + ' あります。先に「設定」で、取次手数料の振込先口座を登録してください。</p></div>';
     return h + '<ul class="ul">' + l.map(function (y) { return '<li><label><input type="checkbox" class="inClaim" value="' + esc(y.x.id) + '" checked> ' + esc(y.x.ym.replace('-', '年')) + '月　' + esc(y.c.name) + ' 様　' + esc(y.x.name) + '　<b>' + esc(yen(y.x.amount)) + '</b>（税別）</label></li>'; }).join('') + '</ul>' +
       '<p class="err" id="clErr" role="alert"></p><button type="button" class="btn" id="clGo">選んだ取次手数料を請求する（合計 ' + esc(yen(tot)) + '）</button></div>';
   }

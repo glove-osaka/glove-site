@@ -10,7 +10,7 @@ const row=(id,o)=>{const r=base({id});cs.forEach(k=>r[k]=X+k);return Object.assi
 const rows={
  case:[row('C-1',{status:'新規',excl_req:JSON.stringify([{id:'X1',service:X,reason:X,status:'了承待ち',t:X}]),cat1:'家財・持ち物の整理',cat2:'遺品整理',cat3:X,next_date:'2026-11-20',idle_days:3,alerts:[{lv:'red',t:X}],suggest:[{service:X,partners:[{id:'P-1',name:X}]}]}),row('C-2',{status:'対応中'})],
  ref:[row('R-1',{case_id:'C-1',partner_id:'P-1',status:'進行中',date:'2026-11-11',sent_at:T,cat2:'遺品整理',pg_updated:T})],
- partner:[row('P-1',{kind:'協力企業',apply_status:'提携開始',active:'取引中',categories:'作業・サービスの提供＞片付け＞遺品整理：'+X,meet_date:'2026-11-12'}),row('P-2',{kind:'協力企業',apply_status:'新規申込',active:''})],
+ partner:[row('P-1',{kind:'協力企業',apply_status:'提携開始',payout_bank:JSON.stringify({bank:X,branch:X,type:'普通',number:'1234567',holder:X,t:X}),active:'取引中',categories:'作業・サービスの提供＞片付け＞遺品整理：'+X,meet_date:'2026-11-12'}),row('P-2',{kind:'協力企業',apply_status:'新規申込',active:''})],
  staff:[row('S-1',{active:'在籍',role:X})],
 };
 const opts={caseStatus:['新規','連絡済み','対応中','完了','見送り'],refStatus:['進行中','完了'],applyStatus:['新規申込','連絡済み','面談日調整中','面談予定','面談済み・確認中','契約書送付済み','提携開始','見送り'],staff:[X]};
@@ -115,7 +115,7 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const ea=(global.SENT||[]).filter(x=>x.a==='kanri.exclAsk').pop();if(!ea||ea.r.service!=='遺品整理')errs.push('紹介：了承のお願いが送られない');
   await pg.keyboard.press('Escape');await pg.click('[data-v="partner"]');await pg.waitForTimeout(300);await (await pg.$('[data-list="partner"] tbody .row')).click();await pg.waitForTimeout(800);
   await pg.waitForSelector('#stCalc',{timeout:3000});await pg.click('#stCalc');await pg.waitForTimeout(400);
-  const net=await pg.$eval('#stOut',e=>e.innerText);if(net.indexOf('5,500円')<0)errs.push('精算：差し引きが出ない');
+  const net=await pg.$eval('#stOut',e=>e.innerText);if(net.indexOf('5,500円')<0)errs.push('精算：差し引きが出ない');if((await pg.$eval('#settleBox',e=>e.innerText)).indexOf('1234567')<0)errs.push('口座：管理画面に出ない');
   await pg.click('#stSend');await pg.waitForTimeout(400);
   const ss=(global.SENT||[]).filter(x=>x.a==='kanri.settleSend').pop();if(!ss||!ss.r.confirmed||ss.r.to!=='p@example.com')errs.push('精算：送信が送られない');
   await pg.click('#stTierSave');await pg.waitForTimeout(300);const ts=(global.SENT||[]).filter(x=>x.a==='kanri.tiers'&&x.r.set).pop();if(!ts||ts.r.tiers.length!==2)errs.push('加算：保存が送られない');

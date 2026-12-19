@@ -120,3 +120,24 @@ function ptPayoutClaim_(p, req) {
   try { sendMail_({ to: prop_('NOTIFY_TO') || REPLY_TO, name: ISSUER.service, subject: '【家じまい123】取次手数料の請求がありました（' + p.name + '）', body: '提携先「' + p.name + '」から、取次手数料 ' + n + '件・' + tot.toLocaleString('ja-JP') + '円（税別）の請求がありました。\n業務提携契約書のとおり、翌月末日までに支払ってください。\n管理画面の提携先「月の精算」から確認できます。' }); } catch (e) { }
   return { ok: true, n: n, total: tot };
 }
+
+/* 取次手数料の振込先口座（提携先が自分で登録） 2026-12-19 */
+function pbOut_(p) { try { var b = JSON.parse(p.payout_bank || 'null'); return b && b.number ? b : null; } catch (e) { return null; } }
+function pbMask_(b) { return b ? b.bank + ' ' + b.branch + ' ' + b.type + ' ****' + String(b.number).slice(-4) + ' ' + b.holder : '未登録'; }
+function pbKana_(s) { return String(s || '').replace(/[\u3041-\u3096]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }).replace(/\s+/g, ' ').trim(); }
+function ptPayoutBank_(p, req) {
+  var d = req.bank || {}, z = function (k, n) { return String(d[k] || '').trim().slice(0, n); };
+  var num = z('number', 20).replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^0-9]/g, '');
+  var b = { bank: z('bank', 40), branch: z('branch', 40), type: z('type', 10), number: num, holder: pbKana_(z('holder', 60)), t: kNow_() };
+  if (!b.bank) throw new Error('銀行名を入れてください');
+  if (!b.branch) throw new Error('支店名を入れてください（ゆうちょ銀行は、振込用の店名。例：〇一八）');
+  if (['普通', '当座', '貯蓄'].indexOf(b.type) < 0) throw new Error('口座の種類を選んでください');
+  if (!/^\d{1,8}$/.test(num)) throw new Error('口座番号は数字で入れてください（ふつう7けた）');
+  if (num.length < 7) b.number = ('0000000' + num).slice(-7);
+  if (!b.holder || !/^[\u30A0-\u30FF\uFF66-\uFF9F A-Za-z0-9（）()．.・ー\-]+$/.test(b.holder)) throw new Error('口座名義は、通帳のとおりカタカナで入れてください（例：カ）ヤマダシヨウテン）');
+  var old = pbOut_(p); p.payout_bank = JSON.stringify(b); kLogAdd_(p, '取次手数料の振込先口座を' + (old ? '変更' : '登録') + '：' + pbMask_(b)); p.updated = kNow_(); kPut_('partner', p);
+  var body = String(p.name) + ' の取次手数料の振込先口座が' + (old ? '変更' : '登録') + 'されました。\n\n' + (old ? '変更前：' + pbMask_(old) + '\n' : '') + (old ? '変更後：' : '口座：') + pbMask_(b) + '\n日時：' + b.t;
+  try { sendMail_({ to: prop_('NOTIFY_TO') || REPLY_TO, name: ISSUER.service, subject: '【家じまい123】振込先口座の' + (old ? '変更' : '登録') + '（' + p.name + '）', body: body + '\n\n管理画面の提携先で確認できます。' }); } catch (e) { }
+  if (p.email) { try { sendMail_({ to: String(p.email), name: ISSUER.service, replyTo: REPLY_TO, subject: '【家じまい123】振込先口座を' + (old ? '変更' : '登録') + 'しました', body: (p.person ? p.person + ' 様\n\n' : '') + body + '\n\nお心当たりがない場合は、すぐに 0120-659-470 へご連絡ください。' + amSign_({ staff: '' }) }); } catch (e) { } }
+  return { ok: true, bank: b };
+}
