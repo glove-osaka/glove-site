@@ -17,6 +17,7 @@ function todoItem(n,lv,title,how,btn){return '<li class="td td-'+lv+'"><b class=
 function dash(quiet){if(!quiet)$('errD').textContent='';return api('kanri.dash').then(function(r){var c=r.counts;OPTS=r.opts||OPTS;
  var td=[],k=0,nm=function(a){return a.slice(0,3).map(function(x){return esc(x.name)}).join('、')+(a.length>3?' ほか':'')};
  if(c.newCase)td.push(todoItem(++k,'red','未対応の新しい相談が '+c.newCase+' 件','まずお電話してください。終わったら状態を「連絡済み」にします。（'+nm(r.newest)+'）','<button type="button" class="small-btn" data-go="case" data-filter="new">開く</button>'));
+ if(c.claimWait&&isAdm())td.push(todoItem(++k,'red','提携先から取次手数料の請求が '+c.claimWait+' 件（支払い待ち）','振込先へお振込みして、「支払い済みにする」を押します。翌月末日が支払期日です。','<button type="button" class="small-btn" data-claims="1">開く</button>'));
  if(c.newApply)td.push(todoItem(++k,'red','新しい提携・協業の申し込みが '+c.newApply+' 件','担当者を決めて、面談の日の調整のご連絡をします。','<button type="button" class="small-btn" data-go="apply" data-filter="新規申込">開く</button>'));
  var reds=r.alerts.filter(function(x){return x.level==='red'&&x.status!=='新規'});
  if(reds.length)td.push(todoItem(++k,'red','急ぎの相談が '+reds.length+' 件','期日を過ぎた・長く動きがないものです。（'+nm(reds)+'）','<button type="button" class="small-btn" data-go="case" data-filter="alert">開く</button>'));

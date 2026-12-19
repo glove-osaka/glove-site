@@ -77,7 +77,7 @@
       '<label style="display:block;margin:10px 0"><input type="checkbox" id="inOk"> お客様から、家じまい123へ紹介し、連絡先を伝えることの同意をいただきました（必須）</label>' +
       '<p class="err" id="inErr" role="alert"></p><div class="btns"><button type="button" class="btn" id="inGo">家じまい123へ紹介する</button></div></section>';
     h += '<section class="card"><h2>紹介したお客様と取次手数料</h2>' +
-      '<p>まだ請求していない分：<b>' + yen(r.total && r.total.unpaid) + '</b>　請求済み（お支払い待ち）：<b>' + yen(r.total && r.total.claimed) + '</b>　お支払い済み：<b>' + yen(r.total && r.total.paid) + '</b></p>' + claimHtml(r) +
+      moneyHtml(r) + claimHtml(r) + claimsHtml(r) +
       (r.list && r.list.length ? '<div class="tbl"><table class="list"><thead><tr><th>紹介した日</th><th>お客様</th><th>状況</th><th>家じまい123が対応したサービス</th><th>取次手数料</th></tr></thead><tbody>' +
         r.list.map(function (c) {
           var rq = (c.reqs || []).filter(function (x) { return x.status === '了承待ち'; });
@@ -91,10 +91,11 @@
     if ($('clGo')) $('clGo').onclick = function () {
       var b = this, ids = [].slice.call(document.querySelectorAll('.inClaim:checked')).map(function (x) { return x.value; });
       $('clErr').textContent = ''; if (!ids.length) { $('clErr').textContent = '請求する分に印を付けてください'; return; }
-      if (!confirm(ids.length + '件の取次手数料を請求します。よろしいですか？')) return;
+      if (!confirm(ids.length + '件の取次手数料で請求書を発行し、家じまい123へ請求します。よろしいですか？')) return;
       b.disabled = true;
-      api('pt.payoutClaim', { ids: ids }).then(function (x) { alertBox('請求しました（' + x.n + '件・' + yen(x.total) + '）。翌月末日までにお振込みします。'); window.introView(); }).catch(function (e) { $('clErr').textContent = e.message; b.disabled = false; });
+      api('pt.payoutClaim', { ids: ids }).then(function (x) { alertBox('請求書を発行して請求しました（' + x.n + '件）。翌月末日までにお振込みします。'); window.introView(); if (x.claim_id) showDoc(x.claim_id); }).catch(function (e) { $('clErr').textContent = e.message; b.disabled = false; });
     };
+    [].forEach.call(document.querySelectorAll('[data-cldoc]'), function (b) { b.onclick = function () { showDoc(b.dataset.cldoc); }; });
     $('inCopy').onclick = function () { var i = $('inUrl'); i.select(); try { navigator.clipboard.writeText(i.value).then(function () { alertBox('URLをコピーしました'); }, function () { document.execCommand('copy'); alertBox('URLをコピーしました'); }); } catch (e) { document.execCommand('copy'); alertBox('URLをコピーしました'); } };
     [].forEach.call(document.querySelectorAll('[data-exok]'), function (b) {
       b.onclick = function () {
@@ -105,6 +106,39 @@
       };
     });
   }
+  function moneyHtml(r) {
+    var t = r.total || {}, owe = (r.owe || []).reduce(function (a, x) { return a + (Number(x.total) || 0); }, 0), claimedTax = Math.floor((Number(t.claimed) || 0) * 1.1);
+    var tile = function (lb, v, sub, col) { return '<div style="flex:1;min-width:150px;background:#fff;border:1px solid #E1E6E2;border-left:6px solid ' + col + ';border-radius:12px;padding:10px 12px"><div style="font-size:13px;color:#5f6e66">' + lb + '</div><div style="font-size:22px;font-weight:700">' + v + '</div><div style="font-size:12px;color:#5f6e66">' + sub + '</div></div>'; };
+    return '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">' +
+      tile('入金予定額', yen(claimedTax), '請求済み・家じまい123から貴社へ（税込）', '#1D4A3D') +
+      tile('まだ請求していない分', yen(t.unpaid), '前の月までの分は請求できます（税別）', '#C99A45') +
+      tile('支払予定額', yen(owe), '貴社から家じまい123へ（紹介手数料・税込）', '#B5523B') +
+      tile('入金済み', yen(Math.floor((Number(t.paid) || 0) * 1.1)), 'これまでに受け取った取次手数料（税込）', '#8AA79A') + '</div>' +
+      ((r.owe || []).length ? '<details style="margin:-2px 0 8px"><summary><small>支払予定（紹介手数料の請求書）の中身を見る</small></summary><ul class="ul">' + r.owe.map(function (x) { return '<li>' + esc(x.date) + '　請求書 ' + esc(x.id) + '　<b>' + esc(yen(x.total)) + '</b>' + (x.due ? '　お支払い期日 ' + esc(x.due) : '') + '</li>'; }).join('') + '</ul></details>' : '');
+  }
+  function claimsHtml(r) {
+    var l = r.claims || []; if (!l.length) return '';
+    return '<h3 style="margin:14px 0 6px;font-size:1rem">発行した請求書</h3><div class="tbl"><table class="list"><thead><tr><th>発行日</th><th>請求書番号</th><th>件数</th><th>金額（税込）</th><th>状況</th><th></th></tr></thead><tbody>' +
+      l.map(function (c) { return '<tr><td>' + esc(c.date) + '</td><td>' + esc(c.id) + '</td><td>' + esc(c.n) + '件</td><td>' + esc(yen(c.total)) + '</td><td><span class="tag' + (c.status === '支払い済み' ? ' done' : '') + '">' + esc(c.status === '支払い済み' ? '入金済み' : '入金待ち') + '</span>' + (c.paid_at ? '<br><small>' + esc(String(c.paid_at).slice(0, 10)) + '</small>' : '') + '</td><td><button type="button" class="small-btn" data-cldoc="' + esc(c.id) + '">請求書を見る・印刷</button></td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+  function showDoc(id) {
+    var w = window.open('', '_blank'); if (!w) { alertBox('新しい画面が開けませんでした。ポップアップを許可してください'); return; }
+    w.document.write('<p style="font-family:sans-serif;padding:20px">請求書を作っています…</p>');
+    api('pt.claimDoc', { claim_id: id }).then(function (d) {
+      var E = esc, b = d.bank || {}, f = d.from || {};
+      var rows = d.items.map(function (x) { return '<tr><td>' + E(x.date) + '</td><td>' + E(x.case_name) + ' 様</td><td>' + E(x.name) + '</td><td class="n">' + E(yen(x.base)) + '</td><td class="n">' + E(x.rate) + '％</td><td class="n">' + E(yen(x.amount)) + '</td></tr>'; }).join('');
+      var h = '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>請求書 ' + E(d.id) + '</title><style>body{font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#222;max-width:760px;margin:24px auto;padding:0 18px;line-height:1.7}h1{text-align:center;letter-spacing:.5em;font-size:26px;border-bottom:3px double #333;padding-bottom:6px}.top{display:flex;justify-content:space-between;gap:20px;margin:18px 0}.to{font-size:18px;border-bottom:1px solid #333}.big{font-size:22px;font-weight:700;border:2px solid #333;padding:8px 14px;display:inline-block;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #999;padding:5px 7px}th{background:#f2f2f2}.n{text-align:right;white-space:nowrap}.sum td{font-weight:700}.pb{margin-top:14px;border:1px solid #999;padding:8px 12px;font-size:14px}.btn{margin:16px 0;padding:10px 20px;font-size:16px}.st{color:#1d4a3d;font-weight:700}@media print{.btn{display:none}}</style></head><body>' +
+        '<button class="btn" onclick="window.print()">印刷する／PDFで保存する</button><h1>請求書</h1>' +
+        '<div class="top"><div><p class="to">' + E(d.to.name) + '（' + E(d.to.service) + '）御中</p><p>下記のとおり、取次手数料をご請求申し上げます。</p><p class="big">ご請求額　' + E(yen(d.total)) + '（税込）</p><p>お支払い期日：発行日の翌月末日</p></div>' +
+        '<div style="text-align:right;font-size:14px"><p>請求書番号：' + E(d.id) + '<br>発行日：' + E(d.date) + '</p><p><b>' + E(f.name) + '</b>' + (f.person ? '<br>' + E(f.person) : '') + (f.address ? '<br>' + E(f.address) : '') + (f.phone ? '<br>TEL ' + E(f.phone) : '') + (f.reg_no ? '<br>登録番号 ' + E(f.reg_no) : '') + '</p></div></div>' +
+        '<table><thead><tr><th>計上日</th><th>お客様</th><th>内容</th><th>家じまい123の収益</th><th>率</th><th>取次手数料</th></tr></thead><tbody>' + rows + '</tbody>' +
+        '<tfoot><tr><td colspan="5" class="n">小計（税別）</td><td class="n">' + E(yen(d.subtotal)) + '</td></tr><tr><td colspan="5" class="n">消費税（10％）</td><td class="n">' + E(yen(d.tax)) + '</td></tr><tr class="sum"><td colspan="5" class="n">合計（税込）</td><td class="n">' + E(yen(d.total)) + '</td></tr></tfoot></table>' +
+        '<div class="pb"><b>お振込先</b><br>' + (b.number ? E(b.bank) + '　' + E(b.branch) + '　' + E(b.type) + '　' + E(b.number) + '<br>口座名義　' + E(b.holder) : '（振込先口座が未登録です）') + '</div>' +
+        '<p class="st">' + (d.status === '支払い済み' ? '入金済み（' + E(String(d.paid_at).slice(0, 10)) + '）' : '入金待ち') + '</p>' +
+        (f.reg_no ? '' : '<p style="font-size:12px;color:#666">※適格請求書発行事業者の登録番号がない場合は、区分記載請求書としてお取り扱いください。</p>') + '</body></html>';
+      w.document.open(); w.document.write(h); w.document.close();
+    }).catch(function (e) { w.document.body.innerHTML = '<p style="color:#a12a2a;padding:20px;font-family:sans-serif">' + esc(e.message) + '</p>'; });
+  }
   function claimable(r) { var o = []; (r.list || []).forEach(function (c) { (c.pay || []).forEach(function (x) { if (x.status === '未払い' && x.ym && r.curYm && x.ym < r.curYm) o.push({ x: x, c: c }); }); }); return o; }
   function claimHtml(r) {
     var l = claimable(r), tot = l.reduce(function (a, y) { return a + (Number(y.x.amount) || 0); }, 0);
@@ -112,7 +146,7 @@
     if (!l.length) return h + '<p class="hint" style="margin:6px 0 0">今、請求できる取次手数料はありません。</p></div>';
     if (!r.bankOk) return h + '<p class="err" style="margin:6px 0 0">請求できる取次手数料が ' + esc(yen(tot)) + ' あります。先に「設定」で、取次手数料の振込先口座を登録してください。</p></div>';
     return h + '<ul class="ul">' + l.map(function (y) { return '<li><label><input type="checkbox" class="inClaim" value="' + esc(y.x.id) + '" checked> ' + esc(y.x.ym.replace('-', '年')) + '月　' + esc(y.c.name) + ' 様　' + esc(y.x.name) + '　<b>' + esc(yen(y.x.amount)) + '</b>（税別）</label></li>'; }).join('') + '</ul>' +
-      '<p class="err" id="clErr" role="alert"></p><button type="button" class="btn" id="clGo">選んだ取次手数料を請求する（合計 ' + esc(yen(tot)) + '）</button></div>';
+      '<p class="err" id="clErr" role="alert"></p><button type="button" class="btn" id="clGo">請求書を発行して請求する（合計 ' + esc(yen(tot)) + '・税別）</button></div>';
   }
   function send() {
     var b = $('inGo'); $('inErr').textContent = '';

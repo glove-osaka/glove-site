@@ -19,7 +19,7 @@ function answer(a,d){switch(a){
  case 'admin.me':return ROLE==='staff'?{me:{r:'staff',n:X,id:'s1'},perms:['case','ref','contract','partner']}:{me:{r:'admin',n:X,id:'nakajima'}};
  case 'admin.templates':return{templates:[{key:'teikei',title:X,defaultFields:['name'],requireId:false,items:false}],fields:{name:{label:X,type:'text',required:true}},names:[{key:'iejimai',label:X,company:X,shop:X}]};
  case 'admin.list':return{rows:[con]};
- case 'kanri.dash':return{counts:{newCase:1,newApply:1,red:1,open:2,refOpen:1,pendingPartner:1,members:1,waiting:1,signedMonth:1,noStaff:1,unrouted:1},opts,newest:[{name:X}],alerts:[{level:'red',status:'対応中',name:X}],apps:[{level:'yellow',apply_status:'面談予定',name:X}],stages:[{status:X,n:2}],astages:[{status:X,n:1}]};
+ case 'kanri.dash':return{counts:{newCase:1,newApply:1,red:1,open:2,refOpen:1,pendingPartner:1,members:1,waiting:1,signedMonth:1,noStaff:1,unrouted:1,claimWait:1},opts,newest:[{name:X}],alerts:[{level:'red',status:'対応中',name:X}],apps:[{level:'yellow',apply_status:'面談予定',name:X}],stages:[{status:X,n:2}],astages:[{status:X,n:1}]};
  case 'kanri.list':return{rows:rows[d.table]||[],opts};
  case 'kanri.get':{const r=(rows[d.table]||[]).find(x=>x.id===d.id)||rows[d.table][0];return{row:r,refs:rows.ref,contracts:[con],partners:rows.partner,builtins:[],opts,files:[],notes:[],intro:d.table==='case'?{partner_id:'P-1',name:X,rate:'10',exclusive:['遺品整理',X]}:undefined}}
  case 'kanri.audit':return{rows:[{at:'2026-11-18 10:00',who:X,what:X,target:X,detail:X}]};
@@ -38,6 +38,8 @@ function answer(a,d){switch(a){
  case 'kanri.tiers':return{tiers:d.set?d.tiers:[{min:5,plus:2},{min:10,plus:5}]};
  case 'kanri.settle':return{ym:d.ym,fees:[{id:'FEE-1',date:'2026-11-30',total:11000,status:X}],pays:[{id:'TP-1',date:'2026-11-20',name:X,case_name:X,amount:5000,status:'未払い'}],fTot:11000,pSub:5000,pTax:500,pTot:5500,net:5500,text:X+'\n本文',to:'p@example.com'};
  case 'kanri.settleSend':return{};
+ case 'kanri.claims':return{list:[{id:'TC-1',date:'2026-12-01',n:2,sub:10000,total:11000,status:'請求済み',partner_id:'P-1',partner_name:X,bank:{bank:X,branch:X,type:'普通',number:'1234567',holder:X}}]};
+ case 'kanri.claimPaid':return{total:11000};
  case 'kanri.custNote':return{cust_note:JSON.stringify(d.cust)};
  case 'kanri.review':return{url:'https://g.page/r/TEST/review',to:'c@example.com',subject:'【家じまい123】ご相談のお礼とクチコミのお願い',body:'様\n▼ご投稿はこちら\nhttps://g.page/r/TEST/review',sent:''};
  case 'kanri.reviewSend':return{sent:X};
@@ -133,6 +135,10 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await pg.evaluate(()=>{let e=document.getElementById('cnSaveA');while(e){if(e.tagName==='DETAILS')e.open=true;if(e.hidden)e.hidden=false;e=e.parentElement}});
   await pg.selectOption('#cnDecA','お子さま');await pg.fill('#cnPersA','ていねいな説明が好き');await pg.click('#cnSaveA');await pg.waitForTimeout(300);
   const cn=(global.SENT||[]).filter(x=>x.a==='kanri.custNote').pop();if(!cn||cn.r.cust.dec!=='お子さま')errs.push('注意点：保存が送られない');
+  await pg.keyboard.press('Escape');await pg.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());window.openClaims()});await pg.waitForTimeout(500);
+  await pg.click('[data-clpaid="TC-1"]');await pg.waitForTimeout(400);
+  const cp=(global.SENT||[]).filter(x=>x.a==='kanri.claimPaid').pop();if(!cp||!cp.r.confirmed||cp.r.claim_id!=='TC-1')errs.push('請求：支払い済みが送られない');
+  await pg.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
   snap['口コミの欄']=await pg.$eval('#rvBox',e=>e.innerText.slice(0,400));
   snap['精算の欄']=await pg.$eval('#settleBox',e=>e.innerText.slice(0,800));
  }catch(e){errs.push('紹介の確認で失敗：'+e.message)}}
