@@ -5,36 +5,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>紹介カード｜家じまい123</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:#1d2b26;background:#eef2f0}
-.bar{max-width:760px;margin:16px auto;padding:0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.bar button{font-size:17px;padding:10px 18px;border-radius:8px;border:0;background:#1d4a3d;color:#fff;font-weight:700;cursor:pointer}
-.bar p{margin:0;font-size:15px}
-.sheet{max-width:760px;margin:0 auto 24px;display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff}
-.card{width:100%;aspect-ratio:91/55;border:1px dashed #b9c6c0;padding:5% 6%;display:flex;flex-direction:column;justify-content:space-between}
-.t{font-size:13px;color:#4b6159}
-.n{font-size:24px;font-weight:800;color:#1d4a3d;letter-spacing:.04em}
-.m{font-size:12.5px;line-height:1.55}
-.u{font-size:11.5px;word-break:break-all;background:#f3f7f5;padding:4px 6px;border-radius:4px}
-.c{font-size:13px}
-.c b{font-size:15px;letter-spacing:.05em}
-.w{font-size:12px;border-bottom:1px solid #9aa9a3;padding-bottom:2px}
-.err{max-width:760px;margin:40px auto;font-size:18px;color:#a12a2a;padding:0 12px}
-@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;max-width:none;width:182mm}.card{width:91mm;height:55mm;aspect-ratio:auto}}
-@page{size:A4;margin:8mm 14mm}
+:root{--pine:#1D4A3D;--cream:#FBF6EC;--sand:#F1E6D2;--gold:#C99A45;--ink:#24312B;--soft:#6B7A72}
+*{box-sizing:border-box;margin:0}
+body{font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--ink);background:#E9EEEA;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{max-width:820px;margin:20px auto 14px;padding:0 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.bar button{font:inherit;font-size:17px;font-weight:700;padding:11px 22px;border-radius:999px;border:0;background:var(--pine);color:#fff;cursor:pointer}
+.bar p{font-size:15px;line-height:1.7;color:#3B4740}
+.sheet{max-width:820px;margin:0 auto 28px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:0 14px}
+.card{position:relative;aspect-ratio:91/55;background:var(--cream);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12);display:grid;grid-template-columns:1fr 35%;container-type:inline-size}
+.card::before{content:"";position:absolute;right:-12%;bottom:-38%;width:62%;aspect-ratio:1;border-radius:50%;background:var(--sand)}
+.l{position:relative;padding:6cqw 0 5.4cqw 6.6cqw;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:2.2cqw}
+.brand svg{width:6.6cqw;height:6.6cqw;flex:none}
+.brand b{font-family:"BIZ UDPMincho",serif;font-size:5cqw;letter-spacing:.06em;color:var(--pine)}
+.msg{font-family:"BIZ UDPMincho",serif;font-size:5cqw;line-height:1.5;letter-spacing:.03em;margin-top:4cqw;white-space:nowrap;color:var(--ink)}
+.sub{font-size:2.75cqw;line-height:1.6;color:var(--soft);margin-top:1.8cqw;letter-spacing:.02em;white-space:nowrap}
+.foot{margin-top:auto;font-size:3cqw;line-height:1.55;letter-spacing:.02em}
+.foot .tel{font-size:4.4cqw;font-weight:700;color:var(--pine);letter-spacing:.04em}
+.foot .free{display:inline-block;font-size:2.7cqw;font-weight:700;color:#fff;background:var(--gold);border-radius:99px;padding:.3cqw 1.8cqw;margin-right:1.4cqw;vertical-align:.4cqw}
+.foot .code{color:var(--soft)}
+.r{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5cqw 5cqw 5cqw 1cqw}
+.qr{width:100%;background:#fff;border-radius:2.4cqw;padding:1.6cqw;box-shadow:0 0 0 .35cqw rgba(29,74,61,.12)}
+.qr svg{display:block;width:100%;height:auto}
+.cap{font-size:2.9cqw;line-height:1.45;text-align:center;margin-top:2cqw;color:var(--pine);font-weight:700}
+.err{max-width:820px;margin:40px auto;font-size:18px;color:#a12a2a;padding:0 14px;line-height:1.8}
+@media (max-width:560px){.sheet{grid-template-columns:1fr}}
+@page{size:A4;margin:11mm 14mm}
+@media print{
+ body{background:#fff}.bar{display:none}
+ .sheet{max-width:none;width:182mm;margin:0;padding:0;gap:0;grid-template-columns:91mm 91mm}
+ .card{width:91mm;height:55mm;aspect-ratio:auto;border-radius:0;box-shadow:none;outline:.2mm dashed #C9D2CB;outline-offset:-.1mm;break-inside:avoid}
+}
 </style>
 </head>
 <body>
-<div class="bar"><button type="button" onclick="window.print()">印刷する</button><p>A4用紙1枚に10枚分（名刺サイズ）出ます。点線で切ってお使いください。</p></div>
+<div class="bar"><button type="button" id="pr">印刷する</button><p>A4用紙1枚に、名刺サイズで10枚分を印刷できます。点線で切ってお使いください。<br>QRコードをスマートフォンで読み取ると、相談フォームが開きます（貴社からのご紹介として記録されます）。</p></div>
 <div id="out"></div>
+<script src="../js/qr.js"></script>
 <script>
 (function(){
+ document.getElementById('pr').onclick=function(){window.print()};
  var p=(new URLSearchParams(location.search).get('p')||'').trim(),o=document.getElementById('out');
  if(!/^P-\d{6}-\d{4}$/.test(p)){o.innerHTML='<p class="err">紹介カードのURLが正しくありません。提携先ページの「紹介カードを印刷する」から開いてください。</p>';return}
- var url='https://iejimai123.jp/contact/?p='+p,one='<div class="card"><div><div class="t">家じまいの「何から？」をまとめて相談</div><div class="n">家じまい123</div></div>'+
-  '<div class="m">片付け・住み替え・空き家・相続の手続き・身元保証など、家じまいのお困りごとを無料でご相談いただけます。</div>'+
-  '<div class="u">'+url+'</div><div class="c">お電話 0120-659-470　紹介コード <b>'+p+'</b></div><div class="w">ご紹介者：</div></div>';
+ var url='https://iejimai123.jp/contact/?p='+p,qr=window.iejQR(url,'#1D4A3D');
+ var logo='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1D4A3D"/><path d="M14 31 32 16l18 15" fill="none" stroke="#F3EBDD" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 28v20h26V28" fill="none" stroke="#F3EBDD" stroke-width="4.5" stroke-linejoin="round"/><path d="M27 48V37h10v11" fill="none" stroke="#D6B278" stroke-width="4" stroke-linejoin="round"/></svg>';
+ var one='<div class="card"><div class="l"><div class="brand">'+logo+'<b>家じまい123</b></div>'+
+  '<p class="msg">実家のこと、<br>まとめて相談できます。</p>'+
+  '<p class="sub">片付け・住まい・相続・空き家のこと</p>'+
+  '<p class="foot"><span class="free">相談無料</span><span class="tel">0120-659-470</span><br><span class="code">紹介コード '+p+'</span></p></div>'+
+  '<div class="r"><div class="qr">'+qr+'</div><p class="cap">読み取って<br>相談する</p></div></div>';
  var h='';for(var i=0;i<10;i++)h+=one;o.innerHTML='<div class="sheet">'+h+'</div>';
 })();
 </script>

@@ -38,6 +38,7 @@
     h += '<section class="card"><h2>貴社専用の紹介用URL・紹介カード</h2>' +
       '<p>お客様が下のURLから家じまい123に相談すると、<b>自動で貴社からの紹介</b>として記録されます。メールやLINEでお客様に送ってください。</p>' +
       '<div class="fld"><label for="inUrl">紹介用URL</label><input type="text" id="inUrl" readonly value="' + esc(url) + '"></div>' +
+      (window.iejQR && r.code ? '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0"><div style="width:132px;background:#fff;border:1px solid #d8ded9;border-radius:12px;padding:6px">' + window.iejQR(url, '#1D4A3D') + '</div><p class="hint" style="margin:0;flex:1;min-width:180px">お客様のスマートフォンで、この画面のQRコードを読み取ってもらうこともできます。読み取った先の相談は、貴社からのご紹介として記録されます。</p></div>' : '') +
       '<div class="btns"><button type="button" class="btn o" id="inCopy">URLをコピーする</button> <a class="btn o" href="' + esc(site + 'partner/card.html?p=' + encodeURIComponent(r.code || '')) + '" target="_blank" rel="noopener">紹介カードを印刷する</a></div>' +
       '<p class="hint">電話で相談するお客様には「紹介コード <b>' + esc(r.code || '') + '</b>」をお伝えください。同じお客様が先に家じまい123へ相談していた場合は、先の受付が優先になります。</p></section>';
     if (window.talkHtml) h += window.talkHtml(url, r.code || '', mine);
