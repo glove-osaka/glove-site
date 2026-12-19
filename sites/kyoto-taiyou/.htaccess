@@ -7,8 +7,13 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
-# 正式公開まで検索に出さない（先生の確認が済んだら、次の1行を消す）
-Header set X-Robots-Tag "noindex, nofollow"
+# 2026-12-19 先生の確認が済んだため、検索に出す（管理画面・署名ページ・api/ だけは検索に出さない）
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/api/" KT_NOINDEX
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow" env=KT_NOINDEX
+</IfModule>
 
 # 文字化け・なりすまし対策
 <IfModule mod_headers.c>
