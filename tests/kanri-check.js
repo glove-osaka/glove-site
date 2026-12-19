@@ -21,7 +21,7 @@ function answer(a,d){switch(a){
  case 'admin.list':return{rows:[con]};
  case 'kanri.dash':return{counts:{newCase:1,newApply:1,red:1,open:2,refOpen:1,pendingPartner:1,members:1,waiting:1,signedMonth:1,noStaff:1,unrouted:1},opts,newest:[{name:X}],alerts:[{level:'red',status:'対応中',name:X}],apps:[{level:'yellow',apply_status:'面談予定',name:X}],stages:[{status:X,n:2}],astages:[{status:X,n:1}]};
  case 'kanri.list':return{rows:rows[d.table]||[],opts};
- case 'kanri.get':{const r=(rows[d.table]||[]).find(x=>x.id===d.id)||rows[d.table][0];return{row:r,refs:rows.ref,contracts:[con],partners:rows.partner,builtins:[],opts,files:[],notes:[]}}
+ case 'kanri.get':{const r=(rows[d.table]||[]).find(x=>x.id===d.id)||rows[d.table][0];return{row:r,refs:rows.ref,contracts:[con],partners:rows.partner,builtins:[],opts,files:[],notes:[],intro:d.table==='case'?{partner_id:'P-1',name:X,rate:'10',exclusive:['遺品整理',X]}:undefined}}
  case 'kanri.audit':return{rows:[{at:'2026-11-18 10:00',who:X,what:X,target:X,detail:X}]};
  case 'kanri.customers':return{rows:[{name:X,phone:X,email:X,area:X,relation:X,staff:X,last:T,open:1,signed:1,cats:[X],cases:[Object.assign({},rows.case[0])],contracts:[con]}]};
  case 'staff.home':return{me:{n:X},perms:['case','ref','contract','partner'],applyUrl:'https://iejimai123.jp/kyoryoku/?ref=x',contracts:{draft:1,waiting:1,signed:1},partners:[Object.assign({},rows.partner[1],{next_date:'2026-11-01',refs:1,refsOpen:1,source:X})],sent:[{t:'2026-11-18',company:X,to:X,person:X}]};
@@ -30,6 +30,10 @@ function answer(a,d){switch(a){
  case 'kanri.applyMail.check':return{issues:[{before:'。。',after:'。',reason:X,by:'しくみ'},{before:'12月22日（火）',after:'12月22日（火）',reason:X,by:'AI'}],ai:true,note:X};
  case 'kanri.applyMail.send':return{apply_status:'連絡済み'};
  case 'kanri.zoomDefault':return{};
+ case 'kanri.introCalc':return{rate:'10',partner:X,exclusive:[X],income:[{src:'fee:F1:I1',name:X,base:50000,paid:true,done:''}],payouts:[{id:'TP-1',name:X,base:1000,rate:10,amount:100,status:'未払い'}]};
+ case 'kanri.payoutAdd':return{ids:['TP-2']};
+ case 'kanri.payoutMark':return{};
+ case 'kanri.introSet':return{};
  case 'kanri.nextOpts':return{applyNext:{[d.status]:d.reset?undefined:d.items}};
  case 'kanri.refx':return{ref:Object.assign({},rows.ref[0],{pg:[],files:[],invoices:[]})};
  default:return{};
@@ -96,6 +100,14 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   const opts=await pg.$$eval('#wNextSel option',o=>o.map(x=>x.textContent));if(opts.indexOf('新しい項目')<0)errs.push('次にやること：保存後に反映されない');
   await pg.click('#nxClose');
  }catch(e){errs.push('次にやることの確認で失敗：'+e.message)}}
+ if(ROLE==='admin'){try{
+  await pg.keyboard.press('Escape');await pg.click('[data-v="case"]');await pg.waitForTimeout(300);await (await pg.$('[data-list="case"] tbody .row')).click();await pg.waitForTimeout(800);
+  if(!(await pg.$('#introBox')))errs.push('紹介：案件に紹介の欄がない');
+  await pg.waitForSelector('#ixAdd',{timeout:3000});const fee=await pg.$eval('.ixFee',e=>e.textContent);if(fee!=='5,000円')errs.push('紹介：手数料の計算が違う '+fee);
+  await pg.click('#ixAdd');await pg.waitForTimeout(400);
+  const last=(global.SENT||[]).filter(x=>x.a==='kanri.payoutAdd').pop();if(!last||last.r.items.length!==1)errs.push('紹介：計上が送られない');
+  snap['紹介の欄']=await pg.$eval('#introBox',e=>e.innerText.slice(0,500));
+ }catch(e){errs.push('紹介の確認で失敗：'+e.message)}}
  probing=true;const inl=await pg.evaluate(async()=>{const e=document.createElement('script');e.textContent='window.__inl=1';document.body.appendChild(e);await new Promise(r=>setTimeout(r,100));return !!window.__inl});await pg.waitForTimeout(200);probing=false;if(inl)errs.push('混ぜ込んだ命令が動く状態です（守りの設定が効いていない）');
  const xss=await pg.evaluate(()=>window.__xss);if(xss)errs.push('危ない文字で命令が動いた（'+xss+'）');
  const bad=await pg.evaluate(()=>{const o=[];for(const k of ['open','close','print','alert','fetch','setTimeout','addEventListener','confirm','focus','scroll','stop','find'])if(typeof window[k]!=='function')o.push(k);return o});if(bad.length)errs.push('ブラウザの機能が上書きされた：'+bad.join(','));

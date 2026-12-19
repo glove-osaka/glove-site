@@ -41,7 +41,7 @@
 <div class="demo" id="demoBar" hidden>お試し表示です（この端末の中だけで動きます）</div>
 <header class="top"><div class="in"><span class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 24 24 13l14 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 21.5V35h20V21.5" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span><b>家じまい123</b><small>提携先ページ</small></span></span></div></header>
 <nav class="tabs" id="tabs" hidden aria-label="画面の切り替え">
-<button type="button" data-v="home" class="on">案件の一覧</button><button type="button" data-v="inv">請求書</button><button type="button" data-v="price">基本料金</button><button type="button" data-v="set">登録番号・振込先</button>
+<button type="button" data-v="home" class="on">案件の一覧</button><button type="button" data-v="inv">請求書</button><button type="button" data-v="intro">お客様を紹介する</button><button type="button" data-v="price">基本料金</button><button type="button" data-v="set">登録番号・振込先</button>
 <span class="who" id="whoAmI"></span><button type="button" class="acct" id="helpBtn">？ 使い方</button><button type="button" class="acct" id="pwBtn">パスワード変更</button><button type="button" class="acct" id="logout">ログアウト</button>
 </nav>
 <main class="wrap" id="main">
@@ -115,6 +115,7 @@
 </div>
 
 <!-- 基本料金 -->
+<div class="view" id="v-intro" hidden></div>
 <div class="view" id="v-price" hidden>
 <section class="card"><h2>基本料金の登録</h2>
 <p class="hint">家じまい123がお客様にご紹介するときの、料金の目安として使います。<b>金額は貴社で決めてください。</b>項目は追加・削除でき、金額は何度でも変えられます。</p>
@@ -159,7 +160,8 @@
 </main>
 <script src="../keiyaku/config.js"></script>
 <script src="../keiyaku/api.js"></script>
-<script src="renshu.js?v=20261218"></script>
+<script src="renshu.js?v=20261219"></script>
+<script src="intro.js?v=20261219"></script>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)},api=window.keiyakuApi;
@@ -186,7 +188,7 @@ $('helpBtn').addEventListener('click',function(){dlg('helpDlg',true)});$('helpCl
 $('pwBtn').addEventListener('click',function(){$('errPw').textContent='';dlg('pwDlg',true)});$('pwClose').addEventListener('click',function(){dlg('pwDlg',false)});
 $('pwGo').addEventListener('click',function(){api('admin.password',{current:$('pwCur').value,next:$('pwNew').value}).then(function(){dlg('pwDlg',false);$('pwCur').value=$('pwNew').value='';toast('パスワードを変えました')}).catch(function(e){$('errPw').textContent=e.message})});
 
-function go(v){document.querySelectorAll('.view').forEach(function(x){x.hidden=x.id!=='v-'+v});document.querySelectorAll('#tabs button[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v||(v==='ref'&&b.dataset.v==='home'))});window.scrollTo(0,0);if(v==='home')home();if(v==='inv')home(true);if(v==='set')setView();if(v==='price')priceView()}
+function go(v){document.querySelectorAll('.view').forEach(function(x){x.hidden=x.id!=='v-'+v});document.querySelectorAll('#tabs button[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v||(v==='ref'&&b.dataset.v==='home'))});window.scrollTo(0,0);if(v==='home')home();if(v==='inv')home(true);if(v==='set')setView();if(v==='price')priceView();if(v==='intro'&&window.introView)introView()}
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(b)go(b.dataset.v)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-v2]');if(b)go(b.dataset.v2)});
 

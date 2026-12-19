@@ -15,8 +15,11 @@ await pg.setInputFiles('#fFile',{name:'shashin.txt',mimeType:'text/plain',buffer
 const kr=await pg.$$('#kRows .kr input');await kr[0].fill('家財整理');await kr[2].fill('100000');await pg.click('#kPrev');await pg.waitForTimeout(500);await pg.keyboard.press('Escape');await pg.click('#viewClose').catch(()=>{});
 const kr2=await pg.$$('#kRows .kr input');await kr2[0].fill('家財整理');await kr2[2].fill('100000');await pg.click('#kGo');await pg.waitForTimeout(800);
 const ir=await pg.$$('#iRows .ir input');await ir[0].fill('遺品整理 一式');await ir[2].fill('式');await ir[3].fill('90000');await pg.click('#iGo');await pg.waitForTimeout(900);
-await pg.click('[data-v="inv"]');await pg.waitForTimeout(500);await pg.click('#invAll [data-ipd]');await pg.waitForTimeout(600);
+await pg.click('[data-v="inv"]');await pg.waitForTimeout(500);await pg.$eval('#invAll [data-ipd]',e=>e.click());await pg.waitForTimeout(600);
 await pg.click('[data-v="price"]');await pg.waitForTimeout(600);await pg.click('#prGo');await pg.waitForTimeout(600);
+await pg.click('[data-v="intro"]');await pg.waitForTimeout(600);await pg.fill('#inName','紹介 太郎');await pg.fill('#inTel','09000000000');await pg.check('.inSvc:not([disabled])');await pg.check('#inOk');await pg.click('#inGo');await pg.waitForTimeout(800);
+if(!(await pg.$eval('#v-intro',e=>e.innerText.includes('紹介 太郎'))))errs.push('紹介した一覧に出ない');
+if(await pg.$eval('#v-intro',e=>!e.innerText.includes('貴社の業務')))errs.push('独占業務の表示がない');
 await pg.click('[data-v="set"]');await pg.waitForTimeout(500);await pg.fill('#sBank','練習銀行');await pg.click('#sGo');await pg.waitForTimeout(600);
 }catch(e){errs.push('操作で失敗：'+e.message.slice(0,200))}
 console.log(await T());await pg.screenshot({path:'/tmp/rs.png'});

@@ -54,7 +54,7 @@
   function kBody(d) { return '【練習用の見本です。お客様には届きません】\n\n' + (TPL[0].title) + '\n\nお客様：' + d.party.name + ' 様\n提携先：' + S.partner.name + '\n\n作業の内容と代金\n' + (d.items || []).map(function (x) { return '・' + x.name + '　' + x.qty + '　' + Number(x.price).toLocaleString('ja-JP') + '円'; }).join('\n') + '\n\n特記事項：' + (d.note || 'なし'); }
 
   /* ---------- 練習の課題 ---------- */
-  var TASKS = [['pt.ref', '新しい案件（R-練習1）を開く'], ['pt.progress', '「進捗を報告する」で報告する'], ['pt.mail', 'お客様へメールを送る（ひな形を使ってみる）'], ['pt.upload', '書類（写真など）を登録する'], ['pt.preview', '電子契約を「送る前に見る」'], ['pt.issue', '電子契約を送る'], ['pt.invoice', '請求書を作る'], ['pt.invpaid', '請求書の「入金を確かめた」を押す'], ['pt.priceSave', '基本料金を直して保存する'], ['pt.profile', '登録番号・振込先を保存する']];
+  var TASKS = [['pt.ref', '新しい案件（R-練習1）を開く'], ['pt.progress', '「進捗を報告する」で報告する'], ['pt.mail', 'お客様へメールを送る（ひな形を使ってみる）'], ['pt.upload', '書類（写真など）を登録する'], ['pt.preview', '電子契約を「送る前に見る」'], ['pt.issue', '電子契約を送る'], ['pt.invoice', '請求書を作る'], ['pt.invpaid', '請求書の「入金を確かめた」を押す'], ['pt.priceSave', '基本料金を直して保存する'], ['pt.intro', 'お客様を家じまい123へ紹介する'], ['pt.profile', '登録番号・振込先を保存する']];
   var DONE = {}; try { DONE = JSON.parse(sessionStorage.getItem(TKEY) || '{}') || {}; } catch (e) { }
   function tick(a) { if (DONE[a] || !TASKS.some(function (t) { return t[0] === a; })) return; DONE[a] = 1; try { sessionStorage.setItem(TKEY, JSON.stringify(DONE)); } catch (e) { } drawTasks(true); }
   function drawTasks(flash) {
@@ -95,6 +95,9 @@
         case 'pt.invsend': S.invoices.forEach(function (v) { if (v.id === d.id) v.status = '送付済み'; }); save(); return wait({});
         case 'pt.invpaid': S.invoices.forEach(function (v) { if (v.id === d.id) v.status = '入金済み'; }); save(); return wait({});
         case 'pt.profile': S.partner.reg_no = d.reg_no; S.partner.bank = d.bank; save(); return wait({});
+        case 'pt.introList': S.intros = S.intros || []; return wait({ list: S.intros.slice().reverse(), rate: '10', mine: ['遺品整理', '生前整理', '家財整理・不用品買取'], total: { unpaid: 0, paid: 0 },
+          catalog: { '家財・持ち物の整理': ['家財整理・不用品買取', '生前整理', '遺品整理'], '暮らし・住み替え': ['次の住まい探し', '毎月の支出の見直し', '引越し・施設入居', '退去・住まいの整理'], '住まい・不動産': ['空き家管理', '不動産の売却・活用', '自宅を活かした資金づくり', '修繕・建替え・解体'], '相続・各種手続き': ['相続・遺言', '各種手続き'], 'シニアライフサポート': ['身元保証・身元引受', '見守り・緊急連絡先代行', '死後事務の手配', '終活・生活支援'], '業者選び・家族のサポート': ['業者選び・連絡調整', 'ご家族への支援', '将来への備え', 'その他のご相談'] } });
+        case 'pt.intro': { var f = d.form || {}; if (!f.consent) return fail('お客様の同意をいただいたら、印を付けてください'); S.intros = S.intros || []; S.n++; S.intros.push({ id: 'C-練習' + S.n, created: d0(0), name: f.name, status: '新規', services: (f.services || []).join('、'), used: [], exclusive: '遺品整理、生前整理、家財整理・不用品買取', pay: [] }); save(); return wait({ id: 'C-練習' + S.n }); }
         case 'pt.price': if (!S.price) S.price = { saved: false, updated: '', items: [{ name: '遺品整理 1K・1R', unit: '一式', price: 60000, tax: '税込', kari: true, avg: 60000, avgN: 3 }, { name: '遺品整理 2LDK', unit: '一式', price: 150000, tax: '税込', kari: true, avg: 150000, avgN: 3 }, { name: '出張見積り', unit: '1回', price: 0, tax: '税込', kari: true }], sugg: [{ name: '遺品整理 一軒家', unit: '一式', avg: 300000, avgN: 2 }, { name: '供養（お焚き上げ）', unit: '一式', avg: 20000, avgN: 2 }] };
           return wait({ items: S.price.items, saved: S.price.saved, updated: S.price.updated, avgMin: 2, sugg: S.price.sugg });
         case 'pt.priceSave': S.price = S.price || { sugg: [] }; S.price.items = (d.items || []).map(function (x) { return { name: x.name, unit: x.unit, price: x.price, tax: x.tax, note: x.note }; }); S.price.saved = true; S.price.updated = now(); save(); return wait({});
