@@ -57,7 +57,7 @@
       '<label style="display:block;margin:10px 0"><input type="checkbox" id="inOk"> お客様から、家じまい123へ紹介し、連絡先を伝えることの同意をいただきました（必須）</label>' +
       '<p class="err" id="inErr" role="alert"></p><div class="btns"><button type="button" class="btn" id="inGo">家じまい123へ紹介する</button></div></section>';
     h += '<section class="card"><h2>紹介したお客様と取次手数料</h2>' +
-      '<p>お支払い予定：<b>' + yen(r.total && r.total.unpaid) + '</b>　お支払い済み：<b>' + yen(r.total && r.total.paid) + '</b></p>' +
+      '<p>まだ請求していない分：<b>' + yen(r.total && r.total.unpaid) + '</b>　請求済み（お支払い待ち）：<b>' + yen(r.total && r.total.claimed) + '</b>　お支払い済み：<b>' + yen(r.total && r.total.paid) + '</b></p>' + claimHtml(r) +
       (r.list && r.list.length ? '<div class="tbl"><table class="list"><thead><tr><th>紹介した日</th><th>お客様</th><th>状況</th><th>家じまい123が対応したサービス</th><th>取次手数料</th></tr></thead><tbody>' +
         r.list.map(function (c) {
           var rq = (c.reqs || []).filter(function (x) { return x.status === '了承待ち'; });
@@ -67,6 +67,13 @@
         }).join('') + '</tbody></table></div>' : '<p class="hint">まだ紹介したお客様はいません。</p>') + '</section>';
     $('v-intro').innerHTML = h;
     $('inGo').onclick = send;
+    if ($('clGo')) $('clGo').onclick = function () {
+      var b = this, ids = [].slice.call(document.querySelectorAll('.inClaim:checked')).map(function (x) { return x.value; });
+      $('clErr').textContent = ''; if (!ids.length) { $('clErr').textContent = '請求する分に印を付けてください'; return; }
+      if (!confirm(ids.length + '件の取次手数料を請求します。よろしいですか？')) return;
+      b.disabled = true;
+      api('pt.payoutClaim', { ids: ids }).then(function (x) { alertBox('請求しました（' + x.n + '件・' + yen(x.total) + '）。翌月末日までにお振込みします。'); window.introView(); }).catch(function (e) { $('clErr').textContent = e.message; b.disabled = false; });
+    };
     $('inCopy').onclick = function () { var i = $('inUrl'); i.select(); try { navigator.clipboard.writeText(i.value).then(function () { alertBox('URLをコピーしました'); }, function () { document.execCommand('copy'); alertBox('URLをコピーしました'); }); } catch (e) { document.execCommand('copy'); alertBox('URLをコピーしました'); } };
     [].forEach.call(document.querySelectorAll('[data-exok]'), function (b) {
       b.onclick = function () {
@@ -76,6 +83,14 @@
         api('pt.exclAnswer', { case_id: b.dataset.cid, req_id: b.dataset.rid, ok: ok }).then(function () { alertBox(ok ? '了承しました' : 'お断りしました。引き続き貴社で対応をお願いします'); window.introView(); }).catch(function (e) { alertBox(e.message); b.disabled = false; });
       };
     });
+  }
+  function claimable(r) { var o = []; (r.list || []).forEach(function (c) { (c.pay || []).forEach(function (x) { if (x.status === '未払い' && x.ym && r.curYm && x.ym < r.curYm) o.push({ x: x, c: c }); }); }); return o; }
+  function claimHtml(r) {
+    var l = claimable(r), tot = l.reduce(function (a, y) { return a + (Number(y.x.amount) || 0); }, 0);
+    var h = '<div class="note" style="margin:10px 0"><b>取次手数料の請求</b><br><small>取次手数料は毎月末日で締めます。前の月までの分を、ここから請求してください。請求した分がお支払いの対象として確定し、翌月末日までにお振込みします。今月の分は、月末で締めてから請求できます（締め日の翌日から1年以内に請求してください）。</small>';
+    if (!l.length) return h + '<p class="hint" style="margin:6px 0 0">今、請求できる取次手数料はありません。</p></div>';
+    return h + '<ul class="ul">' + l.map(function (y) { return '<li><label><input type="checkbox" class="inClaim" value="' + esc(y.x.id) + '" checked> ' + esc(y.x.ym.replace('-', '年')) + '月　' + esc(y.c.name) + ' 様　' + esc(y.x.name) + '　<b>' + esc(yen(y.x.amount)) + '</b>（税別）</label></li>'; }).join('') + '</ul>' +
+      '<p class="err" id="clErr" role="alert"></p><button type="button" class="btn" id="clGo">選んだ取次手数料を請求する（合計 ' + esc(yen(tot)) + '）</button></div>';
   }
   function send() {
     var b = $('inGo'); $('inErr').textContent = '';

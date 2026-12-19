@@ -21,7 +21,7 @@ function stDraw(r,o){
   (r.fees||[]).map(function(x){return '<tr><td>提携先 → 家じまい</td><td>紹介手数料　請求書 '+esc(x.id)+'（'+esc(x.date)+'）'+(x.status?' <span class="tag">'+esc(x.status)+'</span>':'')+'</td><td>'+introYen(x.total)+'</td></tr>'}).join('')+
   (r.pays||[]).map(function(x){return '<tr><td>家じまい → 提携先</td><td>取次手数料　'+esc(x.case_name)+' 様　'+esc(x.name)+' <span class="tag'+(x.status==='支払い済み'?' done':'')+'">'+esc(x.status)+'</span></td><td>'+introYen(x.amount)+'（税別）</td></tr>'}).join('')+
   ((r.fees||[]).length+(r.pays||[]).length?'':'<tr><td colspan="3">この月は、紹介料も取次手数料もありません</td></tr>')+
-  '</tbody></table></div><p>紹介手数料 合計 <b>'+introYen(r.fTot)+'</b>　取次手数料 合計 <b>'+introYen(r.pTot)+'</b>（税込）　→　<b>'+(r.net>0?'提携先から '+introYen(r.net)+' を受け取る':r.net<0?'提携先へ '+introYen(-r.net)+' を支払う':'差し引き 0円')+'</b></p>'+
+  '</tbody></table></div><p>紹介手数料 合計 <b>'+introYen(r.fTot)+'</b>　取次手数料（請求済みの分）合計 <b>'+introYen(r.pTot)+'</b>（税込）　→　<b>'+(r.net>0?'提携先から '+introYen(r.net)+' を受け取る':r.net<0?'提携先へ '+introYen(-r.net)+' を支払う':'差し引き 0円')+'</b></p>'+
   '<div class="fld"><label for="stTo">送り先</label><input type="email" id="stTo" value="'+esc(r.to||'')+'"></div>'+
   '<div class="fld"><label for="stBody">メールの本文（直せます）</label><textarea id="stBody" rows="14">'+esc(r.text||'')+'</textarea></div>'+
   '<p class="err" id="stErr" role="alert"></p><div class="btns"><button type="button" class="btn" id="stSend" data-ym="'+esc(r.ym)+'">精算書をメールで送る</button></div>';

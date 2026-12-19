@@ -104,3 +104,19 @@ function kSettleSend_(req) {
   kLogAdd_(s.p, s.ym + ' の精算書を送った（' + to + '）差し引き ' + s.net + '円'); s.p.updated = kNow_(); kPut_('partner', s.p);
   return { ok: true };
 }
+
+/* 取次手数料の請求（提携先ページから。月末締め・前月までの分） 2026-12-19 */
+function ptYmNow_() { return Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM'); }
+function ptPayoutClaim_(p, req) {
+  var cur = ptYmNow_(), ids = (req.ids || []).map(String), n = 0, tot = 0, now = kNow_();
+  if (!ids.length) throw new Error('請求する取次手数料を選んでください');
+  kRows_('payout').forEach(function (x) {
+    if (String(x.partner_id) !== String(p.id) || ids.indexOf(String(x.id)) < 0) return;
+    if (String(x.status) !== '未払い') return;
+    if (String(feeDay_(x.created)).slice(0, 7) >= cur) return;
+    x.status = '請求済み'; x.claimed_at = now; kLogAdd_(x, '提携先ページから請求'); kPut_('payout', x); n++; tot += Number(x.amount) || 0;
+  });
+  if (!n) throw new Error('請求できる取次手数料がありません（今月分は、月末で締めてから請求できます）');
+  try { sendMail_({ to: prop_('NOTIFY_TO') || REPLY_TO, name: ISSUER.service, subject: '【家じまい123】取次手数料の請求がありました（' + p.name + '）', body: '提携先「' + p.name + '」から、取次手数料 ' + n + '件・' + tot.toLocaleString('ja-JP') + '円（税別）の請求がありました。\n業務提携契約書のとおり、翌月末日までに支払ってください。\n管理画面の提携先「月の精算」から確認できます。' }); } catch (e) { }
+  return { ok: true, n: n, total: tot };
+}
