@@ -81,14 +81,21 @@
     var el=typeof sel==='string'?document.querySelector(sel):sel;
     if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('kg-hl');hlEl=el;}
     tipEl=document.createElement('div');tipEl.className='kg-tip';tipEl.setAttribute('role','status');
-    tipEl.innerHTML='<p>'+msg+'</p><div class="kg-row"><button type="button" data-x>閉じる</button>'+(next?'<a class="kg-go" href="'+next.href+'">'+esc(next.label)+' 〉</a>':'')+'</div>';
+    tipEl.innerHTML='<p>'+msg+'</p><div class="kg-row"><button type="button" data-x>閉じる</button>'+(next?'<a class="kg-go" href="'+href(next.href)+'">'+esc(next.label)+' 〉</a>':'')+'</div>';
     document.body.appendChild(tipEl);
     tipEl.querySelector('[data-x]').addEventListener('click',clearTip);
     var g=tipEl.querySelector('.kg-go');if(g)g.addEventListener('click',function(){setTimeout(clearTip,50);});
   }
-  function goPage(hash,after){
-    guiding=true;
-    if(location.hash!==hash){location.hash=hash;setTimeout(function(){after();guiding=false;},450);}else{after();guiding=false;}
+  /* 2026-12-19 各ページ版：'#business' のような行き先を '/business/' のページのアドレスに直す */
+  function pageOf(hash){return String(hash||'').replace(/^#/,'')||'home';}
+  function href(hash){if(!/^#/.test(hash))return hash;var p=pageOf(hash);return p==='home'?'/':'/'+p+'/';}
+  var CUR=document.body.getAttribute('data-page')||'home';
+  var PEND='kg-pending';
+  /* 今のページならその場で案内、別のページなら移ってから案内する（移る先で続きを行う） */
+  function goPage(hash,after,step){
+    if(pageOf(hash)===CUR){after();return;}
+    try{if(step)sessionStorage.setItem(PEND,JSON.stringify(step));}catch(e){}
+    location.href=href(hash);
   }
   /* 見出しの文字でセクションを探す */
   function byText(page,text){
@@ -135,17 +142,21 @@
       var o=t.opts[+b.dataset.i];
       if(o.to){openGuide(o.to);return;}
       closeGuide();
-      goPage(o.go[0],function(){var tgt=typeof o.go[1]==='function'?o.go[1]():o.go[1];point(tgt,o.go[2],o.go[3]);});
+      goPage(o.go[0],function(){runGo(o);},{node:node,i:+b.dataset.i});
     });});
     var f=panel.querySelector('.kg-opt');if(f)f.focus();
   }
+  function runGo(o){var tgt=typeof o.go[1]==='function'?o.go[1]():o.go[1];point(tgt,o.go[2],o.go[3]);}
   function closeGuide(){if(panel)panel.hidden=true;btn.setAttribute('aria-expanded','false');}
   var btn=document.createElement('button');btn.type='button';btn.className='kg-btn';btn.setAttribute('aria-expanded','false');
   btn.innerHTML='<span class="kg-face" aria-hidden="true">?</span>ご案内';
   btn.addEventListener('click',function(){if(panel&&!panel.hidden)closeGuide();else openGuide('start');});
   document.body.appendChild(btn);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeGuide();clearTip();}});
-  var guiding=false;window.addEventListener('hashchange',function(){if(!guiding)clearTip();});
+  /* 別のページから案内の続きで来たとき */
+  (function(){var st=null;try{st=JSON.parse(sessionStorage.getItem(PEND)||'null');sessionStorage.removeItem(PEND);}catch(e){}
+    if(!st||!TREE[st.node])return;var o=TREE[st.node].opts[st.i];if(!o||!o.go||pageOf(o.go[0])!==CUR)return;
+    setTimeout(function(){runGo(o);},300);})();
 
   /* ---------- 各ページの最後に「次はこちら」 ---------- */
   var NEXT={
@@ -164,7 +175,7 @@
     var sec=document.querySelector('[data-page="'+p+'"]');if(!sec)return;
     var last=sec.querySelectorAll('.kt-sec');last=last[last.length-1];if(!last)return;var wrap=last.querySelector('.kt-wrap')||last;
     var d=document.createElement('div');d.className='kg-next';
-    d.innerHTML='<h2>次はこちら</h2><div class="kg-next-list">'+NEXT[p].map(function(n){return '<a href="'+n[0]+'"'+(n[3]?' class="kg-main"':'')+'><b>'+esc(n[1])+'</b>'+(n[2]?'<span>'+esc(n[2])+'</span>':'')+'</a>';}).join('')+'</div>';
+    d.innerHTML='<h2>次はこちら</h2><div class="kg-next-list">'+NEXT[p].map(function(n){return '<a href="'+href(n[0])+'"'+(n[3]?' class="kg-main"':'')+'><b>'+esc(n[1])+'</b>'+(n[2]?'<span>'+esc(n[2])+'</span>':'')+'</a>';}).join('')+'</div>';
     wrap.appendChild(d);
   });
 

@@ -33,6 +33,6 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
   ExpiresByType application/javascript "access plus 0 seconds"
 </IfModule>
 # 直した内容がすぐ届くよう、ページと仕組みのファイルは毎回確認させる
-<FilesMatch "\.(html|js|php)$">
+<FilesMatch "\.(html|js|css|php)$">
   Header set Cache-Control "no-cache"
 </FilesMatch>

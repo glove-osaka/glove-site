@@ -83,7 +83,7 @@
   /* サイト表示用データを保存先から取り込む（公開側） */
   function pullSite(){
     if(!apiUrl()&&onServer()){
-      return fetch('api/site.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      return fetch('/api/site.php',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
         var any=false;['info','news','fees','terms'].forEach(function(k){if(j&&j[k]!==undefined&&j[k]!==null){setJ(SITE_KEYS[k],j[k]);any=true;}});return any;
       }).catch(function(){return false;});
     }
@@ -108,7 +108,7 @@
       fd.append('rec',JSON.stringify(rec));fd.append('agree','1');fd.append('elapsed',String(Math.round((Date.now()-T0)/1000)));
       var hp=document.getElementById('kt-website');fd.append('website',hp?hp.value:'');
       (files||[]).forEach(function(f){fd.append('files[]',f,f.name);});
-      return fetch('api/inquiry.php',{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return {error:'送信できませんでした'};}).then(function(j){if(!r.ok||j.error)throw {message:j.error||'送信できませんでした'};return j;});});
+      return fetch('/api/inquiry.php',{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return {error:'送信できませんでした'};}).then(function(j){if(!r.ok||j.error)throw {message:j.error||'送信できませんでした'};return j;});});
     }
     if(!apiUrl()){
       var a=getJ('kt-inq-v1',null);if(!a)a=[];a.unshift(rec);setJ('kt-inq-v1',a);return Promise.resolve({ok:true,local:true});
@@ -118,21 +118,21 @@
 
   /* 管理画面から、サイトの内容をサーバーに保存する（エックスサーバー上のみ） */
   function saveSite(key,val,pass,action){
-    return fetch('api/site.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action||'save',key:key,val:val,pass:pass})})
+    return fetch('/api/site.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action||'save',key:key,val:val,pass:pass})})
       .then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'保存できませんでした'};return j;});});
   }
   /* 管理ページのログイン（エックスサーバー上のみ） */
   function auth(action,data){
-    return fetch('api/auth.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({action:action},data||{}))})
+    return fetch('/api/auth.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({action:action},data||{}))})
       .then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'うまくいきませんでした'};return j;});});
   }
   /* 管理ページ：サーバーに届いた相談の一覧（エックスサーバー上のみ） */
   function serverInquiries(){
-    return fetch('api/inquiries.php',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'読み込めませんでした'};return j.items||[];});});
+    return fetch('/api/inquiries.php',{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'読み込めませんでした'};return j.items||[];});});
   }
   /* 管理ページ：事務所のアドレスでメールを送る（エックスサーバー上のみ） */
   function serverMail(o){
-    return fetch('api/sendmail.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'送れませんでした'};return j;});});
+    return fetch('/api/sendmail.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().catch(function(){return {error:'サーバーが応答しませんでした'};}).then(function(j){if(!r.ok||j.error)throw {code:j.code||'error',message:j.error||'送れませんでした'};return j;});});
   }
   window.KT={DEF:DEF,SITE_KEYS:SITE_KEYS,site:site,getJ:getJ,setJ:setJ,esc:esc,pad:pad,today:today,nowStr:nowStr,uid:uid,yen:yen,apiUrl:apiUrl,call:call,pullSite:pullSite,onServer:onServer,saveSite:saveSite,auth:auth,serverInquiries:serverInquiries,serverMail:serverMail,submitInquiry:submitInquiry};
 })();
