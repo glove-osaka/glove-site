@@ -47,6 +47,7 @@ function answer(a,d){switch(a){
  case 'kanri.claims':return{list:[{id:'TC-1',date:'2026-12-01',n:2,sub:10000,total:11000,status:'請求済み',partner_id:'P-1',partner_name:X,bank:{bank:X,branch:X,type:'普通',number:'1234567',holder:X}}]};
  case 'kanri.claimPaid':return{total:11000};
  case 'kanri.custNote':return{cust_note:JSON.stringify(d.cust)};
+ case 'kanri.lineInfo':return{hasToken:false,botName:'',hookUrl:d.makeKey?'https://script.google.com/macros/s/X/exec?lw=abc':''};
  case 'kanri.docs':return{list:d.set?d.list:[{t:'チラシ',url:'https://example.com/a.pdf',note:'',cat:'チラシ'}]};
  case 'kanri.pgLink':return{url:d.stop?'':'https://iejimai123.jp/susumi/?t='+'a'.repeat(40)};
  case 'kanri.matome':return d.save?{matome:Object.assign({},d.matome,{at:'2026-12-20'}),url:'https://iejimai123.jp/susumi/?t='+'a'.repeat(40)}:{matome:{},draft:[{svc:'家財整理・不用品買取',amount:200000,tax:'ex'}],url:''};

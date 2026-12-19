@@ -15,7 +15,7 @@
     x = x || {};
     return '<div class="sg-row" style="border:1px solid #e3dccd;border-radius:10px;padding:8px 10px;margin:6px 0">' +
       '<div class="grid"><div class="fld"><label>内容</label><input type="text" class="sg-svc" maxlength="60" value="' + esc(x.svc || '') + '" placeholder="例：家財の整理・不用品の回収"></div>' +
-      '<div class="fld"><label>金額（円）</label><input type="text" inputmode="numeric" class="sg-amt" value="' + esc(x.amount || '') + '"></div></div>' +
+      '<div class="fld"><label>金額（円・買取の差し引きは -50000 のようにマイナス）</label><input type="text" inputmode="text" class="sg-amt" value="' + esc(x.amount || '') + '"></div></div>' +
       '<div class="grid"><div class="fld"><label>税</label><select class="sg-tax"><option value="ex"' + (x.tax !== 'in' ? ' selected' : '') + '>税別</option><option value="in"' + (x.tax === 'in' ? ' selected' : '') + '>税込</option></select></div>' +
       '<div class="fld"><label>担当（空でもよい）</label><input type="text" class="sg-who" maxlength="60" value="' + esc(x.who || '') + '" placeholder="例：専門の会社（片付け）"></div></div>' +
       '<div class="fld"><label>補足</label><input type="text" class="sg-note" maxlength="200" value="' + esc(x.note || '') + '" placeholder="例：買取の金額は差し引く前の額です"></div>' +
@@ -27,7 +27,7 @@
   }
   function total() {
     var ex = 0, inc = 0;
-    [].forEach.call(document.querySelectorAll('#sgMt .sg-row'), function (r) { var a = +String(r.querySelector('.sg-amt').value).replace(/[^0-9.]/g, '') || 0; if (r.querySelector('.sg-tax').value === 'in') inc += a; else ex += a; });
+    [].forEach.call(document.querySelectorAll('#sgMt .sg-row'), function (r) { var a = +String(r.querySelector('.sg-amt').value).replace(/[^0-9.\-]/g, '') || 0; if (r.querySelector('.sg-tax').value === 'in') inc += a; else ex += a; });
     var t = $('sgTot'); if (t) t.textContent = '合計（税込の目安）：' + (Math.round(ex * 1.1) + inc).toLocaleString('ja-JP') + '円';
   }
   function setUrl(u) { CUR.row.pg_token = u ? u.split('t=')[1] : ''; var b = $('sgBox'); if (b) b.outerHTML = susumiHtml(CUR.row); }
