@@ -58,6 +58,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
   h+=sub('電子契約',conList(r.contracts)+'<button type="button" class="small-btn" data-sendp="nda_p">秘密保持契約書（業務提携用）を送る</button><button type="button" class="small-btn" data-sendp="teikei2">業務提携契約書を送る</button>');
   if(isAdm())h+=sub('基本料金・改定履歴・操作記録','<div id="priceBox"><p class="hint">読み込み中…</p></div>');
   if(o.apply_status==='提携開始'&&isAdm())h+=sub('紹介料の請求','<div id="feeBox"><p class="hint">読み込み中…</p></div>');
+  if(o.apply_status==='提携開始'&&isAdm())h+=sub('紹介用URL・月の精算（紹介料と取次手数料の差し引き）','<div id="settleBox"><p class="hint">読み込み中…</p></div>');
   if(o.apply_status==='提携開始')h+=sub('この提携先への取次ぎ',r.refs.length?'<ul class="ul">'+r.refs.map(function(x){return '<li><button type="button" class="lnk" data-open="ref" data-id="'+esc(x.id)+'">'+esc(x.case_name)+'</button>　'+esc(x.service)+'　<span class="tag st-'+esc(x.status)+'">'+esc(x.status)+'</span></li>'}).join('')+'</ul>':'<p class="hint">まだありません</p>');
  }
  if(!isNew&&(t==='case'||t==='partner')){var lg=[];try{lg=JSON.parse(o.log||'[]')}catch(e){}
@@ -72,7 +73,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  if(t==='partner'){var bx=$('e_partner_categories');pcats(o).forEach(function(x){bnRow(bx,x)});if(!bx.children.length)bnRow(bx)}
  if(t==='case')treeWire('tc');
  if(t==='ref'){treeWire('tc',refPick);refPick();if(!isNew)loadRefx(o.id)}
- if(t==='partner'&&!isNew&&isAdm()&&o.apply_status==='提携開始'&&window.feeInit)feeInit(o);
+ if(t==='partner'&&!isNew&&isAdm()&&o.apply_status==='提携開始'&&window.feeInit)feeInit(o);if(t==='partner'&&!isNew&&isAdm()&&o.apply_status==='提携開始'&&window.settleInit)settleInit(o);
  if(t==='partner'&&!isNew&&isAdm()&&window.priceInit)priceInit(o);if(t==='case'&&!isNew&&r.intro&&window.introInit)introInit(o,r.intro);
  if(t==='partner'&&!isNew&&!isAdm()){edBox(v).querySelectorAll('input,select,textarea').forEach(function(i){i.disabled=true});$('eSave').disabled=true}}
 function refPick(){var s=$('rPid');if(!s)return;var svc=($('tc2')||{}).value||'',cur=s.value,ps=CUR.partners||[],bl=CUR.builtins||[];

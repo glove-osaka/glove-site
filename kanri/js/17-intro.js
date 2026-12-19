@@ -5,10 +5,18 @@ function introInit(o,it){
  var box=$('introBox');if(!box)return;var ex=it.exclusive||[];
  var h='<p><b>紹介元：</b>'+esc(it.name)+'　<b>取次手数料の率：</b>'+(it.rate?esc(it.rate)+'％':'<span class="err">未設定（業務提携契約書の紹介手数料の率）</span>')+'</p>'+
   '<div class="note"><b>独占業務</b>（このお客様には家じまい123から提案せず、ほかの会社へも取り次ぎません。貴金属・ブランド品・時計などの買取は買取大吉で受けられます）<br>'+(ex.length?ex.map(function(s){return '<span class="tag">'+esc(s)+'</span>'}).join(' '):'なし')+
-  (isAdm()?'<details style="margin-top:8px"><summary>独占業務を直す</summary><div style="margin:8px 0">'+SVC_ALL.map(function(s){return '<label style="display:inline-block;margin:3px 12px 3px 0"><input type="checkbox" class="ixSvc" value="'+esc(s)+'"'+(ex.indexOf(s)>=0?' checked':'')+'> '+esc(s)+'</label>'}).join('')+'</div><button type="button" class="small-btn" id="ixSave">独占業務を保存</button></details>':'')+'</div>'+
+  (isAdm()?'<details style="margin-top:8px"><summary>独占業務を直す</summary><div style="margin:8px 0">'+SVC_ALL.map(function(s){return '<label style="display:inline-block;margin:3px 12px 3px 0"><input type="checkbox" class="ixSvc" value="'+esc(s)+'"'+(ex.indexOf(s)>=0?' checked':'')+'> '+esc(s)+'</label>'}).join('')+'</div><button type="button" class="small-btn" id="ixSave">独占業務を保存</button></details>':'')+'</div>'+ixReqHtml(o,ex)+
   (isAdm()?'<h4 style="margin:14px 0 6px">取次手数料（紹介元へ支払う分）</h4><div id="ixCalc"><p class="hint">読み込み中…</p></div>':'');
  box.innerHTML=h;
  if(isAdm())introCalc(o.id);
+}
+function ixReqHtml(o,ex){
+ var l=[];try{l=JSON.parse(o.excl_req||'[]')||[]}catch(e){}
+ var h=l.length?'<p style="margin-top:10px"><b>独占業務の例外（紹介元への了承のお願い）</b></p><ul class="ul">'+l.map(function(x){return '<li>'+esc(x.t||'')+'　「'+esc(x.service)+'」　<span class="tag'+(x.status==='了承'?' done':'')+'">'+esc(x.status)+'</span><br><small>理由：'+esc(x.reason)+'</small></li>'}).join('')+'</ul>':'';
+ if(isAdm()&&ex.length)h+='<details style="margin-top:8px"><summary>独占業務をほかの会社へ回したいとき（紹介元に了承をお願いする）</summary><p class="hint">紹介元が「了承」を押したときだけ、その業務を独占業務から外します。お断りなら、これまでどおり紹介元だけで対応します。</p>'+
+  '<div class="grid"><div class="fld"><label for="ixAskSvc">業務</label><select id="ixAskSvc">'+ex.map(function(s){return '<option>'+esc(s)+'</option>'}).join('')+'</select></div><div class="fld"><label for="ixAskWhy">理由（紹介元に伝わります）</label><input type="text" id="ixAskWhy" maxlength="500" placeholder="例：お客様が急いでいて、貴社の予定が合わないため"></div></div>'+
+  '<p class="err" id="ixAskErr" role="alert"></p><button type="button" class="small-btn" id="ixAsk">紹介元に了承をお願いする</button></details>';
+ return h;
 }
 function introCalc(cid){
  api('kanri.introCalc',{case_id:cid}).then(function(r){
@@ -34,6 +42,9 @@ function introCalc(cid){
  }).catch(function(e){$('ixCalc').innerHTML='<p class="err">'+esc(e.message)+'</p>'});
 }
 document.addEventListener('click',function(e){var b=e.target;
+ if(b.id==='ixAsk'&&CUR&&CUR.row){$('ixAskErr').textContent='';var why=$('ixAskWhy').value.trim();if(!why){$('ixAskErr').textContent='理由を書いてください';return}
+  if(!confirm('紹介元に「'+$('ixAskSvc').value+'」をほかの会社へ回す了承をお願いします（メールが届きます）。よろしいですか？'))return;b.disabled=true;
+  api('kanri.exclAsk',{case_id:CUR.row.id,service:$('ixAskSvc').value,reason:why}).then(function(){toast('紹介元に了承をお願いしました');openEd(CUR.t,CUR.row.id)}).catch(function(x){$('ixAskErr').textContent=x.message;b.disabled=false})}
  if(b.id==='ixSave'&&CUR&&CUR.row){var ex=[].slice.call(document.querySelectorAll('.ixSvc:checked')).map(function(x){return x.value});b.disabled=true;
   api('kanri.introSet',{case_id:CUR.row.id,exclusive:ex}).then(function(){toast('独占業務を保存しました');openEd(CUR.t,CUR.row.id)}).catch(function(x){toast(x.message);b.disabled=false})}
  var pid=b.dataset&&(b.dataset.ixpaid||b.dataset.ixcancel);

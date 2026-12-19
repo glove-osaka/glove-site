@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>紹介カード｜家じまい123</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:#1d2b26;background:#eef2f0}
+.bar{max-width:760px;margin:16px auto;padding:0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar button{font-size:17px;padding:10px 18px;border-radius:8px;border:0;background:#1d4a3d;color:#fff;font-weight:700;cursor:pointer}
+.bar p{margin:0;font-size:15px}
+.sheet{max-width:760px;margin:0 auto 24px;display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff}
+.card{width:100%;aspect-ratio:91/55;border:1px dashed #b9c6c0;padding:5% 6%;display:flex;flex-direction:column;justify-content:space-between}
+.t{font-size:13px;color:#4b6159}
+.n{font-size:24px;font-weight:800;color:#1d4a3d;letter-spacing:.04em}
+.m{font-size:12.5px;line-height:1.55}
+.u{font-size:11.5px;word-break:break-all;background:#f3f7f5;padding:4px 6px;border-radius:4px}
+.c{font-size:13px}
+.c b{font-size:15px;letter-spacing:.05em}
+.w{font-size:12px;border-bottom:1px solid #9aa9a3;padding-bottom:2px}
+.err{max-width:760px;margin:40px auto;font-size:18px;color:#a12a2a;padding:0 12px}
+@media print{body{background:#fff}.bar{display:none}.sheet{margin:0;max-width:none;width:182mm}.card{width:91mm;height:55mm;aspect-ratio:auto}}
+@page{size:A4;margin:8mm 14mm}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="window.print()">印刷する</button><p>A4用紙1枚に10枚分（名刺サイズ）出ます。点線で切ってお使いください。</p></div>
+<div id="out"></div>
+<script>
+(function(){
+ var p=(new URLSearchParams(location.search).get('p')||'').trim(),o=document.getElementById('out');
+ if(!/^P-\d{6}-\d{4}$/.test(p)){o.innerHTML='<p class="err">紹介カードのURLが正しくありません。提携先ページの「紹介カードを印刷する」から開いてください。</p>';return}
+ var url='https://iejimai123.jp/contact/?p='+p,one='<div class="card"><div><div class="t">家じまいの「何から？」をまとめて相談</div><div class="n">家じまい123</div></div>'+
+  '<div class="m">片付け・住み替え・空き家・相続の手続き・身元保証など、家じまいのお困りごとを無料でご相談いただけます。</div>'+
+  '<div class="u">'+url+'</div><div class="c">お電話 0120-659-470　紹介コード <b>'+p+'</b></div><div class="w">ご紹介者：</div></div>';
+ var h='';for(var i=0;i<10;i++)h+=one;o.innerHTML='<div class="sheet">'+h+'</div>';
+})();
+</script>
+</body>
+</html>

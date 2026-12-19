@@ -1,0 +1,106 @@
+
+/* ==========================================================
+   逆紹介の強化　2026-12-19
+   ②紹介用URL（ホームページから相談しても紹介元を記録） ⑤二重紹介の防止 ⑥独占業務の例外は紹介元の了承制
+   ⑦紹介実績に応じた率の加算 ④月ごとの精算書（紹介料と取次手数料の差し引き）
+   ========================================================== */
+var INTRO_TIERS_DEF = [{ min: 5, plus: 2 }, { min: 10, plus: 5 }];
+function introTiers_() { try { var t = JSON.parse(prop_('INTRO_TIERS') || 'null'); if (t && t.length !== undefined) return t; } catch (e) { } return INTRO_TIERS_DEF; }
+function introCount_(pid) { var lim = Date.now() - 365 * 864e5; return kRows_('case').filter(function (c) { return String(c.intro_partner) === String(pid) && kTime_(c.created) >= lim; }).length; }
+function introPlus_(pid) { var n = introCount_(pid), plus = 0; introTiers_().forEach(function (t) { if (n >= Number(t.min) && Number(t.plus) > plus) plus = Number(t.plus); }); return { count: n, plus: plus }; }
+function introRateNow_(pid, base) { var b = Number(String(base || feeRate_(pid) || '').replace(/[％%\s]/g, '')) || 0; if (!b) return ''; return String(Math.round((b + introPlus_(pid).plus) * 100) / 100); }
+function kTiers_(req) {
+  if ((req._me || {}).r !== 'admin') throw new Error('管理者だけができる操作です');
+  if (req.set) {
+    var t = (req.tiers || []).map(function (x) { return { min: Math.floor(Number(x.min) || 0), plus: Math.round((Number(x.plus) || 0) * 100) / 100 }; }).filter(function (x) { return x.min > 0 && x.plus > 0 && x.plus <= 50; });
+    t.sort(function (a, b) { return a.min - b.min; });
+    PropertiesService.getScriptProperties().setProperty('INTRO_TIERS', JSON.stringify(t));
+  }
+  return { ok: true, tiers: introTiers_() };
+}
+/* ⑤ 同じお客様がすでにいるか（電話・メールが同じ） */
+function introNorm_(s) { return String(s || '').replace(/[^0-9a-zA-Z@._+-]/g, '').toLowerCase(); }
+function introDup_(phone, email) {
+  var t = introNorm_(phone), m = introNorm_(email); if (!t && !m) return null;
+  return kRows_('case').filter(function (c) { return (t && t.length >= 9 && introNorm_(c.phone) === t) || (m && introNorm_(c.email) === m); })[0] || null;
+}
+/* 紹介元の情報を案件に付ける */
+function introApply_(o, p, how) {
+  var ex = kSplit_(p.fields).filter(function (s) { return K_SERVICES.indexOf(s) >= 0; });
+  o.referrer = 'partner:' + p.id; o.intro_partner = String(p.id); o.intro_name = String(p.name); o.intro_rate = String(introRateNow_(p.id) || ''); o.exclusive = ex.join('、');
+  kLogAdd_(o, '提携先からの紹介（' + how + '）：' + p.name + '（紹介手数料の率：' + (o.intro_rate ? o.intro_rate + '％' : '未設定') + '／独占業務：' + (ex.join('、') || 'なし') + '）');
+}
+/* ② ホームページの相談フォームに付いた紹介コード（P-xxxxxx-xxxx）を読む。先に同じお客様がいれば付けない */
+function introFromForm_(o) {
+  try {
+    var m = String(o.detail || '').match(/紹介コード[：:]\s*(P-\d{6}-\d{4})/); if (!m) return;
+    var p = kFind_('partner', m[1]); if (!p || !p.login_id) { kLogAdd_(o, '紹介コード ' + m[1] + ' は提携中の会社ではないため、紹介元にしませんでした'); return; }
+    var dup = introDup_(o.phone, o.email);
+    if (dup) { kLogAdd_(o, '紹介コード（' + p.name + '）付きの相談でしたが、同じお客様が先に受付済み（' + dup.id + '）のため、紹介元にしませんでした'); return; }
+    introApply_(o, p, 'ホームページの紹介用URL');
+  } catch (e) { console.log('introFromForm_: ' + e); }
+}
+/* ⑥ 独占業務の例外：紹介元に了承をお願いする */
+function introReqs_(c) { try { return JSON.parse(c.excl_req || '[]') || []; } catch (e) { return []; } }
+function kExclAsk_(req) {
+  if ((req._me || {}).r !== 'admin') throw new Error('管理者だけができる操作です');
+  var c = kFind_('case', req.case_id); if (!c || !c.intro_partner) throw new Error('提携先から紹介された案件ではありません');
+  var svc = String(req.service || ''); if (introExcl_(c).indexOf(svc) < 0) throw new Error('独占業務ではありません');
+  var why = String(req.reason || '').trim().slice(0, 500); if (!why) throw new Error('理由を書いてください（例：お客様が急いでいて、貴社の予定が合わないため）');
+  var l = introReqs_(c); if (l.some(function (x) { return x.service === svc && x.status === '了承待ち'; })) throw new Error('この業務は、すでに了承をお願いしています');
+  var r = { id: 'X' + Date.now().toString(36), service: svc, reason: why, status: '了承待ち', t: kNow_() }; l.push(r);
+  c.excl_req = JSON.stringify(l); kLogAdd_(c, '紹介元へ「' + svc + '」をほかの会社へ回す了承をお願いした：' + why); c.updated = kNow_(); kPut_('case', c);
+  var p = introOf_(c);
+  if (p && p.email) {
+    try { sendMail_({ to: String(p.email), name: ISSUER.service, replyTo: REPLY_TO, subject: '【家じまい123】ご紹介のお客様について、了承のお願い', body: String(p.name) + '\n' + (p.person ? p.person + ' 様' : 'ご担当者様') + '\n\nご紹介いただいた ' + c.name + ' 様について、貴社の業務「' + svc + '」を、ほかの会社へおつなぎしてよいか、了承をお願いいたします。\n\n理由：' + why + '\n\n提携先ページの「お客様を紹介する」で「了承する」または「お断りする」を押してください。お断りの場合は、これまでどおり貴社だけで対応いただきます。\n' + (prop_('SITE_URL') || 'https://iejimai123.jp/') + 'partner/' + amSign_({ staff: '' }) }); } catch (e) { console.log(e); }
+  }
+  return { ok: true };
+}
+function ptExclAnswer_(p, req) {
+  var c = kFind_('case', req.case_id); if (!c || String(c.intro_partner) !== String(p.id)) throw new Error('案件が見つかりません');
+  var l = introReqs_(c), r = l.filter(function (x) { return x.id === req.req_id; })[0]; if (!r || r.status !== '了承待ち') throw new Error('お返事の必要なお願いが見つかりません');
+  r.status = req.ok ? '了承' : 'お断り'; r.answered = kNow_();
+  if (req.ok) { c.exclusive = introExcl_(c).filter(function (s) { return s !== r.service; }).join('、'); }
+  c.excl_req = JSON.stringify(l); kLogAdd_(c, '紹介元（' + p.name + '）が「' + r.service + '」を' + (req.ok ? 'ほかの会社へ回すことを了承しました' : 'お断りしました（紹介元だけで対応）')); c.updated = kNow_(); kPut_('case', c);
+  try { sendMail_({ to: prop_('NOTIFY_TO') || REPLY_TO, name: ISSUER.service, subject: '【家じまい123】紹介元のお返事：' + (req.ok ? '了承' : 'お断り') + '（' + c.name + ' 様・' + r.service + '）', body: p.name + ' から、' + c.name + ' 様の「' + r.service + '」について「' + r.status + '」のお返事がありました。\n管理画面の案件 ' + c.id + ' を確認してください。' }); } catch (e) { }
+  return { ok: true, status: r.status };
+}
+/* ④ 月ごとの精算書（家じまい123が受け取る紹介料 と 家じまい123が支払う取次手数料 の差し引き） */
+function settleOf_(pid, ym) {
+  if (!/^\d{4}-\d{2}$/.test(String(ym))) throw new Error('月の形が正しくありません（例：2026-12）');
+  var p = kFind_('partner', pid); if (!p) throw new Error('提携先が見つかりません');
+  var inM = function (d) { return String(feeDay_(d)).slice(0, 7) === ym; };
+  var fees = kRows_('fee').filter(function (f) { return String(f.partner_id) === String(p.id) && String(f.status) !== '取り消し' && inM(f.issue_date || f.created); }).map(function (f) {
+    return { id: String(f.id), date: feeDay_(f.issue_date || f.created), subtotal: Number(f.subtotal) || 0, tax: Number(f.tax) || 0, total: Number(f.total) || 0, status: String(f.status || '') };
+  });
+  var pays = kRows_('payout').filter(function (x) { return String(x.partner_id) === String(p.id) && String(x.status) !== '取り消し' && inM(x.created); }).map(function (x) {
+    return { id: String(x.id), date: feeDay_(x.created), name: String(x.name), case_name: String(x.case_name), amount: Number(x.amount) || 0, status: String(x.status) };
+  });
+  var fSub = fees.reduce(function (a, x) { return a + x.subtotal; }, 0), fTot = fees.reduce(function (a, x) { return a + x.total; }, 0);
+  var pSub = pays.reduce(function (a, x) { return a + x.amount; }, 0), pTax = Math.floor(pSub * 0.1), pTot = pSub + pTax;
+  return { p: p, ym: ym, fees: fees, pays: pays, fSub: fSub, fTot: fTot, pSub: pSub, pTax: pTax, pTot: pTot, net: fTot - pTot };
+}
+function settleText_(s) {
+  var y = function (n) { return Number(n || 0).toLocaleString('ja-JP') + '円'; }, ym = s.ym.replace('-', '年') + '月';
+  var t = String(s.p.name) + '\n' + (s.p.person ? s.p.person + ' 様' : 'ご担当者様') + '\n\n' + ym + '分の精算のお知らせです。\n\n' +
+    '■ 貴社から家じまい123へ（紹介手数料）\n' + (s.fees.length ? s.fees.map(function (x) { return '・' + x.date + '　請求書 ' + x.id + '　' + y(x.total) + '（税込）' + (x.status ? '［' + x.status + '］' : ''); }).join('\n') : '・ありません') + '\n　合計 ' + y(s.fTot) + '（税込）\n\n' +
+    '■ 家じまい123から貴社へ（取次手数料）\n' + (s.pays.length ? s.pays.map(function (x) { return '・' + x.date + '　' + x.case_name + ' 様　' + x.name + '　' + y(x.amount) + '（税別）［' + x.status + '］'; }).join('\n') : '・ありません') + '\n　小計 ' + y(s.pSub) + '　消費税 ' + y(s.pTax) + '　合計 ' + y(s.pTot) + '（税込）\n\n' +
+    '■ 差し引き\n' + (s.net > 0 ? '貴社から家じまい123へ ' + y(s.net) + ' のお支払いをお願いします。' : s.net < 0 ? '家じまい123から貴社へ ' + y(-s.net) + ' をお支払いします。' : '差し引き 0円です。') +
+    '\n\n※紹介手数料と取次手数料は、差し引きして精算します。お支払い済みの分は、差し引きの対象から除いて精算します。\n※内容に違いがあれば、このメールにご返信ください。';
+  return t;
+}
+function kSettle_(req) {
+  if ((req._me || {}).r !== 'admin') throw new Error('管理者だけができる操作です');
+  var s = settleOf_(req.partner_id, req.ym);
+  return { ok: true, ym: s.ym, fees: s.fees, pays: s.pays, fTot: s.fTot, pSub: s.pSub, pTax: s.pTax, pTot: s.pTot, net: s.net, text: settleText_(s), to: String(s.p.email || '') };
+}
+function kSettleSend_(req) {
+  if ((req._me || {}).r !== 'admin') throw new Error('管理者だけができる操作です');
+  if (!req.confirmed) throw new Error('確認してから送ってください');
+  var s = settleOf_(req.partner_id, req.ym), to = String(req.to || s.p.email || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) throw new Error('送り先のメールアドレスをご確認ください');
+  var body = String(req.body || settleText_(s)).slice(0, 20000) + amSign_({ staff: '' });
+  sendMail_({ to: to, name: ISSUER.service, replyTo: REPLY_TO, subject: '【家じまい123】' + s.ym.replace('-', '年') + '月分の精算のお知らせ', body: body });
+  kLogAdd_(s.p, s.ym + ' の精算書を送った（' + to + '）差し引き ' + s.net + '円'); s.p.updated = kNow_(); kPut_('partner', s.p);
+  return { ok: true };
+}

@@ -8,7 +8,7 @@ const base=(over)=>Object.assign({created:T,updated:T,log:'[]',checks:'[]'},over
 const cs=['name','relation','phone','email','address','area','housing','timing','fields','services','worries','detail','staff','next_action','memo','source','contact_pref','case_name','partner_name','service','amount','person','kind','categories','meeting','meet_dates','registered_by','role','login_id','note','pg1','pg2','pg3','pg_note','license','title','party_name','party_email','party_company'];
 const row=(id,o)=>{const r=base({id});cs.forEach(k=>r[k]=X+k);return Object.assign(r,o)};
 const rows={
- case:[row('C-1',{status:'新規',cat1:'家財・持ち物の整理',cat2:'遺品整理',cat3:X,next_date:'2026-11-20',idle_days:3,alerts:[{lv:'red',t:X}],suggest:[{service:X,partners:[{id:'P-1',name:X}]}]}),row('C-2',{status:'対応中'})],
+ case:[row('C-1',{status:'新規',excl_req:JSON.stringify([{id:'X1',service:X,reason:X,status:'了承待ち',t:X}]),cat1:'家財・持ち物の整理',cat2:'遺品整理',cat3:X,next_date:'2026-11-20',idle_days:3,alerts:[{lv:'red',t:X}],suggest:[{service:X,partners:[{id:'P-1',name:X}]}]}),row('C-2',{status:'対応中'})],
  ref:[row('R-1',{case_id:'C-1',partner_id:'P-1',status:'進行中',date:'2026-11-11',sent_at:T,cat2:'遺品整理',pg_updated:T})],
  partner:[row('P-1',{kind:'協力企業',apply_status:'提携開始',active:'取引中',categories:'作業・サービスの提供＞片付け＞遺品整理：'+X,meet_date:'2026-11-12'}),row('P-2',{kind:'協力企業',apply_status:'新規申込',active:''})],
  staff:[row('S-1',{active:'在籍',role:X})],
@@ -34,6 +34,10 @@ function answer(a,d){switch(a){
  case 'kanri.payoutAdd':return{ids:['TP-2']};
  case 'kanri.payoutMark':return{};
  case 'kanri.introSet':return{};
+ case 'kanri.exclAsk':return{};
+ case 'kanri.tiers':return{tiers:d.set?d.tiers:[{min:5,plus:2},{min:10,plus:5}]};
+ case 'kanri.settle':return{ym:d.ym,fees:[{id:'FEE-1',date:'2026-11-30',total:11000,status:X}],pays:[{id:'TP-1',date:'2026-11-20',name:X,case_name:X,amount:5000,status:'未払い'}],fTot:11000,pSub:5000,pTax:500,pTot:5500,net:5500,text:X+'\n本文',to:'p@example.com'};
+ case 'kanri.settleSend':return{};
  case 'kanri.nextOpts':return{applyNext:{[d.status]:d.reset?undefined:d.items}};
  case 'kanri.refx':return{ref:Object.assign({},rows.ref[0],{pg:[],files:[],invoices:[]})};
  default:return{};
@@ -107,6 +111,15 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await pg.click('#ixAdd');await pg.waitForTimeout(400);
   const last=(global.SENT||[]).filter(x=>x.a==='kanri.payoutAdd').pop();if(!last||last.r.items.length!==1)errs.push('紹介：計上が送られない');
   snap['紹介の欄']=await pg.$eval('#introBox',e=>e.innerText.slice(0,500));
+  await pg.evaluate(()=>document.getElementById('ixAsk').closest('details').open=true);await pg.fill('#ixAskWhy','お客様が急いでいるため');await pg.click('#ixAsk');await pg.waitForTimeout(400);
+  const ea=(global.SENT||[]).filter(x=>x.a==='kanri.exclAsk').pop();if(!ea||ea.r.service!=='遺品整理')errs.push('紹介：了承のお願いが送られない');
+  await pg.keyboard.press('Escape');await pg.click('[data-v="partner"]');await pg.waitForTimeout(300);await (await pg.$('[data-list="partner"] tbody .row')).click();await pg.waitForTimeout(800);
+  await pg.waitForSelector('#stCalc',{timeout:3000});await pg.click('#stCalc');await pg.waitForTimeout(400);
+  const net=await pg.$eval('#stOut',e=>e.innerText);if(net.indexOf('5,500円')<0)errs.push('精算：差し引きが出ない');
+  await pg.click('#stSend');await pg.waitForTimeout(400);
+  const ss=(global.SENT||[]).filter(x=>x.a==='kanri.settleSend').pop();if(!ss||!ss.r.confirmed||ss.r.to!=='p@example.com')errs.push('精算：送信が送られない');
+  await pg.click('#stTierSave');await pg.waitForTimeout(300);const ts=(global.SENT||[]).filter(x=>x.a==='kanri.tiers'&&x.r.set).pop();if(!ts||ts.r.tiers.length!==2)errs.push('加算：保存が送られない');
+  snap['精算の欄']=await pg.$eval('#settleBox',e=>e.innerText.slice(0,800));
  }catch(e){errs.push('紹介の確認で失敗：'+e.message)}}
  probing=true;const inl=await pg.evaluate(async()=>{const e=document.createElement('script');e.textContent='window.__inl=1';document.body.appendChild(e);await new Promise(r=>setTimeout(r,100));return !!window.__inl});await pg.waitForTimeout(200);probing=false;if(inl)errs.push('混ぜ込んだ命令が動く状態です（守りの設定が効いていない）');
  const xss=await pg.evaluate(()=>window.__xss);if(xss)errs.push('危ない文字で命令が動いた（'+xss+'）');
