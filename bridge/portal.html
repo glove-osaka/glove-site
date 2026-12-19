@@ -674,7 +674,7 @@ function admCands(v){
 }
 
 /* ===== 初回メールをAIで作る ===== */
-const ADDR_JA="〒544-0033 大阪府大阪市生野区勝山南2-2-7",ADDR_EN="2-2-7 Katsuyama-minami, Ikuno-ku, Osaka 544-0033, Japan";
+const ADDR_JA="〒544-0021 大阪府大阪市生野区勝山南2-2-7",ADDR_EN="2-2-7 Katsuyama-minami, Ikuno-ku, Osaka 544-0021, Japan";
 const FOOT=l=>l==="ja"?`\n\n株式会社グローブ　GLOVE Business Bridge事務局\n${ADDR_JA}\ninfo@glove-japan.com\n今後のご連絡が不要な場合は「配信停止」とご返信ください。`:`\n\nGLOVE Inc. / GLOVE Business Bridge\n${ADDR_EN}\ninfo@glove-japan.com\nTo stop receiving our emails, simply reply "unsubscribe".`;
 const ME_DEF="株式会社グローブ（日本・大阪）。買取専門店を運営し、ブランドバッグ・時計・貴金属・宝飾・家電・生活用品などの中古品を日本国内で毎月安定して買い取っています。真贋確認と状態の等級付けをしたうえで、海外の販売店へまとめて卸すことができます。";
 function aiMail(k){const o=S.orgs[k],g=glance(o),[ok,rt]=rule(o.country);const box=$("#aibox");box.style.display="block";

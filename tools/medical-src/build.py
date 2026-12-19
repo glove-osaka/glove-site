@@ -518,7 +518,7 @@ def build_top():
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": SITE["name"], "url": SITE["base"],
           "logo": SITE["base"] + "assets/apple-touch-icon.png", "email": SITE["mail"], "areaServed": "大阪府・関西",
           "parentOrganization": {"@type": "Organization", "name": SITE["company"], "url": SITE["globe"],
-                                 "address": {"@type": "PostalAddress", "postalCode": "544-0033", "addressRegion": "大阪府", "addressLocality": "大阪市生野区", "streetAddress": "勝山南2-2-7", "addressCountry": "JP"}}}
+                                 "address": {"@type": "PostalAddress", "postalCode": "544-0021", "addressRegion": "大阪府", "addressLocality": "大阪市生野区", "streetAddress": "勝山南2-2-7", "addressCountry": "JP"}}}
     page("index.html", "", f"大阪・関西の医療・介護に関わる企業・事業者、働く方、ご本人、ご家族の総合窓口。相談・支援情報・要望・協力をウェブで受け付け、必要に応じて専門家・提携先へおつなぎします。",
          body, cur="top", extra_js=OPENING_JS, full_title=f"{SITE['name']}｜大阪・関西の医療・介護の総合窓口", ld=ld)
 
