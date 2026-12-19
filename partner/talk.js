@@ -27,7 +27,7 @@
     { cat: '家財・持ち物の整理', who: '貴金属や着物、時計が出てきたお客様', scene: '作業中に、金のアクセサリーや古い腕時計が見つかった。', talk: '「こういったお品物は、家じまい123（買取の店）で査定できます。売るかどうかは、金額を見てから決めていただいて大丈夫です。」', svc: '貴金属・ブランド品・時計などの買取（業務提携契約書のとおり、家じまい123へ）' },
     { cat: '業者選び・家族のサポート', who: 'ご兄弟の意見がまとまらないご家族', scene: '「実家をどうするか、兄と意見が合わなくて進まない」と相談された。', talk: '「家じまい123には、ご家族の話し合いの手伝いや、業者選びの相談もできます。間に入ってもらうと、話が進みやすくなることもあります。」', svc: 'ご家族への支援、業者選び・連絡調整' }
   ];
-  // 定型文（名前だけ差し込める。メールの本文は家じまい123の仕組みと同じ文）
+  // 定型文（名前だけ差し込める。メールの本文は家じまい123のシステムと同じ文）
   function clean(t, n) { t = String(t || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, n); return /https?:|www\.|@|[<>{}\[\]\\]/i.test(t) ? null : t; }
   function tpl(o) {
     var who = o.co + (o.st ? 'の' + o.st : ''), url = 'https://iejimai123.jp/shokai/?p=' + o.code + (o.st ? '&s=' + encodeURIComponent(o.st) : '');
@@ -41,7 +41,7 @@
         '▼ご相談はこちら（LINE・フォーム・電話から選べます）\n' + url + '\n\n' +
         '▼お電話の場合\n0120-659-470（受付 10:00〜18:00）\n紹介コード「' + o.code + '」とお伝えいただくとスムーズです。\n\n' +
         'ご不明な点がございましたら、' + (o.st ? o.st : '私ども') + 'までお気軽にお声がけください。\n\n' + o.co + (o.st ? '\n' + o.st : '') +
-        '\n\n――――――――――――\nこのメールは、' + o.co + ' のご依頼により、家じまい123（家じまい相談窓口）の仕組みからお送りしています。お心当たりがない場合は、お手数ですが破棄してください。'
+        '\n\n――――――――――――\nこのメールは、' + o.co + ' のご依頼により、家じまい123（家じまい相談窓口）のシステムからお送りしています。お心当たりがない場合は、お手数ですが破棄してください。'
     };
   }
   var CODE = '', SV = {};
@@ -74,7 +74,7 @@
       '<div class="fld"><label for="tkTo">お客様のメールアドレス</label><input type="email" id="tkTo" maxlength="120" placeholder="例：sato@example.com"></div>' +
       '<label class="chk" style="display:block;margin:8px 0"><input type="checkbox" id="tkOk"> お客様から、このご案内をメールで送ってよいと同意をいただきました（必須）</label>' +
       '<p class="err" id="tkMErr" role="alert"></p><button type="button" class="btn" id="tkMailGo">このメールを送る</button>' +
-      '<p class="hint">メールは家じまい123の仕組みから送られ、お客様が返信すると貴社のメールアドレスに届きます。1日20通まで、同じ方へは6時間あけて送れます。</p></details>';
+      '<p class="hint">メールは家じまい123のシステムから送られ、お客様が返信すると貴社のメールアドレスに届きます。1日20通まで、同じ方へは6時間あけて送れます。</p></details>';
   }
   document.addEventListener('input', function (e) { if (e.target && /^tk(Co|St|Cn)$/.test(e.target.id)) redraw(); });
   document.addEventListener('change', function (e) { if (e.target && e.target.name === 'tkCoSel') redraw(); });
