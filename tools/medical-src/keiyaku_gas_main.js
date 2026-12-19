@@ -527,7 +527,7 @@ function payMail_(o) {
     return;
   }
   var body = who + "\n\n" + ISSUER.service + "へのご入会のお手続き、ありがとうございました。\n初回の会費のお振込みについてご案内します。\n\n" +
-    "■お振込み額（税込）：" + yen(c.first) + (c.pay === "year" ? "（年間払い：" + c.startText.replace(/\d+日$/, "") + "からの12か月分）" : "（月払い：" + c.startText.replace(/\d+日$/, "") + "分）") + "\n" +
+    "■お振込み額（税込）：" + yen(c.first) + (c.pay === "year" ? "（年間払い：" + c.startText.replace(/\d+日$/, "") + "からの12か月分）" : "（月払い：" + c.startText.replace(/\d+日$/, "") + "分）") + (c.entry ? "\n　内訳：会費 " + yen(c.fee1) + "＋入会金 " + yen(c.entry) : "") + "\n" +
     "■お振込みの期限：" + c.dueText + "\n" +
     "■お振込先：\n" + bank + "\n" +
     "■お振込みの名義：ご依頼人名の前に、番号「" + kana + "」を入れてください（例：" + kana + " " + (o.party_company || o.party_name) + "）\n" +
@@ -547,7 +547,7 @@ function invoiceText_(o, c, who) {
     "宛名：" + who + "\n" +
     "発行日：" + d + "\n" +
     "請求番号：" + o.id + "-" + String(c.start || "").slice(0, 7).replace("-", "") + "\n" +
-    "内容：" + ISSUER.service + "　" + kind + "\n" +
+    "内容：" + ISSUER.service + "　" + kind + (c.entry ? "　" + yen(c.fee1) + "\n　　　入会金（初回のみ）　" + yen(c.entry) : "") + "\n" +
     "ご請求額（税込）：" + yen(amt) + "\n" +
     "　10％対象：" + yen(amt) + "（うち消費税 " + yen(tax) + "）\n" +
     "お支払期限：" + c.dueText + "\n" +

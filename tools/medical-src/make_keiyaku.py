@@ -658,8 +658,8 @@ function onTc(){var m=$('tcMode').value;$('tcFeeBox').hidden=$('tcNoFee').checke
 ['tcBiz','tcNoFee','tcMode','tcRate','tcAmt','tcOther','tcTerm','tcClose','tcPay','tcFee','note'].forEach(function(id){$(id).addEventListener('input',function(){if(!$('tcBox').hidden)onTc()});$(id).addEventListener('change',function(){if(!$('tcBox').hidden)onTc()})});
 function cur(){var k=$('tpl').value;return TPL.filter(function(x){return x.key===k})[0]}
 function cond(){return{type:$('cType').value,pay:$('cPay').value,sites:$('cSites').value,staff:$('cStaff').value,start:$('cStart').value,referrer:$('cRef').value.trim(),founder:$('cFounder').checked,entryFee:$('cEntry').value.trim()}}
-function onCond(){var t=$('cType').value;$('cSitesBox').hidden=t!=='hojin';$('cStaffBox').hidden=t==='kyosan';$('cEntryBox').hidden=$('cFounder').checked;
- var o=K.normCond(cond());$('cFee').textContent='月額 '+K.yen(o.monthly)+'　／　初回のお振込み '+K.yen(o.first)+'（'+o.dueText+'まで）　／　契約期間 '+o.startText+'〜'+o.endText;$('prev').hidden=true}
+function onCond(){var t=$('cType').value;$('cSitesBox').hidden=t!=='hojin';$('cStaffBox').hidden=t==='kyosan';$('cEntryBox').hidden=true;
+ var o=K.normCond(cond());$('cFee').textContent='月額 '+K.yen(o.monthly)+'　／　入会金 '+o.entryNote+'　／　初回のお振込み '+K.yen(o.first)+'（'+o.dueText+'まで）　／　契約期間 '+o.startText+'〜'+o.endText;$('prev').hidden=true}
 ['cType','cPay','cSites','cStaff','cStart','cRef','cFounder','cEntry'].forEach(function(id){$(id).addEventListener('input',onCond);$(id).addEventListener('change',onCond)});
 function preKeys(){return[].map.call($('fieldChk').querySelectorAll('input:checked'),function(i){return i.value}).filter(function(k){return k!=='birth'&&k!=='bank'})}
 function drawPre(){var old={};[].forEach.call($('preBox').querySelectorAll('input'),function(i){old[i.dataset.k]=i.value});
