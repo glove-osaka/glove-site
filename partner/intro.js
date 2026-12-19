@@ -5,13 +5,16 @@
   function yen(n) { return (Number(n) || 0).toLocaleString('ja-JP') + '円'; }
   function api(a, d) { return window.keiyakuApi(a, d); }
   var DESC = {
-    '家財・持ち物の整理': '家の中の片付け、遺品整理、生前整理、使える物の買取',
+    '家財・持ち物の整理': '家の中や外のお片付けや整理・不用品の処分・価値があるか分からない物の鑑定と売りたい物の買取・遺品整理・生前整理',
     '暮らし・住み替え': '施設への入居や引越し、次の住まい探し、退去の手続き、毎月の支出の見直し',
     '住まい・不動産': '空き家の管理、売却や活用、自宅を活かした資金づくり、修繕・建替え・解体',
     '相続・各種手続き': '相続や遺言、名義変更などの手続き（専門家へおつなぎします）',
     'シニアライフサポート': '身元保証・身元引受、見守り、緊急連絡先の代行、亡くなった後の手続き、終活・生活の支え',
     '業者選び・家族のサポート': '業者選びと連絡の調整、ご家族の話し合いの手伝い、将来への備え'
   };
+  // 提携先ページでの見せ方（中の名前はそのまま。1つの項目を、分かりやすい言葉に分けて見せる）
+  var LABEL = { '家財整理・不用品買取': ['不用品回収', 'お片付け代行', '鑑定と買取'] };
+  function lab(s) { return LABEL[s] || [s]; }
   var D = null;
   window.introView = function () {
     var v = $('v-intro'); v.innerHTML = '<section class="card"><p class="hint">読み込み中…</p></section>';
@@ -26,7 +29,7 @@
       '<li>貴金属・ブランド品・時計などの買取は、業務提携契約書のとおり家じまい123（買取大吉）で承ります。</li></ul>' +
       '<div class="tbl"><table class="list"><thead><tr><th>分野</th><th>ご案内できるサービス</th><th>内容</th></tr></thead><tbody>' +
       Object.keys(r.catalog || {}).map(function (k) {
-        return '<tr><td><b>' + esc(k) + '</b></td><td>' + r.catalog[k].map(function (s) { return mine.indexOf(s) >= 0 ? '<span class="tag done" title="家じまい123からは提案しません">' + esc(s) + '（貴社の業務）</span>' : esc(s); }).join('、') + '</td><td><small>' + esc(DESC[k] || '') + '</small></td></tr>';
+        return '<tr><td><b>' + esc(k) + '</b></td><td>' + [].concat.apply([], r.catalog[k].map(function (s) { return lab(s).map(function (t) { return mine.indexOf(s) >= 0 ? '<span class="tag done" title="家じまい123からは提案しません">' + esc(t) + '（貴社の業務）</span>' : esc(t); }); })).join('、') + '</td><td><small>' + esc(DESC[k] || '') + '</small></td></tr>';
       }).join('') + '</tbody></table></div>' +
       '<p class="hint">お客様へは「家じまい123なら、ほかのお困りごともまとめて相談できます」とお伝えください。相談は無料です。</p></section>';
     var site = (window.KEIYAKU_SITE_URL || 'https://iejimai123.jp/'), url = site + 'contact/?p=' + encodeURIComponent(r.code || ''), tp = r.tier || { count: 0, plus: 0 }, ts = (r.tiers || []).slice().sort(function (a, b) { return a.min - b.min; });
@@ -52,7 +55,7 @@
       '<div class="fld"><label for="inArea">地域</label><input type="text" id="inArea" maxlength="120" placeholder="例：大阪府 堺市"></div>' +
       '<fieldset class="fld"><legend>ご案内したいサービス（いくつでも）</legend>' + all.map(function (s, i) {
         var m = mine.indexOf(s) >= 0;
-        return '<label style="display:inline-block;margin:4px 14px 4px 0' + (m ? ';opacity:.5' : '') + '"><input type="checkbox" class="inSvc" value="' + esc(s) + '"' + (m ? ' disabled title="貴社の業務です"' : '') + '> ' + esc(s) + (m ? '（貴社の業務）' : '') + '</label>';
+        return '<label style="display:inline-block;margin:4px 14px 4px 0' + (m ? ';opacity:.5' : '') + '"><input type="checkbox" class="inSvc" value="' + esc(s) + '"' + (m ? ' disabled title="貴社の業務です"' : '') + '> ' + esc(lab(s).join('・')) + (m ? '（貴社の業務）' : '') + '</label>';
       }).join('') + '</fieldset>' +
       '<div class="fld"><label for="inWorry">お困りごと・お客様のご様子</label><textarea id="inWorry" rows="4" maxlength="2000"></textarea></div>' +
       '<div class="fld"><label for="inNote">家じまい123への申し送り（お客様には見せません）</label><textarea id="inNote" rows="2" maxlength="1000" placeholder="例：平日の午前中がつながりやすい"></textarea></div>' +
