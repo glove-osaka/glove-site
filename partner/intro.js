@@ -40,6 +40,7 @@
       '<div class="fld"><label for="inUrl">紹介用URL</label><input type="text" id="inUrl" readonly value="' + esc(url) + '"></div>' +
       '<div class="btns"><button type="button" class="btn o" id="inCopy">URLをコピーする</button> <a class="btn o" href="' + esc(site + 'partner/card.html?p=' + encodeURIComponent(r.code || '')) + '" target="_blank" rel="noopener">紹介カードを印刷する</a></div>' +
       '<p class="hint">電話で相談するお客様には「紹介コード <b>' + esc(r.code || '') + '</b>」をお伝えください。同じお客様が先に家じまい123へ相談していた場合は、先の受付が優先になります。</p></section>';
+    if (window.talkHtml) h += window.talkHtml(url, r.code || '', mine);
     var all = []; Object.keys(r.catalog || {}).forEach(function (k) { r.catalog[k].forEach(function (s) { all.push(s); }); });
     h += '<section class="card"><h2>紹介する</h2>' +
       '<div class="fld"><label for="inName">お客様のお名前（必須）</label><input type="text" id="inName" maxlength="60" autocomplete="off"></div>' +
