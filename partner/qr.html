@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBF6EC">
+<title>紹介QR｜家じまい123</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
+<style>
+:root{--pine:#1D4A3D;--cream:#FBF6EC;--sand:#F1E6D2;--gold:#C99A45;--ink:#24312B;--soft:#5F6E66}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--ink);background:var(--cream);display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 18px 24px;text-align:center}
+.brand{display:flex;align-items:center;gap:8px;justify-content:center}
+.brand svg{width:32px;height:32px}
+.brand b{font-family:"BIZ UDPMincho",serif;font-size:20px;color:var(--pine);letter-spacing:.06em}
+h1{font-family:"BIZ UDPMincho",serif;font-size:24px;line-height:1.5;margin:14px 0 4px}
+.lead{font-size:15px;color:var(--soft);line-height:1.7}
+.qr{width:min(78vw,360px);margin:16px auto 10px;background:#fff;border-radius:22px;padding:12px;box-shadow:0 2px 10px rgba(29,74,61,.12)}
+.qr svg{display:block;width:100%;height:auto}
+.how{font-size:17px;font-weight:700;color:var(--pine);line-height:1.6}
+.by{margin-top:10px;font-size:15px;color:var(--ink);line-height:1.6}
+.by b{color:var(--pine)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chips span{background:#fff;border:1px solid #E5DAC6;border-radius:99px;padding:3px 12px;font-size:13px;color:var(--soft)}
+details{margin-top:18px;width:min(92vw,420px);text-align:left;background:#fff;border-radius:14px;padding:12px 16px;font-size:15px}
+summary{font-weight:700;color:var(--pine);cursor:pointer}
+label{display:block;margin-top:10px;font-size:14px;font-weight:700}
+input{width:100%;font:inherit;font-size:17px;padding:9px 12px;border:1px solid #b9c3bd;border-radius:10px;margin-top:4px}
+.err{color:#a12a2a;font-size:17px;margin-top:30px;line-height:1.8}
+.note{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1D4A3D"/><path d="M14 31 32 16l18 15" fill="none" stroke="#F3EBDD" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 28v20h26V28" fill="none" stroke="#F3EBDD" stroke-width="4.5" stroke-linejoin="round"/><path d="M27 48V37h10v11" fill="none" stroke="#D6B278" stroke-width="4" stroke-linejoin="round"/></svg><b>家じまい123</b></div>
+<div id="main"></div>
+<script src="../js/qr.js?v=20261219b"></script>
+<script>
+(function(){
+ function E(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var q=new URLSearchParams(location.search),p=(q.get('p')||'').trim(),m=document.getElementById('main');
+ if(!/^P-\d{6}-\d{4}$/.test(p)){m.innerHTML='<p class="err">この画面のURLが正しくありません。<br>提携先ページの「スマホでQRを見せる」から開いてください。</p>';return}
+ var sv={};try{sv=JSON.parse(localStorage.getItem('iej-qr')||'{}')}catch(e){}
+ var n=(q.get('n')||sv.n||'').slice(0,30),s=(sv.s||'').slice(0,12);
+ function draw(){
+  var url='https://iejimai123.jp/shokai/?p='+p+(s?'&s='+encodeURIComponent(s):'');
+  var qr='';try{qr=window.iejQR(url,'#1D4A3D')}catch(e){s='';url='https://iejimai123.jp/shokai/?p='+p;qr=window.iejQR(url,'#1D4A3D')}
+  m.innerHTML='<h1>実家のこと、<br>まとめて相談できます。</h1><p class="lead">片付け・住まい・相続・空き家のこと。相談は無料です。</p>'+
+   '<div class="qr">'+qr+'</div><p class="how">スマートフォンのカメラで<br>読み取ってください</p>'+
+   '<div class="chips"><span>LINEで相談</span><span>フォームで相談</span><span>電話で相談</span></div>'+
+   (n||s?'<p class="by">'+(n?'ご紹介　<b>'+E(n)+'</b>':'')+(n&&s?'<br>':'')+(s?'担当　<b>'+E(s)+'</b>':'')+'</p>':'')+
+   '<details><summary>会社名・担当者を変える（貴社の方だけ）</summary><label>会社名・お店の名前<input id="eN" maxlength="30" value="'+E(n)+'"></label><label>担当者のお名前（空でも大丈夫です）<input id="eS" maxlength="12" value="'+E(s)+'" placeholder="例：山田"></label>'+
+   '<p class="note">このスマートフォンに覚えておきます。担当者名を入れると、紹介した担当者まで記録されます。<br>紹介コード '+E(p)+'</p></details>';
+  var eN=document.getElementById('eN'),eS=document.getElementById('eS');
+  function save(){n=eN.value.trim();s=eS.value.trim();try{localStorage.setItem('iej-qr',JSON.stringify({n:n,s:s}))}catch(e){}var o=document.querySelector('details').open;draw();document.querySelector('details').open=o}
+  eN.onchange=save;eS.onchange=save;
+ }
+ draw();
+ try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){})}catch(e){}
+})();
+</script>
+</body>
+</html>

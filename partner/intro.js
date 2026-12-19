@@ -39,17 +39,17 @@
         return '<tr><td><b>' + esc(k) + '</b></td><td>' + show(k, r.catalog[k]).map(function (x) { return mine.indexOf(x[1]) >= 0 ? '<span class="tag done" title="家じまい123からは提案しません">' + esc(x[0]) + '（貴社の業務）</span>' : esc(x[0]); }).join('、') + '</td><td><small>' + esc(DESC[k] || '') + '</small></td></tr>';
       }).join('') + '</tbody></table></div>' +
       '<p class="hint">お客様へは「家じまい123なら、ほかのお困りごともまとめて相談できます」とお伝えください。相談は無料です。</p></section>';
-    var site = (window.KEIYAKU_SITE_URL || 'https://iejimai123.jp/'), url = site + 'contact/?p=' + encodeURIComponent(r.code || ''), tp = r.tier || { count: 0, plus: 0 }, ts = (r.tiers || []).slice().sort(function (a, b) { return a.min - b.min; });
+    var site = (window.KEIYAKU_SITE_URL || 'https://iejimai123.jp/'), url = site + 'shokai/?p=' + encodeURIComponent(r.code || ''), pn = encodeURIComponent(String(window.PT_NAME || '').slice(0, 30)), tp = r.tier || { count: 0, plus: 0 }, ts = (r.tiers || []).slice().sort(function (a, b) { return a.min - b.min; });
     var nx = ts.filter(function (t) { return tp.count < Number(t.min); })[0];
     h += '<section class="card"><h2>貴社の取次手数料の率</h2>' +
       '<p>今の率：<b style="font-size:1.3em">' + (rate ? esc(rate) + '％' : '（業務提携契約書で決めた率）') + '</b>' + (tp.plus ? '<br><small>基本 ' + esc(r.base) + '％ ＋ 紹介実績の上乗せ ' + esc(tp.plus) + '％（直近1年の紹介 ' + esc(tp.count) + '件）</small>' : '<br><small>直近1年の紹介 ' + esc(tp.count) + '件</small>') + '</p>' +
       (ts.length ? '<p>紹介が多いほど、率が上がります：' + ts.map(function (t) { return '<span class="tag' + (tp.count >= Number(t.min) ? ' done' : '') + '">' + esc(t.min) + '件以上で ＋' + esc(t.plus) + '％</span>'; }).join(' ') + '</p>' : '') +
       (nx ? '<p class="hint">あと <b>' + (Number(nx.min) - tp.count) + '件</b> の紹介で ＋' + esc(nx.plus) + '％ になります。率は、紹介を受けた時点のものが、そのお客様に使われます。</p>' : '') + '</section>';
     h += '<section class="card"><h2>貴社専用の紹介用URL・紹介カード</h2>' +
-      '<p>お客様が下のURLから家じまい123に相談すると、<b>自動で貴社からの紹介</b>として記録されます。メールやLINEでお客様に送ってください。</p>' +
+      '<p>お客様が下のURL（またはQRコード）から家じまい123に相談すると、LINE・フォーム・電話のどれで相談しても、<b>貴社からの紹介</b>として記録されます。メールやLINEでお客様に送ってください。</p>' +
       '<div class="fld"><label for="inUrl">紹介用URL</label><input type="text" id="inUrl" readonly value="' + esc(url) + '"></div>' +
       (window.iejQR && r.code ? '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0"><div style="width:132px;background:#fff;border:1px solid #d8ded9;border-radius:12px;padding:6px">' + window.iejQR(url, '#1D4A3D') + '</div><p class="hint" style="margin:0;flex:1;min-width:180px">お客様のスマートフォンで、この画面のQRコードを読み取ってもらうこともできます。読み取った先の相談は、貴社からのご紹介として記録されます。</p></div>' : '') +
-      '<div class="btns"><button type="button" class="btn o" id="inCopy">URLをコピーする</button> <a class="btn o" href="' + esc(site + 'partner/card.html?p=' + encodeURIComponent(r.code || '')) + '" target="_blank" rel="noopener">紹介カードを印刷する</a></div>' +
+      '<div class="btns"><button type="button" class="btn o" id="inCopy">URLをコピーする</button> <a class="btn" href="' + esc(site + 'partner/qr.html?p=' + encodeURIComponent(r.code || '') + '&n=' + pn) + '" target="_blank" rel="noopener">スマホでQRを見せる</a> <a class="btn o" href="' + esc(site + 'partner/card.html?p=' + encodeURIComponent(r.code || '') + '&n=' + pn) + '" target="_blank" rel="noopener">紹介カードを印刷する</a></div>' +
       '<p class="hint">電話で相談するお客様には「紹介コード <b>' + esc(r.code || '') + '</b>」をお伝えください。同じお客様が先に家じまい123へ相談していた場合は、先の受付が優先になります。</p></section>';
     if (window.talkHtml) h += window.talkHtml(url, r.code || '', mine);
     var all = []; Object.keys(r.catalog || {}).forEach(function (k) { r.catalog[k].forEach(function (s) { all.push(s); }); });

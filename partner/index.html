@@ -170,9 +170,9 @@
 <script src="../keiyaku/config.js"></script>
 <script src="../keiyaku/api.js"></script>
 <script src="renshu.js?v=20261219d"></script>
-<script src="../js/qr.js?v=20261219"></script>
+<script src="../js/qr.js?v=20261219b"></script>
 <script src="talk.js?v=20261219b"></script>
-<script src="intro.js?v=20261219k"></script>
+<script src="intro.js?v=20261219l"></script>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)},api=window.keiyakuApi;
@@ -209,7 +209,7 @@ function start(){$('gate').hidden=true;$('tabs').hidden=false;
 
 /* ---- 一覧 ---- */
 var OPEN=['依頼済み','見積もり中','成約'];
-function home(invOnly){return api('pt.home').then(function(r){H=r;PROG=r.prog||[];STAT=r.statuses||[];$('homeT').textContent=r.partner.name+' さんに取り次がれた案件';drawHome();drawInvAll()}).catch(function(e){$('refRows').innerHTML='<tr><td colspan="6" class="err">'+esc(e.message)+'</td></tr>'})}
+function home(invOnly){return api('pt.home').then(function(r){H=r;try{window.PT_NAME=String(r.partner&&r.partner.name||'')}catch(e){}PROG=r.prog||[];STAT=r.statuses||[];$('homeT').textContent=r.partner.name+' さんに取り次がれた案件';drawHome();drawInvAll()}).catch(function(e){$('refRows').innerHTML='<tr><td colspan="6" class="err">'+esc(e.message)+'</td></tr>'})}
 function drawHome(){var q=$('hq').value.trim(),f=$('hf').value,t=today();
  var L=H.refs.filter(function(r){if(q&&[r.id,r.service,r.cat1,r.cat2,r.area,r.cust].join(' ').indexOf(q)<0)return false;if(f==='open'&&OPEN.indexOf(r.status)<0)return false;if(f==='done'&&OPEN.indexOf(r.status)>=0)return false;return true});
  var todo=[],nu=H.refs.filter(function(r){return !r.pg_updated&&OPEN.indexOf(r.status)>=0}),due=H.refs.filter(function(r){return r.pg_next_date&&r.pg_next_date<=t&&OPEN.indexOf(r.status)>=0});

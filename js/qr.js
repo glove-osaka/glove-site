@@ -1,10 +1,10 @@
-/* 家じまい123 自作のQRコード作成（バイトモード・誤り訂正M・型番1〜6）。外部の部品は使っていません。
+/* 家じまい123 自作のQRコード作成（バイトモード・誤り訂正M・型番1〜9）。外部の部品は使っていません。
    使い方：iejQR('https://...') → SVGの文字列 */
 (function (g) {
   'use strict';
   // 型番ごとの総コード語数・誤り訂正の語数（1ブロックあたり）・ブロック数（誤り訂正レベルM）
-  var TOTAL = [0, 26, 44, 70, 100, 134, 172], ECW = [0, 10, 16, 26, 18, 24, 16], BLK = [0, 1, 1, 1, 2, 2, 4];
-  var ALIGN = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]];
+  var TOTAL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292], ECW = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BLK = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5];
+  var ALIGN = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46]];
   var EXP = new Array(512), LOG = new Array(256);
   (function () { var x = 1; for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; } for (i = 255; i < 512; i++) EXP[i] = EXP[i - 255]; })();
   function mul(a, b) { return a && b ? EXP[LOG[a] + LOG[b]] : 0; }
@@ -17,7 +17,7 @@
   function utf8(s) { var o = []; s = unescape(encodeURIComponent(s)); for (var i = 0; i < s.length; i++) o.push(s.charCodeAt(i)); return o; }
   function make(text) {
     var bytes = utf8(text), ver = 0;
-    for (var v = 1; v <= 6; v++) { var cap = TOTAL[v] - ECW[v] * BLK[v]; if (4 + 8 + bytes.length * 8 <= cap * 8) { ver = v; break; } }
+    for (var v = 1; v <= 9; v++) { var cap = TOTAL[v] - ECW[v] * BLK[v]; if (4 + 8 + bytes.length * 8 <= cap * 8) { ver = v; break; } }
     if (!ver) throw new Error('QRにするには文字が長すぎます');
     var dataCap = TOTAL[ver] - ECW[ver] * BLK[ver], bits = [];
     function put(val, n) { for (var i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
@@ -53,6 +53,8 @@
       for (i = 8; i < 15; i++) setF(8, size - 15 + i, gb(i));
       setF(8, size - 8, true);
     }
+    if (ver >= 7) { var rv = ver; for (i = 0; i < 12; i++) rv = (rv << 1) ^ ((rv >>> 11) * 0x1F25); var vb = (ver << 12) | rv;
+      for (i = 0; i < 18; i++) { var c = ((vb >>> i) & 1) !== 0, a = size - 11 + i % 3, bb = Math.floor(i / 3); setF(a, bb, c); setF(bb, a, c); } }
     format(0); // 場所を確保
     var n = 0;
     for (var right = size - 1; right >= 1; right -= 2) {

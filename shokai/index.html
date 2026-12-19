@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ご相談の方法を選んでください｜家じまい123</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap">
+<style>
+:root{--pine:#1D4A3D;--cream:#FBF6EC;--sand:#F1E6D2;--gold:#C99A45;--ink:#24312B;--soft:#5F6E66;--line:#06C755}
+*{box-sizing:border-box;margin:0}
+body{font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--ink);background:var(--cream);font-size:18px;line-height:1.8}
+main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:40px;height:40px}
+.brand b{font-family:"BIZ UDPMincho",serif;font-size:24px;color:var(--pine);letter-spacing:.06em}
+h1{font-family:"BIZ UDPMincho",serif;font-size:26px;line-height:1.5;margin:22px 0 8px}
+.lead{color:var(--soft);font-size:16px}
+.ref{display:inline-block;margin-top:12px;background:#fff;border:1px solid #E5DAC6;border-radius:99px;padding:4px 14px;font-size:14px;color:var(--soft)}
+.card{background:#fff;border-radius:18px;padding:22px 20px;margin-top:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.card p{font-size:16px;color:var(--soft)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:12px;border-radius:14px;font-size:19px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.b-line{background:var(--line);color:#fff}
+.b-line2{background:#fff;color:#067A36;border:2px solid var(--line)}
+.b-form{background:var(--pine);color:#fff}
+.b-tel{background:#fff;color:var(--pine);border:2px solid var(--pine)}
+.step{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--sand);color:var(--pine);font-size:14px;font-weight:700;flex:none}
+.small{font-size:14px;color:var(--soft);margin-top:8px}
+.free{display:inline-block;background:var(--gold);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:1px 10px;vertical-align:2px}
+footer{margin-top:28px;font-size:13px;color:var(--soft);text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1D4A3D"/><path d="M14 31 32 16l18 15" fill="none" stroke="#F3EBDD" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 28v20h26V28" fill="none" stroke="#F3EBDD" stroke-width="4.5" stroke-linejoin="round"/><path d="M27 48V37h10v11" fill="none" stroke="#D6B278" stroke-width="4" stroke-linejoin="round"/></svg><b>家じまい123</b></div>
+<h1>実家のこと、<br>まとめて相談できます。</h1>
+<p class="lead">片付け・住まい・相続・空き家のこと。<span class="free">相談無料</span><br>お好きな方法でご連絡ください。</p>
+<p class="ref" id="ref" hidden></p>
+
+<section class="card"><h2>LINEで相談する</h2>
+<p>いちばん手軽です。2つのボタンを順番に押してください。</p>
+<a class="btn b-line" id="lnAdd" href="https://lin.ee/U8w26AP" target="_blank" rel="noopener"><span class="step" style="background:#fff">1</span>友だち追加する</a>
+<a class="btn b-line2" id="lnMsg" href="#" target="_blank" rel="noopener"><span class="step">2</span>紹介コードを送る</a>
+<p class="small">2つ目のボタンを押すと、紹介コードが入った文章が出ます。そのまま送ってください。ご相談の内容は、続けて書いていただいて大丈夫です。</p>
+</section>
+
+<section class="card"><h2>フォームで相談する</h2>
+<p>お名前とご連絡先だけで送れます（24時間受付）。</p>
+<a class="btn b-form" id="fm" href="../contact/">相談フォームを開く</a>
+</section>
+
+<section class="card"><h2>電話で相談する</h2>
+<p>受付 10:00〜18:00。「紹介コード」をお伝えいただくとスムーズです。</p>
+<a class="btn b-tel" href="tel:0120659470">0120-659-470 に電話する</a>
+</section>
+<footer>家じまい123（家じまい相談窓口）<br>ご紹介いただいた内容は、ご相談への対応のためだけに使います。</footer>
+</main>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search),p=(q.get('p')||'').trim(),s=(q.get('s')||'').trim().slice(0,20),ok=/^P-\d{6}-\d{4}$/;
+ if(!ok.test(p)){try{var o=JSON.parse(localStorage.getItem('iejimai-ref')||'null');if(o&&ok.test(o.p)&&Date.now()-o.t<90*864e5){p=o.p;s=s||o.s||''}}catch(e){}}
+ if(!ok.test(p)){p=''}
+ if(p){try{localStorage.setItem('iejimai-ref',JSON.stringify({p:p,s:s,t:Date.now()}))}catch(e){}
+  var r=document.getElementById('ref');r.textContent='紹介コード '+p+(s?'（ご案内：'+s+'）':'');r.hidden=false;
+  document.getElementById('fm').href='../contact/?p='+encodeURIComponent(p)+(s?'&s='+encodeURIComponent(s):'')}
+ var t='家じまい123に相談したいです。'+(p?'\n紹介コード：'+p:'')+(s?'\n紹介担当：'+s:'');
+ document.getElementById('lnMsg').href='https://line.me/R/oaMessage/%40425violr/?'+encodeURIComponent(t);
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;try{if(window.gtag)gtag('event',a.id==='fm'?'contact_click':/tel:/.test(a.href)?'tel_click':'line_click',{page_path:'/shokai/'})}catch(x){}},true);
+})();
+</script>
+</body>
+</html>
