@@ -48,6 +48,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  h+='<p class="err" id="errE" role="alert"></p><div class="btns sticky-btns"><button class="btn" type="button" id="eSave">'+(t==='partner'&&!isNew&&!isAdm()?'（担当者は保存できません）':'保存する')+'</button><button class="btn o" type="button" data-close="'+v+'">一覧に戻る</button></div>';
  if(t==='case'&&!isNew){
   if(window.custNoteHtml)h+=sub('お客様の注意点（成約につながるための共有・お客様には見せません）',custNoteHtml(o));
+  if(window.susumiHtml&&isAdm())h+=sub('お客様の進み具合ページ・まとめ見積り（お客様に見せるもの）',susumiHtml(o));
   if(o.status==='完了'&&isAdm())h+=sub('クチコミのお願い（Googleビジネスプロフィール）','<div id="rvBox"><p class="hint">読み込み中…</p></div>');
   if(r.intro)h+=sub('提携先からの紹介・独占業務・取次手数料','<div id="introBox"><p class="hint">読み込み中…</p></div>','intro');
   h+=sub('振り分け（お客様が選んだ内容ごとの取次ぎ先）',(o.suggest&&o.suggest.length?'<ul class="ul">'+o.suggest.map(function(x){return '<li><b>'+esc(x.service)+'</b>　'+(x.exclusive?'<span class="tag" style="background:#fdecc8">紹介元の独占業務（ほかへ取り次げません）</span> ':'')+(x.assigned?'<span class="tag done">取次ぎ済み：'+esc(x.assigned)+'</span>':'')+'<div class="asg">'+x.partners.concat(x.builtins||[]).map(function(p){return '<button type="button" class="small-btn'+(p.builtin?' o':'')+'" data-assign="'+esc(p.id)+'" data-svc="'+esc(x.service)+'">'+esc(p.name)+'</button>'}).join('')+'</div></li>'}).join('')+'</ul>':'<p class="hint">お客様が選んだ内容がありません。下の「＋ 取次ぎを追加」から選んでください。</p>'),'route');

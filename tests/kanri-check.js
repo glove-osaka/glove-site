@@ -47,6 +47,8 @@ function answer(a,d){switch(a){
  case 'kanri.claims':return{list:[{id:'TC-1',date:'2026-12-01',n:2,sub:10000,total:11000,status:'請求済み',partner_id:'P-1',partner_name:X,bank:{bank:X,branch:X,type:'普通',number:'1234567',holder:X}}]};
  case 'kanri.claimPaid':return{total:11000};
  case 'kanri.custNote':return{cust_note:JSON.stringify(d.cust)};
+ case 'kanri.pgLink':return{url:d.stop?'':'https://iejimai123.jp/susumi/?t='+'a'.repeat(40)};
+ case 'kanri.matome':return d.save?{matome:Object.assign({},d.matome,{at:'2026-12-20'}),url:'https://iejimai123.jp/susumi/?t='+'a'.repeat(40)}:{matome:{},draft:[{svc:'家財整理・不用品買取',amount:200000,tax:'ex'}],url:''};
  case 'kanri.review':return{url:'https://g.page/r/TEST/review',to:'c@example.com',subject:'【家じまい123】ご相談のお礼とクチコミのお願い',body:'様\n▼ご投稿はこちら\nhttps://g.page/r/TEST/review',sent:''};
  case 'kanri.reviewSend':return{sent:X};
  case 'kanri.reviewMark':return{sent:X};
@@ -141,6 +143,13 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
   await pg.evaluate(()=>{let e=document.getElementById('cnSaveA');while(e){if(e.tagName==='DETAILS')e.open=true;if(e.hidden)e.hidden=false;e=e.parentElement}});
   await pg.selectOption('#cnDecA','お子さま');await pg.fill('#cnPersA','ていねいな説明が好き');await pg.click('#cnSaveA');await pg.waitForTimeout(300);
   const cn=(global.SENT||[]).filter(x=>x.a==='kanri.custNote').pop();if(!cn||cn.r.cust.dec!=='お子さま')errs.push('注意点：保存が送られない');
+  await pg.evaluate(()=>{let e=document.getElementById('sgBox');while(e){if(e.tagName==='DETAILS')e.open=true;if(e.hidden)e.hidden=false;e=e.parentElement}});
+  await pg.click('[data-sg="make"]');await pg.waitForTimeout(300);if(!(await pg.$eval('#sgBox',e=>e.innerText)).includes('susumi/?t='))errs.push('進み具合：URLが出ない');
+  await pg.click('[data-sg="mt"]');await pg.waitForTimeout(300);if(!(await pg.$eval('#sgTot',e=>e.textContent)).includes('220,000円'))errs.push('まとめ見積り：合計が出ない');
+  await pg.click('[data-sg="add"]');await pg.fill('#sgMt .sg-row:nth-child(2) .sg-svc','不動産の売却');await pg.fill('#sgMt .sg-row:nth-child(2) .sg-amt','33000');await pg.selectOption('#sgMt .sg-row:nth-child(2) .sg-tax','in');await pg.waitForTimeout(100);
+  if(!(await pg.$eval('#sgTot',e=>e.textContent)).includes('253,000円'))errs.push('まとめ見積り：行を足した合計が違う');
+  await pg.click('[data-sg="pub"]');await pg.waitForTimeout(300);const mt=(global.SENT||[]).filter(x=>x.a==='kanri.matome'&&x.r.save).pop();if(!mt||!mt.r.matome.pub||mt.r.matome.items.length!==2)errs.push('まとめ見積り：公開が送られない');
+  if(!(await pg.$eval('#sgBox',e=>e.innerText)).includes('お客様のページに出ています'))errs.push('まとめ見積り：公開の表示が出ない');
   await pg.keyboard.press('Escape');await pg.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());window.openClaims()});await pg.waitForTimeout(500);
   await pg.click('[data-clpaid="TC-1"]');await pg.waitForTimeout(400);
   const cp=(global.SENT||[]).filter(x=>x.a==='kanri.claimPaid').pop();if(!cp||!cp.r.confirmed||cp.r.claim_id!=='TC-1')errs.push('請求：支払い済みが送られない');
