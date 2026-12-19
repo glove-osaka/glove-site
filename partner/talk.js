@@ -27,12 +27,71 @@
     { cat: '家財・持ち物の整理', who: '貴金属や着物、時計が出てきたお客様', scene: '作業中に、金のアクセサリーや古い腕時計が見つかった。', talk: '「こういったお品物は、家じまい123（買取の店）で査定できます。売るかどうかは、金額を見てから決めていただいて大丈夫です。」', svc: '貴金属・ブランド品・時計などの買取（業務提携契約書のとおり、家じまい123へ）' },
     { cat: '業者選び・家族のサポート', who: 'ご兄弟の意見がまとまらないご家族', scene: '「実家をどうするか、兄と意見が合わなくて進まない」と相談された。', talk: '「家じまい123には、ご家族の話し合いの手伝いや、業者選びの相談もできます。間に入ってもらうと、話が進みやすくなることもあります。」', svc: 'ご家族への支援、業者選び・連絡調整' }
   ];
-  function msgs(url, code) {
-    return [
-      ['LINE・ショートメール用（短い）', '先日お話しした、私どもの提携先「家じまい123」の相談窓口です。住み替え・空き家・相続の手続き・身元保証など、家のことをまとめて無料で相談できます。私からの紹介なので、ご事情は先にお伝えしておきます。\n' + url + '\nお電話の場合は 0120-659-470 で、紹介コード「' + code + '」とお伝えください。'],
-      ['メール用（ていねい）', '件名：家じまいのご相談窓口のご案内\n\n先日はありがとうございました。\nお話しの中で出ました、お住まいやお手続きのことについて、私どもが提携している「家じまい123」という相談窓口をご案内いたします。\n\n片付けだけでなく、住み替え・空き家・相続の手続き・身元保証など、家じまいに関わることをまとめて無料で相談できます。内容に合わせて、専門の会社や専門家におつなぎしてもらえます。\n\n私どもからのご紹介ですので、ご事情を最初から説明し直していただく必要はありません。なお、私どもでお受けしているお仕事は、これまでどおり私どもが担当いたします。\n\n▼ご相談はこちら（24時間受付）\n' + url + '\n\n▼お電話の場合\n0120-659-470（受付 10:00〜18:00）\n紹介コード「' + code + '」とお伝えいただくとスムーズです。\n\nご不明な点がございましたら、私までお気軽にお声がけください。']
-    ];
+  // 定型文（名前だけ差し込める。メールの本文は家じまい123の仕組みと同じ文）
+  function clean(t, n) { t = String(t || '').replace(/[\r\n\t]/g, ' ').trim().slice(0, n); return /https?:|www\.|@|[<>{}\[\]\\]/i.test(t) ? null : t; }
+  function tpl(o) {
+    var who = o.co + (o.st ? 'の' + o.st : ''), url = 'https://iejimai123.jp/shokai/?p=' + o.code + (o.st ? '&s=' + encodeURIComponent(o.st) : '');
+    return {
+      line: (o.cn ? o.cn + '様\n' : '') + who + 'です。先日お話しした、私どもの提携先「家じまい123」のご案内です。\n住み替え・空き家・相続の手続き・身元保証など、家のことをまとめて無料で相談できます。\n▼ご相談はこちら（LINE・フォーム・電話から選べます）\n' + url + '\nお電話は 0120-659-470（紹介コード ' + o.code + '）',
+      subject: '家じまいのご相談窓口のご案内（' + o.co + 'より）',
+      body: (o.cn ? o.cn + ' 様\n\n' : '') + who + 'です。いつもありがとうございます。\n\n' +
+        'お話しの中で出ました、お住まいやお手続きのことについて、私どもが提携している「家じまい123」という相談窓口をご案内いたします。\n\n' +
+        '片付けだけでなく、住み替え・空き家・相続の手続き・身元保証など、家じまいに関わることをまとめて無料で相談できます。内容に合わせて、専門の会社や専門家におつなぎしてもらえます。\n\n' +
+        'なお、私どもでお受けしているお仕事は、これまでどおり私どもが担当いたします。\n\n' +
+        '▼ご相談はこちら（LINE・フォーム・電話から選べます）\n' + url + '\n\n' +
+        '▼お電話の場合\n0120-659-470（受付 10:00〜18:00）\n紹介コード「' + o.code + '」とお伝えいただくとスムーズです。\n\n' +
+        'ご不明な点がございましたら、' + (o.st ? o.st : '私ども') + 'までお気軽にお声がけください。\n\n' + o.co + (o.st ? '\n' + o.st : '') +
+        '\n\n――――――――――――\nこのメールは、' + o.co + ' のご依頼により、家じまい123（家じまい相談窓口）の仕組みからお送りしています。お心当たりがない場合は、お手数ですが破棄してください。'
+    };
   }
+  var CODE = '', SV = {};
+  try { SV = JSON.parse(localStorage.getItem('iej-guide') || '{}') || {}; } catch (e) { SV = {}; }
+  function cur() {
+    var reg = String(window.PT_NAME || ''), manual = document.getElementById('tkCoM') && document.getElementById('tkCoM').checked;
+    var co = clean(manual ? document.getElementById('tkCo').value : reg, 30), st = clean(document.getElementById('tkSt').value, 12), cn = clean(document.getElementById('tkCn').value, 20);
+    return { ok: co !== null && st !== null && cn !== null && !!co, co: co || '', st: st || '', cn: cn || '', code: CODE };
+  }
+  function redraw() {
+    var o = cur(), e = document.getElementById('tkErr');
+    e.textContent = o.ok ? '' : (o.co ? 'お名前に使えない文字（URL・@・記号など）が入っています' : '会社名を入れてください');
+    var t = tpl(o); document.getElementById('tkLine').value = t.line; document.getElementById('tkSub').textContent = t.subject; document.getElementById('tkBody').value = t.body;
+    document.getElementById('tkCo').disabled = !document.getElementById('tkCoM').checked;
+    try { localStorage.setItem('iej-guide', JSON.stringify({ m: document.getElementById('tkCoM').checked, co: document.getElementById('tkCo').value, st: document.getElementById('tkSt').value })); } catch (x) { }
+  }
+  function sendBox(code) {
+    CODE = code; var reg = String(window.PT_NAME || '');
+    return '<details style="margin-top:12px"><summary><b>お客様へ案内を送る（メール・LINE）</b></summary>' +
+      '<p class="hint" style="margin-top:8px">文面は決まった形です（悪用を防ぐため、変えられるのは会社名・担当者名・お客様のお名前だけです）。貴社の紹介用URLが自動で入ります。</p>' +
+      '<div class="fld"><label>会社名・お店の名前</label><label class="chk" style="display:block;font-weight:400"><input type="radio" name="tkCoSel" id="tkCoR"' + (SV.m ? '' : ' checked') + '> 登録している名前（' + esc(reg || '未登録') + '）</label>' +
+      '<label class="chk" style="display:block;font-weight:400"><input type="radio" name="tkCoSel" id="tkCoM"' + (SV.m ? ' checked' : '') + '> 自分で入れる（店舗名・屋号など）</label><input type="text" id="tkCo" maxlength="30" value="' + esc(SV.co || '') + '" placeholder="例：〇〇リフォーム 大阪店"></div>' +
+      '<div class="grid"><div class="fld"><label for="tkSt">担当者のお名前（空でも大丈夫です）</label><input type="text" id="tkSt" maxlength="12" value="' + esc(SV.st || '') + '" placeholder="例：山田"></div>' +
+      '<div class="fld"><label for="tkCn">お客様のお名前（空でも大丈夫です）</label><input type="text" id="tkCn" maxlength="20" placeholder="例：佐藤（「様」は自動で付きます）"></div></div>' +
+      '<p class="err" id="tkErr" role="alert"></p>' +
+      '<h4 style="margin:14px 0 6px">LINEで送る（短い文）</h4><textarea id="tkLine" rows="7" readonly></textarea>' +
+      '<div class="btns"><button type="button" class="btn" id="tkLineGo" style="background:#06C755;border-color:#06C755">LINEで送る（送る相手を選べます）</button> <button type="button" class="btn o" data-tkcopy="tkLine">文面をコピーする</button></div>' +
+      '<h4 style="margin:18px 0 6px">メールで送る（ていねいな文）</h4><p><small>件名：</small><b id="tkSub"></b></p><textarea id="tkBody" rows="14" readonly></textarea>' +
+      '<div class="fld"><label for="tkTo">お客様のメールアドレス</label><input type="email" id="tkTo" maxlength="120" placeholder="例：sato@example.com"></div>' +
+      '<label class="chk" style="display:block;margin:8px 0"><input type="checkbox" id="tkOk"> お客様から、このご案内をメールで送ってよいと同意をいただきました（必須）</label>' +
+      '<p class="err" id="tkMErr" role="alert"></p><button type="button" class="btn" id="tkMailGo">このメールを送る</button>' +
+      '<p class="hint">メールは家じまい123の仕組みから送られ、お客様が返信すると貴社のメールアドレスに届きます。1日20通まで、同じ方へは6時間あけて送れます。</p></details>';
+  }
+  document.addEventListener('input', function (e) { if (e.target && /^tk(Co|St|Cn)$/.test(e.target.id)) redraw(); });
+  document.addEventListener('change', function (e) { if (e.target && e.target.name === 'tkCoSel') redraw(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target; if (!b) return;
+    if (b.id === 'tkLineGo') { var o = cur(); if (!o.ok) return redraw(); window.open('https://line.me/R/share?text=' + encodeURIComponent(tpl(o).line), '_blank', 'noopener'); }
+    if (b.id === 'tkMailGo') {
+      var o2 = cur(), er = document.getElementById('tkMErr'), to = document.getElementById('tkTo').value.trim(); er.textContent = '';
+      if (!o2.ok) return redraw();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) { er.textContent = 'お客様のメールアドレスをご確認ください'; return; }
+      if (!document.getElementById('tkOk').checked) { er.textContent = 'お客様の同意をいただいたら、印を付けてください'; return; }
+      if (!confirm(to + ' へ、家じまい123のご案内メールを送ります。よろしいですか？')) return;
+      b.disabled = true;
+      window.keiyakuApi('pt.guideMail', { to: to, co: o2.co, st: o2.st, cn: o2.cn, consent: true }).then(function () { er.textContent = ''; document.getElementById('tkTo').value = ''; document.getElementById('tkOk').checked = false; alert('ご案内メールを送りました'); })
+        .catch(function (x) { er.textContent = x.message; }).then(function () { b.disabled = false; });
+    }
+  });
+  window.talkInit = function () { if (document.getElementById('tkLine')) redraw(); };
   window.talkHtml = function (url, code, mine) {
     mine = mine || [];
     var h = '<section class="card"><h2>お客様へのご案内のしかた（参考トーク・場面の例）</h2>' +
@@ -47,11 +106,7 @@
         return '<div class="note" style="margin:10px 0"><b>例' + (i + 1) + '　' + esc(c.cat) + '</b>' + (off ? ' <span class="tag done">貴社の業務を含みます</span>' : '') +
           '<br><small>お客様：' + esc(c.who) + '</small><p style="margin:6px 0"><b>こんな場面：</b>' + esc(c.scene) + '</p><p style="margin:6px 0"><b>ご案内の例：</b>' + esc(c.talk) + '</p><small>つなぐサービス：' + esc(c.svc) + '</small></div>';
       }).join('') + '<p class="hint">貴社の業務（独占業務）にあたる内容は、家じまい123からはご提案しません。安心して貴社でご対応ください。</p></details>' +
-      '<details style="margin-top:12px"><summary><b>お客様に送れる文面（貴社の紹介用URL入り）</b></summary>' +
-      msgs(url, code).map(function (m, i) {
-        return '<div class="fld" style="margin-top:10px"><label for="tkMsg' + i + '">' + esc(m[0]) + '</label><textarea id="tkMsg' + i + '" rows="' + (i ? 14 : 5) + '" readonly>' + esc(m[1]) + '</textarea>' +
-          '<button type="button" class="btn o" data-tkcopy="tkMsg' + i + '" style="margin-top:6px">この文面をコピーする</button></div>';
-      }).join('') + '</details>' +
+      sendBox(code) +
       '<details style="margin-top:12px"><summary><b>ご案内のときに気をつけること</b></summary><ul class="ul" style="margin-top:8px">' +
       '<li>お客様のお名前や連絡先を家じまい123に伝えるときは、<b>必ずお客様の同意</b>をいただいてください。</li>' +
       '<li>「必ず安くなる」「必ず売れる」など、結果を約束する言い方はしないでください。</li>' +

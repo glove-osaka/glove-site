@@ -77,7 +77,7 @@
             '<tr><td>' + esc(c.created) + '</td><td>' + esc(c.name) + ' 様</td><td>' + esc(c.status) + '</td><td>' + (c.used.length ? esc(c.used.join('、')) : '<small>これから</small>') + '</td><td>' +
             (c.pay.length ? c.pay.map(function (x) { return esc(yen(x.amount)) + ' <span class="tag' + (x.status === '支払い済み' ? ' done' : '') + '">' + esc(x.status) + '</span>'; }).join('<br>') : '<small>まだありません</small>') + '</td></tr>';
         }).join('') + '</tbody></table></div>' : '<p class="hint">まだ紹介したお客様はいません。</p>') + '</section>';
-    $('v-intro').innerHTML = h;
+    $('v-intro').innerHTML = h; if (window.talkInit) window.talkInit();
     $('inGo').onclick = send;
     if ($('clGo')) $('clGo').onclick = function () {
       var b = this, ids = [].slice.call(document.querySelectorAll('.inClaim:checked')).map(function (x) { return x.value; });
