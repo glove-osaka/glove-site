@@ -79,6 +79,7 @@
 <section class="card" id="s-prog"><h3 class="sec-h3">進捗を報告する</h3>
 <p class="hint">「大分類 → 中分類 → 小分類」の順に、今の段階を選びます。詳しいことは「内容」に書いてください。報告すると、家じまい123にも届きます。</p>
 <div class="fld"><label for="pSt">状況</label><select id="pSt"></select></div>
+<div class="fld" id="pAmtBox" hidden><label for="pAmt">契約金額（税別・成約のときは必須）</label><input type="text" id="pAmt" inputmode="numeric" placeholder="例：350000"><small class="hint">この金額をもとに、紹介手数料が自動で計算されます。あとで請求書を作ると、そちらの金額が使われます。</small></div>
 <div class="steps3"><div class="fld"><label for="pg1">大分類</label><select id="pg1"></select></div><div class="fld"><label for="pg2">中分類</label><select id="pg2"></select></div><div class="fld"><label for="pg3">小分類</label><select id="pg3"></select></div></div>
 <div class="fld"><label for="pNote">内容（自由に書けます）</label><textarea id="pNote" rows="4" placeholder="例：12月5日に訪問。家財は2部屋分。見積りは来週お出しする予定。"></textarea></div>
 <div class="grid"><div class="fld"><label for="pNext">次にやること</label><input type="text" id="pNext" list="nextList" placeholder="例：見積りを出す"><datalist id="nextList"><option>お客様に連絡する</option><option>訪問する</option><option>見積りを出す</option><option>お返事を待つ</option><option>契約書を送る</option><option>作業する</option><option>請求書を送る</option><option>入金を確かめる</option></datalist></div>
@@ -209,6 +210,8 @@ function start(){$('gate').hidden=true;$('tabs').hidden=false;
 
 /* ---- 一覧 ---- */
 var OPEN=['依頼済み','見積もり中','成約'];
+function pAmtSync(){var b=document.getElementById('pAmtBox'),st=document.getElementById('pSt');if(b&&st)b.hidden=st.value!=='成約'}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='pSt')pAmtSync()});
 function home(invOnly){return api('pt.home').then(function(r){H=r;try{window.PT_NAME=String(r.partner&&r.partner.name||'')}catch(e){}PROG=r.prog||[];STAT=r.statuses||[];$('homeT').textContent=r.partner.name+' さんに取り次がれた案件';drawHome();drawInvAll()}).catch(function(e){$('refRows').innerHTML='<tr><td colspan="6" class="err">'+esc(e.message)+'</td></tr>'})}
 function drawHome(){var q=$('hq').value.trim(),f=$('hf').value,t=today();
  var L=H.refs.filter(function(r){if(q&&[r.id,r.service,r.cat1,r.cat2,r.area,r.cust].join(' ').indexOf(q)<0)return false;if(f==='open'&&OPEN.indexOf(r.status)<0)return false;if(f==='done'&&OPEN.indexOf(r.status)>=0)return false;return true});
@@ -244,11 +247,11 @@ function fillSel(id,list,cur){$(id).innerHTML='<option value="">選んでくだ�
 function onPg1(c2,c3){var a=PROG.filter(function(x){return x[0]===$('pg1').value})[0];fillSel('pg2',a?a[1].map(function(x){return x[0]}):[],c2);onPg2(c3)}
 function onPg2(c3){var a=PROG.filter(function(x){return x[0]===$('pg1').value})[0],b=a?a[1].filter(function(x){return x[0]===$('pg2').value})[0]:null;fillSel('pg3',b?b[1]:[],c3)}
 var AUTO={'見積り':'見積もり中','見送り':'不成約'},AUTO3={'契約した':'成約','作業日が決まった':'成約','作業中':'成約','作業を終えた':'成約','入金を確かめた':'完了','作業が完了した':'完了','お客様に確認していただいた':'完了','断られた':'不成約','契約を取りやめた':'不成約'};
-$('pg1').addEventListener('change',function(){onPg1();var s=AUTO[$('pg1').value];if(s)$('pSt').value=s});
+$('pg1').addEventListener('change',function(){onPg1();var s=AUTO[$('pg1').value];if(s)$('pSt').value=s;pAmtSync()});
 $('pg2').addEventListener('change',function(){onPg2()});
-$('pg3').addEventListener('change',function(){var s=AUTO3[$('pg3').value];if(s)$('pSt').value=s});
+$('pg3').addEventListener('change',function(){var s=AUTO3[$('pg3').value];if(s)$('pSt').value=s;pAmtSync()});
 $('pGo').addEventListener('click',function(){var b=this;$('errP').textContent='';b.disabled=true;
- api('pt.progress',{id:CUR.id,status:$('pSt').value,pg1:$('pg1').value,pg2:$('pg2').value,pg3:$('pg3').value,note:$('pNote').value,next:$('pNext').value,next_date:$('pNextD').value}).then(function(){toast('報告しました。家じまい123にも届きました');openRef(CUR.id)}).catch(function(e){$('errP').textContent=e.message}).then(function(){b.disabled=false})});
+ pAmtSync();if($('pSt').value==='成約'&&!(Number(String($('pAmt').value).replace(/[,，円\s]/g,''))>0)){$('pAmt').focus();toast('成約のときは、契約金額（税別）を入れてください');return}api('pt.progress',{id:CUR.id,amount:$('pAmt').value,status:$('pSt').value,pg1:$('pg1').value,pg2:$('pg2').value,pg3:$('pg3').value,note:$('pNote').value,next:$('pNext').value,next_date:$('pNextD').value}).then(function(){toast('報告しました。家じまい123にも届きました');openRef(CUR.id)}).catch(function(e){$('errP').textContent=e.message}).then(function(){b.disabled=false})});
 function mailTpl(){var c=CUR.case||{},n=(c.name||'')+' 様',me=H?H.partner.name:'',T={
  first:['はじめてのご連絡','\n'+n+'\n\n家じまい123からご紹介いただきました、'+me+'です。\nこのたびはご相談いただき、ありがとうございます。\n\nご依頼の内容を詳しくうかがいたく、ご連絡いたしました。\nご都合のよい日時を、いくつかお知らせいただけますでしょうか。\n\nどうぞよろしくお願いいたします。'],
  visit:['ご訪問の日程について','\n'+n+'\n\n'+me+'です。\n現地を拝見するため、ご訪問の日程をご相談させてください。\n\n候補日\n・\n・\n\nご都合のよい日をお知らせください。'],
