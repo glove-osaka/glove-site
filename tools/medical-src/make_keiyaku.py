@@ -10,7 +10,7 @@ CORE = open(os.path.join(HERE, "keiyaku_core.js"), encoding="utf-8").read()
 from data import SUP as _SUP
 FIELD_LIST = [v["name"] for v in _SUP.values()] + ["その他・まだ分からない", "提携・協業の申し込み", "要望・ご意見", "会員登録（事業所会員）", "会員登録（法人会員）", "会員登録（協賛会員）", "会員登録（個人会員（営業協力者））"]
 TEXTS = "var CASE_SEGS = " + json.dumps(__import__("data").CASE_SEGS, ensure_ascii=False) + ";\n" + "var FIELD_LIST = " + json.dumps(FIELD_LIST, ensure_ascii=False) + ";\n" + "var ROUTE_AUTO = " + json.dumps({v["name"]: list(__import__("data").ROUTE_AUTO[k]) for k, v in _SUP.items()}, ensure_ascii=False) + ";\n" + "var KIYAKU_TEXT = %s;\nvar KOJIN_TEXT = %s;\nvar NDA_TEXT = %s;\nvar TEIKEI_TEXT = %s;\n" % tuple(json.dumps(x, ensure_ascii=False) for x in (KIYAKU, KOJIN_KIYAKU, NDA, TEIKEI))
-TEL, TELR, HRS = "0120-933-496", "0120933496", "10:00〜19:00"
+TEL, TELR, HRS = "0120-659-470", "0120659470", "10:00〜19:00"
 
 # ---------- CSS（家じまいの電子契約と同じ作り。色だけ支援会の深い青緑へ） ----------
 css = open(os.path.join(HERE, "keiyaku_base.css"), encoding="utf-8").read()  # 家じまいの電子契約の見た目（2026/10時点の写し）
@@ -244,7 +244,7 @@ CLIENT = HEAD("電子契約") + f'''
 <p class="hint">枠の中を、最後までお読みください。枠の中は上下に動かせます。<span id="blankHint"><span class="blank">記入欄</span>は、次の画面でご記入いただきます。</span></p>
 <div class="doc" id="doc" tabindex="0"></div>
 <p class="note" id="draftNote" hidden>この書面は「下書き（確認用）」です。まだ締結はできません。内容をご確認のうえ、下のボタンからお返事ください。「この内容で進めてよい」とお返事いただくと、<b>同じ内容の正式な契約書</b>を、このメールアドレスにお送りします。</p>
-<div id="fbBox" class="fb-box" hidden><h3 style="margin:0 0 6px">内容はいかがでしたか？</h3><p class="hint" style="margin:0 0 12px">お返事は担当者に届きます。お電話（0120-933-496）でも承ります。</p>
+<div id="fbBox" class="fb-box" hidden><h3 style="margin:0 0 6px">内容はいかがでしたか？</h3><p class="hint" style="margin:0 0 12px">お返事は担当者に届きます。お電話（0120-659-470）でも承ります。</p>
 <div class="btns"><button class="btn" type="button" id="fbOk">この内容で進めてよい</button><button class="btn o" type="button" id="fbFixB">直してほしいところがある</button></div>
 <div id="fbFix" hidden style="margin-top:14px"><div class="fld"><label for="fbC">直してほしいところ <span class="req">※必須</span></label><textarea id="fbC" maxlength="2000" placeholder="例：第3条の支払日を15日にしてほしい"></textarea></div><button class="btn" type="button" id="fbSend">この内容で伝える</button></div>
 <p class="note" id="fbDone" hidden style="margin-top:14px"></p><p class="err" id="errFb" role="alert"></p></div>
@@ -791,7 +791,7 @@ function fwBody(x,p){var g=segOf(x),inc={};document.querySelectorAll('#fwd [data
  if(inc.fac&&isFacSeg(x)){var f=facOf(x);if(f.member||f.name)info.push('通っている病院・施設：'+(f.member||f.name)+(f.addr?'（'+f.addr+'）':''))}
  return p.name+'\n'+(p.person?p.person.replace(/\s*様$/,'')+' 様':'ご担当者様')+'\n\nいつもお世話になっております。医療介護支援会です。\n下記のご相談について、ご対応をお願いできますでしょうか。\n'+(info.length?'お客様からは、貴社へ情報をお伝えすることのご了承をいただいております。\n':'')+
  '\n■受付番号：'+x.no+'\n■種別：'+g.name+'\n\n■ご相談の内容\n'+(lines.join('\n')||'（内容の記入なし）')+'\n\n■お客様の情報\n'+(info.length?info.join('\n'):'（ご連絡先はお伝えしていません。当会が間に入ってご連絡します）')+
- '\n\nご対応の可否と今後の進め方を、このメールへのご返信でお知らせください。\nお伝えした個人情報は、このご相談への対応のためだけにお使いください。\n\n――――――――――――――――\n医療介護支援会（運営 株式会社グローブ）\n'+(x.staff?'担当：'+x.staff+'\n':'')+'電話 0120-933-496（受付 10:00〜19:00）\nメール info@119cm.net\n――――――――――――――――'}
+ '\n\nご対応の可否と今後の進め方を、このメールへのご返信でお知らせください。\nお伝えした個人情報は、このご相談への対応のためだけにお使いください。\n\n――――――――――――――――\n医療介護支援会（運営 株式会社グローブ）\n'+(x.staff?'担当：'+x.staff+'\n':'')+'電話 0120-659-470（受付 10:00〜19:00）\nメール info@119cm.net\n――――――――――――――――'}
 function openFwd(x,name){$('errB').textContent='';
  if(!name||name==='自社'){$('errB').textContent='先に「振分け先」で提携先を選んでください。';return}
  var p=PARTNERS.filter(function(z){return z.name===name&&z.state!=='確認待ち'})[0];if(!p){$('errB').textContent='「'+name+'」は提携先一覧に登録されていない（または確認待ちの）ため送れません。設定の「提携先の登録」で登録すると送れます。';return}
@@ -1065,7 +1065,7 @@ var TT={'受付':'受付のお知らせ','内容確認中':'内容確認のご�
 var RG=['いつもお世話になっております。医療介護支援会です。','お世話になっております。医療介護支援会でございます。','医療介護支援会です。このたびはありがとうございます。'],RC=['ご不明な点は、このメールにご返信いただくか、お電話でお問い合わせください。','ご質問などがございましたら、このメールへのご返信、またはお電話でお気軽にお知らせください。','気になることがございましたら、どうぞ遠慮なくこのメールにご返信ください。お電話でも承ります。'];
 function makeRpt(x,kind){var g=segOf(x),who=(x.company?x.company+'\n':'')+(x.name&&x.name.indexOf('伏せ')<0?x.name+' 様':(g.route==='self'?'ご担当者様':'ご相談者様'));var r=(RTX[g.key]||{})[kind]||(g.route==='partner'?RTX._[kind]:null),t,tt;
  if(r){t=[r[1]];tt=r[0]}else if(g.route==='self'&&RTX.self[kind]){t=[RTX.self[kind][1]];tt=RTX.self[kind][0]}else{t=TX[kind]||[g.route==='self'?'いただいた'+g.word+'について、引き続き対応を進めております。進み具合に応じて、あらためてご報告いたします。':'ご相談について、引き続き対応を進めております。進み具合に応じて、あらためてご報告いたします。'];tt=TT[kind]}
- return{s:'【医療介護支援会】'+(tt||'進捗のご報告')+'（受付番号 '+x.no+'）',b:who+'\n\n'+RG[ALT%RG.length]+'\n\n'+t[ALT%t.length]+'\n\n受付番号：'+x.no+(x.staff?'\n担当：'+x.staff:'')+'\n\n'+RC[ALT%RC.length]+'\n\n――――――――――――――――\n医療介護支援会（運営 株式会社グローブ）\n電話 0120-933-496（受付 10:00〜19:00）\nメール info@119cm.net\n――――――――――――――――'}}
+ return{s:'【医療介護支援会】'+(tt||'進捗のご報告')+'（受付番号 '+x.no+'）',b:who+'\n\n'+RG[ALT%RG.length]+'\n\n'+t[ALT%t.length]+'\n\n受付番号：'+x.no+(x.staff?'\n担当：'+x.staff:'')+'\n\n'+RC[ALT%RC.length]+'\n\n――――――――――――――――\n医療介護支援会（運営 株式会社グローブ）\n電話 0120-659-470（受付 10:00〜19:00）\nメール info@119cm.net\n――――――――――――――――'}}
 function openRpt(x,kind){RP={x:x,kind:kind};ALT=0;var r=makeRpt(x,kind);$('rptS').value=r.s;$('rptB').value=r.b;$('errRp').textContent='';
  $('rptInfo').textContent=(x.company?x.company+'　':'')+x.name+'（'+x.no+'）への報告です。送るかどうかは、担当者が判断してください。';
  var w='';if(!x.email)w='この案件にはメールアドレスがありません。電話で伝えた場合は「電話で伝えた」で記録してください。';else if(x.contacted&&Date.now()-new Date(x.contacted)<48*H)w='前回の連絡（'+dt(x.contacted)+'）から48時間たっていません。連絡が多すぎないか、確かめてから送ってください。';

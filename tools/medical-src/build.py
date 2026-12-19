@@ -43,6 +43,8 @@ def strip_op(c):
     return c
 
 EXTRA_CSS = r"""
+.util .op a{color:inherit;font-weight:700;text-decoration:none;white-space:nowrap}.util .op a:hover{text-decoration:underline}
+.ft-staff .wrap{display:flex;justify-content:flex-end;padding-block:0 12px}.ft-staff a{font-size:.72rem;color:rgba(255,255,255,.42);text-decoration:none}.ft-staff a:hover{color:rgba(255,255,255,.7);text-decoration:underline}
 .sec-sub{display:flex;align-items:center;gap:14px;margin:34px 0 16px;color:var(--muted);font-weight:700}.sec-sub:before,.sec-sub:after{content:"";flex:1;height:1px;background:var(--line)}
 .doors.d2{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:760px){.doors.d2{grid-template-columns:1fr}}
 .req{display:inline;margin-left:6px;padding:0;background:none;color:#B3261E;font-size:.9em;font-weight:700}
@@ -307,8 +309,8 @@ def footer(p):
 <li><a href="{p}about/index.html">支援会とは</a></li><li><a href="{p}status/index.html">提供状況</a></li><li><a href="{p}member/index.html">会員制度</a></li><li><a href="{p}flow/index.html">相談の流れ・費用</a></li><li><a href="{p}faq/index.html">よくある質問</a></li><li><a href="{p}jinzai/index.html">人材スカウト（無料）</a></li><li><a href="{p}kyoryoku/teikei.html">提携・協業の申し込み</a></li><li><a href="{p}kyoryoku/youbou.html">要望の窓口</a></li><li><a href="{p}soudan/index.html">緊急時・公的な相談窓口</a></li><li><a href="{p}company/index.html">運営会社</a></li><li><a href="{p}contact/index.html">相談を送る</a></li><li><a href="{p}privacy/index.html">個人情報の取り扱い</a></li><li><a href="{p}terms/index.html">利用規約・免責事項</a></li><li><a href="{p}member/tokushoho.html">特定商取引法に基づく表記</a></li></ul></details>
 <details class="fcol" open><summary><h4>立場から選ぶ</h4></summary><ul>{"".join(f'<li><a href="{p}roles/{r["id"]}.html">{r["name"]}</a></li>' for r in ROLES)}<li><a href="{p}roles/index.html">4つの立場の一覧</a></li></ul></details>
 <details class="fcol" open><summary><h4>支援メニュー</h4></summary><ul>{"".join(f'<li><a href="{p}support/index.html#{c["id"]}">{c["name"]}</a></li>' for c in CATS)}<li><a href="{p}support/index.html">すべての支援メニュー</a></li></ul>
-<h4 style="margin-top:22px">関連する窓口</h4><ul><li><a href="{SITE["iejimai"]}">家じまい相談窓口</a></li><li><a href="{SITE["kigyo"]}">企業支援 総合相談窓口</a></li><li><a href="{SITE["globe"]}">株式会社グローブ</a></li></ul></details>
-</div><div class="ft-bottom"><div class="wrap"><span>© {SITE["company"]}</span><span class="ft-img">掲載の写真・映像はイメージです</span><a class="replay" href="{p}privacy/index.html">個人情報の取り扱い</a><a class="replay" href="{p}keiyaku/admin.html" rel="nofollow">担当者ログイン</a></div></div></footer>
+<h4 style="margin-top:22px">関連する窓口</h4><ul><li><a href="{SITE["iejimai"]}">家じまい123（家じまい相談窓口）</a></li><li><a href="{SITE["kigyo"]}">企業支援 総合相談窓口</a></li><li><a href="{SITE["globe"]}">株式会社グローブ</a></li></ul></details>
+</div><div class="ft-bottom"><div class="wrap"><span>© {SITE["company"]}</span><span class="ft-img">掲載の写真・映像はイメージです</span><a class="replay" href="{p}privacy/index.html">個人情報の取り扱い</a></div></div><div class="ft-staff"><div class="wrap"><a href="{p}keiyaku/admin.html" rel="nofollow">関係者用</a></div></div></footer>
 <a class="telbar" href="{p}contact/index.html">{ic("chat")}相談を送る（ウェブ受付）</a><script>document.body.classList.add("has-telbar")</script>'''
 
 COMMON_JS = r"""<script>
@@ -363,7 +365,7 @@ def page(path, title, desc, body, cur="", extra_js="", full_title=None, ld=None)
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
-<div class="util"><div class="wrap"><span class="op">ウェブ総合受付：<b>受付中</b>（LINE・電話での相談は準備中）</span>
+<div class="util"><div class="wrap"><span class="op">ウェブ総合受付：<b>受付中</b>／お電話：<a href="tel:{SITE["tel_raw"]}">{SITE["tel"]}</a>（受付時間 {SITE["tel_hours"]}）／LINEでの相談は準備中</span>
 <div class="util-r"><div class="fs" role="group" aria-label="文字の大きさ">{ic("font")}<span>文字の大きさ</span><button type="button" data-fs="" aria-pressed="true">標準</button><button type="button" data-fs="l" aria-pressed="false">大</button><button type="button" data-fs="xl" aria-pressed="false">特大</button></div></div></div></div>
 <header class="hd"><div class="wrap hd-in">
 <a class="brand" href="{p}index.html">{ic("plus", "ic brand-mark")}<span><b>{SITE["name"]}</b><small>{SITE["sub"]}</small></span></a>
@@ -516,7 +518,7 @@ def build_top():
 <p style="margin-top:20px"><a class="more" href="{{p}}faq/index.html">よくある質問をすべて見る</a></p>
 </div></section></main>'''
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": SITE["name"], "url": SITE["base"],
-          "logo": SITE["base"] + "assets/apple-touch-icon.png", "email": SITE["mail"], "areaServed": "大阪府・関西",
+          "logo": SITE["base"] + "assets/apple-touch-icon.png", "email": SITE["mail"], "telephone": SITE["tel"], "areaServed": "大阪府・関西",
           "parentOrganization": {"@type": "Organization", "name": SITE["company"], "url": SITE["globe"],
                                  "address": {"@type": "PostalAddress", "postalCode": "544-0021", "addressRegion": "大阪府", "addressLocality": "大阪市生野区", "streetAddress": "勝山南2-2-7", "addressCountry": "JP"}}}
     page("index.html", "", f"大阪・関西の医療・介護に関わる企業・事業者、働く方、ご本人、ご家族の総合窓口。相談・支援情報・要望・協力をウェブで受け付け、必要に応じて専門家・提携先へおつなぎします。",
@@ -577,12 +579,12 @@ def build_roles():
         others = "".join(f'<a href="{o["id"]}.html">{ic(o["icon"])}{o["name"]}</a>' for o in ROLES if o["id"] != r["id"])
         purpose_btns = "".join(f'<a class="btn btn-o" href="{contact_link(r["id"], pid)}">{pn}</a>' for pid, pn, _ in PURPOSES)
         cases = '<div class="voices">' + "".join(f'<figure class="voice"><span class="tag-ex">参考事例</span><blockquote>「{q}」</blockquote><figcaption>{who}</figcaption><dl><dt>支援会でしたこと</dt><dd>{d}</dd><dt>その後</dt><dd>{after}</dd></dl></figure>' for who, q, d, after in ROLE_CASES[r["id"]]) + '</div>'
-        housing = '<div class="block">' + acc("home", "住まいをどうするか", "残す・使う・変える・手放す・新たに探す", '<p>当てはまるものから、家じまい相談窓口の詳しいページへ進めます。</p>' + "".join(f'<p style="margin-top:16px;font-weight:700">{g}</p><div class="tbl-wrap" style="margin-top:8px"><table class="info"><tbody>' + "".join(f'<tr><th>{y}</th><td><a href="{SITE["iejimai"]}{u}">{c}</a></td></tr>' for x, y, c, u in HOUSING if x == g) + '</tbody></table></div>' for g in ["住まいがある", "住まいがない・移る"])) + '</div>'
+        housing = '<div class="block">' + acc("home", "住まいをどうするか", "残す・使う・変える・手放す・新たに探す", '<p>当てはまるものから、家じまい123（家じまい相談窓口）の詳しいページへ進めます。</p>' + "".join(f'<p style="margin-top:16px;font-weight:700">{g}</p><div class="tbl-wrap" style="margin-top:8px"><table class="info"><tbody>' + "".join(f'<tr><th>{y}</th><td><a href="{SITE["iejimai"]}{u}">{c}</a></td></tr>' for x, y, c, u in HOUSING if x == g) + '</tbody></table></div>' for g in ["住まいがある", "住まいがない・移る"])) + '</div>'
         extra = ""
         if r["id"] == "hataraku":
             extra = '<p class="note-box" style="margin-top:18px">ご本人の同意なく、勤務先へ相談の内容を伝えることはありません。名前を伏せた相談もできます（返信用のメールアドレスは必要です）。</p>'
         if r["id"] == "kazoku":
-            extra = f'<p class="note-box" style="margin-top:18px">住まい・空き家・相続・遺品整理の詳しいご相談は、同じ運営会社の<a href="{SITE["iejimai"]}">家じまい相談窓口</a>でも承ります。</p>'
+            extra = f'<p class="note-box" style="margin-top:18px">住まい・空き家・相続・遺品整理の詳しいご相談は、同じ運営会社の<a href="{SITE["iejimai"]}">家じまい123（家じまい相談窓口）</a>でも承ります。</p>'
         photo = ""
         if r["id"] in ROLE_PHOTO:
             f_, alt_, vt_ = ROLE_PHOTO[r["id"]]
@@ -659,9 +661,9 @@ def build_status():
     for st in ["open", "refer", "prep"]:
         items = "".join(f'<li><a href="{{p}}support/{k}.html">{s["name"]}</a></li>' for k, s in SUP.items() if s["status"] == st)
         if st == "open":
-            items = "<li>ウェブでの総合受付（相談・情報・要望・協力）</li><li>名前を伏せた相談</li><li><a href=\"{p}member/index.html\">会員制度（月払い・年間払い）・電子契約での入会</a></li>" + items
+            items = "<li>ウェブでの総合受付（相談・情報・要望・協力）</li><li>電話での相談（" + SITE["tel"] + "　受付時間 " + SITE["tel_hours"] + "）</li><li>名前を伏せた相談</li><li><a href=\"{p}member/index.html\">会員制度（月払い・年間払い）・電子契約での入会</a></li>" + items
         if st == "prep":
-            items += "<li>公式LINEでの相談</li><li>電話での相談</li><li>寄せられた要望から生まれる新しい支援</li>"
+            items += "<li>公式LINEでの相談</li><li>寄せられた要望から生まれる新しい支援</li>"
         cols += f'<div class="card"><h3>{badge(st)}</h3><p class="fine" style="margin-bottom:12px">{STATUS[st][1]}</p><ul>{items}</ul></div>'
     body = ph("提供状況", "いまできることと、これから育てることを正しくお示しします。", [("提供状況", None)], "head-3.jpg", "check") + f'''
 <section class="sec"><div class="wrap"><div class="stat3">{cols}</div>
@@ -908,7 +910,7 @@ def build_flow():
 <tr><th>費用</th><td>{SITE["fee"]}</td></tr>
 <tr><th>返信の目安</th><td>{SITE["reply"]}</td></tr>
 <tr><th>対応地域</th><td>{SITE["area"]}。ご案内できる提携先の範囲は、内容と地域によって異なります。</td></tr>
-<tr><th>受付の方法</th><td>ウェブ受付（24時間受付）。公式LINE・電話での相談は準備中です。</td></tr>
+<tr><th>受付の方法</th><td>ウェブ受付（24時間受付）、お電話（{SITE["tel"]}　受付時間 {SITE["tel_hours"]}）。公式LINEでの相談は準備中です。</td></tr>
 <tr><th>名前を伏せた相談</th><td>できます。返信のためにメールアドレスは必要なため、完全な匿名ではありません。</td></tr>
 <tr><th>受け付けない内容</th><td>緊急の対応、診断・治療、法律・税務・労務の専門的な判断、申請書類の作成、職業紹介</td></tr>
 </tbody></table></div>
@@ -1208,11 +1210,11 @@ def build_company():
 <tr><th>許認可</th><td>{SITE["kobutsu"]}</td></tr>
 <tr><th>適格請求書発行事業者 登録番号</th><td>{SITE["invoice"]}</td></tr>
 <tr><th>支援会へのお問い合わせ</th><td>ウェブ受付（<a href="{{p}}contact/index.html">相談を送る</a>）<br>メール　{SITE["mail"]}</td></tr>
-<tr><th>運営会社のお電話</th><td>{SITE["tel"]}（受付時間 {SITE["tel_hours"]}）<br><span class="fine">支援会の電話相談は準備中です。お電話では受付方法のご案内などを承ります。</span></td></tr>
+<tr><th>お電話</th><td><a href="tel:{SITE["tel_raw"]}">{SITE["tel"]}</a>（受付時間 {SITE["tel_hours"]}）</td></tr>
 <tr><th>対応地域</th><td>{SITE["area"]}</td></tr>
 </tbody></table></div>
 <div class="grid g3" style="margin-top:30px">
-<a class="svc-card" href="{SITE["iejimai"]}">{emb("home")}<b>家じまい相談窓口</b><span class="fine">家財・住まい・相続・身元保証の総合相談</span></a>
+<a class="svc-card" href="{SITE["iejimai"]}">{emb("home")}<b>家じまい123（家じまい相談窓口）</b><span class="fine">家財・住まい・相続・身元保証の総合相談</span></a>
 <a class="svc-card" href="{SITE["kigyo"]}">{emb("doc")}<b>企業支援 総合相談窓口</b><span class="fine">許認可・補助金・経営の悩みを提携の専門家へ</span></a>
 <a class="svc-card" href="{SITE["globe"]}">{emb("building")}<b>株式会社グローブ</b><span class="fine">運営会社の公式サイト</span></a>
 </div></div></section>'''
@@ -1278,11 +1280,12 @@ def build_contact():
         "none": ["例：どこに相談すればよいか分からない", "例：まず話を聞いてもらいたいです。"]}
     body = ph("相談を送る（ウェブ総合受付）", "立場を選び、相談の内容を選ぶだけで送れます。全部で4つの段階です。", [("相談を送る", None)], "head-5.jpg", "chat") + f'''
 <div class="wrap" style="padding-block:56px 88px;max-width:960px">
-{acc("chat", "受付の方法・返信・対応地域", "ウェブ受付は24時間。LINE・電話は準備中", f"""<div class="contact-box"><dl>
+{acc("chat", "受付の方法・返信・対応地域", f"ウェブ受付は24時間。お電話は{SITE['tel_hours']}。LINEは準備中", f"""<div class="contact-box"><dl>
 <dt>ウェブ受付</dt><dd>このページから24時間受け付けています。</dd>
 <dt>返信</dt><dd>{SITE["reply"]}</dd>
 <dt>メール</dt><dd><a href="mailto:{SITE["mail"]}">{SITE["mail"]}</a></dd>
-<dt>LINE・電話</dt><dd>相談窓口は準備中です。受付方法のご案内は、運営会社（{SITE["tel"]}　{SITE["tel_hours"]}）でも承ります。</dd>
+<dt>電話</dt><dd><a href="tel:{SITE["tel_raw"]}">{SITE["tel"]}</a>（受付時間 {SITE["tel_hours"]}）</dd>
+<dt>LINE</dt><dd>公式LINEでの相談は準備中です。</dd>
 <dt>対応地域</dt><dd>{SITE["area"]}</dd></dl></div>""", aid="toiawase")}
 <ol class="steps" id="steps" aria-hidden="true" style="margin-top:30px"><li data-i="0">立場</li><li data-i="1">相談の内容</li><li data-i="2">ご連絡先</li><li data-i="3">確認</li></ol>
 <form class="form-card" id="f" novalidate>
@@ -1396,7 +1399,7 @@ def build_404():
 
 def build_sitemap():
     urls = [SITE["base"] + (p[:-10] if p.endswith("index.html") else p) for p in PAGES if p != "404.html"]
-    x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-11-12</lastmod></url>\n" for u in urls) + "</urlset>\n"
+    x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-19</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(x)
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jinzai_pages.py"), encoding="utf-8").read())
