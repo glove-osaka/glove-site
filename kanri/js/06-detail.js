@@ -57,7 +57,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  }
  if(t==='partner'&&!isNew){
   if(isAdm()&&o.apply_status!=='提携開始')h+='<div class="note" style="margin-top:16px">'+(o.apply_status==='見送り'?'見送りにした申し込みです。':'契約が済んだら「提携を始める」を押してください。提携先（会員）になり、取次ぎ先として選べるようになります。')+'<div class="btns"><button type="button" class="btn" id="eApprove">提携を始める</button>'+(o.apply_status!=='見送り'?'<button type="button" class="btn o" id="eDecline">見送る</button>':'')+'</div></div>';
-  h+=sub('電子契約',conList(r.contracts)+'<button type="button" class="small-btn" data-sendp="nda_p">秘密保持契約書（業務提携用）を送る</button><button type="button" class="small-btn" data-sendp="teikei2">業務提携契約書を送る</button>');
+  h+=sub('電子契約',conList(r.contracts)+'<button type="button" class="small-btn" data-sendp="nda_p">秘密保持契約書（業務提携用）を送る</button>'+tkBtns(o));
   if(isAdm())h+=sub('基本料金・改定履歴・操作記録','<div id="priceBox"><p class="hint">読み込み中…</p></div>');
   if(o.apply_status==='提携開始'&&isAdm())h+=sub('紹介料の請求','<div id="feeBox"><p class="hint">読み込み中…</p></div>');
   if(o.apply_status==='提携開始'&&isAdm())h+=sub('紹介用URL・月の精算（紹介料と取次手数料の差し引き）','<div id="settleBox"><p class="hint">読み込み中…</p></div>');
@@ -118,3 +118,11 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
  if(b.id==='eDel'){if(!confirm('この記録を消しますか？元には戻せません。'))return;var v2=CUR.v;api('kanri.remove',{table:CUR.t,id:CUR.row.id}).then(function(){toast('消しました');closeEd(v2);load(v2)}).catch(function(x){$('errE').textContent=x.message})}
  if(b.id==='openForm'||b.id==='openForm2'){openForm()}
 });
+
+/* 提携先の分野に合う業務提携契約書（2026-12-20） */
+var TK_NAME={teikei2:'片付け・整理・引越し',tk_koji:'工事（リフォーム・解体・修繕）',tk_fudo:'住まい・不動産',tk_senior:'シニアライフサポート・葬儀・供養',tk_seikatsu:'暮らしの費用・その他',tk_shigyo:'士業（相互の紹介・紹介料なし）'};
+var TK_L2={'片付け・整理':'teikei2','引越し・運搬':'teikei2','住まい・不動産':'tk_fudo','工事':'tk_koji','シニアライフサポート':'tk_senior','葬儀・供養':'tk_senior','暮らしの費用':'tk_seikatsu'};
+function tkFor(p){if(p.kind==='士業')return ['tk_shigyo'];var a=[];pcats(p).forEach(function(x){var k=x.l1==='専門家（士業）'?'tk_shigyo':(TK_L2[x.l2]||'');if(k&&a.indexOf(k)<0)a.push(k)});return a.length?a:['teikei2']}
+function tkBtns(p){var a=tkFor(p),o=Object.keys(TK_NAME).filter(function(k){return a.indexOf(k)<0});
+ return '<p class="hint" style="margin:10px 0 4px">業務提携契約書は、提携先の分野に合うものを送ります（登録された分野から選んでいます）。</p>'+a.map(function(k){return '<button type="button" class="small-btn" data-sendp="'+k+'">業務提携契約書（'+esc(TK_NAME[k])+'）を送る</button>'}).join('')+
+ '<details style="margin-top:6px"><summary class="hint" style="cursor:pointer">ほかの分野の契約書を送る</summary>'+o.map(function(k){return '<button type="button" class="small-btn" data-sendp="'+k+'">'+esc(TK_NAME[k])+'</button>'}).join('')+'</details>'}
