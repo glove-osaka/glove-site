@@ -323,7 +323,7 @@ def faqp():
 
 def company():
     rows = [("窓口の名称", SITE["name"]), ("英語表記", f'{SITE["en"]}（BSD）'), ("運営会社", f'{SITE["company"]}（GLOVE）'), ("代表取締役", SITE["rep"]), ("設立", SITE["founded"]),
-            ("所在地", SITE["addr"]), ("電話", SITE["tel"]), ("ファクス", SITE["fax"]), ("メール", SITE["mail"]),
+            ("所在地", "〒" + SITE["zip"] + " " + SITE["addr"] + "（本社）"), ("電話（お問い合わせ）", SITE["tel"]), ("電話（代表）", SITE["tel_main"]), ("ファクス", SITE["fax"]), ("メール", SITE["mail"]),
             ("許認可", SITE["kobutsu"]),
             ("受付時間", SITE["hours"]), ("対応地域", "全国（遠方の方は画面越しのオンライン面談）"), ("相談料", "初回のご相談（60分まで）は無料。2回目以降は60分ごとに5,500円（税込）")]
     def cell(k, v):
@@ -411,7 +411,7 @@ def privacy():
      ("12. 改定", "法令やサービスの変更に応じて本方針を改定することがあります。改定した場合はこのページでお知らせします。"),
     ]
     body = ph("個人情報の取り扱い", "ご相談と、補助金・助成金の判定機能でお預かりする情報を、必要な範囲で適切に取り扱います。", "lock", [("個人情報の取り扱い", None)])
-    body += '<section class="sec"><div class="wrap narrow"><p class="fine" style="margin-bottom:18px">項目をタップすると内容が表示されます。</p><div class="folds policy">' + ''.join(fold(h, f'<p>{t}</p>', cls="polf") for h, t in arts) + f'</div><p class="fine" style="margin-top:28px">制定日：2026年10月16日<br>改定日：2026年11月18日（メールの送信に使うサービスを変更）<br>{E(S["company"])}</p></div></section>'
+    body += '<section class="sec"><div class="wrap narrow"><p class="fine" style="margin-bottom:18px">項目をタップすると内容が表示されます。</p><div class="folds policy">' + ''.join(fold(h, f'<p>{t}</p>', cls="polf") for h, t in arts) + f'</div><p class="fine" style="margin-top:28px">制定日：2026年10月16日<br>改定日：2026年12月20日（事業者の所在地を本社の住所で記載）<br>{E(S["company"])}</p></div></section>'
     return page("privacy", f'個人情報の取り扱い｜{SITE["name"]}', body)
 
 # ---------- お知らせ・コラム ----------
