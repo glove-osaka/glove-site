@@ -67,7 +67,8 @@ if(window.KEIYAKU_DEMO)$('demoBar').hidden=false;
 AreaPick.render($('area'),'');
 var REF=(location.search.match(/[?&]r=([0-9a-f]{8})/)||[])[1]||'';
 if(REF&&!window.KEIYAKU_DEMO)keiyakuApi('staff.formInfo',{r:REF}).then(function(r){if(r.name){var n=document.createElement('p');n.className='note';n.textContent='担当：'+r.name+'（企業支援 総合相談窓口）からのご案内です。';$('f').insertBefore(n,$('f').firstChild)}}).catch(function(){});
-function opt(v,list,ph){return '<option value="">'+ph+'</option>'+list.map(function(x){return '<option'+(x===v?' selected':'')+'>'+x.replace(/</g,'&lt;')+'</option>'}).join('')}
+var CATL={'補助金・公的支援':'補助金・助成金'};
+function opt(v,list,ph){var q=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};return '<option value="">'+ph+'</option>'+list.map(function(x){return '<option value="'+q(x)+'"'+(x===v?' selected':'')+'>'+q(CATL[x]||x)+'</option>'}).join('')}
 function addRow(){var r=document.createElement('div');r.className='bn-row';
  r.innerHTML='<label><span>大分類</span><select class="bn1">'+opt('',Bunrui.l1(),'選んでください')+'</select></label><label><span>中分類</span><select class="bn2" disabled>'+opt('',[],'先に大分類を選んでください')+'</select></label><label><span>小分類</span><select class="bn3" disabled>'+opt('',[],'先に中分類を選んでください')+'</select></label><label class="bn-d"><span>詳細</span><input type="text" class="bn4" placeholder="例：月5件まで。オンラインの面談にも対応"></label><button type="button" class="bn-x" aria-label="この行を消す">この行を消す</button>';
  var a=r.querySelector('.bn1'),b=r.querySelector('.bn2'),c=r.querySelector('.bn3');
