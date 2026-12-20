@@ -162,7 +162,7 @@ async function ai(prompt){
   if(MODE!=="server"||AIHAND)return aiHand(prompt);
   const r=await fetch("api/ai.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
   const j=await r.json().catch(()=>({}));
-  if(r.status===503){AIHAND=true;return aiHand(prompt)} /* AIのキーを入れていないときは、手持ちのAI（Claude・ChatGPTなど）で作る */
+  if(r.status===503){if(!j.hand)AIHAND=true;return aiHand(prompt)} /* AIのキーを入れていないときは、手持ちのAI（Claude・ChatGPTなど）で作る */
   if(!r.ok||!j.text)throw new Error(j.error||"AIにつながりませんでした。少し待ってからもう一度お試しください");return j.text.trim()}
 /* 手持ちのAIで作る：頼み文をコピー → Claude などに貼る → 返ってきた文を貼り戻す（費用は増えません） */
 let AIHAND=false;

@@ -4,6 +4,8 @@
 return [
   'anthropic_key' => 'ここにAIのキー',            // AIのキー（sk-ant- で始まる文字）
   'model'         => 'claude-sonnet-5-5',
+  'gemini_key'    => '',   // 無料で自動にするとき：Google AI Studio で作ったキー（AIza…）をここに
+  'gemini_model'  => 'gemini-flash-latest',
   'admin_key'     => 'ここに運営キー',             // 運営画面で使う合言葉（8文字以上、自由に決めてください）
   'from'          => 'bridge@glove-japan.com',
   'from_name'     => 'GLOVE Business Bridge',
