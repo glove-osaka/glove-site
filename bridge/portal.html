@@ -153,10 +153,36 @@ const other=c=>c.from===U.org?c.to:c.from;
 /* 翻訳 */
 let samp=null;(async()=>{try{samp=await claude.use("sample")}catch(e){}})();
 /* AI呼び出し：claude.ai上では内蔵のAI、glove-japan.com上ではサーバーのAI窓口（api/ai.php）を使う */
+/* AIの返事を読む：決まった形（JSON）でなくても、件名と本文に分けて使う */
+function aiJson(t){try{const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));if(j&&(j.body||j.subject))return j}catch(e){}
+  const L=String(t).trim().split(/\r?\n/);let sub="";const i=L.findIndex(x=>/^(subject|件名)\s*[:：]/i.test(x.trim()));if(i>=0){sub=L[i].replace(/^(subject|件名)\s*[:：]\s*/i,"").trim();L.splice(i,1)}
+  const body=L.join("\n").trim();return{subject:sub,body,subject_ja:"",body_ja:""}}
 async function ai(prompt){
   if(samp){const r=await samp(prompt,{modelTier:"default"});return r.text.trim()}
+  if(MODE!=="server"||AIHAND)return aiHand(prompt);
   const r=await fetch("api/ai.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
-  const j=await r.json().catch(()=>({}));if(!r.ok||!j.text)throw new Error(j.error||"AIにつながりませんでした。少し待ってからもう一度お試しください");return j.text.trim()}
+  const j=await r.json().catch(()=>({}));
+  if(r.status===503){AIHAND=true;return aiHand(prompt)} /* AIのキーを入れていないときは、手持ちのAI（Claude・ChatGPTなど）で作る */
+  if(!r.ok||!j.text)throw new Error(j.error||"AIにつながりませんでした。少し待ってからもう一度お試しください");return j.text.trim()}
+/* 手持ちのAIで作る：頼み文をコピー → Claude などに貼る → 返ってきた文を貼り戻す（費用は増えません） */
+let AIHAND=false;
+function aiHand(prompt){return new Promise((res,rej)=>{
+  let d=document.getElementById("aihd");if(d)d.remove();d=document.createElement("dialog");d.id="aihd";
+  d.style.cssText="max-width:760px;width:92vw;border:1px solid var(--line);border-radius:18px;background:var(--bg2,#0b1730);color:var(--head,#fff);padding:22px";
+  d.innerHTML=`<h2 style="margin-top:0">お手持ちのAIで作ります（費用はかかりません）</h2>
+  <ol class="note" style="margin:0 0 12px 18px;padding:0"><li>「頼み文をコピーしてAIを開く」を押す</li><li>開いたAI（Claude など）の入力欄に貼り付けて送る</li><li>AIが返した文をすべてコピーして、下の欄に貼り付ける</li><li>「この文を使う」を押す</li></ol>
+  <div class="row" style="flex-wrap:wrap;gap:8px"><button type="button" class="btn s" id="aihc">頼み文をコピーしてClaudeを開く</button><button type="button" class="btn o s" id="aihg">頼み文をコピーしてChatGPTを開く</button><button type="button" class="btn o s" id="aihx">頼み文をコピーだけする</button></div>
+  <p class="note" id="aihm" style="min-height:1.2em"></p>
+  <details><summary class="note" style="cursor:pointer">頼み文の中身を見る</summary><textarea readonly rows="6" style="width:100%;margin-top:6px" id="aihp"></textarea></details>
+  <label for="aiha" style="margin-top:12px">AIが返した文を、ここに貼り付けてください</label><textarea id="aiha" rows="9" style="width:100%"></textarea>
+  <div class="row" style="margin-top:12px;gap:8px"><button type="button" class="btn" id="aihok">この文を使う</button><button type="button" class="btn o" id="aihno">やめる</button></div>`;
+  document.body.appendChild(d);d.querySelector("#aihp").value=prompt;
+  const cp=async(url)=>{try{await navigator.clipboard.writeText(prompt);d.querySelector("#aihm").textContent="頼み文をコピーしました。AIの入力欄に貼り付けて（Ctrl＋V）送ってください。"}catch(e){const t=d.querySelector("#aihp");d.querySelector("details").open=true;t.select();document.execCommand("copy");d.querySelector("#aihm").textContent="頼み文をコピーしました。"}if(url)window.open(url,"_blank","noopener")};
+  d.querySelector("#aihc").onclick=()=>cp("https://claude.ai/new");d.querySelector("#aihg").onclick=()=>cp("https://chatgpt.com/");d.querySelector("#aihx").onclick=()=>cp("");
+  const end=(v,e)=>{d.close();d.remove();e?rej(e):res(v)};
+  d.querySelector("#aihok").onclick=()=>{const v=d.querySelector("#aiha").value.trim();if(!v){d.querySelector("#aihm").textContent="AIが返した文を貼り付けてください。";return}end(v.replace(/^```[a-z]*\n?|```$/g,"").trim())};
+  d.querySelector("#aihno").onclick=()=>end(null,new Error("AIでの作成をやめました"));d.addEventListener("cancel",e=>{e.preventDefault()});
+  d.showModal();});}
 async function tr(text,lang){
   return ai(`You are a professional business translator. Translate the text below into ${LNEN[lang]||lang}.${TRHINT?" Follow this request from the user about the wording: "+TRHINT:""} Keep it polite and natural for business correspondence between companies. Keep numbers, prices, dates and company names exact. Output only the translation, nothing else.\n\n<text>\n${text}\n</text>`);
 }
@@ -693,7 +719,7 @@ ${/現地パートナー/.test($("#ap").value)?"Open with our belief in 2 short 
 ${$("#ah").value.trim()?"Style request from the user: "+$("#ah").value.trim():""}
 ${redo?"Revise this previous version according to the request:\n"+JSON.stringify({subject:$("#os")?.value||last.subject,body:$("#ob")?.value||last.body}):""}
 Return JSON only: {"subject":"...","body":"...","subject_ja":"...","body_ja":"..."}`;
-    try{const t=(await ai(prompt)).replace(/^```(json)?|```$/g,"");const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));last=j;
+    try{const t=(await ai(prompt)).replace(/^```(json)?|```$/g,"");const j=aiJson(t);last=j;
       $("#aout").innerHTML=`<div class="f2" style="margin-top:14px"><div><label>送る文面（${LN[o.lang]||o.lang}）</label><input id="os" value="${esc(j.subject)}"><textarea id="ob" rows="12">${esc(j.body)}</textarea><button class="btn s" id="oc">件名と本文をコピー</button></div>
       <div><label>日本語の確認用</label><input value="${esc(j.subject_ja)}" readonly><textarea rows="12" readonly>${esc(j.body_ja)}</textarea></div></div>
       <p class="note">送る前に、宛先のアドレスと出どころのページ、上の「送り方」を確認してください。</p>`;
