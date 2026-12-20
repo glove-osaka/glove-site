@@ -354,7 +354,7 @@ function memNew(v){const me=org(U.org);
   const cands=Object.entries(S.orgs).filter(([k,o])=>k!==U.org&&o.member);
   v.innerHTML=`<div class="card" style="max-width:820px"><h2>新しく提携の相談をする</h2>
   <ol class="note" style="margin:0 0 12px 18px;padding:0"><li>アピールポイントと、何で提携したいかを書く</li><li>「メールを作る」を押すと、AIが文面を整えます</li><li>「翻訳する」で相手の言葉にします</li><li>「依頼する」で株式会社グローブがお預かりし、相手先へ連絡します（初回の連絡は無料）</li></ol>
-  <label for="nt">相談の題名</label><input id="nt" placeholder="例：日本酒の東南アジアでの販売">
+  <label for="ntp">相談の題名</label><select id="ntp"><option value="">よくある題名から選ぶ（選ぶと下の欄に入ります）</option><option>中古ブランド品の卸先を探したい</option><option>中古時計の卸先を探したい</option><option>買取品（リユース品）をまとめて海外へ卸したい</option><option>海外から商品を仕入れたい</option><option>日本の商品を海外で販売したい</option><option>海外の販売代理店を探したい</option><option>日本での販売代理店を探したい</option><option>日本進出のパートナーを探したい</option><option>越境ECの提携先を探したい</option><option>共同で商品を開発したい</option><option>物流・倉庫の提携先を探したい</option><option>国内の別の地域の会社と組みたい</option><option value="__">自分で書く</option></select><input id="nt" style="margin-top:8px" placeholder="選んだ題名を直したり、自分で書いたりできます（例：日本酒の東南アジアでの販売）">
   <label for="nto">相手先</label><select id="nto"><option value="">グローブに探してもらう（相手は未定）</option>${cands.map(([k,o])=>`<option value="${k}">${esc(o.name)}（${esc(o.country)}）</option>`).join("")}</select>
   <label for="na">自社のアピールポイント</label><textarea id="na" rows="3">${esc(me.appeal||"")}</textarea>
   <label for="nw">何で提携したいか</label><textarea id="nw" rows="3" placeholder="例：貴社の店舗で弊社の商品を販売していただきたい"></textarea>
@@ -384,6 +384,7 @@ Conditions / notes: ${$("#nx").value||"none"}`};
   const trn=(btn,hint)=>{const t=$("#nb").value.trim();if(!t){alertBox("先に文面を作ってください");return}TRHINT=hint?$("#nh").value.trim():"";trBtn(btn,t,$("#ntl").value,x=>{$("#nbt").value=x;TRHINT=""})};
   $("#ntr").onclick=e=>trn(e.target,false);
   $("#ntr2").onclick=e=>trn(e.target,true);
+  $("#ntp").onchange=e=>{const v=e.target.value;if(v&&v!=="__")$("#nt").value=v;else if(v==="__"){$("#nt").value="";}$("#nt").focus()};
   $("#ns").onclick=async e=>{const t=$("#nt").value.trim(),w=$("#nw").value.trim(),b=$("#nb").value.trim();if(!t||!w||!b){alertBox("題名・提携したいこと・文面が必要です");return}
     if(!$("#nbt").value.trim()&&$("#ntl").value!==me.lang){alertBox("「翻訳する」を押してから依頼してください");return}
     if(!$("#nag").checked){alertBox("提携成立協力金のお約束と利用規約への同意が必要です");return}
