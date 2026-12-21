@@ -315,6 +315,15 @@ function forward_(d) {
   return { ok: true, fwd: JSON.stringify(log.slice(-20)) };
 }
 /* 1時間ごとに、遅れている案件を担当者へメールで知らせる（同じ案件は1日1回まで）。setupAlerts() を1回実行すると動き出す */
+/* 創設会員の枠（事業所・法人の会員が100社に達するまで）。会費の入金を確認した会員を数える */
+var FOUNDER_LIMIT = 100;
+function founderCount_() {
+  return rows_().filter(function (r) {
+    if (String(r.status) !== "締結済み" || r.stopped || !r.paid || String(r.template).indexOf("kaiin") !== 0) return false;
+    var c = parse_(r.cond, null); return c && (c.type === "jigyosho" || c.type === "hojin");
+  }).length;
+}
+function founderOpen_() { try { return founderCount_() < FOUNDER_LIMIT; } catch (e) { return true; } }
 function alertCheck() {
   var now = Date.now(), H = 36e5, list = [], pr = PropertiesService.getScriptProperties(), today = Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyyMMdd");
   // 以前は「知らせた記録」を受付ごと・日ごとに1つずつ残していたため、たまり続けていた。古い形の記録は消す
@@ -322,6 +331,8 @@ function alertCheck() {
   // 知らせた記録は1つにまとめ、今も遅れている受付の分だけ残す（たまらない）
   // 人材スカウトの「まだ探していますか」は1日1回だけ
   try { if (pr.getProperty("JZ_DAY") !== today) { pr.setProperty("JZ_DAY", today); jzDaily_(); } } catch (e) { Logger.log(e); }
+  // 遅れの知らせ（見回り）は、稼働件数が増えるまで止めておく。再開するときはスクリプト プロパティ ALERT_ON を 1 にする
+  if (pr.getProperty("ALERT_ON") !== "1") return;
   var sent = parse_(pr.getProperty("ALERTED"), {}), keep = {};
   caseRows_().forEach(function (c) {
     if (isDone_(c)) return;
@@ -456,7 +467,7 @@ function apply_(d) {
   cache.put(ke, String(n1 + 1), 3600); cache.put("apl_all", String(n2 + 1), 3600);
   var cut = function (x, m) { return String(x || "").trim().slice(0, m || 120); };
   var kj = type === "kojin", t = tplOf(kj ? "kojin" : "kaiin");
-  var cond = kj ? "" : normCond({ type: type, pay: d.pay, sites: d.sites, staff: d.staff, referrer: cut(d.referrer, 60), founder: true });
+  var cond = kj ? "" : normCond({ type: type, pay: d.pay, sites: d.sites, staff: d.staff, referrer: cut(d.referrer, 60), founder: founderOpen_() });
   var o = { id: newId_(), token: newToken_(), template: t.key, title: kj ? t.title : memberTitle(type), party_name: cut(d.name, 40), party_company: kj ? "" : cut(d.org, 80), party_email: email, fields: t.fields.slice(), required: t.required, require_id: t.requireId ? "yes" : "", cond: cond, note: "",
     prefill: kj ? { name: cut(d.name, 40), address: cut(d.address), phone: cut(d.phone, 20) } : { company: cut(d.org, 80), address: cut(d.address), rep: cut(d.rep, 40), name: cut(d.name, 40), phone: cut(d.phone, 20) },
     status: "送付済み", created: new Date(), expires: new Date(Date.now() + VALID_DAYS * 864e5), draft: "", case_no: cut(d.no, 40) };
