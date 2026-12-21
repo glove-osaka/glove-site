@@ -655,6 +655,11 @@ body.has-telbar{padding-bottom:76px}}
 .kq .done2 h3{margin:0 0 8px;font-size:1.35rem}
 .kq .done2 ol{margin:10px 0 0;padding-left:1.4em}
 .kq .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kq .kq-g{margin:14px 0 8px;font-weight:700;color:var(--pine);font-size:1.02rem}
+.kq .kq-g:first-of-type{margin-top:4px}
+.kq .chips.sm{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.kq .chips.sm .chip{min-height:56px;padding:8px 10px;font-size:1rem;gap:8px}
+.kq .chips.sm .chip input{width:24px;height:24px;flex:0 0 24px}
 .kq-alt{margin:0 0 30px;padding:18px 20px;border-radius:12px;background:#F3EEDF}
 .kq-alt b{display:block;font-size:1.12rem;margin-bottom:4px}
 
@@ -697,14 +702,18 @@ body.has-telbar{padding-bottom:76px}}
 <section class="kq" id="kantan" aria-labelledby="kqh"><h2 id="kqh">かんたん相談（入力は1分ほど）</h2>
 <p class="lead2">分かるところだけで大丈夫です。<b>お名前</b>と<b>ご返信先</b>のほかは、書かなくても送れます。</p>
 <form id="kq" novalidate>
-<fieldset><legend>どんなことでお困りですか<small>いくつ選んでも大丈夫です</small></legend><div class="chips">
-<label class="chip"><input type="checkbox" name="k" value="家の片付け・遺品整理">家の片付け・遺品整理</label>
-<label class="chip"><input type="checkbox" name="k" value="空き家・家の売却">空き家・家の売却</label>
-<label class="chip"><input type="checkbox" name="k" value="相続・お手続き">相続・お手続き</label>
-<label class="chip"><input type="checkbox" name="k" value="施設への入居・引越し">施設への入居・引越し</label>
-<label class="chip"><input type="checkbox" name="k" value="身元保証・見守り">身元保証・見守り</label>
-<label class="chip"><input type="checkbox" name="k" value="まだ分からない">まだ分からない</label>
-</div></fieldset>
+<fieldset><legend>どんなことでお困りですか<small>いくつ選んでも大丈夫です</small></legend>
+<p class="kq-g">家財・持ち物の整理</p><div class="chips sm"><label class="chip"><input type="checkbox" name="k" value="家財整理・不用品買取" data-g="家財・持ち物の整理" data-s="kazai">家財整理・不用品買取</label><label class="chip"><input type="checkbox" name="k" value="生前整理" data-g="家財・持ち物の整理" data-s="seizen">生前整理</label><label class="chip"><input type="checkbox" name="k" value="遺品整理" data-g="家財・持ち物の整理" data-s="ihin">遺品整理</label></div>
+<p class="kq-g">暮らし・住み替え</p><div class="chips sm"><label class="chip"><input type="checkbox" name="k" value="次の住まい探し" data-g="暮らし・住み替え" data-s="sagashi">次の住まい探し</label><label class="chip"><input type="checkbox" name="k" value="引越し・施設入居" data-g="暮らし・住み替え" data-s="hikkoshi">引越し・施設入居</label><label class="chip"><input type="checkbox" name="k" value="退去・住まいの整理" data-g="暮らし・住み替え" data-s="taikyo">退去・住まいの整理</label><label class="chip"><input type="checkbox" name="k" value="毎月の支出の見直し" data-g="暮らし・住み替え" data-s="shishutsu">毎月の支出の見直し</label></div>
+<p class="kq-g">住まい・不動産</p><div class="chips sm"><label class="chip"><input type="checkbox" name="k" value="空き家管理" data-g="住まい・不動産" data-s="akiya">空き家管理</label><label class="chip"><input type="checkbox" name="k" value="不動産の売却・活用" data-g="住まい・不動産" data-s="fudosan">不動産の売却・活用</label><label class="chip"><input type="checkbox" name="k" value="自宅を活かした資金づくり" data-g="住まい・不動産" data-s="jitaku">自宅を活かした資金づくり</label><label class="chip"><input type="checkbox" name="k" value="修繕・建替え・解体" data-g="住まい・不動産" data-s="shuzen">修繕・建替え・解体</label></div>
+<p class="kq-g">相続・各種手続き</p><div class="chips sm"><label class="chip"><input type="checkbox" name="k" value="相続・遺言" data-g="相続・各種手続き" data-s="souzoku">相続・遺言</label><label class="chip"><input type="checkbox" name="k" value="各種手続き" data-g="相続・各種手続き" data-s="tetsuzuki">各種手続き</label></div>
+<p class="kq-g">シニアライフサポート</p><div class="chips sm"><label class="chip"><input type="checkbox" name="k" value="身元保証・身元引受" data-g="シニアライフサポート" data-s="mihoshou">身元保証・身元引受</label><label class="chip"><input type="checkbox" name="k" value="見守り・緊急連絡先代行" data-g="シニアライフサポート" data-s="mimamori">見守り・緊急連絡先代行</label><label class="chip"><input type="checkbox" name="k" value="死後事務の手配" data-g="シニアライフサポート" data-s="shigo">死後事務の手配</label><label class="chip"><input type="checkbox" name="k" value="終活・生活支援" data-g="シニアライフサポート" data-s="shukatsu">終活・生活支援</label></div>
+<p class="kq-g">業者選び・家族のサポート</p><div class="chips sm"><label class="chip"><input type="checkbox" name="k" value="業者選び・連絡調整" data-g="業者選び・家族のサポート" data-s="gyosha">業者選び・連絡調整</label><label class="chip"><input type="checkbox" name="k" value="ご家族への支援" data-g="業者選び・家族のサポート" data-s="kazoku">ご家族への支援</label><label class="chip"><input type="checkbox" name="k" value="将来への備え" data-g="業者選び・家族のサポート" data-s="sonae">将来への備え</label></div>
+<p class="kq-g">そのほか</p><div class="chips sm"><label class="chip"><input type="checkbox" name="k" value="その他のご相談" data-g="業者選び・家族のサポート" data-s="sonota">その他のご相談</label><label class="chip"><input type="checkbox" name="k" value="まだ分からない" data-g="" data-s="">まだ分からない・何から始めればよいか</label></div></fieldset>
+<fieldset><legend>ご相談される方は<small>分かる範囲で</small></legend><div class="chips sm"><label class="chip"><input type="radio" name="rel" value="ご本人">ご本人</label><label class="chip"><input type="radio" name="rel" value="お子さま・ご家族">お子さま・ご家族</label><label class="chip"><input type="radio" name="rel" value="親族">親族</label><label class="chip"><input type="radio" name="rel" value="そのほか（ケアマネジャー・専門職など）">そのほか（ケアマネジャー・専門職など）</label></div></fieldset>
+<fieldset><legend>対象の住まい<small>分かる範囲で</small></legend><div class="chips sm"><label class="chip"><input type="radio" name="hs" value="持ち家（一戸建て）">持ち家（一戸建て）</label><label class="chip"><input type="radio" name="hs" value="持ち家（マンション）">持ち家（マンション）</label><label class="chip"><input type="radio" name="hs" value="賃貸">賃貸</label><label class="chip"><input type="radio" name="hs" value="空き家になっている">空き家になっている</label><label class="chip"><input type="radio" name="hs" value="施設・病院に入っている">施設・病院に入っている</label></div></fieldset>
+<fieldset><legend>いつごろまでに<small>分かる範囲で</small></legend><div class="chips sm"><label class="chip"><input type="radio" name="tm" value="急ぎ（1か月以内）">急ぎ（1か月以内）</label><label class="chip"><input type="radio" name="tm" value="3か月以内">3か月以内</label><label class="chip"><input type="radio" name="tm" value="半年〜1年">半年〜1年</label><label class="chip"><input type="radio" name="tm" value="まだ決まっていない">まだ決まっていない</label></div></fieldset>
+
 <div style="margin-bottom:22px"><label class="q" for="kqm">困りごとを、そのまま書いてください<small>書かなくても送れます</small></label>
 <textarea id="kqm" placeholder="例）母が施設に入ることになり、実家をどうすればよいか分かりません。"></textarea></div>
 <div style="margin-bottom:22px"><label class="q" for="kqa">場所（市区町村）<small>実家やお住まいの場所。分かる範囲で</small></label>
@@ -857,14 +866,15 @@ var $=function(i){return document.getElementById(i)},err=$('kqErr'),btn=$('kqs')
 function way(){var r=f.querySelector('input[name=w]:checked');return r?r.value:''}
 function sync(){var w=way();$('kqMailBox').hidden=w!=='メール';$('kqTelBox').hidden=!(w==='ショートメール'||w==='電話');$('kqLineNote').hidden=w!=='LINE'}
 f.addEventListener('change',function(e){if(e.target.name==='w')sync()});sync();
+(function(){var m=(location.search.match(/[?&]k=([a-z]+)/)||[])[1]||((document.referrer||'').match(/\/services\/([a-z]+)\.html/)||[])[1];if(!m)return;var x=f.querySelector('input[name=k][data-s="'+m+'"]');if(x)x.checked=true})();
 function bad(m,el){err.textContent=m;err.hidden=false;if(el){el.focus()}return false}
 f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;var w=way(),nm=$('kqn').value.trim(),em=$('kqe').value.trim(),tl=$('kqt').value.trim();
  if(!nm)return bad('お名前を入力してください。',$('kqn'));
  if(w==='メール'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return bad('メールアドレスを入力してください（例：name@example.jp）。',$('kqe'));
  if((w==='ショートメール'||w==='電話')&&tl.replace(/[^0-9]/g,'').length<10)return bad('携帯電話の番号を入力してください（例：090-1234-5678）。',$('kqt'));
  if(!$('kqok').checked)return bad('「個人情報の取り扱い」の同意の欄に、印を付けてください。',$('kqok'));
- var ks=[].map.call(f.querySelectorAll('input[name=k]:checked'),function(x){return x.value}).join('、');
- var d=new URLSearchParams();[['入口','かんたん相談'],['分野',ks],['自由記入',$('kqm').value.trim()],['場所',$('kqa').value.trim()],['お名前',nm],['電話',w==='メール'||w==='LINE'?'':tl],['メール',w==='メール'?em:''],['連絡方法',w],['来たページ',(document.referrer||'').replace(location.origin,'')+(location.search?'（'+location.search+'）':'')],['website',f.website.value]].forEach(function(r){d.append(r[0],r[1])});
+ var ck=[].slice.call(f.querySelectorAll('input[name=k]:checked'));var ks=ck.map(function(x){return x.value}).join('、');var gs=[];ck.forEach(function(x){var g=x.getAttribute('data-g');if(g&&gs.indexOf(g)<0)gs.push(g)});function rv(n){var r=f.querySelector('input[name='+n+']:checked');return r?r.value:''}
+ var d=new URLSearchParams();[['入口','かんたん相談'],['分野',gs.join('、')||ks],['内容',ks],['ご関係',rv('rel')],['住まい',rv('hs')],['時期',rv('tm')],['自由記入',$('kqm').value.trim()],['場所',$('kqa').value.trim()],['お名前',nm],['電話',w==='メール'||w==='LINE'?'':tl],['メール',w==='メール'?em:''],['連絡方法',w],['来たページ',(document.referrer||'').replace(location.origin,'')+(location.search?'（'+location.search+'）':'')],['website',f.website.value]].forEach(function(r){d.append(r[0],r[1])});
  btn.disabled=true;btn.lastChild.textContent='送っています…';
  fetch(URL_,{method:'POST',body:d}).then(function(r){return r.text()}).then(function(t){if(String(t).trim()!=='ok')throw 0;try{if(window.gtag)gtag('event','generate_lead',{form:'consult2'})}catch(e){}
   f.hidden=true;var dn=$('kqDone');dn.hidden=false;
