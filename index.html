@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美容室 PADOMA（パドマ）</title>
+<meta name="claude:search" content="大阪市福島区の美容室 PADOMA の公式サイト。白髪の染まり方を写真で見くらべ、クーポン・メニュー選び、空席カレンダーからの予約、予約の変更・取消、ヘアスタイル検索、お気に入り、口コミ、道案内ができる。白地に藍色ともみじ色の配色。店舗用の管理画面つき。">
+<meta name="description" content="大阪・福島の聖天通り商店街にあるマンツーマン美容室 PADOMA。ノンジアミンカラー4種類、白髪ぼかし、髪質に合わせたカット。JR福島駅から徒歩7分。24時間ネット予約。">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="美容室 PADOMA（パドマ）｜大阪市福島区">
+<meta property="og:description" content="白髪も肌も、あきらめない色えらび。ノンジアミンカラー4種類のマンツーマン美容室。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPMincho&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1222a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"PADOMA（パドマ）","telephone":"+81-6-6458-3897","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"大阪府","addressLocality":"大阪市福島区","streetAddress":"鷺洲2-10-4"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"},"paymentAccepted":"Cash, Credit Card","priceRange":"¥4,400〜"}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header class="top">
+  <a class="logo" href="#top"><img src="img/logo.jpg" alt="hair design PADOMA" width="660" height="176"></a>
+  <nav aria-label="メインメニュー">
+    <a href="#color">色えらび</a><a href="#menu">クーポン・メニュー</a><a href="#style">スタイル</a><a href="#stylist">スタイリスト</a><a href="#review">口コミ</a><a href="#news">お知らせ</a><a href="#access">アクセス</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="big" aria-pressed="false">文字を大きく</button>
+    <button type="button" data-act="fav">お気に入り<b class="cnt" id="favcnt"></b></button>
+    <button type="button" data-act="my">予約の確認</button>
+    <button type="button" class="go" data-act="book">空席を見て予約</button>
+  </div>
+</header>
+
+<main id="main">
+<p class="notice" id="notice" hidden></p>
+<section class="hero" id="top">
+  <div class="say">
+    <h1>白髪も肌も、<br>あきらめない<br class="pc">色えらび。</h1>
+    <p>大阪・福島、聖天通り商店街のマンツーマン美容室。ノンジアミンカラーを4種類そろえ、カットから仕上げまで同じ美容師が担当します。</p>
+    <div class="cta"><button type="button" class="go" data-act="book">空席を見て予約</button><a class="tel" href="tel:0664583897">電話 06-6458-3897</a></div>
+    <p class="today" id="today" role="status"></p>
+  </div>
+  <figure class="dye">
+    <div class="pic"><img id="dyeimg" src="img/dye-before.jpg" alt="白髪が見えている横顔の髪" width="558" height="789"></div>
+    <figcaption>
+      <p class="ask">色を押すと、白髪の染まり方が変わります</p>
+      <div class="chips" id="dyechips" role="group" aria-label="染め方"></div>
+      <p id="dyetext" aria-live="polite"></p>
+      <button type="button" class="line" id="dyebook" hidden>このカラーで予約する</button>
+      <small>写真を加工したイメージです。染まり方は髪質と白髪の量で変わります。</small>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="color" id="color">
+  <div class="in">
+    <h2>3つの質問で、あなたに合う染め方を選ぶ</h2>
+    <form id="quiz">
+      <fieldset><legend>白髪染めで、かゆみやかぶれが出たことは？</legend>
+        <label><input type="radio" name="q1" id="q1a" value="yes"><span>ある</span></label><label><input type="radio" name="q1" id="q1b" value="worry"><span>ないが心配</span></label><label><input type="radio" name="q1" id="q1c" value="no"><span>ない</span></label></fieldset>
+      <fieldset><legend>仕上がりの色は？</legend>
+        <label><input type="radio" name="q2" id="q2a" value="dark"><span>暗め・黒</span></label><label><input type="radio" name="q2" id="q2b" value="light"><span>明るめ</span></label><label><input type="radio" name="q2" id="q2c" value="nature"><span>植物由来で染めたい</span></label></fieldset>
+      <fieldset><legend>前回染めてから？</legend>
+        <label><input type="radio" name="q3" id="q3a" value="re"><span>2か月以内</span></label><label><input type="radio" name="q3" id="q3b" value="full"><span>それより前・初めて</span></label></fieldset>
+    </form>
+    <div class="answer" id="answer" aria-live="polite"><p>3つ選ぶと、合うカラーと料金がここに出ます。</p></div>
+    <h3>ノンジアミンカラー4種類のちがい</h3>
+    <div class="kinds" id="kinds"></div>
+    <p class="care">ノンジアミンカラーは、かぶれの原因になりやすいジアミンを使わない染毛です。すべての方にかぶれが起きないという意味ではありません。心配な方にはパッチテストをします。過去に強い症状が出た方は、先に皮膚科でご相談ください。</p>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="in">
+    <h2>クーポン・メニュー</h2>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="coupon" aria-selected="true">クーポン</button><button type="button" role="tab" data-tab="menu" aria-selected="false">単品メニュー</button></div>
+    <div class="filters">
+      <div class="seg" id="who" role="group" aria-label="対象"><button type="button" aria-pressed="true" data-w="">すべて</button><button type="button" aria-pressed="false" data-w="new">初めての方</button><button type="button" aria-pressed="false" data-w="re">2回目以降の方</button></div>
+      <div class="chips" id="cats" role="group" aria-label="種類"></div>
+      <div class="row"><label>言葉で探す<input type="search" id="q" placeholder="例：前髪、スパ"></label>
+      <label>並べ替え<select id="sort"><option value="rank">おすすめ順</option><option value="low">安い順</option><option value="high">高い順</option><option value="fast">短い順</option></select></label></div>
+    </div>
+    <p id="hits" role="status"></p>
+    <div class="list" id="list"></div>
+    <button type="button" class="line more" id="more">もっと見る</button>
+    <p class="fine">価格は税込で、肩までの長さの料金です。長さで変わる分は予約画面で計算します。クーポンはどなたでも使えます。学生の方（U24）は、カットのみとヘアドネーションを除くクーポンが15%引きです。学生証をお持ちください。<br>価格は<span id="pdate"></span>時点。「目安」の時間は当日の状態で変わります。</p>
+  </div>
+</section>
+
+<section class="style" id="style">
+  <div class="in">
+    <h2>スタイルから選ぶ</h2>
+    <div class="filters inline"><div class="chips" id="sexs" role="group" aria-label="性別"></div><div class="chips" id="lens" role="group" aria-label="長さ"></div></div>
+  </div>
+  <div class="grid" id="styles"></div>
+</section>
+
+<section class="spa">
+  <img src="img/spa.jpg" alt="ヘッドスパの施術" width="1180" height="886" loading="lazy">
+  <div><h2>頭皮をほぐす、10分から</h2><p>プチスパは約10分。頭皮の古い角質を落とし、マッサージします。カットやカラーに足すだけでも受けられます。</p>
+  <ul class="plain"><li><span>プチスパ</span><b>1,550円</b></li><li><span>贅沢スパ</span><b>3,980円</b></li><li><span>カット＋プチスパ</span><b>5,950円</b></li></ul><button type="button" class="line lt" data-book="CP00000005851392">カット＋プチスパを予約する</button></div>
+</section>
+<section class="spa men">
+  <img src="img/pair.jpg" alt="メンズとレディースのスタイル" width="1168" height="752" loading="lazy">
+  <div><h2>男性のお客様も、3人に1人</h2><p>眉カットとスパを合わせたメンズ向けのクーポンがあります。ご夫婦やお子さま連れでもどうぞ。</p>
+  <ul class="plain"><li><span>カット＋眉カット</span><b>5,500円</b></li><li><span>カット＋眉カット＋プチスパ</span><b>6,900円</b></li><li><span>カット（高校生以下）</span><b>3,300円</b></li></ul><button type="button" class="line lt" id="mens">メンズのクーポンを見る</button></div>
+</section>
+
+<section class="who" id="stylist">
+  <div class="in">
+    <div class="ph"><img src="img/nomura.jpg" alt="代表スタイリスト 野村裕樹" width="593" height="789" loading="lazy"><img src="img/nomura-work.jpg" alt="施術中の野村" width="588" height="789" loading="lazy"></div>
+    <div><h2>野村 裕樹</h2><p class="yomi">のむら ひろき　代表・スタイリスト歴15年</p>
+      <p>再現性の高いカットで、家でも形になるスタイルを一緒に作ります。はじめのカウンセリングで、ふだんのお手入れや暮らし方までうかがいます。</p>
+      <dl><dt>得意</dt><dd>似合わせカット、カラー、パーマ、縮毛矯正。ナチュラルなボブとパーマスタイル。</dd><dt>好きなこと</dt><dd>福島区の食べ歩き</dd><dt>仕上がり後</dt><dd>ご来店から1週間以内は、無料で手直しします。</dd></dl>
+      <button type="button" class="go" data-act="nominate">野村を指名して予約</button></div>
+  </div>
+</section>
+
+<section class="review" id="review">
+  <div class="in">
+    <h2>口コミ</h2>
+    <div class="score">
+      <div class="big"><strong>4.80</strong><p>ホットペッパービューティーの平均点<br>（平均は直近1年、口コミは全19件。<span class="pd"></span>時点）</p></div>
+      <div id="bars"></div>
+      <div id="dist"></div>
+    </div>
+    <p><a class="line" href="https://beauty.hotpepper.jp/slnH000341490/review/" target="_blank" rel="noopener">ホットペッパーで全文を読む</a> <button type="button" class="line" data-act="review">口コミを書く</button></p>
+    <div class="filters inline" id="rvf" hidden><div class="chips" id="rvs" role="group" aria-label="点数"></div></div>
+    <div id="reviews"></div>
+    <h3>どんな方が来ていますか</h3>
+    <div class="trend" id="trend"></div>
+    <p class="fine">ホットペッパービューティーのネット予約から集計（直近3か月。平均予約金額は直近1年）。</p>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="in"><h2>お知らせとブログ</h2><div class="chips" id="ncat" role="group" aria-label="種類"></div><div id="posts"></div>
+  <p><a class="line" href="https://beauty.hotpepper.jp/slnH000341490/blog/" target="_blank" rel="noopener">これまでのブログ（135件）を見る</a></p></div>
+</section>
+
+<section class="access" id="access">
+  <div class="in">
+    <div><h2>福島駅から歩いて7分</h2>
+      <ol><li>JR大阪環状線「福島駅」の改札を出て左へ。すぐの踏切を渡ります。</li><li>ミスタードーナツの手前を左に入ります。</li><li>道が二つに分かれたら、右ななめへ進みます。</li><li>聖天通り商店街（占い商店街）をまっすぐ。</li><li>信号を2つ越えて10メートル、右手がPADOMAです。</li></ol>
+      <p>阪神「福島駅」からは徒歩9分。駐車場はないため、近くのコインパーキングをご利用ください。</p>
+      <div class="cta"><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E7%A6%8F%E5%B3%B6%E5%8C%BA%E9%B7%BA%E6%B4%B22-10-4&travelmode=walking">地図アプリで道案内</a><button type="button" class="line" data-act="printmap">地図を印刷</button><button type="button" class="line" data-act="copyaddr">住所をコピー</button></div></div>
+    <figure id="mapfig"><svg viewBox="0 0 360 440" role="img" aria-label="福島駅からPADOMAまでの略図">
+      <rect width="360" height="440" fill="#e4e5cf"/>
+      <g fill="#fff"><path d="M0 34h360v36H0zM172 34h36v110h-36z"/><path d="M172 128l36 14-44 74v224h-40V204z"/><path d="M190 128l110 120v192h-34V262l-86-96z"/><path d="M0 268h360v26H0zM0 338h360v26H0z" opacity=".75"/></g>
+      <path d="M236 0v112M246 0v112" stroke="#5b6270" stroke-width="3"/><path d="M230 8h22M230 20h22M230 32h22M230 74h22M230 86h22M230 98h22" stroke="#5b6270" stroke-width="2"/>
+      <path d="M284 52H190v84l-46 74v174" fill="none" stroke="#a8321c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="284" y="32" width="70" height="40" fill="#22304f"/><text x="319" y="57" fill="#fff" text-anchor="middle">福島駅</text>
+      <text x="262" y="96">踏切</text><rect x="84" y="78" width="80" height="38" fill="#fff"/><text x="124" y="94" text-anchor="middle">ミスター</text><text x="124" y="110" text-anchor="middle">ドーナツ</text>
+      <g fill="#22304f"><circle cx="176" cy="281" r="8"/><circle cx="176" cy="351" r="8"/></g><text x="190" y="286">信号1つ目</text><text x="190" y="356">信号2つ目</text>
+      <text x="12" y="222">聖天通り</text><text x="12" y="240">商店街</text>
+      <rect x="22" y="370" width="98" height="44" fill="#a8321c"/><text x="71" y="398" fill="#fff" text-anchor="middle" font-weight="700" font-size="18">PADOMA</text></svg><figcaption>道順の略図です。縮尺は正確ではありません。</figcaption></figure>
+  </div>
+  <div class="in"><h3>サロン情報</h3><table><tbody>
+    <tr><th>住所</th><td>大阪府大阪市福島区鷺洲2-10-4</td></tr><tr><th>電話</th><td><a href="tel:0664583897">06-6458-3897</a><br>ネットで空きがない日も、お電話で予約が取れる場合があります。</td></tr>
+    <tr><th>営業時間</th><td>10:00〜20:00</td></tr><tr><th>定休日</th><td>火曜日</td></tr>
+    <tr><th>お支払い</th><td>現金、Visa、Mastercard、JCB、American Express、Diners Club、銀聯。カードとキャッシュレスは3,000円以上から。<a id="pay" hidden target="_blank" rel="noopener">事前にカードで支払う</a></td></tr>
+    <tr><th>設備</th><td>カット席4席、スタイリスト2人、禁煙、ドリンクサービス、お子さま同伴OK</td></tr>
+  </tbody></table>
+  <h3>よくある質問</h3>
+  <details><summary>予約の変更や取消はできますか</summary><p>「予約の確認」から、前日まで変更と取消ができます。当日はお電話でお願いします。</p></details>
+  <details><summary>どのカラーが合うか決められません</summary><p>「カット＋オーガニックカラー」など近いもので予約し、カウンセリング欄に「当日相談」と書いてください。ご来店時に決められます。</p></details>
+  <details><summary>髪が長いと料金は変わりますか</summary><p>肩より下、肩甲骨より下で追加料金があります。予約画面で長さを選ぶと、合計に入ります。</p></details>
+  <details><summary>ヘアドネーションはできますか</summary><p>できます。髪の長さや状態の確認があるため、予約のときに「ヘアドネーション希望」と書いてください。</p></details>
+  <details><summary>色葉カラーとヘナは、黒い髪も染まりますか</summary><p>染まるのは白髪の部分だけです。全体を明るくしたい方には、ノンジアミンカラーや白髪ぼかしをおすすめします。</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="in"><p class="fl">PADOMA</p><p>大阪府大阪市福島区鷺洲2-10-4<br>06-6458-3897　10:00〜20:00　火曜定休</p><p class="fn"><a href="#privacy" data-act="privacy">個人情報の取り扱い</a><span id="sns"></span><button type="button" data-act="share">このサイトを共有</button><button type="button" id="kanri" data-act="admin">店舗用</button></p></div></footer>
+
+<div class="dock"><a href="tel:0664583897">電話</a><button type="button" data-act="fav">お気に入り</button><button type="button" data-act="my">予約の確認</button><button type="button" class="go" data-act="book">空席を見て予約</button></div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button type="button" id="dx">閉じる</button></div><div id="db"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="printarea"></div>
+<noscript><p class="notice">この画面の予約機能には JavaScript が必要です。<a href="https://beauty.hotpepper.jp/slnH000341490/">ホットペッパービューティー</a>からも予約できます。</p></noscript>
+<script src="data.js?v=1222a"></script><script src="core.js?v=1222a"></script><script src="app.js?v=1222a"></script><script src="admin.js?v=1222a"></script>
+</body>
+</html>
