@@ -107,14 +107,15 @@ API = "/* 電子契約：通信と、設定前のお試し表示（この端末�
   var URL_ = window.KEIYAKU_API_URL || "";
   var DEMO = !URL_ || /[?&]demo=1/.test(location.search);
   window.KEIYAKU_DEMO = DEMO;
+  window.jaErr = jaErr;
   window.KEIYAKU_CORE = { TEMPLATES: TEMPLATES, FIELDS: FIELDS, normCond: normCond, buildBody: buildBody, yen: yen, MEMBER_LABEL: MEMBER_LABEL, teikeiText: teikeiText, teikeiCheck: teikeiCheck, normTeikei: normTeikei };
   function real(action, data) {
     var payload = Object.assign({ action: action }, data || {});
     if (action.indexOf("admin.") === 0) { try { payload.adminToken = sessionStorage.getItem("iryo-adm") || ""; } catch (e) { } }
     var body = JSON.stringify(payload);
     return fetch(URL_, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, redirect: "follow" })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) { var er = new Error(j.error || "うまくいきませんでした"); er.needLogin = !!j.needLogin; if (er.needLogin && window.onNeedLogin) window.onNeedLogin(); throw er; } return j; });
+      .then(function (r) { return r.json(); }, function (e) { throw new Error(jaErr(e && e.message || e)); })
+      .then(function (j) { if (!j.ok) { var er = new Error(jaErr(j.error || "うまくいきませんでした")); er.needLogin = !!j.needLogin; if (er.needLogin && window.onNeedLogin) window.onNeedLogin(); throw er; } return j; }, function (e) { if (e && e.needLogin) throw e; throw new Error(jaErr(e && e.message || e)); });
   }
   /* ---- お試し表示 ---- */
   var KEY = "iryo-keiyaku-demo";
@@ -1181,8 +1182,8 @@ open(os.path.join(OUT, "admin.html"), "w", encoding="utf-8").write(HEAD("管理�
 gs = "/* このファイルは make_keiyaku.py が作りました。直すときは元のファイルを直してください */\n" + TEXTS + CORE + "\n" + open(os.path.join(HERE, "keiyaku_gas_main.js"), encoding="utf-8").read() + "\n" + open(os.path.join(HERE, "jinzai_gas.js"), encoding="utf-8").read()
 open(os.path.join(GAS, "コード.gs"), "w", encoding="utf-8").write(gs)
 shim = ("<script>window.IN_GAS=true;\n(function(){" + TEXTS + CORE +
-        "window.KEIYAKU_CORE={TEMPLATES:TEMPLATES,FIELDS:FIELDS,normCond:normCond,buildBody:buildBody,yen:yen,MEMBER_LABEL:MEMBER_LABEL,teikeiText:teikeiText,teikeiCheck:teikeiCheck,normTeikei:normTeikei};})();\n"
-        "window.keiyakuApi=function(a,d){return new Promise(function(res,rej){google.script.run.withSuccessHandler(function(r){r&&r.ok?res(r):rej(new Error(r&&r.error||'うまくいきませんでした'))}).withFailureHandler(function(e){rej(new Error(e&&e.message||String(e)))}).adminCall(a,d)})};</script>\n")
+        "window.jaErr=jaErr;window.KEIYAKU_CORE={TEMPLATES:TEMPLATES,FIELDS:FIELDS,normCond:normCond,buildBody:buildBody,yen:yen,MEMBER_LABEL:MEMBER_LABEL,teikeiText:teikeiText,teikeiCheck:teikeiCheck,normTeikei:normTeikei};})();\n"
+        "window.keiyakuApi=function(a,d){return new Promise(function(res,rej){google.script.run.withSuccessHandler(function(r){r&&r.ok?res(r):rej(new Error(jaErr(r&&r.error||'うまくいきませんでした')))}).withFailureHandler(function(e){rej(new Error(jaErr(e&&e.message||String(e))))}).adminCall(a,d)})};</script>\n")
 gas_admin = ('<!doctype html><html lang="ja"><head><base target="_top"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap"><style>'
              + css + '</style></head><body>' + ADMIN_BODY.replace('href="../index.html"', 'href="https://119cm.net/"') + shim + ADM_DATA + ZONE_DATA + ZONE_JS + ADMIN_JS + "</body></html>\n")
 open(os.path.join(GAS, "admin.html"), "w", encoding="utf-8").write(gas_admin)

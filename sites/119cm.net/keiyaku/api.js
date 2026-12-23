@@ -142,17 +142,39 @@ function buildBody(key, cond, note, party) {
   return b;
 }
 
+/* 英語のまま出るエラー（Googleの仕組み・ブラウザが出すもの）を日本語に直す */
+function jaErr(m) {
+  m = String(m == null ? "" : m).replace(/^(Error|Exception|TypeError|ReferenceError)\s*:\s*/i, "");
+  if (!m) return "うまくいきませんでした。もう一度お試しください。";
+  if (/[ぁ-んァ-ヶ一-龥]/.test(m)) return m;
+  var L = [
+    [/failed to fetch|networkerror|load failed|network request failed|err_internet|offline/i, "通信できませんでした。電波やインターネットの接続を確かめて、もう一度お試しください。"],
+    [/too many|invoked too many|rate limit|quota|limit exceeded|bandwidth/i, "混み合っています。1分ほどおいて、もう一度お試しください。"],
+    [/timed? ?out|time limit|maximum execution time|deadline/i, "時間がかかりすぎて止まりました。少しおいて、もう一度お試しください。"],
+    [/lock/i, "ほかの操作と重なりました。少しおいて、もう一度お試しください。"],
+    [/authoriz|permission|access denied|not have access|forbidden|unauthori[sz]ed|login required|sign in/i, "権限がないため実行できませんでした。いったんログアウトして入り直してください。直らないときは管理者に連絡してください。"],
+    [/not found|no item with the given id|does not exist|cannot find|could not find|missing/i, "対象が見つかりませんでした。画面を読み込み直して、もう一度お試しください。"],
+    [/request failed|returned code|address unavailable|dns|unexpected error while getting the method|bad gateway|service unavailable|503|502|500/i, "外部との通信に失敗しました。少しおいて、もう一度お試しください。"],
+    [/server error|internal error|backend error|unexpected error|temporar/i, "Google側で一時的な問題が起きました。少しおいて、もう一度お試しください。"],
+    [/json|unexpected token|syntax/i, "受け取ったデータを読めませんでした。画面を読み込み直して、もう一度お試しください。"],
+    [/invalid|must be|required|cannot be|null|undefined|is not a function|cannot read/i, "処理の途中で問題が起きました。画面を読み込み直して、もう一度お試しください。続くときは管理者に連絡してください。"]
+  ];
+  for (var i = 0; i < L.length; i++) if (L[i][0].test(m)) return L[i][1];
+  return "うまくいきませんでした。もう一度お試しください。続くときは管理者に連絡してください。";
+}
+
   var URL_ = window.KEIYAKU_API_URL || "";
   var DEMO = !URL_ || /[?&]demo=1/.test(location.search);
   window.KEIYAKU_DEMO = DEMO;
+  window.jaErr = jaErr;
   window.KEIYAKU_CORE = { TEMPLATES: TEMPLATES, FIELDS: FIELDS, normCond: normCond, buildBody: buildBody, yen: yen, MEMBER_LABEL: MEMBER_LABEL, teikeiText: teikeiText, teikeiCheck: teikeiCheck, normTeikei: normTeikei };
   function real(action, data) {
     var payload = Object.assign({ action: action }, data || {});
     if (action.indexOf("admin.") === 0) { try { payload.adminToken = sessionStorage.getItem("iryo-adm") || ""; } catch (e) { } }
     var body = JSON.stringify(payload);
     return fetch(URL_, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, redirect: "follow" })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) { var er = new Error(j.error || "うまくいきませんでした"); er.needLogin = !!j.needLogin; if (er.needLogin && window.onNeedLogin) window.onNeedLogin(); throw er; } return j; });
+      .then(function (r) { return r.json(); }, function (e) { throw new Error(jaErr(e && e.message || e)); })
+      .then(function (j) { if (!j.ok) { var er = new Error(jaErr(j.error || "うまくいきませんでした")); er.needLogin = !!j.needLogin; if (er.needLogin && window.onNeedLogin) window.onNeedLogin(); throw er; } return j; }, function (e) { if (e && e.needLogin) throw e; throw new Error(jaErr(e && e.message || e)); });
   }
   /* ---- お試し表示 ---- */
   var KEY = "iryo-keiyaku-demo";

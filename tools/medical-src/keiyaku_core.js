@@ -132,3 +132,24 @@ function buildBody(key, cond, note, party) {
   if (note) b += "\n\n" + (t && t.note ? t.note : "特記事項") + "\n" + note;
   return b;
 }
+
+/* 英語のまま出るエラー（Googleの仕組み・ブラウザが出すもの）を日本語に直す */
+function jaErr(m) {
+  m = String(m == null ? "" : m).replace(/^(Error|Exception|TypeError|ReferenceError)\s*:\s*/i, "");
+  if (!m) return "うまくいきませんでした。もう一度お試しください。";
+  if (/[ぁ-んァ-ヶ一-龥]/.test(m)) return m;
+  var L = [
+    [/failed to fetch|networkerror|load failed|network request failed|err_internet|offline/i, "通信できませんでした。電波やインターネットの接続を確かめて、もう一度お試しください。"],
+    [/too many|invoked too many|rate limit|quota|limit exceeded|bandwidth/i, "混み合っています。1分ほどおいて、もう一度お試しください。"],
+    [/timed? ?out|time limit|maximum execution time|deadline/i, "時間がかかりすぎて止まりました。少しおいて、もう一度お試しください。"],
+    [/lock/i, "ほかの操作と重なりました。少しおいて、もう一度お試しください。"],
+    [/authoriz|permission|access denied|not have access|forbidden|unauthori[sz]ed|login required|sign in/i, "権限がないため実行できませんでした。いったんログアウトして入り直してください。直らないときは管理者に連絡してください。"],
+    [/not found|no item with the given id|does not exist|cannot find|could not find|missing/i, "対象が見つかりませんでした。画面を読み込み直して、もう一度お試しください。"],
+    [/request failed|returned code|address unavailable|dns|unexpected error while getting the method|bad gateway|service unavailable|503|502|500/i, "外部との通信に失敗しました。少しおいて、もう一度お試しください。"],
+    [/server error|internal error|backend error|unexpected error|temporar/i, "Google側で一時的な問題が起きました。少しおいて、もう一度お試しください。"],
+    [/json|unexpected token|syntax/i, "受け取ったデータを読めませんでした。画面を読み込み直して、もう一度お試しください。"],
+    [/invalid|must be|required|cannot be|null|undefined|is not a function|cannot read/i, "処理の途中で問題が起きました。画面を読み込み直して、もう一度お試しください。続くときは管理者に連絡してください。"]
+  ];
+  for (var i = 0; i < L.length; i++) if (L[i][0].test(m)) return L[i][1];
+  return "うまくいきませんでした。もう一度お試しください。続くときは管理者に連絡してください。";
+}

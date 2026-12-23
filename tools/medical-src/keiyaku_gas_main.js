@@ -397,7 +397,7 @@ function doPost(e) {
     if (a === "client.pinvSubmit") return json(pinvSubmit_(d));
     return json(client_(a, d));
   } catch (err) {
-    return json({ ok: false, error: String(err && err.message || err) });
+    return json({ ok: false, error: (Logger.log(err && err.stack || err), jaErr(err && err.message || err)) });
   } finally { try { lock.releaseLock(); } catch (x) { } }
 }
 function doGet(e) {
@@ -703,13 +703,13 @@ function adminPost_(a, d) {
     var S = parse_(sv, null); if (!S || !S.role) S = { role: "admin", name: adminName_(), id: P("ADMIN_ID") };
     if (S.role === "staff") { var ac = accs_().filter(function (x) { return x.id === S.id; })[0]; if (!ac || ac.active === false) { cache.remove("adm_" + t); return { ok: false, error: "このIDは使えなくなりました。管理者に確認してください。", needLogin: true }; } }
     return adminDo_(a, d, S);
-  } catch (err) { return { ok: false, error: String(err && err.message || err) }; }
+  } catch (err) { return { ok: false, error: (Logger.log(err && err.stack || err), jaErr(err && err.message || err)) }; }
 }
 function adminCall(a, d) {
   try {
     if (!isAdmin_()) throw new Error("担当者として登録されたアカウントではありません");
     return adminDo_(a, d, { role: "admin", name: adminName_(), id: "google" });
-  } catch (err) { return { ok: false, error: String(err && err.message || err) }; }
+  } catch (err) { return { ok: false, error: (Logger.log(err && err.stack || err), jaErr(err && err.message || err)) }; }
 }
 /* 担当者（管理者以外）ができる操作。案件・名簿・ログ・設定の変更は管理者だけ */
 var STAFF_OK = ["admin.me", "admin.passwd", "admin.templates", "admin.preview", "admin.issue", "admin.list", "admin.get", "admin.resend", "admin.cancel", "admin.finalize", "admin.pdf", "admin.partnerAdd", "admin.partnersMine", "admin.partnerInvite"];
@@ -749,7 +749,7 @@ function adminDo_(a, d, S) {
     var who_ = o.title + "\n" + (o.party_company ? o.party_company + " " : "") + o.party_name, LG = { "admin.resend": "契約書を送り直した", "admin.paid": "入金を確認した（登録完了のメールを送信）", "admin.stop": "退会にした（請求を停止）", "admin.cancel": "契約書を取り消した", "admin.pdf": "契約書のPDFを保存した", "admin.finalize": "下書きを本契約として送った（同じ内容）" };
     if (LG[a]) { var res_ = adminOne_(a, d, o); hist_(o.id, LG[a], who_, "", null, "電子契約"); return res_; }
     throw new Error("不明な操作です");
-  } catch (err) { return { ok: false, error: String(err && err.message || err) }; }
+  } catch (err) { return { ok: false, error: (Logger.log(err && err.stack || err), jaErr(err && err.message || err)) }; }
 }
 function adminOne_(a, d, o) {
     if (a === "admin.resend") { if (o.status === "締結済み" || o.status === "取り消し") throw new Error("送り直せない状態です"); o.expires = new Date(Date.now() + VALID_DAYS * 864e5); sendInvite_(o); log_(o, "送り直し"); save_(o); return { ok: true }; }

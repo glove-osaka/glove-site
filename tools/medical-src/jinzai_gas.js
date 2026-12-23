@@ -107,7 +107,7 @@ function jinzai_(a, d) {
       return jzCompany_(a, d, mem);
     }
     throw new Error("不明な操作です");
-  } catch (err) { return { ok: false, error: String(err && err.message || err), needLogin: !!(err && err.needLogin) }; }
+  } catch (err) { return { ok: false, error: jaErr(err && err.message || err), needLogin: !!(err && err.needLogin) }; }
 }
 
 /* ---- 働く人 ---- */

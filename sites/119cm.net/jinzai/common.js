@@ -15,7 +15,8 @@
         .then(function (r) { return r.json(); })
         .then(function (j) { if (!j.ok) { var e = new Error(j.error || "うまくいきませんでした"); e.needLogin = !!j.needLogin; throw e; } return j; });
     return p.catch(function (e) {
-      if (e && /Failed to fetch|NetworkError|Load failed/.test(e.message)) e = new Error("通信できませんでした。電波のよい所で、もう一度お試しください。");
+      if (e && /Failed to fetch|NetworkError|Load failed/i.test(e.message)) e = new Error("通信できませんでした。電波のよい所で、もう一度お試しください。");
+      else if (e && !/[ぁ-んァ-ヶ一-龥]/.test(String(e.message))) { var nl = e.needLogin; e = new Error("うまくいきませんでした。少しおいて、もう一度お試しください。"); e.needLogin = nl; }
       if (e.needLogin && key) { try { sessionStorage.removeItem(key); } catch (x) { } if (window.JZ_ON_LOGOUT) window.JZ_ON_LOGOUT(); }
       throw e;
     });
