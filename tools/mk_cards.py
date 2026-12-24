@@ -4,11 +4,14 @@
 import re, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 U = 'https://iejimai123.jp/cards/'
-T = '大切な人に「ありがとう」を届ける無料カード｜猫・クマ・年末のあいさつ｜家じまい123'
-D = '家じまい123から、どなたでも無料で使えるカードです。猫やクマが動く、クリスマス・年末・感謝のカード。名前とメッセージを入れて、LINEやメールで大切な人へ送れます。登録・ログインは不要です。'
+T = '大切な人に「ありがとう」を届ける無料カード｜年賀・年末のあいさつ、猫とクマのカード｜家じまい123'
+D = '家じまい123から、どなたでも無料で使えるカードです。猫やクマが動く、お正月・年末・感謝・クリスマスのカード。名前とメッセージを入れて、LINEやメールで大切な人へ送れます。登録・ログインは不要です。'
 
 # 季節：s=開始(月,日) e=終了(月,日)。おすすめの表示に使う
 CARDS = [
+ dict(id='nenga', href='../nenga-neko/', make='../nenga-neko/#make', img='nenga', name='ひつじ雲と子猫', kind='nenmatsu', tag='お正月のあいさつ', s=(1, 1), e=(1, 15),
+      desc='子猫が子羊に乗って、元日の空を旅します。大きな筆で「賀正」と書いて、肉球のはんこをぽん。喪中の方へ送れる寒中見舞いの形も選べます。',
+      facts=['約40秒', 'タップ3回で便りまで', '寒中見舞いにも', '曲あり']),
  dict(id='nenmatsu', href='../nenmatsu-neko/', make='../nenmatsu-neko/#make', img='nenmatsu', name='あかりをはこぶ猫', kind='nenmatsu', tag='年末のあいさつ', s=(12, 26), e=(12, 31),
       desc='ちょうちんに灯りをともすと、猫が春夏秋冬の景色を歩いていきます。除夜の鐘のあと、灯籠が夜空で「ありがとう」の文字に。一年のお礼を伝えるカードです。',
       facts=['約40秒', 'タップ3回で便りまで', '曲あり']),
@@ -101,8 +104,6 @@ JS = '''<script>
   document.querySelectorAll('.fc[data-s]').forEach(function(li){
     if(md>=v(li.dataset.s)&&md<=v(li.dataset.e)){li.classList.add('now');li.querySelector('.fc-now').hidden=false;hit.push(li);if(!first)first=li}
   });
-  /* 新年（1/1〜1/15）はありがとうカードの新年版をおすすめ */
-  if(!first&&md>=101&&md<=115){var t=document.getElementById('c-thanks');t.classList.add('now');var n=t.querySelector('.fc-now');n.hidden=false;n.textContent='今のおすすめ（新年版）';hit.push(t);first=t}
   for(var i=hit.length-1;i>=0;i--)hit[i].parentNode.insertBefore(hit[i],hit[i].parentNode.firstChild);
   var bs=document.querySelectorAll('.cd-fl button');
   bs.forEach(function(b){b.addEventListener('click',function(){
