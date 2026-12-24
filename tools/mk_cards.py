@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""無料で使えるカードの一覧ページ（cards/index.html）を作る。about/index.html の外枠を使う。何度実行しても同じ結果。
+使い方：python3 -W ignore tools/mk_cards.py"""
+import re, json, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
+U = 'https://iejimai123.jp/cards/'
+T = '大切な人に「ありがとう」を届ける無料カード｜猫・クマ・年末のあいさつ｜家じまい123'
+D = '家じまい123から、どなたでも無料で使えるカードです。猫やクマが動く、クリスマス・年末・感謝のカード。名前とメッセージを入れて、LINEやメールで大切な人へ送れます。登録・ログインは不要です。'
+
+# 季節：s=開始(月,日) e=終了(月,日)。おすすめの表示に使う
+CARDS = [
+ dict(id='nenmatsu', href='../nenmatsu-neko/', make='../nenmatsu-neko/#make', img='../nenmatsu-neko/og.jpg', name='あかりをはこぶ猫', kind='nenmatsu', tag='年末のあいさつ', s=(12, 26), e=(12, 31),
+      desc='ちょうちんに灯りをともすと、猫が春夏秋冬の景色を歩いていきます。除夜の鐘のあと、灯籠が夜空で「ありがとう」の文字に。一年のお礼を伝えるカードです。',
+      facts=['約40秒', 'タップ3回で便りまで', '曲あり']),
+ dict(id='thanks', href='../thanks-cat/', make='../thanks-cat/#make', img='../thanks-cat/og.jpg', name='ねこのありがとうカード', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
+      desc='ねこたちの工場を動かして、「ありがとう」の手紙を届ける動くカードです。1月1日からは新年版に切り替わります。家族へ、友人へ、お世話になった方へ。',
+      facts=['ねこを選べる', 'メッセージの見本あり', '曲あり']),
+ dict(id='xmas', href='../xmas/', make=None, img='../xmas/og.jpg', name='猫のクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
+      desc='星をタップすると、猫たちのクリスマスが始まります。名前とメッセージを入れて送れます。',
+      facts=['星をタップして始まる', '曲あり']),
+ dict(id='kuma', href='../xmas-kuma/', make=None, img='../xmas-kuma/og.jpg', name='子グマのクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
+      desc='子グマたちの街に、クリスマスの明かりが灯ります。名前とメッセージを入れて送れます。',
+      facts=['星をタップして始まる', '曲あり']),
+]
+FILTERS = [('all', 'すべて'), ('nenmatsu', '年末・新年'), ('itsudemo', '感謝・いつでも'), ('xmas', 'クリスマス')]
+SCENES = [('親へ', '離れて暮らす両親に、一年の「ありがとう」を。電話の前に送るのもおすすめです。'),
+          ('家族・きょうだいへ', '照れくさくて言えないことも、カードなら素直に伝えられます。'),
+          ('お世話になった方へ', 'ご近所の方、ケアマネジャーさん、恩師へ。短いひと言でも気持ちは届きます。'),
+          ('友人・仕事の仲間へ', '年末のごあいさつや、助けてもらったお礼に。')]
+FAQ = [('本当に無料ですか？', 'はい。どなたでも無料で、何回でも使えます。お金がかかることはありません。'),
+       ('登録やアプリは必要ですか？', 'いりません。送る人も受け取る人も、スマホやパソコンのブラウザで開くだけです。'),
+       ('入れた名前やメッセージは保存されますか？', '保存しません。名前とメッセージは、送るリンクの中にだけ入ります。リンクを知っている人は内容を見られるので、住所や電話番号は書かないでください。'),
+       ('音が出ません。', '画面を一度タップすると曲が流れる作りです。iPhoneはマナーモードだと音が出ないことがあります。音量と、カード右上の音のボタンもお確かめください。'),
+       ('LINEで送るにはどうすればよいですか？', 'カードを作ったあとに出る「LINEで送る」を押すと、送る相手を選べます。リンクをコピーして、メールやメッセージに貼ることもできます。')]
+
+E = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+def card_li(c):
+    if c['make']:
+        btn = '<a class="p" href="%s" data-card="%s">見る</a><a class="s" href="%s" data-card="%s">自分のカードを作る</a>' % (c['href'], c['id'], c['make'], c['id'])
+    else:
+        btn = '<a class="p" href="%s" data-card="%s">見る・カードを作る</a>' % (c['href'], c['id'])
+    season = ' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else ''
+    facts = ''.join('<li>%s</li>' % E(f) for f in c['facts'])
+    return ('<li class="fc" data-kind="%s" id="c-%s"%s><a class="fc-img" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>'
+            '<div class="fc-b"><div class="fc-top"><span class="fc-t">%s</span><span class="fc-now" hidden>今のおすすめ</span></div><h3>%s</h3><p>%s</p><ul class="fc-f">%s</ul><div class="fc-btn">%s</div></div></li>') % (
+        c['kind'], c['id'], season, c['href'], c['img'], E(c['tag']), E(c['name']), E(c['desc']), facts, btn)
+
+CSS = '''<style>
+.cd-hero .lead2{margin-top:14px;font-size:1.08rem;line-height:1.95}
+.cd-pts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.cd-pts li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 14px;font-weight:700;font-size:.95rem}
+.cd-fl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.cd-fl button{font:inherit;font-weight:700;padding:9px 16px;border-radius:99px;border:1.5px solid var(--pine);background:var(--surface);color:var(--pine);cursor:pointer;min-height:44px}
+.cd-fl button[aria-pressed="true"]{background:var(--pine);color:var(--on-pine)}
+.fcl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.fc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
+.fc.now{border:2px solid var(--gold-bright);box-shadow:0 6px 24px rgba(138,98,28,.16)}
+.fc[hidden]{display:none}
+.fc-img img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.fc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fc-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fc-t{font-size:.85rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:99px;padding:2px 12px}
+.fc-now{font-size:.85rem;font-weight:700;color:#fff;background:var(--gold);border-radius:99px;padding:2px 12px}
+.fc h3{margin:0;font-size:1.25rem}
+.fc p{margin:0;color:var(--muted)}
+.fc-f{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start}
+.fc-f li{font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+.fc-btn{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.fc-btn a{flex:1 1 130px;text-align:center;padding:11px 12px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--pine);min-height:44px;display:flex;align-items:center;justify-content:center}
+.fc-btn a.p{background:var(--pine);color:var(--on-pine)}
+.fc-btn a.s{color:var(--pine)}
+.cd-sc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cd-sc li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cd-sc b{display:block;font-size:1.1rem;margin-bottom:6px;color:var(--pine)}
+.cd-sc span{color:var(--muted)}
+.cd-st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;counter-reset:st}
+.cd-st li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 64px;position:relative;counter-increment:st}
+.cd-st li::before{content:counter(st);position:absolute;left:18px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--pine);color:var(--on-pine);display:grid;place-items:center;font-weight:700}
+.cd-st b{display:block;margin-bottom:4px}
+.cd-st span{color:var(--muted)}
+.cd-ok{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cd-ok li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:700}
+.cd-ok li::before{content:"✓ ";color:var(--pine)}
+.cd-share{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cd-share a,.cd-share button{font:inherit;font-weight:700;padding:11px 18px;border-radius:12px;border:1.5px solid var(--pine);background:var(--surface);color:var(--pine);text-decoration:none;cursor:pointer;min-height:44px}
+.cd-share .ln{background:#06C755;border-color:#06C755;color:#fff}
+.cd-next{background:var(--gold-soft);border-radius:16px;padding:24px 22px}
+.cd-next h2{margin:0 0 8px;font-size:1.4rem}
+.cd-next p{margin:0 0 14px;color:var(--muted)}
+.cd-next a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:12px;background:var(--pine);color:var(--on-pine);font-weight:700;text-decoration:none;margin:0 8px 8px 0}
+.cd-next a.s{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
+.cd-sec{padding-block:56px}
+.cd-sec .sec-h{margin-bottom:26px}
+</style>'''
+
+JS = '''<script>
+(function(){
+  var now=new Date(),md=(now.getMonth()+1)*100+now.getDate(),first=null,hit=[];
+  function v(s){var a=s.split('-');return +a[0]*100+ +a[1]}
+  document.querySelectorAll('.fc[data-s]').forEach(function(li){
+    if(md>=v(li.dataset.s)&&md<=v(li.dataset.e)){li.classList.add('now');li.querySelector('.fc-now').hidden=false;hit.push(li);if(!first)first=li}
+  });
+  /* 新年（1/1〜1/15）はありがとうカードの新年版をおすすめ */
+  if(!first&&md>=101&&md<=115){var t=document.getElementById('c-thanks');t.classList.add('now');var n=t.querySelector('.fc-now');n.hidden=false;n.textContent='今のおすすめ（新年版）';hit.push(t);first=t}
+  for(var i=hit.length-1;i>=0;i--)hit[i].parentNode.insertBefore(hit[i],hit[i].parentNode.firstChild);
+  var bs=document.querySelectorAll('.cd-fl button');
+  bs.forEach(function(b){b.addEventListener('click',function(){
+    bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var k=b.dataset.k;document.querySelectorAll('.fc').forEach(function(li){li.hidden=!(k==='all'||li.dataset.kind===k||(k==='nenmatsu'&&li.id==='c-thanks'))});
+  })});
+  var cp=document.getElementById('cd-copy');
+  if(cp)cp.addEventListener('click',function(){var u='https://iejimai123.jp/cards/';
+    function ok(){cp.textContent='コピーしました';setTimeout(function(){cp.textContent='このページのリンクをコピー'},2000)}
+    if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('このリンクをコピーしてください',u)});else prompt('このリンクをコピーしてください',u)});
+  document.querySelectorAll('a[data-card]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','card_open',{card:a.dataset.card,how:a.className==='s'?'make':'view'})}catch(e){}})});
+})();
+</script>'''
+
+def build():
+    s = open('about/index.html', encoding='utf-8').read()
+    sub = lambda pat, val: re.sub(pat, lambda m: m.group(1) + val, s, count=1)
+    s = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % T, s, count=1)
+    for k, v in [('<meta name="description" content="', D), ('<meta property="og:description" content="', D), ('<meta property="og:title" content="', T), ('<meta property="og:image" content="', 'https://iejimai123.jp/thanks-cat/og.jpg')]:
+        s = re.sub('(' + re.escape(k) + ')[^"]*', lambda m, v=v: m.group(1) + v, s, count=1)
+    s = s.replace('https://iejimai123.jp/about/#webpage', U + '#webpage').replace('https://iejimai123.jp/about/', U)
+    def fix_ld(m):
+        o = json.loads(m.group(2))
+        if o.get('@type') == 'BreadcrumbList': o['itemListElement'][1].update(name='無料で使えるカード', item=U)
+        if '@graph' in o:
+            for n in o['@graph']:
+                if n.get('@id', '').endswith('#webpage'): n.update({'@type': 'CollectionPage', 'name': T, 'description': D, 'url': U})
+        return m.group(1) + json.dumps(o, ensure_ascii=False) + '</script>'
+    s = re.sub(r'(<script type="application/ld\+json"[^>]*>)(.*?)</script>', fix_ld, s, flags=re.S)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    s = s.replace('</head>', '<script type="application/ld+json" id="ld-faq">%s</script>\n</head>' % json.dumps(faq_ld, ensure_ascii=False), 1)
+    s = re.sub(r'(<a [^>]*?) aria-current="page"([^>]*>窓口について)', r'\1\2', s)
+    hero = ('<section class="ph cd-hero"><picture><source srcset="../assets/head-3.webp" type="image/webp"><img class="bg" src="../assets/head-3.jpg" alt="やわらかな光が差す障子と畳の和室" fetchpriority="high" decoding="async"></picture><div class="wrap"><div>'
+            '<nav aria-label="現在地"><ol class="crumbs"><li><a href="../">トップ</a></li><li aria-current="page">無料で使えるカード</li></ol></nav>'
+            '<h1>大切な人に、「ありがとう」を届けるカード</h1>'
+            '<p class="lead2">いつもそばにいてくれる人に、遠くで暮らす家族に。言葉にしにくい感謝の気持ちを、動くカードにのせて届けませんか。家じまい123から、どなたでも自由に使えるカードをご用意しました。</p>'
+            '<ul class="cd-pts"><li>無料</li><li>登録・ログイン不要</li><li>LINE・メールで送れる</li><li>名前は保存しません</li></ul></div></div></section>')
+    cards = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="sec-h"><h2>カードを選ぶ</h2><p>季節やお相手に合わせて選べます。「自分のカードを作る」から、名前とメッセージを入れられます。</p></div>'
+             '<div class="cd-fl" role="group" aria-label="カードの種類で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', n) for k, n in FILTERS) + '</div>'
+             '<ul class="fcl">' + ''.join(card_li(c) for c in CARDS) + '</ul></div></section>')
+    scenes = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>たとえば、こんな方へ</h2></div><ul class="cd-sc">'
+              + ''.join('<li><b>%s</b><span>%s</span></li>' % (E(a), E(b)) for a, b in SCENES) + '</ul></div></section>')
+    steps = ('<section class="sec cd-sec"><div class="wrap"><div class="sec-h"><h2>送り方は3つの手順だけ</h2></div><ol class="cd-st">'
+             '<li><b>カードを選ぶ</b><span>上の一覧から、送りたいカードを選んで開きます。</span></li>'
+             '<li><b>名前とメッセージを入れる</b><span>送る人と受け取る人の名前、メッセージを入れます。カードによっては、見本の文から選ぶこともできます。</span></li>'
+             '<li><b>LINE・メールで送る</b><span>できたリンクを送ります。受け取った人は、開くだけでカードが始まります。</span></li></ol>'
+             '<div class="sec-h" style="margin-top:40px"><h2>安心してお使いください</h2></div><ul class="cd-ok"><li>どなたでも無料、何回でも</li><li>登録・ログイン・アプリは不要</li><li>名前とメッセージは保存しません</li><li>スマホでもパソコンでも見られます</li></ul></div></section>')
+    faq = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>よくある質問</h2></div><div class="faq-list">'
+           + ''.join('<details class="blk"><summary><h3 style="font-size:1.05rem;margin:0;display:inline">%s</h3></summary><div class="blk-b"><p>%s</p></div></details>' % (E(q), E(a)) for q, a in FAQ) + '</div></div></section>')
+    share_txt = '大切な人に「ありがとう」を届ける無料カード https://iejimai123.jp/cards/'
+    share = ('<section class="sec cd-sec"><div class="wrap"><div class="sec-h"><h2>このページを紹介する</h2><p>ご家族やお友だちにも、気軽に教えてあげてください。</p></div>'
+             '<div class="cd-share"><a class="ln" href="https://line.me/R/share?text=%s" target="_blank" rel="noopener">LINEで紹介する</a><button type="button" id="cd-copy">このページのリンクをコピー</button></div>'
+             '<div class="cd-next" style="margin-top:44px"><h2>「ありがとう」を伝えたら、家のことも少しだけ</h2><p>年末年始は、家族が集まる数少ない機会です。実家のこと、これからの住まいのことを話すきっかけに、無料の手引き書をお使いください。</p>'
+             '<a href="../tebiki/">家じまいの手引き書（無料）</a><a class="s" href="../column/iejimai.html">家じまいとは</a></div></div></section>') % __import__('urllib.parse').parse.quote(share_txt)
+    main = '<main id="main">' + hero + CSS + cards + scenes + steps + faq + share + JS + '</main>'
+    s = re.sub(r'<main id="main">.*?</main>', lambda m: main, s, count=1, flags=re.S)
+    os.makedirs('cards', exist_ok=True)
+    open('cards/index.html', 'w', encoding='utf-8').write(s)
+
+if __name__ == '__main__':
+    build(); print('cards/index.html')
