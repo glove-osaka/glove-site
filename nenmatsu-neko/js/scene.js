@@ -113,7 +113,7 @@ const walk=async live=>{const O=['spring','summer','autumn','winter'],trav=O.map
   await end(3);if(!live())return;go=false;vS=0;state='bell';say('');toPose('sit');Snd.play('flip');await wait(.35);if(!live())return;cap('除夜の鐘を、ひとつ。','画面をタップ',1);await tap(()=>bellPos(WD.winter));bell(live)};
 const bell=async live=>{
   /* ② 鐘が鳴り、雪が金の光に変わって空へ昇る */
-  cap('');await tw(.42,k=>logA=-k*.17,'out');await tw(.13,k=>logA=mix(-.17,.035,k),'in');if(!live())return;const[bx,by]=bellPos(WD.winter);Snd.play('gong');Snd.music('');bellV=.55;shake=2.2;flash=.55;tw(1.6,k=>logA=.035*(1-k)*Co(k*12)-.05*S(k*PI)*(1-k));for(let i=0;i<5;i++)ring(bx,by,{r:W+700,d:2.4,w:i*.2,lw:11-i*2});puff(bx,by,40,{g:1,v:360,u:340,gr:60});tw(1.3,k=>gold=k,'out');toPose('happy');await wait(1.15);if(!live())return;
+  cap('');await tw(.42,k=>logA=-k*.17,'out');await tw(.13,k=>logA=mix(-.17,.035,k),'in');if(!live())return;const[bx,by]=bellPos(WD.winter);Snd.play('gong');Snd.music('duck');bellV=.55;shake=2.2;flash=.55;tw(1.6,k=>logA=.035*(1-k)*Co(k*12)-.05*S(k*PI)*(1-k));for(let i=0;i<5;i++)ring(bx,by,{r:W+700,d:2.4,w:i*.2,lw:11-i*2});puff(bx,by,40,{g:1,v:360,u:340,gr:60});tw(1.3,k=>gold=k,'out');toPose('happy');await wait(1.15);if(!live())return;
   /* 金の輪が、はじまりの里へつれて帰る */
   WD.sky.em=.35;const g0=cat.g,x0=cat.x,s0=cat.sc;bloom('sky',bx,by,1.9);Snd.play('light');await wait(.35);const xe=W/2-(W<560?34:40);await hop(210,.95,{to:'back',f:k=>{cat.x=mix(x0,xe,k);cat.g=mix(g0,878,k);cat.sc=mix(s0,1,k)}});if(!live())return;Snd.music('sky');tw(2.4,k=>{WD.sky.em=mix(.35,1.7,k);dark=mix(.10,.22,k)},'lin');
   /* 里じゅうから灯籠が舞い上がる */
