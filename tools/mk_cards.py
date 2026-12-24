@@ -9,16 +9,16 @@ D = '家じまい123から、どなたでも無料で使えるカードです。
 
 # 季節：s=開始(月,日) e=終了(月,日)。おすすめの表示に使う
 CARDS = [
- dict(id='nenmatsu', href='../nenmatsu-neko/', make='../nenmatsu-neko/#make', img='../nenmatsu-neko/og.jpg', name='あかりをはこぶ猫', kind='nenmatsu', tag='年末のあいさつ', s=(12, 26), e=(12, 31),
+ dict(id='nenmatsu', href='../nenmatsu-neko/', make='../nenmatsu-neko/#make', img='nenmatsu', name='あかりをはこぶ猫', kind='nenmatsu', tag='年末のあいさつ', s=(12, 26), e=(12, 31),
       desc='ちょうちんに灯りをともすと、猫が春夏秋冬の景色を歩いていきます。除夜の鐘のあと、灯籠が夜空で「ありがとう」の文字に。一年のお礼を伝えるカードです。',
       facts=['約40秒', 'タップ3回で便りまで', '曲あり']),
- dict(id='thanks', href='../thanks-cat/', make='../thanks-cat/#make', img='../thanks-cat/og.jpg', name='ねこのありがとうカード', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
+ dict(id='thanks', href='../thanks-cat/', make='../thanks-cat/#make', img='thanks', name='ねこのありがとうカード', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='ねこたちの工場を動かして、「ありがとう」の手紙を届ける動くカードです。1月1日からは新年版に切り替わります。家族へ、友人へ、お世話になった方へ。',
       facts=['ねこを選べる', 'メッセージの見本あり', '曲あり']),
- dict(id='xmas', href='../xmas/', make=None, img='../xmas/og.jpg', name='猫のクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
+ dict(id='xmas', href='../xmas/', make=None, img='xmas', name='猫のクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
       desc='星をタップすると、猫たちのクリスマスが始まります。名前とメッセージを入れて送れます。',
       facts=['星をタップして始まる', '曲あり']),
- dict(id='kuma', href='../xmas-kuma/', make=None, img='../xmas-kuma/og.jpg', name='子グマのクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
+ dict(id='kuma', href='../xmas-kuma/', make=None, img='kuma', name='子グマのクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
       desc='子グマたちの街に、クリスマスの明かりが灯ります。名前とメッセージを入れて送れます。',
       facts=['星をタップして始まる', '曲あり']),
 ]
@@ -42,9 +42,9 @@ def card_li(c):
         btn = '<a class="p" href="%s" data-card="%s">見る・カードを作る</a>' % (c['href'], c['id'])
     season = ' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else ''
     facts = ''.join('<li>%s</li>' % E(f) for f in c['facts'])
-    return ('<li class="fc" data-kind="%s" id="c-%s"%s><a class="fc-img" href="%s" tabindex="-1" aria-hidden="true"><img src="%s" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>'
+    return ('<li class="fc" data-kind="%s" id="c-%s"%s><a class="fc-img" href="%s" tabindex="-1" aria-hidden="true"><picture><source srcset="img/%s.webp" type="image/webp"><img src="img/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture></a>'
             '<div class="fc-b"><div class="fc-top"><span class="fc-t">%s</span><span class="fc-now" hidden>今のおすすめ</span></div><h3>%s</h3><p>%s</p><ul class="fc-f">%s</ul><div class="fc-btn">%s</div></div></li>') % (
-        c['kind'], c['id'], season, c['href'], c['img'], E(c['tag']), E(c['name']), E(c['desc']), facts, btn)
+        c['kind'], c['id'], season, c['href'], c['img'], c['img'], E(c['tag']), E(c['name']), E(c['desc']), facts, btn)
 
 CSS = '''<style>
 .cd-hero .lead2{margin-top:14px;font-size:1.08rem;line-height:1.95}
@@ -57,7 +57,7 @@ CSS = '''<style>
 .fc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
 .fc.now{border:2px solid var(--gold-bright);box-shadow:0 6px 24px rgba(138,98,28,.16)}
 .fc[hidden]{display:none}
-.fc-img img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.fc-img{display:block;aspect-ratio:720/378;background:#1D2B26;overflow:hidden}.fc-img img{display:block;width:100%;height:100%;object-fit:cover}
 .fc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .fc-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fc-t{font-size:.85rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:99px;padding:2px 12px}
