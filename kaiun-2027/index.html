@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/img/icon.png">
 <link rel="apple-touch-icon" href="assets/img/icon.png">
 <link rel="preload" href="assets/font/mincho-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=1225">
 </head>
 <body>
 <main id="stage" aria-label="開運 ― 2027　Web年賀状">
@@ -26,6 +26,8 @@
     <div id="year" class="gold" aria-label="2027">2027</div>
     <p id="wake" class="line">新しい一年が、目を覚ます。</p>
     <button id="seed" aria-label="光にふれて始める"><i></i><span>光に、ふれてください。</span></button>
+    <p id="dear" aria-live="polite"></p>
+    <button id="mk0" type="button">名前を入れて送る</button>
   </section>
 
   <section id="s-awake" class="scene film"><img alt=""><video muted playsinline webkit-playsinline preload="auto" disableremoteplayback></video><div class="beam"></div><div class="vig"></div></section>
@@ -67,11 +69,6 @@
       <p class="y gold">2027</p>
       <div class="tate">
         <p class="kinga">謹賀新年</p>
-        <p>未来は、自ら切り開く。</p>
-        <p class="gap">新しい一年。<br>新しい出会い。<br>新しい挑戦。</p>
-        <p class="gap">皆様にとって、<br>大きな飛躍と実りの<br>一年となりますように。</p>
-        <p class="gap">本年もどうぞよろしく<br>お願い申し上げます。</p>
-        <p class="date gap">令和九年　元旦</p>
       </div>
     </div>
     <div class="foot"><p class="touch">猫にふれると、動きます</p><button id="toOmi" class="btn">今年の運勢を占ってみる</button><div class="share"></div></div>
@@ -96,12 +93,27 @@
   <button id="snd" aria-label="音声" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.5a7.8 7.8 0 0 1 0 11"/><path class="x" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
   <p id="toast" role="status"></p>
 </main>
+<form id="form" hidden novalidate aria-label="年賀状を作る"><div class="fw">
+  <div class="fh"><h2>年賀状を作る</h2><button id="fx-close" type="button">閉じる</button></div>
+  <p class="lead">お名前と一言を入れて、どなたでも送れます。無料・登録なし。</p>
+  <label for="fs">送る方のお名前</label><input id="fs" maxlength="16" autocomplete="off" placeholder="例：山田花子">
+  <label for="fr">受け取る方のお名前<em>なくても作れます</em></label><input id="fr" maxlength="16" autocomplete="off" placeholder="例：佐藤　／　お母さん">
+  <p class="lb" id="tl">一言の見本</p><div id="types" role="radiogroup" aria-labelledby="tl"></div>
+  <label for="fm">一言<em id="cnt"></em></label><textarea id="fm" rows="6"></textarea><p id="fw-note" role="status"></p>
+  <button id="btry" type="button" class="btn">できあがりを見る</button>
+  <h3>送る</h3>
+  <div class="sb"><a id="bline" class="pri" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bshare" type="button">ほかの方法で送る</button></div>
+  <p id="st" role="status" aria-live="polite"></p>
+  <p class="note">お名前と一言は、送るリンクの中にだけ入ります。どこにも保存されません。リンクを知っている人は内容を見られるので、住所や電話番号は書かないでください。</p>
+  <p class="note">喪中の方には、寒中見舞いが選べる<a id="others" target="_blank" rel="noopener">ほかのカード</a>をお使いください。</p>
+</div></form>
 <div id="rotate">縦向きでご覧ください。</div>
 <noscript><p style="color:#e9d5a0;text-align:center;padding:40vh 24px">謹賀新年　本年もどうぞよろしくお願い申し上げます。</p></noscript>
-<script src="js/config.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/cat.js"></script>
-<script src="js/show.js"></script>
-<script src="js/app.js"></script>
+<script src="js/config.js?v=1225"></script>
+<script src="js/audio.js?v=1225"></script>
+<script src="js/cat.js?v=1225"></script>
+<script src="js/show.js?v=1225"></script>
+<script src="js/card.js?v=1225"></script>
+<script src="js/app.js?v=1225"></script>
 </body>
 </html>

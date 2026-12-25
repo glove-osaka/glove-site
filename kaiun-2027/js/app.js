@@ -11,10 +11,19 @@
   const show = n => { for (const i in sc) on(sc[i], i === n); now = n; };
 
   /* ---------- 縦書き：1文字ずつ縦に積む ---------- */
-  const stack = (t, gold) => [...t].map(c => { const i = document.createElement("i"); i.textContent = c; if ("、。".includes(c)) i.className = "k"; else if (gold) i.className = "gold"; return i; });
-  $$(".tate p").forEach(p => { const L = p.innerHTML.split(/<br\s*\/?>/), kin = p.classList.contains("kinga"); p.setAttribute("role", "text"); p.setAttribute("aria-label", p.textContent); p.textContent = ""; L.forEach(t => { const c = document.createElement("span"); c.className = "col"; c.append(...stack(t.trim(), kin)); p.append(c); }); });
+  const cells = t => t.split(/([0-9]+)/).flatMap(p => /^[0-9]{2,3}$/.test(p) ? [p] : Card.chars(p)); // 2〜3桁の数字は横に並べる
+  const stack = (t, gold) => cells(t).map(c => { const i = document.createElement("i"); i.textContent = c; i.className = "、。，．".includes(c) ? "k" : "ー－〜～―…‥".includes(c) ? "r" : /^[（）()「」『』【】〈〉]$/.test(c) ? "b" : /^[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ]$/.test(c) ? "s" : /^[0-9]{2,3}$/.test(c) ? "n" : ""; if (gold && !i.className) i.className = "gold"; return i; });
+  let COLS = [];
+  // 挨拶文を組む：宛名、一言、日付、差出人。長い名前や多い列は、収まる大きさへ自動で縮める
+  function letter() {
+    const v = Card.view(), t = $(".tate"), make = (cls, rows, gold) => { const p = document.createElement("p"); p.className = cls; p.setAttribute("role", "text"); p.setAttribute("aria-label", rows.join("")); rows.forEach(r => { const c = document.createElement("span"), a = stack(r, gold); c.className = "col"; if (!gold) c.style.setProperty("--z", cls === "to" ? Math.min(1, 10.5 / a.length) : cls === "by" ? Math.min(1, 11.5 / a.length) : 1); c.append(...a); p.append(c); }); return p; };
+    t.replaceChildren(make("kinga", ["謹賀新年"], true)); if (v.to) t.append(make("to", [v.to]));
+    const G = v.std ? [[0, 1], [1, 4], [4, 7], [7, 9]] : [[0, v.rows.length]]; G.forEach(([a, b], i) => t.append(make(i || v.to ? "gap" : "", v.rows.slice(a, b))));
+    t.append(make("date", ["令和九年　元旦"])); if (v.by) t.append(make("by", [v.by]));
+    COLS = [$(".letter .y"), ...$$(".tate .col")]; fitLetter();
+  }
+  function fitLetter() { const l = $(".letter"), t = $(".tate"); if (!t || !t.firstChild) return; l.style.removeProperty("--f"); const f = parseFloat(getComputedStyle(t).fontSize), w = [...t.children].reduce((a, e) => a + e.getBoundingClientRect().width + parseFloat(getComputedStyle(e).marginRight || 0), 0), r = Math.min(1, (stage.clientWidth - 22) / w); if (r < 1) l.style.setProperty("--f", (f * r).toFixed(2) + "px"); }
   { const b = $("#big"), t = b.textContent; b.textContent = ""; b.append(...stack(t, true)); }
-  const COLS = [$(".letter .y"), ...$$(".tate .col")];
 
   /* ---------- 大きさ ---------- */
   function fit() {
@@ -195,18 +204,11 @@
     return location.origin + location.pathname.replace(/index\.html$/, "");
   }
   let tt; const toast = m => { const t = $("#toast"); t.textContent = m; on(t); clearTimeout(tt); tt = setTimeout(() => on(t, false), 3200); };
+  const copy = async u => { try { await navigator.clipboard.writeText(u); return true; } catch (e) { const i = document.createElement("textarea"); i.value = u; i.style.cssText = "position:fixed;opacity:0;font-size:16px"; document.body.append(i); i.select(); i.setSelectionRange(0, 99999); let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} i.remove(); return ok; } };
   const NOT = "ただいま試作版です。公開後の正式URLで共有できます。";
-  $$(".share").forEach(b => {
-    const u = shareUrl(), a = document.createElement("a"); a.textContent = "LINEで送る"; a.rel = "noopener"; a.target = "_blank"; a.href = u ? "https://line.me/R/share?text=" + encodeURIComponent(C.shareText + "\n" + u) : "#";
-    a.onclick = e => { if (!u) { e.preventDefault(); toast(NOT); } };
-    const c = document.createElement("button"); c.textContent = "URLをコピー";
-    c.onclick = async () => {
-      if (!u) return toast(NOT); let ok = false;
-      try { await navigator.clipboard.writeText(u); ok = true; } catch (e) { const i = document.createElement("textarea"); i.value = u; i.style.cssText = "position:fixed;opacity:0;font-size:16px"; document.body.append(i); i.select(); i.setSelectionRange(0, 9999); try { ok = document.execCommand("copy"); } catch (_) {} i.remove(); }
-      toast(ok ? "URLをコピーしました。" : u);
-    };
-    const r = document.createElement("button"); r.textContent = "もう一度見る"; r.onclick = replay; b.append(a, c, r);
-  });
+  $$(".share").forEach(b => { const c = document.createElement("button"), r = document.createElement("button"); c.type = r.type = "button"; c.className = "mk"; c.textContent = "名前を入れて送る"; c.onclick = Card.open; r.textContent = "もう一度見る"; r.onclick = replay; b.append(c, r); });
+  // できあがりを見る：挨拶の場面から、その場で再生する
+  Card.init({ url: shareUrl, not: NOT, copy, preview() { $$(".mk").forEach(e => { e.textContent = "この内容で送る"; }); reset(); S.start(); $("#seed").classList.add("go"); letter(); finale(true); } }); letter();
   $("#snd").onclick = () => { const v = !S.on; S.setOn(v); $("#snd").setAttribute("aria-pressed", v); };
 
   /* ---------- 進行 ---------- */
@@ -309,7 +311,7 @@
     return { start() { if (c.poses) { busy = true; idle(c.start).then(() => { if (pose && cur) on($(".touch")); }); } }, touch, stop() { gen++; on($(".touch"), false); pose = cur = null; busy = false; turn = {}; autoN = 0; clearTimeout(timer); L.forEach(v => { v.pause(); v.classList.remove("on"); }); }, resume() { if (cur && cur.paused && !cur.ended) { const p = cur.play(); if (p) p.catch(() => {}); } }, get state() { return pose + (busy ? "*" : ""); } };
   })();
   async function finale(full) {
-    await within(load("finale"), 8000); sc.finale.classList.remove("play"); Pose.stop(); show("finale"); on("#dusk", false); S.bell(.12, 587);
+    await within(load("finale"), 8000); if (Card.made && document.fonts && document.fonts.load) { const v = Card.view(); await within(document.fonts.load("600 16px MinchoW", v.to + v.rows.join("") + v.by).catch(() => {}), 2500); } fitLetter(); sc.finale.classList.remove("play"); Pose.stop(); show("finale"); on("#dusk", false); S.bell(.12, 587);
     if (!calm && on3.fireworks && Show.warm()) { // 金の花火。最後の一発が「謹賀新年」になる
       if (document.fonts && document.fonts.load) await within(document.fonts.load('800 60px Mincho', "謹賀新年").catch(() => {}), 1500);
       await wait(200); const fl = $(".flash"), sh = [[0, -.42, .52, .36], [.4, .46, .66, .32], [.8, 0, .50, .50]]; sh.forEach(s => setTimeout(() => now === "finale" && S.sweep(.95, 700, 2600, .06), s[0] * 1000));
@@ -317,7 +319,7 @@
       await wait(3350); on("#big"); S.chord([294, 440, 587, 740, 880, 1175], .12, .28); S.bell(.16, 880); await wait(2100); on("#big", false); await wait(450);
     } else await wait(1500);
     // 一列ずつ、ゆっくり浮かび上がり、そのまま残る
-    for (const [i, e] of COLS.entries()) { on(e); await wait(i === 0 ? 350 : i === 1 ? 1300 : 850); }
+    const step = Math.min(850, 7600 / COLS.length); for (const [i, e] of COLS.entries()) { on(e); await wait(i === 0 ? 350 : i === 1 ? 1200 : step); }
     setAir(8); idle(); await wait(900); await lieDown(); on($(".foot", sc.finale));
   }
 
@@ -348,7 +350,7 @@
   }
 
   /* ---------- 開始 ---------- */
-  addEventListener("resize", fit); if (window.visualViewport) visualViewport.addEventListener("resize", fit);
+  addEventListener("resize", () => { fit(); fitLetter(); }); if (window.visualViewport) visualViewport.addEventListener("resize", fit);
   document.addEventListener("visibilitychange", () => { if (document.hidden) return; const s = sc[now], v = s && $("video", s); if (v && s.classList.contains("play") && v.paused && !v.ended) { const p = v.play(); if (p) p.catch(() => {}); } if (now === "finale") Pose.resume(); if (now === "sunrise" && gazeV.classList.contains("on") && gazeV.paused) { const p = gazeV.play(); if (p) p.catch(() => {}); } });
   if (/[?&]scene=/.test(location.search)) window.__pose = () => Pose.state;
   fit(); reset(); $("#seed").onclick = begin; load("awake");
