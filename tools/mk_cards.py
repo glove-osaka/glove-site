@@ -9,31 +9,31 @@ D = '家じまい123から、どなたでも無料で使えるカードです。
 
 # 季節：s=開始(月,日) e=終了(月,日)。おすすめの表示に使う
 CARDS = [
- dict(id='kaiun', href='../kaiun-2027/', make='../kaiun-2027/#make', img='kaiun', name='開運 ― 2027', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
+ dict(id='kaiun', ln=('ミドル', '約1分・操作で前後'), href='../kaiun-2027/', make='../kaiun-2027/#make', img='kaiun', name='開運 ― 2027', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
       desc='光にふれると、新しい一年が目を覚まします。扉を開き、初日の出を昇らせ、最後は開運おみくじ。猫にふれると動きます。',
       facts=['開運おみくじ付き', '名前と一言を入れて送れる']),
- dict(id='hatsuhi', href='../hatsuhi-neko/', make='../hatsuhi-neko/#make', img='hatsuhi', name='初日の出と、猫。', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
+ dict(id='hatsuhi', ln=('ショート', '約30秒'), href='../hatsuhi-neko/', make='../hatsuhi-neko/#make', img='hatsuhi', name='初日の出と、猫。', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
       desc='縁側で眠る猫と、初日の出。猫をなでると起きあがって、ゆっくりまばたき。景色が1枚の年賀状になり、「謹賀新年」が金色に入ります。はがきの画像で保存・印刷もできます。',
-      facts=['約32秒', 'タップ3回で便りまで', 'はがきで印刷できる', '寒中見舞いにも', '曲あり']),
- dict(id='koneko', href='../koneko-nenga/', make='../koneko-nenga/#make', img='koneko', name='年賀状から、子猫が出てきた', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
+      facts=['タップ3回で便りまで', 'はがきで印刷できる', '寒中見舞いにも', '曲あり']),
+ dict(id='koneko', ln=('ショート', '約40秒'), href='../koneko-nenga/', make='../koneko-nenga/#make', img='koneko', name='年賀状から、子猫が出てきた', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
       desc='書きかけの年賀状から子猫が飛び出して、いたずらの足あとが梅の花に。最後は鏡もちの上にちょこんと座って、年賀状が完成します。はがきの画像で保存・印刷もできます。',
-      facts=['約40秒', 'タップ3回で便りまで', 'はがきで印刷できる', '寒中見舞いにも', '曲あり']),
- dict(id='redthread', href='../red-thread/', make='../red-thread/#make', img='redthread', name='一本の赤い糸', kind='nenmatsu', tag='ご縁への感謝', s=None, e=None,
+      facts=['タップ3回で便りまで', 'はがきで印刷できる', '寒中見舞いにも', '曲あり']),
+ dict(id='redthread', ln=('ロング', '約1分40秒'), href='../red-thread/', make='../red-thread/#make', img='redthread', name='一本の赤い糸', kind='nenmatsu', tag='ご縁への感謝', s=None, e=None,
       desc='猫とクマをつなぐ、一本の赤い糸。画面の糸を指で引くと、ふたりのご縁の物語が進み、最後は糸が「ありがとう」の文字を描きます。年明けからは新年のあいさつに変わります。',
-      facts=['約100秒', '糸を指で引いて進む', '年明けは新年の文に', '曲あり']),
- dict(id='nenga', href='../nenga-neko/', make='../nenga-neko/#make', img='nenga', name='ひつじ雲と子猫', kind='nenmatsu', tag='お正月のあいさつ', s=(1, 1), e=(1, 15),
+      facts=['糸を指で引いて進む', '年明けは新年の文に', '曲あり']),
+ dict(id='nenga', ln=('ショート', '約40秒'), href='../nenga-neko/', make='../nenga-neko/#make', img='nenga', name='ひつじ雲と子猫', kind='nenmatsu', tag='お正月のあいさつ', s=(1, 1), e=(1, 15),
       desc='子猫が子羊に乗って、元日の空を旅します。大きな筆で「賀正」と書いて、肉球のはんこをぽん。喪中の方へ送れる寒中見舞いの形も選べます。',
-      facts=['約40秒', 'タップ3回で便りまで', '寒中見舞いにも', '曲あり']),
- dict(id='nenmatsu', href='../nenmatsu-neko/', make='../nenmatsu-neko/#make', img='nenmatsu', name='あかりをはこぶ猫', kind='nenmatsu', tag='年末のあいさつ', s=(12, 26), e=(12, 31),
+      facts=['タップ3回で便りまで', '寒中見舞いにも', '曲あり']),
+ dict(id='nenmatsu', ln=('ショート', '約40秒'), href='../nenmatsu-neko/', make='../nenmatsu-neko/#make', img='nenmatsu', name='あかりをはこぶ猫', kind='nenmatsu', tag='年末のあいさつ', s=(12, 26), e=(12, 31),
       desc='ちょうちんに灯りをともすと、猫が春夏秋冬の景色を歩いていきます。除夜の鐘のあと、灯籠が夜空で「ありがとう」の文字に。一年のお礼を伝えるカードです。',
-      facts=['約40秒', 'タップ3回で便りまで', '曲あり']),
- dict(id='thanks', href='../thanks-cat/', make='../thanks-cat/#make', img='thanks', name='ねこのありがとうカード', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
+      facts=['タップ3回で便りまで', '曲あり']),
+ dict(id='thanks', ln=('ミドル', '約1分15秒'), href='../thanks-cat/', make='../thanks-cat/#make', img='thanks', name='ねこのありがとうカード', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='ねこたちの工場を動かして、「ありがとう」の手紙を届ける動くカードです。1月1日からは新年版に切り替わります。家族へ、友人へ、お世話になった方へ。',
       facts=['ねこを選べる', 'メッセージの見本あり', '曲あり']),
- dict(id='xmas', href='../xmas/', make=None, img='xmas', name='猫のクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
+ dict(id='xmas', ln=('ショート', ''), href='../xmas/', make=None, img='xmas', name='猫のクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
       desc='星をタップすると、猫たちのクリスマスが始まります。名前とメッセージを入れて送れます。',
       facts=['星をタップして始まる', '曲あり']),
- dict(id='kuma', href='../xmas-kuma/', make=None, img='kuma', name='子グマのクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
+ dict(id='kuma', ln=('ショート', ''), href='../xmas-kuma/', make=None, img='kuma', name='子グマのクリスマスカード', kind='xmas', tag='クリスマス', s=(12, 1), e=(12, 25),
       desc='子グマたちの街に、クリスマスの明かりが灯ります。名前とメッセージを入れて送れます。',
       facts=['星をタップして始まる', '曲あり']),
 ]
@@ -57,9 +57,9 @@ def card_li(c):
         btn = '<a class="p" href="%s" data-card="%s">見る・カードを作る</a>' % (c['href'], c['id'])
     season = ' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else ''
     facts = ''.join('<li>%s</li>' % E(f) for f in c['facts'])
-    return ('<li class="fc" data-kind="%s" id="c-%s"%s><a class="fc-img" href="%s" tabindex="-1" aria-hidden="true"><picture><source srcset="img/%s.webp" type="image/webp"><img src="img/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture></a>'
-            '<div class="fc-b"><div class="fc-top"><span class="fc-t">%s</span><span class="fc-now" hidden>今のおすすめ</span></div><h3>%s</h3><p>%s</p><ul class="fc-f">%s</ul><div class="fc-btn">%s</div></div></li>') % (
-        c['kind'], c['id'], season, c['href'], c['img'], c['img'], E(c['tag']), E(c['name']), E(c['desc']), facts, btn)
+    return ('<li class="fc" data-kind="%s" data-len="%s" id="c-%s"%s><a class="fc-img" href="%s" tabindex="-1" aria-hidden="true"><picture><source srcset="img/%s.webp" type="image/webp"><img src="img/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture></a>'
+            '<div class="fc-b"><div class="fc-top"><span class="fc-t">%s</span><span class="fc-now" hidden>今のおすすめ</span><span class="fc-len %s">%s</span></div><h3>%s</h3><p>%s</p><ul class="fc-f">%s</ul><div class="fc-btn">%s</div></div></li>') % (
+        c['kind'], {'ショート':'s','ミドル':'m','ロング':'l'}[c['ln'][0]], c['id'], season, c['href'], c['img'], c['img'], E(c['tag']), {'ショート':'s','ミドル':'m','ロング':'l'}[c['ln'][0]], '見る時間：' + c['ln'][0] + ('（%s）' % c['ln'][1] if c['ln'][1] else ''), E(c['name']), E(c['desc']), facts, btn)
 
 CSS = '''<style>
 .cd-hero .lead2{margin-top:14px;font-size:1.08rem;line-height:1.95}
@@ -76,6 +76,9 @@ CSS = '''<style>
 .fc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .fc-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fc-t{font-size:.85rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:99px;padding:2px 12px}
+.fc-len{font-size:.85rem;font-weight:700;border-radius:99px;padding:2px 10px;border:1.5px solid}.fc-len.s{color:#2E6B4F;border-color:#2E6B4F}.fc-len.m{color:#8A5A12;border-color:#8A5A12}.fc-len.l{color:#8E2F2F;border-color:#8E2F2F}
+.cd-fl2{margin-top:-12px}.cd-fl2 button{font-size:.92rem;padding:7px 14px;min-height:40px}
+.cd-lg{display:flex;flex-wrap:wrap;gap:8px 14px;margin:-8px 0 18px;font-size:.92rem;color:var(--muted)}
 .fc-now{font-size:.85rem;font-weight:700;color:#fff;background:var(--gold);border-radius:99px;padding:2px 12px}
 .fc h3{margin:0;font-size:1.25rem}
 .fc p{margin:0;color:var(--muted)}
@@ -117,11 +120,10 @@ JS = '''<script>
     if(md>=v(li.dataset.s)&&md<=v(li.dataset.e)){li.classList.add('now');li.querySelector('.fc-now').hidden=false;hit.push(li);if(!first)first=li}
   });
   for(var i=hit.length-1;i>=0;i--)hit[i].parentNode.insertBefore(hit[i],hit[i].parentNode.firstChild);
-  var bs=document.querySelectorAll('.cd-fl button');
-  bs.forEach(function(b){b.addEventListener('click',function(){
-    bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    var k=b.dataset.k;document.querySelectorAll('.fc').forEach(function(li){li.hidden=!(k==='all'||li.dataset.kind===k||(k==='nenmatsu'&&li.id==='c-thanks'))});
-  })});
+  var K='all',Lq='all';
+  function apply(){document.querySelectorAll('.fc').forEach(function(li){var a=(K==='all'||li.dataset.kind===K||(K==='nenmatsu'&&li.id==='c-thanks')),b=(Lq==='all'||li.dataset.len===Lq);li.hidden=!(a&&b)})}
+  document.querySelectorAll('.cd-fl button[data-k]').forEach(function(b,_,all){b.addEventListener('click',function(){document.querySelectorAll('.cd-fl button[data-k]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});K=b.dataset.k;apply()})});
+  document.querySelectorAll('.cd-fl button[data-l]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.cd-fl button[data-l]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});Lq=b.dataset.l;apply()})});
   var cp=document.getElementById('cd-copy');
   if(cp)cp.addEventListener('click',function(){var u='https://iejimai123.jp/cards/';
     function ok(){cp.textContent='コピーしました';setTimeout(function(){cp.textContent='このページのリンクをコピー'},2000)}
@@ -155,7 +157,8 @@ def build():
             '<ul class="cd-pts"><li>無料</li><li>登録・ログイン不要</li><li>LINE・メールで送れる</li><li>名前は保存しません</li></ul></div></div></section>')
     cards = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="sec-h"><h2>カードを選ぶ</h2><p>季節やお相手に合わせて選べます。「自分のカードを作る」から、名前とメッセージを入れられます。</p></div>'
              '<div class="cd-fl" role="group" aria-label="カードの種類で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', n) for k, n in FILTERS) + '</div>'
-             '<ul class="fcl">' + ''.join(card_li(c) for c in CARDS) + '</ul></div></section>')
+             '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
+             '<p class="cd-lg"><span><b class="fc-len s">ショート</b> 1分未満</span><span><b class="fc-len m">ミドル</b> 1分〜1分半</span><span><b class="fc-len l">ロング</b> 1分半より長い</span></p><ul class="fcl">' + ''.join(card_li(c) for c in CARDS) + '</ul></div></section>')
     scenes = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>たとえば、こんな方へ</h2></div><ul class="cd-sc">'
               + ''.join('<li><b>%s</b><span>%s</span></li>' % (E(a), E(b)) for a, b in SCENES) + '</ul></div></section>')
     steps = ('<section class="sec cd-sec"><div class="wrap"><div class="sec-h"><h2>送り方は3つの手順だけ</h2></div><ol class="cd-st">'
