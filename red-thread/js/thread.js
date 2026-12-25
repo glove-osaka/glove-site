@@ -1,9 +1,9 @@
 /* 赤い糸：重さ・張り・たるみ・摩擦・反動をその場で計算する */
 class Rope {
   constructor(n=30){ this.n=n; this.p=[]; this.grab=-1; this.finger={x:0,y:0}; this.tight=0; this.seg=10; this.tail=null; this.alive=false; }
-  lay(a,b,sway=.10){ // a=結び先 b=手前の端。床の上でゆるくたるんだ形に置く
+  lay(a,b,sway=.10,keep=false){ // a=結び先 b=手前の端。床の上でゆるくたるんだ形に置く
     const dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy), nx=-dy/L, ny=dx/L; this.home=u=>{ const k=Math.sin(u*Math.PI*2.1)*L*sway*Math.sin(u*Math.PI)**.6; return {x:a.x+dx*u+nx*k,y:a.y+dy*u+ny*k*.6}; };
-    this.p=Array.from({length:this.n},(_,i)=>{ const q=this.home(i/(this.n-1)); return {x:q.x,y:q.y,px:q.x,py:q.y}; }); let s=0; for(let i=1;i<this.n;i++) s+=Math.hypot(this.p[i].x-this.p[i-1].x,this.p[i].y-this.p[i-1].y); this.seg=s/(this.n-1); this.a={...a}; this.b={...b}; this.alive=true; }
+    const old=keep&&this.p.length===this.n?this.p.map(q=>({x:q.x,y:q.y,px:q.x,py:q.y})):null; this.p=Array.from({length:this.n},(_,i)=>{ const q=this.home(i/(this.n-1)); return {x:q.x,y:q.y,px:q.x,py:q.y}; }); let s=0; for(let i=1;i<this.n;i++) s+=Math.hypot(this.p[i].x-this.p[i-1].x,this.p[i].y-this.p[i-1].y); this.seg=s/(this.n-1); this.a={...a}; this.b={...b}; this.alive=true; if(old) this.p=old; }  // keep: 今の形から、ゆっくりたるんで落ち着く
   step(dt,anchor,end){ // anchor: 動く結び先, end: 手前の端を固定する位置（引かれている時）
     const P=this.p, n=this.n; const K=Math.min(3,Math.max(1,Math.round(dt*120)));
     const ax=anchor?anchor.x-this.a.x:0, ay=anchor?anchor.y-this.a.y:0;

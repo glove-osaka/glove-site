@@ -12,7 +12,7 @@ const tick=()=>{ for(const w of [...waits]) if(w.my!==token){ waits.delete(w); w
 const rope=new Rope(); const S={ mode:'none', key:'a', from:0, reveal:1, alpha:1, glow:0, end:null, idle:0, pull:0, waiting:null, auto:0, flow:null, duo:null, writer:null, wk:0, scrub:false };
 const film=()=>Film.cur; const pt=k=>film()&&Track.at(film(),k,W,H);
 let anchorHold=null; const anchor=()=>{ const p=pt(S.key); if(p) anchorHold=p; return anchorHold; };
-function layRope(sway=.10){ const a=S.key==='mid'?duoMid():anchor(); if(!a) return; const b={x:clamp(W*.5+(W*.5-a.x)*.25,W*.3,W*.7),y:H*.845}; if(S.key==='mid'){ b.x=W*.5; b.y=a.y-H*.20; sway=.13; } else if(b.y-a.y<H*.12) b.y=Math.min(H*.93,a.y+H*.16); rope.lay(a,b,sway); S.end=null; S.mode='rope'; S.reveal=0; S.alpha=1; S.pull=0; }
+function layRope(sway=.10,keep=false){ const a=S.key==='mid'?duoMid():anchor(); if(!a) return; const b={x:clamp(W*.5+(W*.5-a.x)*.25,W*.3,W*.7),y:H*.845}; if(S.key==='mid'){ b.x=W*.5; b.y=a.y-H*.20; sway=.13; } else if(b.y-a.y<H*.12) b.y=Math.min(H*.93,a.y+H*.16); rope.lay(a,b,sway,keep); S.end=null; S.mode='rope'; S.reveal=keep?1:0; S.alpha=1; S.pull=0; }
 /* ── 糸を引く ── */
 function pullWait(opt={}){ S.idle=0; S.pull=0; S.tension=opt; $('pull').hidden=false; return new Promise((ok,ng)=>{ const my=token; S.waiting=()=>{ S.waiting=null; S.idle=0; $('pull').hidden=true; $('hint').classList.remove('on'); cap(''); ok(); }; until(()=>false,my).catch(e=>{ S.waiting=null; $('pull').hidden=true; ng(e); }); }); }
 function pulled(){ if(!S.waiting) return; const p=rope.p[rope.n-1], f=rope.grab>=0?rope.finger:p; S.end={x:f.x,y:f.y,vx:0,k:0,x0:f.x,y0:f.y}; rope.grab=-1; Sound.se('se_twang',.8); Sound.se('se_slide',.9,.05); try{ navigator.vibrate?.(14); }catch{} const w=S.waiting; w(); }
@@ -81,7 +81,7 @@ async function story(skip=false){ reset(); const my=token; phase='story'; try {
   Sound.preload(['se_hop','se_meow2','se_grunt',USE?'karakuri_wood':'karakuri']); cue('comic'); h=await play('s02',['s03','s03w']); (async()=>{ await at(h,.95); Sound.se('se_meow2',.9); await at(h,1.5); Sound.se('se_hop',.8); await at(h,3.0); Sound.se('se_grunt',.7); await at(h,5.0); Sound.se('se_grunt',.45); })().catch(()=>{}); await over(h);
   // 第3場面
   h=await play('s03',['s03w','s04']); (async()=>{ await at(h,.25); Sound.se('se_twang',.6); await at(h,.7); Sound.se('se_slide',.9); await at(h,1.9); cue('hush',.3); await at(h,3.2); Sound.se('se_twang',.8); cue('comic',.5); await at(h,3.9); Sound.se('se_grunt',.6); })().catch(()=>{}); await over(h);
-  h=await play('s03w',['s04','s05']); S.end=null; layRope(.08); await wait(1.2); cap('もう少し、引っ張ってみましょう。'); await pullWait();
+  h=await play('s03w',['s04','s05']); layRope(.08,true); await wait(1.2); cap('もう少し、引っ張ってみましょう。'); await pullWait();
   // 第4場面
   cue('karakuri',.7); setAir('none'); windy(.10); fadeA(0,.5).catch(()=>{}); h=await play('s04',['s05','s05w']); let k=await Sound.timed(USE?'karakuri_wood':'karakuri',1,()=>h.time()); (async()=>{ await at(h,1.9); Sound.se('se_meow2',.35); await at(h,2.6); Sound.se('se_grunt',.3); })().catch(()=>{}); await over(h,.1); S.mode='none';
   // 第5場面
