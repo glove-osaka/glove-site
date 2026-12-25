@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>年賀状から、子猫が出てきた</title>
+<meta name="claude:search" content="書きかけの年賀状から子猫が飛び出し、墨の足あとが梅の花に変わって、1枚の年賀状が完成する動くカード。はがきサイズの画像で保存でき、QRコード付きで印刷できます。喪中の方への寒中見舞い版もあります。">
+<meta name="description" content="書きかけの年賀状から、子猫が飛び出しました。いたずらの足あとが花に変わって、1枚の年賀状ができあがります。3回タップするだけ。登録もログインもいりません。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#f3d9b4">
+<link rel="canonical" href="https://iejimai123.jp/koneko-nenga/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://iejimai123.jp/koneko-nenga/">
+<meta property="og:title" content="動く年賀状が届きました"><meta property="og:description" content="絵の子猫を、つついてみてください｜年賀状から、子猫が出てきた">
+<meta property="og:image" content="https://iejimai123.jp/koneko-nenga/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="机の上に、子猫の絵がかかれた書きかけの年賀状があります。画面をタップすると物語が進みます。"></canvas>
+<div id="card" hidden><div id="turn"><canvas id="front"></canvas>
+ <div id="backf"><div id="box" tabindex="0" aria-label="お便り"><div id="paper" class="paper"></div></div></div></div></div>
+<div id="tapz" tabindex="0"></div>
+<header id="title"><h1>年賀状から、<br>子猫が出てきた</h1></header>
+<div id="cap" role="status" aria-live="polite"><p></p><span></span></div>
+<div id="ring" hidden aria-hidden="true"><i></i><i></i></div>
+<nav id="menu" hidden><button id="m1" type="button" class="pri">自分のカードを送る</button><button id="m3" type="button">画像で保存・印刷</button><button id="m4" type="button">裏返す</button><button id="m2" type="button">もう一度見る</button><a href="https://iejimai123.jp/" target="_blank" rel="noopener">この作品は、家じまい123がお届けしています。</a></nav>
+<button id="mk0" type="button" hidden>カードを作る</button>
+<div id="top"><button id="skip" type="button" hidden>すぐに読む</button><button id="snd" type="button" aria-label="音を出す・消す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="a" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="b" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
+<form id="form" hidden novalidate><div class="fw"><div class="fh"><h2>カードを作る</h2><button id="fx" type="button">閉じる</button></div>
+ <div class="cols"><div>
+ <label for="fs">送り主のお名前</label><input id="fs" maxlength="20" autocomplete="off" placeholder="例：山田花子">
+ <label for="fr">受け取る方のお名前<em>なくても作れます</em></label><input id="fr" maxlength="20" autocomplete="off" placeholder="例：佐藤">
+ <p class="lb" id="tl">メッセージの種類</p><div id="types" role="radiogroup" aria-labelledby="tl"><button type="button" role="radio" data-t="family">家族へ</button><button type="button" role="radio" data-t="friend">友人へ</button><button type="button" role="radio" data-t="work">仕事関係の方へ</button><button type="button" role="radio" data-t="love">大切な人へ</button><button type="button" role="radio" data-t="kanchu">喪中の方へ（寒中見舞い）</button><button type="button" role="radio" data-t="free">自由に書く</button></div>
+ <label for="fm">メッセージ<em id="cnt"></em></label><textarea id="fm" rows="8" maxlength="300"></textarea><p id="st2" role="status"></p></div>
+ <div><p class="lb">できあがりのお便り</p><div class="pvb"><div id="pv" class="paper"></div></div></div></div>
+ <button id="btry" type="button">この内容で、最初から見てみる</button>
+ <div class="send"><h3>送る</h3><div class="sb"><a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bshare" type="button">そのほかの方法で送る</button></div><button id="bsave" type="button" class="sv">はがきの画像を作る（印刷用）</button><p id="st" role="status" aria-live="polite"></p><input id="url" readonly aria-label="カードのリンク"><p class="note">お名前と文章は、このリンクの中にだけ入ります。サーバーには保存せず、ほかへも送りません。リンクを知っている人は内容を見られますので、住所や電話番号などは書かないでください。</p></div></div></form>
+<section id="prn" hidden aria-label="はがきの画像"><div><h2>はがきの画像ができました</h2><img id="pimg" alt="できあがったはがきの絵柄"><p>画像を長押しすると、写真に保存できます。はがきの大きさ（100×148ミリ）で印刷できます。QRコードを読み取ると、動く年賀状が開きます。</p><button id="pdl" type="button">保存する</button><button id="pdx" type="button">閉じる</button></div></section>
+<div id="load"><p>子猫を、起こしています</p><i></i></div>
+<noscript><p style="position:fixed;inset:0;z-index:99;background:#fff7e6;color:#22284a;padding:20vh 8vw;font-size:20px">このカードを見るには、JavaScriptを有効にしてください。</p></noscript>
+<script src="js/config.js"></script><script src="js/audio.js"></script><script src="js/qr.js"></script><script src="js/pics.js"></script><script src="js/art.js"></script><script src="js/card.js"></script><script src="js/scene.js"></script><script src="js/main.js"></script>
+</body></html>
