@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>空からの、さいごの配達</title>
+<meta name="claude:search" content="子猫のえるちゃんが、今年さいごの手紙を届けるため雲の上から飛びおりる、さわって遊べる年末のカード。指で左右に動かして光を集めながら、春夏秋冬の空を落ちていく。吹雪、着地、夜明けを経て、最後に手紙が届く。スマートフォン向け、音楽つき。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="あなたに、ちょっとした贈り物が届きました。">
+<meta property="og:description" content="ひらいてみてください。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/sora-neko/">
+<meta property="og:image" content="https://iejimai123.jp/sora-neko/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1440">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&display=swap">
+<style>
+:root{--min:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;--w:3.9px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#0b1440;color:#fff8ea;font-family:var(--min)}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s}.ready #sky{opacity:1}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;transition:opacity .8s;pointer-events:none}.ready #wait{opacity:0}
+#flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:4}
+#ttl{position:absolute;z-index:5;left:0;right:0;top:15%;margin:0;text-align:center;font-weight:800;font-size:calc(var(--w)*10.500);line-height:1.5;text-shadow:0 2px 24px #0b144088;opacity:0;transform:translateY(16px) scale(.97);transition:1.4s;pointer-events:none}#ttl.on{opacity:1;transform:none}#ttl span{display:block}
+#cap{position:absolute;z-index:5;left:50%;top:15%;width:94%;translate:-50% 0;margin:0;text-align:center;white-space:pre-line;font-weight:500;font-size:clamp(20px,calc(var(--w)*5.800),32px);line-height:1.8;text-shadow:0 0 3px #1a2350cc,0 1px 14px #1a2350bb;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;pointer-events:none}#cap.on{opacity:1;transform:none}#cap.big{font-weight:800;font-size:clamp(27px,calc(var(--w)*8.600),46px)}#cap.low{top:33%}#cap.dk,#cnt.dk,#cnt.dk b{color:#6b2348;text-shadow:0 0 12px #fff,0 0 4px #fff}
+#bub{position:absolute;z-index:5;left:50%;bottom:55%;translate:-50% 0;margin:0;padding:10px 20px;border-radius:22px;background:#fffaf0;color:#4a3040;font-size:18px;white-space:nowrap;opacity:0;transition:.4s;pointer-events:none}#bub.on{opacity:1}#bub::after{content:"";position:absolute;left:50%;top:99%;translate:-50% 0;border:9px solid transparent;border-top-color:#fffaf0}.done #bub{bottom:calc(max(14px,2.200vh) + 66px);padding:6px 16px;font-size:16px}@media(max-height:700px){.done #bub{display:none}}.done #bub::after{top:auto;bottom:99%;border-top-color:transparent;border-bottom-color:#fffaf0}
+#hint{position:absolute;z-index:6;left:50%;bottom:max(20px,3.500vh);translate:-50% 0;margin:0;padding:12px 22px;border-radius:99px;background:#fffaf0;color:#3a2a4c;font-size:17px;font-weight:800;white-space:nowrap;box-shadow:0 6px 24px #0b144066;opacity:0;transition:opacity .4s;pointer-events:none}#hint.on{opacity:1;animation:hb 1.5s infinite}@keyframes hb{50%{transform:translateY(-7px)}}
+#cnt{position:absolute;z-index:6;left:50%;top:58px;translate:-50% 0;margin:0;font-size:17px;font-weight:800;opacity:0;transition:opacity .5s;text-shadow:0 1px 8px #1a2350aa;white-space:nowrap;pointer-events:none}#cnt.on{opacity:1}#cnt b{font-size:27px;color:#ffe08a;margin-left:6px;display:inline-block}#cnt.pop b{animation:pp .3s}@keyframes pp{40%{transform:scale(1.5)}}
+#skip,#again{position:absolute;z-index:7;left:10px;top:10px;min-height:44px;padding:0 16px;border-radius:99px;background:#fffaf0d9;color:#3a2a4c;font-size:14px}
+#write{position:absolute;z-index:7;left:10px;top:62px;min-height:44px;padding:0 16px;border-radius:99px;background:#fffaf0d9;color:#3a2a4c;font-size:14px}.done #write{left:50%;top:auto;bottom:max(14px,2.200vh);translate:-50% 0;min-height:54px;padding:0 30px;background:#ffd27a;font-size:19px;font-weight:800;white-space:nowrap;box-shadow:0 8px 26px #7a3d2a66}
+#snd{position:absolute;z-index:7;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#fffaf0d9;color:#3a2a4c}#snd svg{width:24px;margin:10px;display:block;fill:currentColor}#snd path+path{fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round}#snd .no,#snd.off .wv{display:none}#snd.off .no{display:inline}
+#vol{position:absolute;z-index:8;right:10px;top:62px;width:210px;padding:14px;border-radius:16px;background:#fffaf0;color:#3a2a4c;font-size:15px}#vol button{width:100%;min-height:44px;border-radius:99px;background:#ecdcc6;margin-bottom:8px}#vol label{display:flex;align-items:center;gap:10px;white-space:nowrap}#vol input{flex:1;min-width:0;height:34px;accent-color:#c22b38}
+#let{position:absolute;z-index:5;left:50%;top:max(66px,8.500vh);width:min(88vw,max(300px,calc(var(--w)*90)));max-height:44vh;overflow:auto;translate:-50% 0;padding:18px 22px;background:linear-gradient(160deg,#fffdf6,#f8ead0);color:#4a2f33;border:1.500px solid #d9b67a;outline:7px solid #fffaf0;box-shadow:0 0 70px 14px #ffe3a688,0 18px 44px #5a2d3a55;opacity:0;transform:scale(.86) rotate(-1deg);transition:1.2s cubic-bezier(.2,1,.3,1);pointer-events:none}#let.on{opacity:1;transform:none;pointer-events:auto;touch-action:pan-y}
+#body p{margin:0;font-size:calc(clamp(15.500px,calc(var(--w)*4.900),26px)*var(--z,1));line-height:1.9;overflow-wrap:anywhere;opacity:0;filter:blur(7px);color:#d98a2b;transition:1.5s}#body p.in{opacity:1;filter:none;color:inherit}#body .ln{text-align:center;text-wrap:balance}#body .to,#body .fr{font-size:.95em;font-size:clamp(15px,calc(var(--w)*4),21px);color:#8a5f50}#body .fr{text-align:right}
+.ring{position:absolute;z-index:6;width:20px;height:20px;margin:-10px;border:2px solid #ffe9b8;border-radius:50%;animation:rg .8s ease-out both;pointer-events:none}@keyframes rg{to{transform:scale(6);opacity:0}}
+.mk{position:fixed;inset:0;z-index:20;overflow:auto;background:linear-gradient(#0b1440f2,#3a3d86f2);-webkit-overflow-scrolling:touch}
+.mk form{width:min(100%,520px);margin:0 auto;padding:18px 18px max(28px,env(safe-area-inset-bottom))}
+.mk header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.mk h2{margin:0;font-size:21px;font-weight:800}.mk header button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;background:#fff3;font-size:15px}
+.mk .card{background:#fffaf0;color:#4a2f33;padding:18px;border-radius:14px}.mk label{display:block;font-size:15px;font-weight:800;margin-bottom:6px}.mk input,.mk textarea{display:block;width:100%;font:500 17px/1.7 var(--min);color:#4a2f33;background:#fff;border:1.500px solid #cfae80;border-radius:10px;padding:10px 12px;margin-bottom:16px}.mk textarea{min-height:180px;resize:vertical;margin-bottom:4px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#chips button{min-height:44px;padding:0 14px;border-radius:99px;background:#f3e0c2;font-size:15px}#cn{margin:0;text-align:right;font-size:14px;color:#7a5a50}#cn.ng{color:#c22b38;font-weight:800}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.go button{min-height:52px;border-radius:12px;font-size:16px;font-weight:800;background:#fffaf0;color:#3a2a4c}.go .main{background:#ffd27a}.go .line{background:#06a94d;color:#fff}
+#mk-note{min-height:1.7em;margin:12px 0 0;font-size:16px;line-height:1.7;color:#ffe08a}.mk small{display:block;margin-top:8px;font-size:14px;line-height:1.7;color:#e9e4ff}
+#pool{position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none}#pool video{position:absolute;width:2px;height:2px}
+@media(max-height:480px){#ttl{top:14%}#cap{top:8%}#let{max-height:62vh;top:54px;padding:8px 18px}}
+@media(prefers-reduced-motion:reduce){#hint.on,#cnt.pop b{animation:none}}
+</style>
+</head>
+<body>
+<main id="stage">
+<canvas id="sky"></canvas><div id="wait">えるちゃんが、準備しています……</div><div id="flash"></div>
+<h1 id="ttl"><span>空からの、</span><span>さいごの配達</span></h1>
+<p id="cap" aria-live="polite"></p><p id="cnt">思い出<b id="num">0</b></p>
+<article id="let"><div id="body"></div></article>
+<p id="bub"></p><p id="hint"></p>
+<button id="skip" type="button">手紙を読む</button><button id="again" type="button" hidden>もう一度</button>
+<button id="write" type="button" hidden>名前と文章を書く</button>
+<button id="snd" type="button" aria-label="音の設定"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="wv" d="M15 9q2 3 0 6M17.500 6.500q4 5.500 0 11"/><path class="no" d="M15 9.500l5 5m0-5l-5 5"/></svg></button>
+<div id="vol" class="panel" hidden><button id="mt" type="button">音を消す</button><label>音量<input id="rg" type="range" min="0" max="100"></label></div>
+</main>
+<section id="mk" class="mk" hidden><form onsubmit="return false">
+<header><h2>大切な人へ、手紙を書く</h2><button id="mk-x" type="button">とじる</button></header>
+<div class="card">
+<label for="f-to">あて名</label><input id="f-to" maxlength="20" placeholder="例：花子さん" autocomplete="off">
+<label for="f-body">文章</label><div id="chips" aria-label="文章の見本"></div><textarea id="f-body" maxlength="160"></textarea><p id="cn"></p>
+<label for="f-from">あなたの名前</label><input id="f-from" maxlength="20" placeholder="例：太郎" autocomplete="off" style="margin-bottom:0">
+</div>
+<div class="go"><button id="mk-let" type="button">手紙だけ確かめる</button><button id="mk-see" type="button" class="main">最初から見る</button><button id="mk-line" type="button" class="line">LINEで送る</button><button id="mk-copy" type="button">リンクをコピー</button></div>
+<p id="mk-note" role="status"></p><input id="mk-url" readonly hidden aria-label="送るリンク">
+<small>名前と文章は、リンクの中に入ります。リンクを知っている人は読めるので、住所や電話番号は書かないでください。</small>
+</form></section>
+<div id="pool" aria-hidden="true"></div>
+<noscript>このカードを見るには、ブラウザの設定でJavaScriptを有効にしてください。</noscript>
+<script type="module" src="src/story.js"></script>
+</body>
+</html>
