@@ -16,6 +16,10 @@ Header always set X-Frame-Options "DENY"
 Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=()"
 Header always set Cross-Origin-Opener-Policy "same-origin"
 Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+# 2026-12-26 MA承認：動画をページ内に保存してから流すカード（tobira-neko・sora-neko）だけ、ページ内で作った動画・音（blob:）の再生を許可
+<If "%{REQUEST_URI} =~ m#^/(tobira-neko|sora-neko)/#">
+Header always edit Content-Security-Policy "media-src 'self';" "media-src 'self' blob:;"
+</If>
 <FilesMatch "\.(mp4|webm|jpg|jpeg|png|webp|avif|svg|woff2|mp3|ogg|ico)$">
 Header set Cache-Control "max-age=604800"
 </FilesMatch>
