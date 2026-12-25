@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>謹賀新年 2027｜一枚のカードから</title>
+<meta name="claude:search" content="2027年のWeb年賀状。和紙のカードにふれると描かれた猫が動き出し、木の扉が開いて富士山と雲海が現れる。床に座った実写風のキジトラ猫にふれると、耳を動かす、振り返る、伸びをする。裏面に宛名とメッセージ。作成画面で相手別のカードを作れる。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="カードにふれると猫が動き出し、扉の向こうに富士山が現れる、無料の動くWeb年賀状。名前と文章を入れて、LINEで送れます。登録はいりません。">
+<link rel="canonical" href="https://iejimai123.jp/tobira-neko/">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f4efe3">
+<meta property="og:title" content="謹賀新年 2027">
+<meta property="og:description" content="カードにふれると、猫が動き出します。">
+<meta property="og:image" content="https://iejimai123.jp/tobira-neko/assets/images/og.jpg">
+<meta property="og:url" content="https://iejimai123.jp/tobira-neko/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="家じまい123">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage" hidden>
+  <div id="scene">
+    <img id="bg0" alt=""><video id="bg" muted playsinline webkit-playsinline loop preload="none"></video>
+    <canvas id="cat" width="640" height="800" aria-hidden="true"></canvas>
+    <div id="glow" aria-hidden="true"></div>
+    <video id="opening" muted playsinline webkit-playsinline preload="auto"></video>
+    <img id="cover" alt="">
+    <div id="pool" aria-hidden="true"></div>
+    <button id="touch" type="button" hidden></button>
+  </div>
+  <div id="sky"><p id="s-title"></p><p id="s-year"></p><p id="s-msg"></p></div>
+  <section id="front">
+    <p id="f-to"></p><h1 id="f-title"></h1><p id="f-year"></p><p id="f-msg"></p><p id="f-from"></p><p id="f-tap"></p>
+  </section>
+  <button id="open" type="button"></button>
+  <button id="c-make" class="pill" type="button" hidden>カードを作る</button>
+  <p id="hint" role="status"></p>
+  <button id="letter" class="pill" type="button" hidden></button>
+  <button id="skip" class="pill" type="button" hidden></button>
+  <section id="back" hidden>
+    <img id="back-img" alt="">
+    <div id="paper"><p id="b-to"></p><p id="b-msg"></p><p id="b-from"></p></div>
+    <nav id="b-nav">
+      <button id="b-cat" type="button"></button><button id="b-again" type="button"></button>
+      <a id="b-line" target="_blank" rel="noopener"></a><button id="b-copy" type="button"></button>
+      <p id="credit"></p>
+    </nav>
+  </section>
+  <button id="sound" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z" fill="currentColor"/><g class="on" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/></g><path class="off" d="m15.4 9.4 5.2 5.2m0-5.2-5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <button id="to-make" class="pill" type="button" hidden>作成画面へ戻る</button>
+  <p id="toast" role="status"></p>
+</main>
+<main id="make" hidden></main>
+<script src="js/config.js"></script>
+<script src="js/messages.js"></script>
+<script src="js/cards/newyear2027.js"></script>
+<script src="js/link.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/cat-view.js"></script>
+<script src="js/cat-controller.js"></script>
+<script src="js/maker.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
