@@ -183,7 +183,7 @@
   });
   const up = e => { if (!d0) return; const a = d0; d0 = null; if (!a.moved && e.type === "pointerup" && Date.now() - a.t < 600) tap(e.clientX, e.clientY); };
   stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
-  document.addEventListener("touchmove", e => { if (!e.target.closest(".paper")) e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchmove", e => { if (!e.target.closest(".paper,#form")) e.preventDefault(); }, { passive: false });
   document.addEventListener("keydown", e => { if (now === "door" && /^Arrow(Left|Right)$/.test(e.key)) pushDoor(doorTo + .14); if (now === "sunrise" && e.key === "ArrowUp") pushSun(sunTo + .12); });
   $(".guide button", sc.door).onclick = () => { pushDoor(1); }; $(".guide button", sc.sunrise).onclick = () => { pushSun(1); };
 
