@@ -213,7 +213,7 @@ NK.Cat=class{
     this.neck.rotation.set(hp,hy,hr);this.arms[0].rotation.set(alx,0,-alz);this.arms[1].rotation.set(arx,0,arz);
     this.ears.forEach((e,i)=>{const v=i?C.er:C.el,s=i?1:-1;e.rotation.set(-.5*C.elf+(this.twS===i?this.twV*.5:0),s*(.12+C.elf*.5),-s*(C.elf*.75)+v)});
     const zz=COATS[this.coat].sleepy;if(zz&&lid>=0&&C.mouth<.6)lid=Math.max(lid,zz);const L=Math.max(clamp(Math.max(lid,C.pup>.9?-.1:.24),-.1,1),bl);
-    this.eyes.forEach(e=>{e.ball.rotation.set(-ey,ex*.9-e.s*.1,0);const w=mix(.4,1.02,clamp(C.pup));e.pu.scale.set(w,mix(.93,1.03,C.pup),1);const cl=L>.86;e.ball.visible=e.up.visible=e.lo.visible=e.g.children[3].visible=!cl;e.up.rotation.set(mix(-1.25,.36,L),0,e.s*C.tilt*-1*(L>.8?0:1));e.lo.rotation.set(mix(.95,-.12,L),0,0);e.arc.visible=cl;e.arc.rotation.z=C.smile>.5?0:PI;e.arc.position.y=C.smile>.5?-.045:.005;e.g.children[1].visible=e.g.children[2].visible=!cl});
+    this.eyes.forEach(e=>{e.ball.rotation.set(-ey,ex*.9-e.s*.1,0);const w=mix(.4,1.02,clamp(C.pup));e.pu.scale.set(w,mix(.93,1.03,C.pup),1);const cl=L>.86;e.ball.visible=e.up.visible=e.lo.visible=e.g.children[3].visible=!cl;e.up.rotation.set(mix(-1.25,.36,L),0,e.s*C.tilt*(L>.8?0:1));e.lo.rotation.set(mix(.95,-.12,L),0,0);e.arc.visible=cl;e.arc.rotation.z=C.smile>.5?0:PI;e.arc.position.y=C.smile>.5?-.045:.005;e.g.children[1].visible=e.g.children[2].visible=!cl});
     const mo=clamp(mouth,0,1);this.mouth.visible=mo>.04;this.mouth.scale.set(.6+mo*.5,.25+mo*.95,.55);this.cheek.forEach(c=>c.material.opacity=C.smile*.55+.08);
     this.whisk.forEach((w,i)=>w.rotation.z=S(t*3+i)*.05+(i?1:-1)*mo*.15);
     this.bendTail()}
