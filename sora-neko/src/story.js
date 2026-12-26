@@ -3,7 +3,7 @@ import { World } from './world.js';
 import { Color } from './three.module.min.js';
 import { Cat, PC } from './cat.js';
 import { Sound } from './sound.js';
-import { maker } from './make.js';
+import { maker } from './make.js?v=1226';
 import { clamp, ease, store, readLink, el, calm } from './util.js';
 const WHITE = new Color(.97, .97, .97);
 const $ = s => document.querySelector(s), R = (a, b) => a + Math.random() * (b - a);

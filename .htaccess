@@ -3,6 +3,8 @@ RewriteCond %{HTTPS} !=on
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+# カードの短いリンク（/s/xxxxxxx → api/s.php）
+RewriteRule ^s/([A-Za-z0-9]{7})$ /api/s.php?c=$1 [L]
 # index.html つきのURLを末尾スラッシュに統一（管理・契約・提携先ページは除く）
 RewriteCond %{THE_REQUEST} \s/+((?!kanri/|keiyaku/|partner/)[^?\s]*/)?index\.html[?\s] [NC]
 RewriteRule ^ /%1 [R=301,L]

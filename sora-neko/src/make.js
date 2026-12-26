@@ -27,7 +27,7 @@ export function maker({ open, preview, close }) {
   $('#mk-see').onclick = () => { if (check()) { hide(); preview(now(), false); } };
   $('#mk-let').onclick = () => { if (check()) { hide(); preview(now(), true); } };
   $('#mk-copy').onclick = async () => { if (!ready()) return; const u = link(); try { await navigator.clipboard.writeText(u); note.textContent = 'リンクをコピーしました。LINEやメールに貼り付けて送れます。'; } catch { const o = $('#mk-url'); o.hidden = false; o.value = u; o.select(); note.textContent = '下のリンクを長押しして、コピーしてください。'; } };
-  $('#mk-line').onclick = () => { if (ready()) location.href = 'https://line.me/R/share?text=' + encodeURIComponent('あなたに、ちょっとした贈り物が届きました。\n' + link()); };
+  $('#mk-line').onclick = () => { if (ready()) (window.iejLineGo || function (u) { location.href = u; })('https://line.me/R/share?text=' + encodeURIComponent('あなたに、ちょっとした贈り物が届きました。\n' + link())); };
   $('#mk-x').onclick = () => { hide(); close(); };
   return () => { open(); box.hidden = false; box.scrollTop = 0; note.textContent = ''; $('#mk-url').hidden = true; };
 }
