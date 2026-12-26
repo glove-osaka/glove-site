@@ -1,0 +1,101 @@
+// 手紙の面と、空に出る金の文字を描く
+const BRUSH='"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif';
+const MIN='"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif';
+async function loadFonts(d){
+  const s=[...new Set(KEYS.map(k=>String(d[k]||'')).join('')+'令和九年二〇七様元旦正月未')].join('');
+  const w=ms=>new Promise(r=>setTimeout(r,ms));
+  try{await Promise.race([Promise.all([document.fonts.load('400 40px "Yuji Syuku"',s),document.fonts.load('600 40px "Shippori Mincho"',s)]),w(5000)])}catch(e){}
+}
+const ROT='ー〜～…―‐–—-（）「」『』()【】〈〉《》＝=：:；;→←', SMALL='ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ', PUN='、。，．';
+const NOHEAD='、。，．」』）)】〉》！？!?ー…'+SMALL;
+const isLat=c=>/[A-Za-z0-9@._\/\-+#&']/.test(c);
+// 縦書き用に、文字を「ひとかたまり」へ分ける
+function vtok(s){const o=[];let run='';const f=()=>{if(!run)return;if(run.length<=2&&/^\d+$/.test(run)||run.length===1)o.push({c:run,h:1});else o.push({c:run,lat:1});run=''};
+  for(const c of s){if(isLat(c))run+=c;else{f();o.push({c,h:c===' '?.5:1})}}f();return o}
+function vlen(x,t,fs){if(t.lat){x.save();const w=x.measureText(t.c).width/fs+.2;x.restore();return w}return t.h}
+function vcols(x,s,fs,H,font){x.font=font.replace('$',fs);const out=[];
+  for(const para of s.split('\n')){let col=[],h=0;for(const t of vtok(para)){const l=vlen(x,t,fs)*fs*1.06;
+      if(h+l>H+.5&&col.length&&!(NOHEAD.includes(t.c)&&h+l<=H+fs*1.1)){out.push(col);col=[];h=0}col.push(t);h+=l}out.push(col)}
+  return out}
+function vdraw(x,col,cx,y,fs,font){x.font=font.replace('$',fs);x.textAlign='center';x.textBaseline='middle';
+  for(const t of col){const l=vlen(x,t,fs)*fs*1.06,my=y+l/2;
+    if(t.lat||ROT.includes(t.c)&&t.c.length===1){x.save();x.translate(cx,my);x.rotate(Math.PI/2);if(t.c==='ー')x.scale(1,-1);x.fillText(t.c,0,t.lat?0:0);x.restore()}
+    else if(PUN.includes(t.c))x.fillText(t.c,cx+fs*.62,my-fs*.6);
+    else if(SMALL.includes(t.c))x.fillText(t.c,cx+fs*.1,my-fs*.1);
+    else x.fillText(t.c,cx,my);
+    y+=l}return y}
+function vheight(x,col,fs,font){x.font=font.replace('$',fs);return col.reduce((a,t)=>a+vlen(x,t,fs)*fs*1.06,0)}
+function wrapH(x,s,W){const out=[];for(const p of s.split('\n')){let l='';for(const c of p){const q=x.measureText(l+c).width;if(q>W&&l&&!(NOHEAD.includes(c)&&q<W+x.measureText('あ').width*1.05)){out.push(l);l=''}l+=c}out.push(l)}return out}
+// 決まったあいさつは、言葉の切れ目で折る
+const CUT=['謹んで新春の|お慶びを申し上げます','新春の|お慶びを申し上げます','明けまして|おめでとうございます','あけまして|おめでとうございます','あけまして|おめでとう','明けまして|おめでとう','笑う門には|福来る'];
+const cut=(g,j)=>{for(const c of CUT)if(g===c.replace('|',''))return c.replace('|',j);return g};
+function foil(x,x0,y0,x1,y1){const g=x.createLinearGradient(x0,y0,x1,y1);[[0,'#8a5a16'],[.18,'#d9a441'],[.34,'#fff0b8'],[.5,'#c98a2b'],[.68,'#f7d47a'],[.84,'#a8701f'],[1,'#e8bd5c']].forEach(a=>g.addColorStop(...a));return g}
+let _paper;
+function paper(){
+  if(_paper)return _paper;const c=_paper=document.createElement('canvas'),W=c.width=1080,H=c.height=1440,x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,W*.6,H);g.addColorStop(0,'#fffdf6');g.addColorStop(.6,'#fbf3e2');g.addColorStop(1,'#f6e6cc');x.fillStyle=g;x.fillRect(0,0,W,H);
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  x.lineCap='round';for(let i=0;i<1100;i++){const a=r()*7,l=10+r()*46,X=r()*W,Y=r()*H;x.strokeStyle=r()<.5?`rgba(255,255,255,${.25+r()*.4})`:`rgba(150,110,60,${.03+r()*.07})`;x.lineWidth=.6+r()*1.3;x.beginPath();x.moveTo(X,Y);x.quadraticCurveTo(X+Math.cos(a)*l*.5+r()*12,Y+Math.sin(a)*l*.5+r()*12,X+Math.cos(a)*l,Y+Math.sin(a)*l);x.stroke()}
+  // 青海波（下）と朝日
+  x.save();g=x.createRadialGradient(W*.5,H+40,60,W*.5,H+40,560);g.addColorStop(0,'rgba(232,96,40,.30)');g.addColorStop(1,'rgba(232,150,60,0)');x.fillStyle=g;x.fillRect(0,H-560,W,560);
+  const R=68;for(let j=0;j<5;j++)for(let i=-1;i<18;i++){const cx=i*R*2/2*2*.5+(j%2?R*.5:0)*1,cy=H-4*R*.36+j*R*.5;for(let k=0;k<4;k++){x.beginPath();x.arc(cx*1,cy+R*.6,R*(1-k*.24)*.5*1.0,Math.PI,0);x.strokeStyle=`rgba(178,120,38,${.42})`;x.lineWidth=2.4;if(k===0){x.fillStyle='#faeed8';x.fill()}x.stroke()}}
+  x.restore();
+  // 金砂子
+  for(let i=0;i<330;i++){const e=r()<.5,X=r()*W,Y=e?r()**2*250:H-r()**1.6*330,q=1.5+r()**3*13;x.save();x.translate(X,Y);x.rotate(r()*6);x.globalAlpha=.35+r()*.6;x.fillStyle=['#d9a441','#f1cf7a','#b67b22'][r()*3|0];x.fillRect(0,0,q,q*(.4+r()*.7));x.restore()}
+  // 金の縁
+  x.strokeStyle=foil(x,0,0,W,H);x.lineWidth=16;x.strokeRect(8,8,W-16,H-16);x.lineWidth=2.5;x.strokeRect(34,34,W-68,H-68);
+  return c}
+function drawLetter(d,c){
+  const v=drawSide(d,c);c=v.c;
+  // 縦書きで字が小さくなりすぎる長さなら、横書きに切り替える
+  if(d.v&&v.fs<33){c=drawSide({...d,v:0},c).c;c.auto=1}else c.auto=0;return c}
+function drawSide(d,c){let fs=99;
+  c=c||document.createElement('canvas');const W=c.width=1080,H=c.height=1440,x=c.getContext('2d');x.drawImage(paper(),0,0);
+  const ink='#2a1c14',B='400 $px '+BRUSH,M='600 $px '+MIN;const to=(d.to||'').trim(),toS=to?to+(d.hon&&d.hon!=='なし'?' '+d.hon:''):'';
+  const red='#b3261a';
+  if(d.v){
+    const top=112,HH=1130;let X=W-92;
+    // 賀詞
+    let gs=128,gc;for(;gs>54;gs-=2){gc=vcols(x,d.g||'',gs,HH-40,B);if(gc.length===1&&gs>=84)break;if(gs<84){gs=92;gc=vcols(x,cut(d.g||'','\n'),gs,HH-40,B);while(gc.length>2&&gs>54)gc=vcols(x,cut(d.g||'','\n'),gs-=2,HH-40,B);break}}
+    if(d.g){x.fillStyle=red;for(const col of gc){X-=gs*.56;vdraw(x,col,X,top,gs,B);X-=gs*.62}X-=26}
+    // 左側：日付・差出人・宛名
+    const left=[];if(d.d)left.push({s:d.d,fs:40,f:M,top:70});if(d.ex)left.push({s:d.ex,fs:28,f:M,bot:1});if(d.fco)left.push({s:d.fco,fs:36,f:M,bot:1});if(d.from)left.push({s:d.from,fs:68,f:B,bot:1});
+    if(d.co)left.push({s:d.co,fs:38,f:M});if(toS)left.push({s:toS,fs:62,f:B});
+    let lw=0;for(const l of left){l.c=vtok(l.s.replace(/\n/g,' '));const mx=HH-(l.top||0);while(vheight(x,l.c,l.fs,l.f)>mx&&l.fs>18)l.fs--;lw+=l.fs*1.4}
+    const x1=78+lw+8;const np=(d.m||'').split('\n').length,fit=q=>{cols=vcols(x,d.m||'',q,HH-24,M);return cols.length*q*1.56<=X-x1};let cols;fs=50;while(fs>22&&!fit(fs))fs--;
+    // 一文字だけ次の行に残るのを避ける
+    const lone=()=>cols.length>np&&cols.some((k,i)=>i&&k.reduce((a,t)=>a+[...t.c].length,0)<=4);if(lone()){let q=fs,ok=0;while(q>38){fit(--q);if(!lone()){ok=1;break}}if(ok)fs=q;fit(fs)}
+    const pitch=Math.min(fs*2.1,(X-x1)/Math.max(1,cols.length));x.fillStyle=ink;
+    cols.forEach((k,i)=>vdraw(x,k,X-pitch*(i+.5),top+24,fs,M));
+    let L=78+lw;for(const l of left){L-=l.fs*.7;const h=vheight(x,l.c,l.fs,l.f);vdraw(x,l.c,L,l.bot?top+HH-h:top+(l.top||0),l.fs,l.f);L-=l.fs*.7}
+  }else{
+    let y=104;x.textBaseline='top';x.textAlign='center';x.fillStyle=red;
+    if(d.g){let gs=122,ls;for(;gs>50;gs-=2){x.font=B.replace('$',gs);ls=wrapH(x,d.g,W-190);if(ls.length===1&&gs>=66)break;if(gs<66){gs=88;do{gs-=2;x.font=B.replace('$',gs);ls=wrapH(x,cut(d.g,'\n'),W-190)}while(ls.length>2&&gs>50);break}}for(const l of ls){x.fillText(l,W/2,y);y+=gs*1.16}y+=26}
+    x.fillStyle=ink;x.textAlign='left';if(d.co){x.font=M.replace('$',34);for(const l of wrapH(x,d.co,W-220)){x.fillText(l,104,y);y+=48}}
+    if(toS){let q=60;x.font=B.replace('$',q);while(x.measureText(toS).width>W-210&&q>26)x.font=B.replace('$',--q);x.fillText(toS,104,y);y+=q*1.5}
+    let fh=0;if(d.d)fh+=54;if(d.fco)fh+=52;if(d.from)fh+=88;if(d.ex)fh+=44;const yb=H-190-fh;
+    fs=48;let ls;for(;fs>22;fs--){x.font=M.replace('$',fs);ls=wrapH(x,d.m||'',W-212);if(ls.length*fs*1.66<=yb-y-16)break}
+    const p=Math.min(fs*1.9,(yb-y-16)/Math.max(1,ls.length));x.font=M.replace('$',fs);for(const l of ls){x.fillText(l,106,y+10);y+=p}
+    y=yb+10;x.textAlign='right';const R=(s,q,f,h)=>{if(!s)return;x.font=f.replace('$',q);while(x.measureText(s).width>W-210&&q>18)x.font=f.replace('$',--q);x.fillText(s,W-104,y);y+=h};
+    R(d.d,34,M,54);R(d.fco,34,M,52);R(d.from,64,B,88);R(d.ex,28,M,44)}
+  // 落款
+  x.save();x.translate(W-128,H-178);x.rotate(-.05);x.fillStyle='rgba(186,38,24,.93)';x.beginPath();x.moveTo(6,0);x.lineTo(72,3);x.lineTo(75,74);x.lineTo(2,72);x.closePath();x.fill();x.fillStyle='#fff3de';x.font='400 58px '+BRUSH;x.textAlign='center';x.textBaseline='middle';x.fillText('未',38,38);x.restore();
+  return {c,fs}}
+// 空の金文字。lines:[{s,k}] kは大きさの割合。幅:高さ＝ar の枠いっぱいに収める
+function goldText(lines,ar){
+  const H=620,W=Math.round(H*ar),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');lines=lines.filter(l=>l.s);
+  const split=(s,n)=>{if(n===1)return[s];const sp=s.split(/[ 　]+/).filter(Boolean),hon=sp.length>1&&HONS.includes(sp[sp.length-1])?1:0;if(hon)sp.push(sp.splice(-2).join(' '));
+    // 空白があれば空白で折る。長い一語だけを文字数で折る
+    if(sp.length>1&&sp.every(w=>[...w].length<=10)){if(n>sp.length)return null;let b=null;const go=(i,k,a)=>{if(k===1){const o=[...a,sp.slice(i).join(' ')],m=Math.max(...o.map(w=>w.length));if(!b||m<b.m)b={m,o};return}for(let j=i+1;j<=sp.length-k+1;j++)go(j,k-1,[...a,sp.slice(i,j).join(' ')])};go(0,n,[]);return b.o}
+    if(n>1&&[...s].length<=5)return null;s=s.replace(/[ 　]+/g,'');const a=[...s],q=Math.ceil(a.length/n),o=[];for(let i=0;i<a.length;i+=q)o.push(a.slice(i,i+q).join(''));
+    for(let i=1;i<o.length;i++)while(o[i]&&NOHEAD.includes(o[i][0])){o[i-1]+=o[i][0];o[i]=o[i].slice(1)}return o.filter(Boolean)};
+  let best=null;x.font='400 100px '+BRUSH;
+  for(let n=1;n<=4;n++){const ls=[];let ng=0;for(const l of lines){const q=l.k>=1?split(l.s,n):[...l.s].length>12?split(l.s,Math.min(n,2))||[l.s]:[l.s];if(!q){ng=1;break}for(const s of q)ls.push({s,k:l.k})}if(ng)continue;
+    let q=1e9;for(const l of ls)q=Math.min(q,(W-70)/(x.measureText(l.s).width/100*l.k));q=Math.min(q,(H-60)/ls.reduce((a,l)=>a+l.k*1.16,0),250);if(!best||q>best.q*1.16)best={q,ls}}
+  let hh=best.ls.reduce((a,l)=>a+l.k*1.16*best.q,0),y=(H-hh)/2;x.textAlign='center';x.textBaseline='middle';
+  const ok=new Uint8Array(H);for(const l of best.ls){const q=best.q*l.k,m=y+q*.58;if(l.k>=1)ok.fill(1,Math.max(0,m-q*.6|0),Math.min(H,m+q*.6|0));x.font=`400 ${q}px ${BRUSH}`;x.lineJoin='round';
+    x.shadowColor='rgba(60,14,0,.75)';x.shadowBlur=q*.16;x.shadowOffsetY=q*.035;x.strokeStyle='#5a2c06';x.lineWidth=q*.05;x.strokeText(l.s,W/2,m);x.shadowColor='transparent';
+    x.fillStyle=foil(x,0,m-q*.55,q*.5,m+q*.55);x.fillText(l.s,W/2,m);x.strokeStyle='rgba(255,246,205,.75)';x.lineWidth=q*.009;x.strokeText(l.s,W/2,m-q*.006);y+=q*1.16}
+  // 文字の中の点を拾う
+  const D=x.getImageData(0,0,W,H).data,pts=[];for(let j=0;j<H;j+=3)if(ok[j])for(let i=0;i<W;i+=3){const k=(j*W+i)*4;if(D[k+3]>250&&D[k]>125)pts.push([i/W-.5,.5-j/H])}
+  return {c,pts,size:best.q/H,ar}}

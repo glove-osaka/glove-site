@@ -1,0 +1,46 @@
+:root{color-scheme:light;--red:#c3202a;--ink:#3b2320;--pink:#f3a99d;--paper:#fff8ec;--soft:#7a4b41}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;font-weight:500;color:var(--ink);background:var(--paper);overflow-x:clip}
+body.st{overflow:hidden;position:fixed;inset:0;overscroll-behavior:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:22px;padding:8px 20px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid #2b6fb0;outline-offset:2px}
+.main,.line{background:var(--red);color:#fff;font-weight:700}
+.line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 28px;border-radius:26px;background:#067a3c;text-decoration:none;font-size:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#stage{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(90% 60% at 50% 42%,#ffe0cb 0,#f8bfae 55%,#ea9489 100%)}
+#stage::before{content:"";position:absolute;inset:0;opacity:.3;background:radial-gradient(circle at 50% 50%,#0000 27.4px,#fff 28px 29px,#0000 29.6px) 0 0/40px 40px,radial-gradient(circle at 50% 50%,#0000 27.4px,#fff 28px 29px,#0000 29.6px) 20px 20px/40px 40px}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#top{position:absolute;z-index:3;top:8px;left:10px;right:10px;display:flex;gap:8px}#top i{flex:1}
+#top button{background:#fffaf0cc;font-size:14px;padding:6px 16px}
+#hint{position:absolute;z-index:3;left:50%;bottom:max(18px,3.5vh);transform:translateX(-50%);background:var(--red);color:#fff;font-weight:700;font-size:18px;white-space:nowrap;padding:10px 26px;min-height:50px;border-radius:25px;box-shadow:0 4px 0 #86121a;animation:b 1.6s ease-in-out infinite}
+@keyframes b{50%{transform:translate(-50%,-6px)}}
+#letter{position:absolute;z-index:2;background:linear-gradient(100deg,#fffdf6,#fbf0dc);border-radius:3px;box-shadow:0 10px 26px #8a2f2255;padding:14px 16px;opacity:0;pointer-events:none;transform:translateY(-14px) rotateX(35deg);transform-origin:50% 0;transition:opacity .5s,transform .8s cubic-bezier(.2,1.5,.4,1)}
+#letter.on{opacity:1;transform:none;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:auto}
+#lt{height:100%;width:100%;overflow:auto;font-family:"Klee One","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;line-height:1.72;font-size:17px;color:#2f2420}
+#lt p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}#lt footer{margin-top:.5em}#lt.nw p{white-space:pre}#ld{font-size:.86em}#lc,#lx{font-size:.8em}#lf{font-size:1.18em}
+#lt.v{writing-mode:vertical-rl}#lt.v footer{margin:0 .4em 0 0;text-align:end}#lt.v #ld{text-align:start;padding-block:0}
+#end{position:absolute;z-index:3;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px;padding:0 14px}
+#end button{box-shadow:0 3px 8px #8a2f2244}
+#cnt{position:absolute;z-index:3;left:50%;top:60px;transform:translateX(-50%);margin:0;white-space:nowrap;font-weight:900;color:var(--red);background:#fffaf0;border-radius:20px;padding:4px 18px;pointer-events:none;font-size:17px}#cnt:empty{display:none}
+#ld0{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;font-weight:700}#ld0 div{width:200px;height:8px;border-radius:4px;background:#fff8}#ldb{display:block;height:100%;width:0;border-radius:4px;background:var(--red)}
+.nogl #stage{overflow:auto;touch-action:auto;background:#f8bfae url(assets/art.webp) 50% 60px/min(80vw,360px) auto no-repeat;padding-top:calc(min(80vw,360px)*1.34 + 80px)}.nogl #letter{position:static;margin:0 16px}.nogl #end{position:static;margin:16px}
+.hero{background:var(--pink);overflow:hidden}
+.hero>div{max-width:1160px;margin:auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end;gap:20px}
+.hero h1{font-weight:900;font-size:clamp(31px,5.4vw,56px);line-height:1.16;margin:34px 0 12px;color:#8d1019}
+.hero p{margin:0 0 18px;font-size:17px;max-width:30em}.hero .tx{padding-bottom:36px}
+.hero .pic{display:flex;justify-content:center;align-items:flex-end;height:min(42vw,400px)}.hero img{height:118%;margin-bottom:-9%;width:auto}
+.wrap{max-width:1160px;margin:auto;padding:28px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:36px;align-items:start}
+fieldset{border:0;margin:0 0 28px;padding:0}legend{font-weight:900;font-size:21px;color:#8d1019;padding:0;margin-bottom:8px}
+label{display:block;font-size:15px;margin-top:10px;color:var(--soft);font-weight:700}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 14px;min-height:48px;border:2px solid #e6c3b0;border-radius:12px;background:#fff;color:var(--ink);font-weight:500;font-size:17px}textarea{line-height:1.7;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:2px solid #e6c3b0;font-size:15px;padding:6px 15px;font-weight:700}.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:14px;margin:8px 0 0;color:var(--soft)}
+aside{position:sticky;top:14px;background:var(--pink);border-radius:22px;padding:16px}
+#pv{aspect-ratio:3/3.7;position:relative}#pv canvas{position:absolute;inset:0;width:100%;height:100%}#vw{justify-content:center}
+#mp{width:100%;background:#fffdf6;font-family:"Klee One",serif;font-weight:600;font-size:14px;line-height:1.7;white-space:pre-wrap;padding:14px;margin:12px 0;height:250px;overflow:auto;border-radius:3px}#mp.v{writing-mode:vertical-rl}
+.send{display:grid;gap:10px}.send .main{min-height:52px;font-size:17px}
+@media(max-width:820px){.hero>div{grid-template-columns:minmax(0,1fr);gap:0}.hero h1{margin-top:26px}.hero .tx{padding-bottom:8px}.hero .pic{height:250px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr) 8em}#letter{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
