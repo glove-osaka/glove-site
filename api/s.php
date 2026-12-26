@@ -11,7 +11,7 @@ const LEN = 7;
 const MAX_URL = 8000;
 const MAX_IP_HR = 200;
 const KEEP_DAYS = 400;
-const CARDS = ['xmas', 'xmas-kuma', 'thanks-cat', 'nenmatsu-neko', 'nenga-neko', 'red-thread', 'koneko-nenga', 'kaiun-2027', 'sora-neko', 'tobira-neko', 'neko-tegami', 'birthday', 'neko-naisho', 'ushiromuki-neko', 'candle', 'ashiato-neko', 'itodenwa', 'neko-mamemaki', 'kinenshashin', 'mikan', 'hanbun-no-e', 'neko-choco', 'hitsuji-nenga', 'michi-neko', 'keito-hitsuji', 'hitsuji-2027'];
+const CARDS = ['xmas', 'xmas-kuma', 'thanks-cat', 'nenmatsu-neko', 'nenga-neko', 'red-thread', 'koneko-nenga', 'kaiun-2027', 'sora-neko', 'tobira-neko', 'neko-tegami', 'birthday', 'neko-naisho', 'ushiromuki-neko', 'candle', 'ashiato-neko', 'itodenwa', 'neko-mamemaki', 'kinenshashin', 'mikan', 'hanbun-no-e', 'neko-choco', 'hitsuji-nenga', 'michi-neko', 'keito-hitsuji', 'hitsuji-2027', 'neko-hina'];
 
 $dir = dirname(__DIR__, 2) . '/.card_links';
 if (!is_dir($dir)) @mkdir($dir, 0700, true);
