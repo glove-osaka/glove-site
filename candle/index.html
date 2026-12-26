@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>消えないろうそく｜お誕生日のカード</title>
+<meta name="claude:search" content="画面にふれてケーキのろうそくを吹くと、猫と子グマが何度吹いても消えない。最後に町じゅうの灯りが空へのぼり「お誕生日おめでとう」の文字になる、3DCG映像の誕生日カード。名前と文章を入れて、自分のカードも作れます。">
+<meta name="description" content="吹いても吹いても、消えないろうそく。猫と子グマが贈る、お誕生日のカードです。名前と言葉を入れて、大切な人へ無料で送れます。登録はいりません。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#17100b">
+<link rel="canonical" href="https://iejimai123.jp/candle/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/candle/">
+<meta property="og:title" content="あなたへ、お祝いのケーキが届いています">
+<meta property="og:description" content="ろうそくを、ふうっと消してみてください。">
+<meta property="og:image" content="https://iejimai123.jp/candle/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="back" aria-hidden="true"></div>
+<main id="stage">
+  <div id="film" aria-hidden="true"></div>
+  <canvas id="roof" aria-hidden="true"></canvas>
+  <div id="shade"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <header id="title" class="off"><h1>消えないろうそく</h1><p id="sub">ふうっと、消してみませんか？</p><p class="who" id="who" hidden></p></header>
+  <div id="cap" role="status" aria-live="polite"></div>
+  <section id="letter" aria-live="polite" hidden></section>
+  <div id="hint">ろうそくに、ふれてください</div>
+  <button id="pull" class="vh" type="button" hidden>ろうそくを吹く</button>
+  <div id="fade"><p>ケーキを運んでいます</p></div>
+  <div class="bar l"><button class="chip" id="first" type="button" hidden>カードを作る</button></div>
+  <div class="bar"><input id="vol" type="range" min="0" max="100" aria-label="音量" hidden><button class="chip" id="snd" type="button" aria-label="音量"></button><button class="chip" id="skip" type="button" hidden>スキップ</button></div>
+  <footer id="end"><div class="row"><button class="btn" id="make" type="button">このカードを贈る</button><button class="btn q" id="again" type="button">もう一度見る</button></div><a id="site" href="https://iejimai123.jp/" target="_blank" rel="noopener">家じまい123</a></footer>
+</main>
+<div id="sheet" hidden><form id="form" autocomplete="off" novalidate role="dialog" aria-modal="true" aria-labelledby="fh">
+  <h2 id="fh">お誕生日カードを作る</h2><p class="lead">最後の画面に、あなたの言葉が入ります。</p><button type="button" id="x" aria-label="閉じる">×</button>
+  <label for="fFrom">送り主の名前</label><input type="text" id="fFrom" maxlength="20" placeholder="例：山田 花子">
+  <label for="fTo">受取人の名前（なくても大丈夫です）</label><input type="text" id="fTo" maxlength="20" placeholder="例：佐藤 太郎">
+  <fieldset><legend>メッセージの種類</legend><div class="kinds" id="kinds"></div></fieldset>
+  <label for="fMsg">メッセージ<span id="cnt"></span></label><textarea id="fMsg" rows="4" maxlength="140"></textarea>
+  <div class="send"><button class="btn wide" type="submit">仕上がりを見る</button><a class="btn line" id="line" href="https://line.me/" target="_blank" rel="noopener">LINEで送る</a><a class="btn s2" id="mail" href="mailto:">メールで送る</a><button class="btn s2" type="button" id="copy">URLをコピー</button><button class="btn s2" type="button" id="share">ほかの方法で送る</button></div>
+  <p id="st" role="status"></p>
+  <p class="note">登録も料金もいりません。入力した内容は当サイトには送信・保存されず、送るURLの中にだけ入ります。<strong>URLを知っている人は、だれでもカードを読めます。</strong>住所や電話番号などは書かないでください。</p>
+</form></div>
+<noscript><p style="position:fixed;inset:40% 10%;text-align:center">この作品をご覧になるには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+<script src="js/config.js"></script><script src="js/tracks.js"></script><script src="js/card.js"></script><script src="js/sound.js"></script><script src="js/lights.js"></script><script src="js/film.js"></script><script src="js/app.js"></script>
+</body>
+</html>
