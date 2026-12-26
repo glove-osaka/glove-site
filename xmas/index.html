@@ -73,7 +73,7 @@ const unhex=h=>new TextDecoder().decode(new Uint8Array((h.match(/../g)||[]).map(
 const cut=(s,n)=>[...String(s||'').trim()].slice(0,n).join('');
 let card={...CARD},made=false;
 const readHash=()=>{const m=location.hash.match(/^#c-([0-9a-f]+)$/);if(!m)return;
-  try{const[a,b,c]=JSON.parse(unhex(m[1]));if(cut(a,12))card={from:cut(a,12),to:cut(b,14),msg:cut(c,40)||CARD.msg}}catch(e){}};
+  try{const[a,b,c]=JSON.parse(unhex(m[1]));if(cut(a,12)||cut(b,14)||cut(c,40))card={from:cut(a,12),to:cut(b,14),msg:cut(c,40)||CARD.msg}}catch(e){}};
 const san=s=>/(123|さん|様|さま|ちゃん|くん|先生)$/.test(s)?s:s+'さん';
 const texts=()=>{const t=card.to?san(card.to)+'へ':'';
   $('toI').textContent=$('toM').textContent=t;$('toI').hidden=$('toM').hidden=!t;

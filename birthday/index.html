@@ -75,7 +75,7 @@ const unhex=h=>new TextDecoder().decode(new Uint8Array((h.match(/../g)||[]).map(
 const cut=(s,n)=>[...String(s||'').trim()].slice(0,n).join('');
 let card={...CARD},made=false;if(card.kind==null)card.kind=3;
 const readHash=()=>{const m=location.hash.match(/^#c-([0-9a-f]+)$/);if(!m)return;
-  try{const[a,b,c,k]=JSON.parse(unhex(m[1]));if(cut(a,12))card={from:cut(a,12),to:cut(b,12),msg:cut(c,40)||CARD.msg,kind:[0,1,2,3].includes(k)?k:3}}catch(e){}};
+  try{const[a,b,c,k]=JSON.parse(unhex(m[1]));if(cut(a,12)||cut(b,12)||cut(c,40)||k!=null)card={from:cut(a,12),to:cut(b,12),msg:cut(c,40)||CARD.msg,kind:[0,1,2,3].includes(k)?k:3}}catch(e){}};
 const san=s=>/(さん|様|さま|ちゃん|くん|君|先生|ママ|パパ|123|会社.*)$/.test(s)?s:s+'さん';
 const texts=()=>{$('nm').textContent=card.to?san(card.to):'あなたへ';
   $('toI').textContent=card.to?san(card.to)+'へ':'';$('toI').hidden=!card.to;$('frI').textContent='真っ暗な庭に、ろうそくが一本。';
