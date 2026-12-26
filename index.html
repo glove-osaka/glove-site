@@ -950,5 +950,6 @@ var first=true;document.addEventListener('pagechange',function(e){if(first){firs
 })();</script>
 <script src="assets/guide.js?v=1" defer></script>
 <script src="assets/line.js?v=3" defer></script>
+<script>/* 家じまい123：代理店の紹介リンク（?ag=）から来たことを90日覚える */(function(){try{var m=location.search.match(/[?&]ag=([0-9a-f]{8})/);if(m){localStorage.setItem('iej-ag',JSON.stringify({c:m[1],t:Date.now()}));return m[1]}var o=JSON.parse(localStorage.getItem('iej-ag')||'null');if(o&&/^[0-9a-f]{8}$/.test(o.c)&&Date.now()-o.t<90*864e5)return o.c}catch(e){}return ''})();</script>
 </body>
 </html>

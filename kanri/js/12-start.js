@@ -8,7 +8,7 @@ function start(){$('tabs').hidden=false;soundLabel();$('applyUrl').textContent=(
 function showLogin(msg){$('tabs').hidden=true;document.querySelectorAll('.view').forEach(function(x){x.hidden=true});$('gate').hidden=false;$('errL').textContent=msg||'';$('lpw').value='';setTimeout(function(){$('lid').focus()},50)}
 $('lshow').addEventListener('change',function(){$('lpw').type=this.checked?'text':'password'});
 $('loginForm').addEventListener('submit',function(e){e.preventDefault();var b=$('lbtn');b.disabled=true;$('errL').textContent='';
- api('admin.login',{id:$('lid').value.trim(),pass:$('lpw').value}).then(function(r){keiyakuSession(r.session);$('gate').hidden=true;$('lpw').value='';start()}).catch(function(x){$('errL').textContent=x.message}).then(function(){b.disabled=false})});
+ api('admin.login',{id:$('lid').value.trim(),pass:$('lpw').value}).then(function(r){if(r.me&&r.me.r==='agent'){keiyakuSession(r.session);api('admin.logout').catch(function(){}).then(function(){keiyakuSession('')});throw new Error('代理店の方は、代理店ページ（https://iejimai123.jp/dairiten/）からログインしてください')}keiyakuSession(r.session);$('gate').hidden=true;$('lpw').value='';start()}).catch(function(x){$('errL').textContent=x.message}).then(function(){b.disabled=false})});
 function logout(){api('admin.logout').catch(function(){}).then(function(){keiyakuSession('');showLogin('ログアウトしました')})}
 document.addEventListener('ij-relogin',function(){showLogin('ログインの有効時間が切れました。もう一度ログインしてください')});
 $('pwBtn').addEventListener('click',function(){var b=this;$('errP').textContent='';if($('pwNew').value!==$('pwNew2').value){$('errP').textContent='新しいパスワードが、確認のものと一致しません';return}

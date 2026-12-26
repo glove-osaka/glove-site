@@ -56,6 +56,8 @@ function answer(a,d){switch(a){
  case 'kanri.reviewMark':return{sent:X};
  case 'kanri.nextOpts':return{applyNext:{[d.status]:d.reset?undefined:d.items}};
  case 'kanri.refx':return{ref:Object.assign({},rows.ref[0],{pg:[],files:[],invoices:[]})};
+ case 'kanri.agents':return{list:[{id:'AG-1',kind:'顧客紹介',name:X,rate_type:'率',rate:'10',active:'有効',count:1,estimate:100,fixed:200,paid:100,unpaid:100,has_pass:true,login_id:'ag1',links:[{label:X,url:'https://iejimai123.jp/?ag=abcdef12'}]}]};
+ case 'kanri.agentView':return{agent:{id:'AG-1',kind:'顧客紹介',name:X,person:X,phone:X,email:X,address:X,rate_type:'率',rate:'10',rate_note:X,active:'有効',code:'abcdef12',login_id:'ag1',has_pass:true,bank:X,memo:X,last_login:T,links:[{label:X,url:'https://iejimai123.jp/?ag=abcdef12'}]},calc:{items:[{type:'case',id:'C-1',name:X,created:T,status:X,lines:[{what:X,base:1000,amount:100,fixed:false}]}],estimate:100,fixed:0,paid:0,unpaid:0,pays:[{id:'AP-1',ym:'2026-12',amount:100,paid_at:T,memo:X}],count:1,active:1}};
  default:return{};
 }}
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
@@ -68,10 +70,11 @@ const srv=http.createServer((q,s)=>{let p=decodeURIComponent(q.url.split('?')[0]
  await ctx.addInitScript(()=>{try{sessionStorage.setItem('ij-admin-session','test');localStorage.setItem('ij-help-admin','1');localStorage.setItem('ij-help-staff','1')}catch(e){}});
  await pg.goto(`http://127.0.0.1:${port}/kanri/`);await pg.waitForTimeout(800);
  const snap={};
- const tabs=ROLE==='staff'?['home','keiyaku','acct']:['dash','case','ref','apply','partner','staff','keiyaku','cust','log','acct'];for(const v of tabs){
+ const tabs=ROLE==='staff'?['home','keiyaku','acct']:['dash','case','ref','apply','partner','agent','staff','keiyaku','cust','log','acct'];for(const v of tabs){
   const btn=await pg.$(`[data-v="${v}"]`);if(!btn||!(await btn.isVisible())){errs.push('タブが見えない：'+v);continue}
   await btn.click();await pg.waitForTimeout(400);
   snap[v]=await pg.evaluate(v=>{const e=document.getElementById('v-'+v);return e?e.innerText.replace(/\s+/g,' ').slice(0,4000):'(なし)'},v);
+  if(v==='agent'){const r=await pg.$('#agRows tr.click');if(r){await r.click();await pg.waitForTimeout(400);snap['agent:1件']=await pg.evaluate(()=>document.getElementById('agBody').innerText.replace(/\s+/g,' ').slice(0,4000));await pg.keyboard.press('Escape');await pg.waitForTimeout(200)}else errs.push('代理店に行がない')}
   if(v==='cust'){const r=await pg.$('#custRows tr.click');if(r){await r.click();await pg.waitForTimeout(300);snap['cust:1件']=await pg.evaluate(()=>document.getElementById('v-cust').innerText.replace(/\s+/g,' ').slice(0,4000))}else errs.push('お客様リストに行がない')}
   const er=await pg.evaluate(()=>[...document.querySelectorAll('.err')].filter(e=>e.offsetParent&&e.textContent.trim()).map(e=>e.textContent.trim().slice(0,80)));if(er.length)errs.push(v+'：画面にエラー表示：'+er.join(' / '));
   if(['case','ref','apply','partner','staff'].includes(v)){const r=await pg.$(`[data-list="${v}"] tbody .row`);if(r){await r.click();await pg.waitForTimeout(500);snap[v+':1件']=await pg.evaluate(v=>{const e=document.querySelector('[data-ed="'+v+'"]');return e?e.innerText.replace(/\s+/g,' ').slice(0,6000):''},v);const c=await pg.$(`[data-close="${v}"]`);if(c&&await c.isVisible())await c.click();}else errs.push('一覧に行がない：'+v)}
