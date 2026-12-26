@@ -26,6 +26,10 @@ Header set Cache-Control "max-age=604800"
 <FilesMatch "\.(css|js)$">
 Header set Cache-Control "max-age=86400"
 </FilesMatch>
+# ページ本体（HTML）は毎回新しいか確かめる（直した内容がすぐ出るように）
+<FilesMatch "\.html?$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
 </IfModule>
 <IfModule mod_deflate.c>
 AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml
