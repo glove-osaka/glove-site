@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>とどかなかった手紙</title>
+<meta name="claude:search" content="ねこの工場で見つかった、宛名の読めない古い手紙。6匹が雪の夜に届けに行くと、月明かりに受け取る人の名前がうかびます。3回タップするだけの動く手紙で、名前と文章を入れて自分の手紙も送れます。">
+<meta name="description" content="ねこの工場の奥で、出せなかった手紙が見つかりました。6匹のねこが、雪の夜に届けに行きます。3回タップするだけの動く手紙です。登録もログインもいりません。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#160d08">
+<link rel="canonical" href="https://iejimai123.jp/neko-tegami/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/neko-tegami/">
+<meta property="og:title" content="あなた宛ての手紙が、見つかりました">
+<meta property="og:description" content="ねこたちが、雪の夜に届けに来ます｜とどかなかった手紙">
+<meta property="og:image" content="https://iejimai123.jp/neko-tegami/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="ねこたちが手紙を届ける物語。画面をタップすると進みます。"></canvas>
+<div id="vig" aria-hidden="true"></div>
+<header id="title" hidden><p class="en">ねこのありがとう製造所の物語</p><h1>とどかなかった手紙</h1></header>
+<div id="cap" role="status" aria-live="polite"></div>
+<div id="bub" role="status" aria-live="polite"><b></b></div>
+<div id="ring" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 48 48"><path d="M24 44c-9 0-13-5-13-12 0-6 6-11 13-11s13 5 13 11c0 7-4 12-13 12z"/><ellipse cx="8" cy="21" rx="5" ry="7" transform="rotate(-24 8 21)"/><ellipse cx="18" cy="11" rx="5" ry="7.5"/><ellipse cx="30" cy="11" rx="5" ry="7.5"/><ellipse cx="40" cy="21" rx="5" ry="7" transform="rotate(24 40 21)"/></svg></div>
+<div id="fade" class="on" aria-hidden="true"></div>
+
+<section id="letter" hidden aria-label="手紙">
+  <div class="env"><div class="eback"></div><div class="esheet"></div><div class="efront"><span id="envto"></span></div><div class="eflap"></div><div class="eseal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40c-8 0-11-4-11-10 0-5 5-9 11-9s11 4 11 9c0 6-3 10-11 10z"/><ellipse cx="11" cy="21" rx="4" ry="5.5"/><ellipse cx="19" cy="13" rx="4" ry="6"/><ellipse cx="29" cy="13" rx="4" ry="6"/><ellipse cx="37" cy="21" rx="4" ry="5.5"/></svg></div></div>
+  <div id="pbox" tabindex="0"><div id="paper" class="paper"></div></div>
+</section>
+<button id="read" type="button" hidden>つづきを見る</button>
+
+<section id="menu" hidden><div class="mb">
+  <p>あなたにも、出せなかった手紙は<br>ありませんか。</p>
+  <button id="m1" type="button" class="pri">ねこたちに、届けてもらう</button>
+  <button id="m2" type="button">雪の夜の配達で遊ぶ</button>
+  <div class="two"><button id="m3" type="button">手紙をもう一度</button><button id="m4" type="button">最初から見る</button></div>
+  <p class="ft"><a href="https://iejimai123.jp/" target="_blank" rel="noopener">この作品は、家じまい123がお届けしています。</a></p>
+</div></section>
+
+<section id="go" class="pn" hidden><div class="mb"><h2>雪の夜の配達</h2><p>30秒で、何通届けられるでしょう。</p><button id="g1" type="button" class="pri">いっしょに届ける</button><button id="g2" type="button">あとで</button></div></section>
+<section id="res" class="pn" hidden><div class="mb"><p id="rk"></p><h2 id="rn"></h2><p id="rw"></p><p id="rb"></p><div class="two"><button id="r1" type="button" class="pri">もう一回</button><button id="r2" type="button">おわる</button></div></div></section>
+<div id="hud" hidden><span>のこり <b id="ht">30</b> 秒</span><span><b id="hn">0</b> 通</span></div><div id="words" aria-hidden="true"></div>
+
+<form id="form" hidden novalidate>
+  <div class="fw">
+    <div class="fh"><h2>手紙を書く</h2><button id="fx" type="button" aria-label="閉じる">閉じる</button></div>
+    <div class="cols"><div>
+    <label for="fs">送り主のお名前</label><input id="fs" maxlength="20" autocomplete="off" placeholder="例：山田花子">
+    <label for="fr">受け取る方のお名前<em>なくても作れます</em></label><input id="fr" maxlength="20" autocomplete="off" placeholder="例：佐藤">
+    <p class="lb" id="tl">メッセージの種類</p><div id="types" role="radiogroup" aria-labelledby="tl"><button type="button" role="radio" data-t="family">家族へ</button><button type="button" role="radio" data-t="val">恋人・大切な人へ</button><button type="button" role="radio" data-t="friend">しばらく会えていない人へ</button><button type="button" role="radio" data-t="work">お世話になった方へ</button><button type="button" role="radio" data-t="sorry">ごめんねを伝えたい人へ</button><button type="button" role="radio" data-t="free">自由に書く</button></div>
+    <label for="fm">メッセージ<em id="cnt"></em></label><textarea id="fm" rows="9" maxlength="300"></textarea><p id="st2" role="status"></p>
+    </div><div>
+    <p class="lb">できあがりの手紙</p><div class="pvb"><div id="pv" class="paper"></div></div>
+    </div></div>
+    <button id="btry" type="button" class="sub">この内容で、最初から見てみる</button>
+    <div class="send"><h3>送る</h3>
+    <div class="sb"><a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bshare" type="button">そのほかの方法で送る</button></div>
+    <p id="st" role="status" aria-live="polite"></p>
+    <input id="url" readonly aria-label="手紙のリンク">
+    <p class="note">お名前と文章は、このリンクの中にだけ入ります。サーバーには保存せず、ほかへも送りません。リンクを知っている人は内容を見られますので、住所や電話番号などは書かないでください。</p></div>
+  </div>
+</form>
+
+<button id="mk0" type="button" hidden>手紙を書く</button>
+<div id="top"><button id="skip" type="button" hidden>手紙を読む</button><button id="skip2" type="button" hidden>とばす</button><button id="snd" type="button" aria-label="音量"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button><div id="vbox" hidden><input id="vol" type="range" min="0" max="100" aria-label="音の大きさ"><button id="mute" type="button">消音</button></div></div>
+<section id="fb" hidden><h2>お届け物です</h2><p>お使いの画面では物語を動かせなかったため、手紙をそのままお届けします。</p><button id="fbgo" type="button">手紙を開く</button></section>
+<div id="load"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 6h14l2 11 8 3 9-7 10 10-7 9 3 8 11 2v14l-11 2-3 8 7 9-10 10-9-7-8 3-2 11H43l-2-11-8-3-9 7-10-10 7-9-3-8-11-2V42l11-2 3-8-7-9 10-10 9 7 8-3zM50 34a16 16 0 100 32 16 16 0 000-32z"/></svg><p>夜の工場に、あかりを灯しています</p><div class="lb0"><i id="lp"></i></div></div>
+<noscript><p style="position:fixed;inset:0;z-index:99;background:#fff7e6;color:#3a2414;padding:20vh 8vw;font-size:20px">この手紙を見るには、JavaScriptを有効にしてください。</p></noscript>
+<script src="vendor/three.min.js"></script>
+<script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/pics.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/stage.js"></script><script src="js/ui.js"></script><script src="js/story.js"></script><script src="js/card.js"></script><script src="js/main.js"></script>
+</body>
+</html>
