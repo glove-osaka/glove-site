@@ -29,13 +29,12 @@ const COATS={
       if(z<0)s=Math.max(s,smooth(.2,.7,S(y*15+j*6)));
       if(z>0){for(const e of[-1,1]){const u=(x*e-.2)*1.0,w=y-.02;s=Math.max(s,smooth(.055,.02,Math.abs(u+w*.35))*smooth(-.26,-.12,w)*smooth(.1,-.02,w)*.8)}c=m3(c,GN,smooth(.2,.08,Math.abs(x))*smooth(.2,0,y)*.7);const mz=Math.hypot(x*1.1,(y+.36)*1.4);c=m3(c,GM,smooth(.4,.24,mz)*.75);s*=1-smooth(.36,.24,mz)}
       c=m3(c,GK,s);if(z>0)c=m3(c,GW,smooth(.17,.08,Math.hypot(x*.8,(y+.6)*1.3))*.75);return c},
-    /* お腹：黄金色がかった薄茶。下ほど濃く、黒い斑点と途切れたしまが入る。胸は灰茶 */
+    /* お腹：黄金色がかった薄茶。下ほど濃い。斑点は入れない。しまは脇だけ */
     body:(x,y,z)=>{const j=n3(x*2,y*2,z*2)*.12;const base=m3(GB,GL,clamp(.3+n3(x,y*2,z)*.5));const st=smooth(.1,.6,S(y*19+j*9+Math.abs(x)*2))*.92;let c=m3(base,GK,st);if(z<=0)return c;
-      const e=n3(x*1.7+1,y*1.5,z)*.10,m=smooth(.68,.40,Math.hypot(x,(y+.30)*.66)+e)*smooth(0,.25,z);
-      let b=m3(m3(GT,GO,smooth(.15,-.55,y)),GW,clamp(.10+n3(x*2+4,y*1.2,1)*.4));
-      const bars=smooth(.35,.8,S(y*19+j*14+Math.abs(x)*3))*smooth(.12,.30,Math.abs(x)+n3(x*3,y*3,2)*.12)*smooth(-.55,.1,y)*.8;
-      let sp=0;for(const[u,v,q]of[[-.17,.02,.075],[.15,-.06,.085],[-.10,-.24,.06],[.20,-.32,.065],[.03,.16,.06],[-.24,-.40,.055]])sp=Math.max(sp,smooth(q*1.5,q*.5,Math.hypot((x-u)*.85,y-v)+n3(x*5,y*4,u*9)*.035));
-      b=m3(b,GK,Math.max(bars,sp*.78));return m3(c,b,m)},
+      const e=n3(x*1.7+1,y*1.5,z)*.035,m=smooth(.68,.40,Math.hypot(x,(y+.30)*.66)+e)*smooth(0,.25,z);
+      let b=m3(m3(GT,GO,smooth(.15,-.55,y)),GW,.18*smooth(-.5,.3,y));
+      const bars=smooth(.35,.8,S(y*19+j*9+Math.abs(x)*2))*smooth(.30,.44,Math.abs(x))*.6;
+      b=m3(b,GK,bars);return m3(c,b,m)},
     limb:t=>t>.74?GK:m3(GB,GK,smooth(.1,.6,S(t*30))*.9),tail:t=>t>.66?GK:m3(GL,GK,smooth(-.1,.5,S(t*36))*.92),ear:hex('#4c4744'),lid:hex('#3e3833')},
   chatora:{name:'茶トラ',tick:.3,iris:['#e8a93a','#a5661a'],nose:'#d98873',...tabby(OR,OS,hex('#fbe6c6'))},
   kuro:{name:'黒猫',iris:['#f2cf4a','#b88a12'],nose:'#3a2c30',head:(x,y,z)=>m3(BL,hex('#3b343c'),clamp(.25+n3(x,y,z)*.5)),body:(x,y,z)=>m3(BL,hex('#38323a'),.3),limb:()=>BL,tail:()=>BL,ear:BL,lid:hex('#1e1a1b')},
