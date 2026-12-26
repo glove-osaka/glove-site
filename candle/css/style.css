@@ -74,3 +74,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 #title h1{font-size:clamp(31px,9.2vmin,46px)}
 #roof{position:absolute;left:0;top:0;width:100%;pointer-events:none}
 #letter p{line-height:var(--lh,1.74)}
+/* 作成画面：LINEを一番大きく、画面に収まる高さに */
+#form .kinds label{margin:0}
+#form textarea{min-height:104px}
+.send .line{min-height:54px;font-size:18px}
+.send .see{background:#fff;color:#33191a;border:1.5px solid #cdb3a6}

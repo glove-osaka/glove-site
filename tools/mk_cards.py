@@ -36,6 +36,9 @@ CARDS = [
  dict(id='ashiato', ln=('ショート', '約50秒'), href='../ashiato-neko/', make='../ashiato-neko/#make', img='ashiato', name='足あとのありがとう', kind='itsudemo', tag='お礼・ありがとう', s=None, e=None,
       desc='猫の足あとが、感謝の気持ちを届けます。扉の向こうで一日が過ぎ、夜空に「ありがとう」が灯ります。景色は5つから選べます',
       facts=['景色を5つから選べる', '「ありがとう」を返せる', '曲あり']),
+ dict(id='itodenwa', ln=('ショート', '約50秒'), href='../itodenwa/', make='../itodenwa/#make', img='itodenwa', name='赤い糸電話', kind='itsudemo', tag='いつでも・離れた人へ', s=None, e=None,
+      desc='「すき」と言ったのに、届いたのはお寿司。離れた人へ、あなたの言葉を届けるカードです。',
+      facts=['届ける言葉を選べる', '名前を入れて送れる', '曲あり']),
  dict(id='thanks', ln=('ミドル', '約1分15秒'), href='../thanks-cat/', make='../thanks-cat/#make', img='thanks', name='ねこのありがとうカード', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='ねこたちの工場を動かして、「ありがとう」の手紙を届ける動くカードです。1月1日からは新年版に切り替わります。家族へ、友人へ、お世話になった方へ。',
       facts=['ねこを選べる', 'メッセージの見本あり', '曲あり']),
@@ -73,7 +76,7 @@ E = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').
 
 def card_li(c):
     if c['make']:
-        btn = '<a class="p" href="%s" data-card="%s">見る</a><a class="s" href="%s" data-card="%s">自分のカードを作る</a>' % (c['href'], c['id'], c['make'], c['id'])
+        btn = '<a class="p" href="%s" data-card="%s">見る</a><a class="s" href="%s" data-card="%s">作って送る</a>' % (c['href'], c['id'], c['make'], c['id'])
     else:
         btn = '<a class="p" href="%s" data-card="%s">見る・カードを作る</a>' % (c['href'], c['id'])
     season = ' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else ''
@@ -176,7 +179,7 @@ def build():
             '<h1>大切な人に、「ありがとう」を届けるカード</h1>'
             '<p class="lead2">いつもそばにいてくれる人に、遠くで暮らす家族に。言葉にしにくい感謝の気持ちを、動くカードにのせて届けませんか。家じまい123から、どなたでも自由に使えるカードをご用意しました。</p>'
             '<ul class="cd-pts"><li>無料</li><li>登録・ログイン不要</li><li>LINE・メールで送れる</li><li>名前は保存しません</li></ul></div></div></section>')
-    cards = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="sec-h"><h2>カードを選ぶ</h2><p>季節やお相手に合わせて選べます。「自分のカードを作る」から、名前とメッセージを入れられます。</p></div>'
+    cards = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="sec-h"><h2>カードを選ぶ</h2><p>季節やお相手に合わせて選べます。「作って送る」から、名前とメッセージを入れられます。</p></div>'
              '<div class="cd-fl" role="group" aria-label="カードの種類で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', n) for k, n in FILTERS) + '</div>'
              '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
              '<p class="cd-lg"><span><b class="fc-len s">ショート</b> 1分未満</span><span><b class="fc-len m">ミドル</b> 1分〜1分半</span><span><b class="fc-len l">ロング</b> 1分半より長い</span></p><ul class="fcl">' + ''.join(card_li(c) for c in CARDS) + '</ul></div></section>')

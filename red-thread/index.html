@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261226">
+<link rel="stylesheet" href="css/style.css?v=20261226c">
 </head>
 <body>
 <div id="back" aria-hidden="true"></div>
@@ -42,13 +42,13 @@
   <label for="fTo">受取人の名前（なくても大丈夫です）</label><input type="text" id="fTo" maxlength="20" placeholder="例：佐藤 太郎">
   <fieldset><legend>メッセージの種類</legend><div class="kinds" id="kinds"></div></fieldset>
   <label for="fMsg">メッセージ<span id="cnt"></span></label><textarea id="fMsg" rows="4" maxlength="140"></textarea>
-  <div class="send"><button class="btn wide" type="submit">仕上がりを見る</button><a class="btn line" id="line" href="https://line.me/" target="_blank" rel="noopener">LINEで送る</a><a class="btn s2" id="mail" href="mailto:">メールで送る</a><button class="btn s2" type="button" id="copy">URLをコピー</button><button class="btn s2" type="button" id="share">ほかの方法で送る</button></div>
+  <div class="send"><a class="btn line wide" id="line" href="https://line.me/" target="_blank" rel="noopener">LINEで送る</a><button class="btn see" type="submit">仕上がりを見る</button><a class="btn s2" id="mail" href="mailto:">メールで送る</a><button class="btn s2" type="button" id="copy">URLをコピー</button><button class="btn s2" type="button" id="share">ほかの方法で送る</button></div>
   <p id="st" role="status"></p>
   <p class="note">登録も料金もいりません。入力した内容は当サイトには送信・保存されず、送るURLの中にだけ入ります。<strong>URLを知っている人は、だれでもカードを読めます。</strong>住所や電話番号などは書かないでください。</p>
 </form></div>
 <noscript><p style="position:fixed;inset:40% 10%;text-align:center">この作品をご覧になるには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
-<script>/* 家じまい123：新しい版の映像・画像・曲を、スマホに残った前の版より優先して読むための印（20261226） */window.MEDIA={url:function(p){return p+'?v=20261226'},buf:function(p){return fetch(p+'?v=20261226').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})}};</script>
-<script src="js/config.js?v=20261226"></script><script src="js/tracks.js?v=20261226"></script><script src="js/card.js?v=20261226"></script><script src="js/sound.js?v=20261226"></script><script src="js/letters.js?v=20261226"></script><script src="js/thread.js?v=20261226"></script><script src="js/film.js?v=20261226"></script><script src="js/app.js?v=20261226b"></script>
+<script>/* 家じまい123：新しい版の映像・画像・曲を、スマホに残った前の版より優先して読むための印（20261226c） */window.MEDIA={url:function(p){return p+'?v=20261226c'},buf:function(p){return fetch(p+'?v=20261226c').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()})}};</script>
+<script src="js/config.js?v=20261226c"></script><script src="js/tracks.js?v=20261226c"></script><script src="js/card.js?v=20261226c"></script><script src="js/sound.js?v=20261226c"></script><script src="js/letters.js?v=20261226c"></script><script src="js/thread.js?v=20261226c"></script><script src="js/film.js?v=20261226c"></script><script src="js/app.js?v=20261226c"></script>
 <script>/* 家じまい123：作成画面を開いている間、画面の一番下に「LINEで送る」を常に出す */(function(){var bar=document.createElement('a');bar.id='iej-linebar';bar.textContent='LINEで送る';bar.target='_blank';bar.rel='noopener';bar.href='#';bar.setAttribute('role','button');bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:2147483000;width:min(92vw,420px);min-height:54px;box-sizing:border-box;padding:16px 10px;border-radius:14px;background:#06C755;color:#fff;text-align:center;text-decoration:none;font:700 18px/1.2 sans-serif;letter-spacing:.06em;box-shadow:0 6px 20px rgba(0,0,0,.35);display:none;cursor:pointer;-webkit-tap-highlight-color:transparent';function real(){var L=document.querySelectorAll('a,button');for(var i=0;i<L.length;i++){var e=L[i];if(e===bar||!/LINE/.test(e.textContent)||e.closest('[hidden]'))continue;if(!e.closest('form,#sheet,#make,#form,#m-form,.sheet,dialog'))continue;var r=e.getBoundingClientRect();if(r.width>0&&r.height>0)return e}return null}bar.addEventListener('click',function(ev){var e=real();if(!e){ev.preventDefault();return}if(e.tagName==='A'){var h=e.getAttribute('href');if(!h||h==='#'){ev.preventDefault();e.click();return}bar.href=e.href;if(typeof e.onclick==='function'){e.onclick(ev)}}else{ev.preventDefault();e.click()}});function tick(){var e=real(),show=false;if(e){var r=e.getBoundingClientRect();show=r.top>innerHeight-70||r.bottom<0;if(e.tagName==='A'&&e.href)bar.href=e.href}bar.style.display=show?'block':'none'}function add(){if(!bar.parentNode&&document.body)document.body.appendChild(bar)}document.addEventListener('DOMContentLoaded',add);add();setInterval(tick,300);addEventListener('scroll',tick,true);addEventListener('input',function(){setTimeout(tick,0)},true)})();</script>
 </body>
 </html>
