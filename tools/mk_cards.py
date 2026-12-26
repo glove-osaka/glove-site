@@ -33,7 +33,7 @@ CARDS = [
  dict(id='h2027', ln=('ミドル', '約1分'), href='../hitsuji-2027/#mihon', make='../hitsuji-2027/#make', img='h2027', name='羊2027匹の年賀はがき', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
       desc='おもちを引っぱると、羊がはがきを突き破って大脱走。数えるうちに2027匹に増え、空から見ると相手のお名前に。笑える年賀はがきです。文例は16種類の相手に48通り。',
       facts=['おもちを引っぱって進む', '文例は16種類の相手に48通り', 'お返しも作れる']),
- dict(id='hatsuhi', ln=('ミドル', '約1分'), href='../hatsuhinode-2027/#mihon', make='../hatsuhinode-2027/#make', img='hatsuhi', name='初日の出の正体', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
+ dict(id='hatsuhi', ln=('ミドル', '約1分'), href='../hatsuhinode-2027/#mihon', make='../hatsuhinode-2027/#make', img='hatsuhi27', name='初日の出の正体', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
       desc='静かな雪山から、初日の出が昇ります。……よく見ると、何かがおかしい。最後に笑える年賀状です。文例は16種類の相手に48通り。',
       facts=['見るだけで進む', '文例は16種類の相手に48通り', 'お返しも作れる']),
  dict(id='kaiun', ln=('ミドル', '約1分・操作で前後'), href='../kaiun-2027/', make='../kaiun-2027/#make', img='kaiun', name='開運 ― 2027', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
