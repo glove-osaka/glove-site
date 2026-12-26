@@ -1,0 +1,50 @@
+:root{--ink:#3d3530;--paper:#fffdf7;--blue:#4f78b8;--line:#d9cdb9}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#efe7d8;color:var(--ink);font:600 17px/1.8 "Klee One","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+#stage{position:relative;height:100vh;height:100dvh;width:min(100vw,62vh);margin:auto;overflow:hidden;background:#fbf7ee;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+p,h1,h2{margin:0}
+#bv{z-index:1}
+#to{position:absolute;z-index:4;left:0;right:0;top:9.5%;text-align:center;font-size:calc(var(--u)*6);transition:opacity .8s}
+#cap{position:absolute;z-index:4;left:50%;top:14.5%;transform:translate(-50%,8px);width:max-content;max-width:88%;padding:.35em 1em;text-align:center;font-size:calc(var(--u)*5.7);line-height:1.5;white-space:pre-line;opacity:0;transition:opacity .45s,transform .45s}
+#cap.on{opacity:1;transform:translate(-50%,0)}
+#cap.slip{background:var(--paper);box-shadow:0 3px 12px #0003;transform:translate(-50%,8px) rotate(-1.2deg);border-radius:3px 5px 4px 6px}
+#cap.slip.on{transform:translate(-50%,0) rotate(-1.2deg)}
+#greet{position:absolute;z-index:2;left:0;right:0;top:9%;text-align:center;font-size:calc(var(--u)*12.5);line-height:1.3;font-weight:600;color:#45342c;text-shadow:0 0 14px #fffdf2,0 0 14px #fffdf2,0 0 4px #fff}
+#greet span{display:inline-block;opacity:0;transform:translateY(26px) rotate(-8deg);animation:up .9s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+#hint{position:absolute;z-index:4;left:50%;bottom:8%;transform:translateX(-50%);width:max-content;max-width:90%;padding:.35em 1.2em;border-radius:2em;background:var(--ink);color:#fff;font-size:18px;opacity:0;transition:opacity .5s}
+#hint.on{opacity:1;animation:nod 1.6s ease-in-out infinite}
+@keyframes nod{50%{transform:translate(-50%,-6px)}}
+button,#line{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:10px;min-height:48px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-grid;place-items:center;text-align:center;line-height:1.35}
+.main,#line{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f0a030;outline-offset:2px}
+#skip,#snd{position:absolute;z-index:6;top:12px;min-height:44px;background:#fffdf7d9;font-size:14px}
+#skip{left:12px}#snd{right:12px;width:44px;padding:8px}
+#snd svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#snd path:first-child{fill:currentColor}
+#snd .off,#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=false] .off{display:inline}
+#vol{position:absolute;z-index:7;top:64px;right:12px;width:min(230px,calc(100% - 24px));padding:12px 14px 14px;background:var(--paper);border:2px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #0003;cursor:auto}
+#vol label{margin:0}#vol input{padding:0;border:0;min-height:44px;margin:0;accent-color:var(--blue);background:none;touch-action:pan-x}#vol button{width:100%;font-size:15px;min-height:44px}
+#letter{position:absolute;z-index:2;left:4%;right:4%;top:53%;bottom:-8px;background:var(--paper) repeating-linear-gradient(transparent 0 calc(var(--f,17px)*2 - 1px),#d8e2ef calc(var(--f,17px)*2 - 1px) calc(var(--f,17px)*2)) 0 36px;box-shadow:0 -4px 24px #5a3a2040;border-radius:6px 8px 0 0;transform:translateY(112%);transition:transform 1.1s cubic-bezier(.2,1.1,.4,1);cursor:auto}
+#letter.on{transform:none}
+.in{height:100%;overflow-y:auto;padding:36px 22px 22px;font-size:var(--f,17px);line-height:2;display:flex;flex-direction:column}
+#lmsg,#lps{white-space:pre-line;overflow-wrap:anywhere}#lfrom{text-align:right}#lfrom:empty,#lto:empty,#lps:empty{display:none}
+#lps{color:#335c9e;opacity:0;transition:opacity 1.6s}#lps.on{opacity:1}
+#letter.more::after{content:'▼ 下へつづく';position:absolute;left:0;right:0;bottom:8px;padding:34px 0 8px;text-align:center;font-size:14px;color:#335c9e;background:linear-gradient(#fffdf700,#fffdf7 55%);pointer-events:none}
+nav,.row{display:flex;gap:10px;margin-top:auto;padding-top:14px}nav>*,.row>*{flex:1}nav button{padding:6px 4px;font-size:clamp(13px,4vw,16px);white-space:nowrap}
+#form{position:absolute;inset:0;z-index:10;background:var(--paper);overflow-y:auto;padding:20px 20px 40px;cursor:auto;user-select:text;-webkit-user-select:text}
+h2{font-size:24px}label{display:block;margin-top:12px;font-size:15px;line-height:1.5}
+input,select,#form textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;line-height:1.6;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:9px 11px;min-height:48px;resize:vertical}
+#cats{margin-top:8px;padding:6px 12px 14px;background:#f1ebdf;border-radius:12px}
+#pv{position:static;display:block;width:min(62%,34vh);height:auto;aspect-ratio:1;margin:auto}
+fieldset{border:0;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}legend{font-size:15px;padding:0 0 4px}
+#form fieldset label{margin:0;position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 11px;background:#fff;border:2px solid var(--line);border-radius:22px;font-size:15px;cursor:pointer}
+#form fieldset input{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0;margin:0}
+fieldset i{width:22px;height:22px;border-radius:50%;border:1px solid #0003}
+#form fieldset label:has(:checked){border-color:var(--blue);background:#e4edf9}#form fieldset label:has(:focus-visible){outline:3px solid #f0a030}
+#done{margin-top:18px;padding:14px;background:#eaf1fa;border-radius:10px}
+.row{flex-wrap:wrap}form>.row .main{flex:1 0 100%;order:-1}
+@media(max-height:700px){#letter{top:49%}#greet{top:8%;font-size:calc(var(--u)*11)}}
+@media(max-height:480px){#greet{top:12%}.in{padding:36px 12px 14px}nav button{font-size:12px}#skip{font-size:12px}#hint{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#hint.on{animation:none}#greet span{animation-duration:.01s}}

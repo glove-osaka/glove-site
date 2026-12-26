@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>うしろ向きの猫</title>
+<meta name="description" content="すねている子猫をつつくと、春夏秋冬の景色が広がり、最後に手紙が届く、さわって楽しむメッセージカード。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="あなたに会いたがっている猫がいます。">
+<meta property="og:description" content="そっと、つついてみてください。">
+<meta property="og:url" content="https://iejimai123.jp/ushiromuki-neko/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://iejimai123.jp/ushiromuki-neko/assets/og.jpg">
+<meta name="theme-color" content="#fbf7ee">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="bv" aria-hidden="true"></canvas>
+  <canvas id="cv" role="img" aria-label="子猫の物語"></canvas>
+  <p id="to"></p>
+  <p id="cap" aria-live="polite"></p>
+  <h1 id="greet" aria-live="polite"></h1>
+  <p id="hint"></p>
+  <button id="skip" type="button" hidden>手紙を読む</button>
+  <button id="snd" type="button" aria-label="音の設定" aria-expanded="false" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path class="on" d="M15 9q2 3 0 6M17.500 6.500q4 5.500 0 11"/><path class="off" d="M15.500 9.500l5 5m0-5l-5 5"/></svg></button>
+  <div id="vol" hidden><label>音楽の大きさ<input id="vr" type="range" min="0" max="100" step="5"></label><button id="mute" type="button">音をすべて消す</button></div>
+  <article id="letter" inert>
+    <div class="in">
+      <p id="lto"></p><p id="lmsg"></p><p id="lfrom"></p><p id="lps"></p>
+      <nav><button id="again" type="button">もう一度見る</button><button id="make" type="button" class="main">このカードを送る</button></nav>
+    </div>
+  </article>
+  <form id="form" hidden>
+    <h2>カードを作る</h2>
+    <div id="cats"><canvas id="pv" width="520" height="520" role="img" aria-label="えらんだ猫の見本"></canvas><div id="picks"></div></div>
+    <label>だれに送りますか（空欄でもかまいません）<input id="f-to" maxlength="16" placeholder="例：花子さん" autocomplete="off"></label>
+    <label>あなたのお名前<input id="f-from" maxlength="16" placeholder="例：太郎" autocomplete="off"></label>
+    <label>ごあいさつ<select id="f-g"></select></label>
+    <label>手紙の文<textarea id="f-msg" maxlength="160" rows="5"></textarea></label>
+    <label>追伸（最後にそっと出る一言。消すと出ません）<textarea id="f-ps" maxlength="60" rows="2"></textarea></label>
+    <div class="row"><button type="button" id="f-close">とじる</button><button type="button" id="f-try">ためしに見る</button><button type="submit" class="main">送るリンクを作る</button></div>
+    <div id="done" hidden><p id="msg"></p><textarea id="url" rows="3" readonly aria-label="カードのリンク"></textarea><div class="row"><button type="button" id="copy">リンクをコピー</button><a id="line" target="_blank" rel="noopener">LINEで送る</a></div></div>
+  </form>
+</main>
+<script src="config.js"></script>
+<script src="sound.js"></script>
+<script src="paint.js"></script>
+<script src="story.js"></script>
+</body>
+</html>
