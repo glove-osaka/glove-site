@@ -27,7 +27,7 @@ window.Card = (() => {
     $("bline").href = u ? "https://line.me/R/share?text=" + encodeURIComponent(words(d) + "\n" + u) : "#"; $("bmail").href = u ? "mailto:?subject=" + encodeURIComponent("新年のご挨拶") + "&body=" + encodeURIComponent(words(d) + "\n\n" + u) : "#";
     for (const b of $("types").children) b.setAttribute("aria-checked", b.dataset.t === kind); say(""); try { sessionStorage.setItem("kaiun-form", JSON.stringify({ ...d, t: kind })); } catch (e) {}
   }
-  const good = send => { const d = form(); if (!d.s) { say("送る方のお名前を入れてください。"); $("fs").focus(); return false; } if (A.over) { say("一言を短くしてください。"); $("fm").focus(); return false; } if (send && !link(d)) { say(H.not); return false; } return true; };
+  const good = send => { const d = form(); if (A.over) { say("一言を短くしてください。"); $("fm").focus(); return false; } if (send && !link(d)) { say(H.not); return false; } return true; };
   A.open = () => { A.fonts(); $("form").hidden = false; $("form").scrollTop = 0; if (first) { first = false; let v = {}; try { v = JSON.parse(sessionStorage.getItem("kaiun-form") || "{}"); } catch (e) {} kind = T[v.t] && v.t !== "std" ? v.t : "family"; $("fs").value = v.s || ""; $("fr").value = v.r || ""; $("fm").value = v.m || T[kind][1]; } update(); };
   A.close = () => { if (document.activeElement) document.activeElement.blur(); $("form").hidden = true; };
   A.init = h => {

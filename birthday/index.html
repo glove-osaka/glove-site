@@ -79,7 +79,7 @@ const readHash=()=>{const m=location.hash.match(/^#c-([0-9a-f]+)$/);if(!m)return
 const san=s=>/(さん|様|さま|ちゃん|くん|君|先生|ママ|パパ|123|会社.*)$/.test(s)?s:s+'さん';
 const texts=()=>{$('nm').textContent=card.to?san(card.to):'あなたへ';
   $('toI').textContent=card.to?san(card.to)+'へ':'';$('toI').hidden=!card.to;$('frI').textContent='真っ暗な庭に、ろうそくが一本。';
-  $('body').textContent=card.msg;$('frM').textContent=card.from+'より'};
+  $('body').textContent=card.msg;$('frM').textContent=card.from?card.from+'より':''};
 readHash();texts();
 
 /* ── 音楽：box.mp3＝ろうそくの場面、party.mp3＝お祝いの場面（どちらも曲は One Candle Glows） ── */
@@ -278,7 +278,7 @@ size();setup();Promise.all(['P','L','Pd','Ld','sitc','sitb','sitd','leapc','leap
 const vals=()=>[cut($('fFrom').value,12),cut($('fTo').value,12),cut($('fMsg').value,40),+(document.querySelector('#kinds input:checked')?.value??3)];
 const url=()=>PAGE_URL+'#c-'+hex(JSON.stringify(vals()));
 const line=()=>{$('line').href='https://line.me/R/msg/text/?'+encodeURIComponent('ひみつの誕生日会への招待状です。ろうそくの灯りをタップしてみてください。\n'+url())};
-const need=()=>{const[a,b]=vals();if(a&&b)return true;$('st').textContent=b?'送り主の名前を入れてください。':'お誕生日の人の名前を入れてください。';$(b?'fFrom':'fTo').focus();return false};
+const need=()=>{return true;const[a,b]=vals();if(a&&b)return true;$('st').textContent=b?'送り主の名前を入れてください。':'お誕生日の人の名前を入れてください。';$(b?'fFrom':'fTo').focus();return false};
 $('sheet').addEventListener('input',()=>{$('st').textContent='';line()});
 $('first').onclick=$('make').onclick=()=>{$('sheet').hidden=false;if(!$('fMsg').value)$('fMsg').value=card.msg;line();$('fTo').focus()};
 $('x').onclick=()=>{$('sheet').hidden=true};

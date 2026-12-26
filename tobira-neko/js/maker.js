@@ -32,7 +32,7 @@ window.CardMaker = (function () {
       out.appendChild(el("div", { className: "row" }, [el("a", { className: "line", href: "https://line.me/R/share?text=" + encodeURIComponent(T.share + "\n" + made), target: "_blank", rel: "noopener", text: "LINEで送る" }), c]));
       out.appendChild(el("p", { className: "note", text: "宛名と文章は、このリンクの中だけに入り、サイトには保存されません。リンクを知っている人は読めます。" })); out.hidden = false; out.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
-    var pv = el("button", { type: "button", className: "sub", text: "プレビュー" }), mk = el("button", { type: "button", className: "main", text: "リンクを作る" }); pv.onclick = function () { if (!bad()) preview(now()); }; mk.onclick = make;
+    var pv = el("button", { type: "button", className: "sub", text: "プレビュー" }), mk = el("button", { type: "button", className: "main", text: "LINEで送る" }); pv.onclick = function () { if (!bad()) preview(now()); }; mk.onclick = function () { if (bad()) return; make(); var T = window.CARDS[now().card].text; window.open("https://line.me/R/share?text=" + encodeURIComponent(T.share + "\n" + made), "_blank", "noopener"); };
     drawTypes(); drawLook();
     var see = el("button", { type: "button", className: "see", text: "見本を見る" }), all = C.cardList ? [el("a", { className: "see", href: C.cardList, text: "ほかのカード" })] : []; see.onclick = close;
     root.appendChild(el("header", {}, [el("h1", { text: "Webカードを作る" }), el("p", { className: "note", text: "無料です。登録もログインもいりません。" }), el("div", { className: "row links" }, [see].concat(all))]));

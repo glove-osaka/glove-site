@@ -147,7 +147,7 @@ const gp=(q)=>{const b=G();return[b.x+(q[0]-A.meta.gift.foot[0])*b.s,b.y+(q[1]-A
 
 const tagCv=document.createElement('canvas');tagCv.width=560;tagCv.height=210;
 const FF='"Shippori Mincho B1","Hiragino Mincho ProN",serif';
-const tag=()=>{const x=tagCv.getContext('2d');x.clearRect(0,0,560,210);x.fillStyle='#4a1a12';x.textAlign='center';x.textBaseline='middle';let s=104;do x.font=`800 ${s}px ${FF}`;while(x.measureText(card.from+'より').width>510&&(s-=4)>20);x.fillText(card.from+'より',280,108)};
+const tag=()=>{const x=tagCv.getContext('2d');x.clearRect(0,0,560,210);x.fillStyle='#4a1a12';x.textAlign='center';x.textBaseline='middle';let s=104;do x.font=`800 ${s}px ${FF}`;while(x.measureText(card.from+'より').width>510&&(s-=4)>20);x.fillText(card.from?card.from+'より':'',280,108)};
 const sample=()=>{ptsN=[];for(const id of['mc','nm']){const e=$(id),b=e.getBoundingClientRect(),c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});c.width=Math.ceil(b.width);c.height=Math.ceil(b.height);if(!c.width||!c.height)continue;
   x.font=`800 ${getComputedStyle(e).fontSize} ${FF}`;x.textAlign='center';x.textBaseline='middle';x.fillText(e.textContent,c.width/2,c.height/2);const d=x.getImageData(0,0,c.width,c.height).data,p=[];
   for(let j=0;j<c.height;j+=3)for(let i=0;i<c.width;i+=3)if(d[(j*c.width+i)*4+3]>120)p.push([b.left+i,b.top+j]);for(let i=p.length-1;i>0;i--){const k=R()*(i+1)|0;[p[i],p[k]]=[p[k],p[i]]}
@@ -245,9 +245,9 @@ size();setup();Promise.all(['P','L','Pd','Ld','sit','leap','star','gbase','glid'
 const vals=()=>[cut($('fFrom').value,12),cut($('fTo').value,14),cut($('fMsg').value,40)];
 const url=()=>PAGE_URL+'#c-'+hex(JSON.stringify(vals()));
 const line=()=>{$('line').href='https://line.me/R/msg/text/?'+encodeURIComponent('クリスマスの贈りものが届いています。光る星をタップしてみてください。\n'+url())};
-const need=()=>{if(vals()[0])return true;$('st').textContent='送り主の名前を入れてください。';$('fFrom').focus();return false};
+const need=()=>{return true;if(vals()[0])return true;$('st').textContent='送り主の名前を入れてください。';$('fFrom').focus();return false};
 $('sheet').addEventListener('input',()=>{$('st').textContent='';line()});
-$('make').onclick=()=>{$('sheet').hidden=false;if(!$('fFrom').value&&made)$('fFrom').value=card.from;if(!$('fMsg').value)$('fMsg').value=card.msg;line();$('fFrom').focus()};
+$('make').onclick=()=>{$('sheet').hidden=false;if(!$('fMsg').value)$('fMsg').value=card.msg;line();$('fFrom').focus()};
 $('x').onclick=()=>{$('sheet').hidden=true;$('make').focus()};
 $('line').onclick=e=>{if(!need())e.preventDefault()};
 $('copy').onclick=async()=>{if(!need())return;try{await navigator.clipboard.writeText(url());$('st').textContent='コピーしました。LINEやメールに貼り付けて送れます。'}
