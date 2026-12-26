@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>羊2027匹の年賀はがき</title>
+<meta name="description" content="2027年ひつじ年の、動く笑える年賀はがき。羊2027匹が相手のお名前になります。文例つき、登録なし、無料でLINEから送れます。">
+<link rel="canonical" href="https://iejimai123.jp/hitsuji-2027/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a01b1b">
+<meta property="og:title" content="年賀はがきが届いています"><meta property="og:description" content="はがきの中の羊が、あなたを待っています。さわってみてください。"><meta property="og:type" content="website"><meta property="og:image" content="https://iejimai123.jp/hitsuji-2027/a/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://iejimai123.jp/hitsuji-2027/"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css?v=1">
+<link rel="stylesheet" href="style.css?v=1"><!-- 家じまい123：利用数の計測（名前などが入る # 以降は送らない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNP2M55C5M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SNP2M55C5M",{page_location:location.origin+location.pathname+location.search.replace(/[?&]ag=[^&]*/,""),page_title:document.title});gtag("event","card_open",{card:"hitsuji-2027",received:/^#c-/.test(location.hash)?"yes":"no",make:location.hash==="#make"?"yes":"no"});document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a,button");if(a&&/LINE/.test(a.textContent||""))gtag("event","card_line",{card:"hitsuji-2027"});},true);</script>
+</head>
+<body>
+<section id="stage" hidden aria-label="動く年賀はがき">
+  <canvas id="cv" tabindex="0" role="button" aria-label="はがき。さわると進みます"></canvas>
+  <div id="top"><button id="back" hidden>作成に戻る</button><span></span><button id="skip">とばす</button><button id="snd" aria-pressed="true">音 あり</button></div>
+  <p id="hint" aria-live="polite"></p>
+  <article id="let" hidden>
+    <div class="in"><p id="lto"></p><h2 id="lg"></h2><p id="lm"></p><div id="lf"><p id="ld"></p><p id="lfc"></p><p id="lfn"></p></div></div>
+    <p class="hole"><i></i><span>※はがきの穴は、羊が あけました</span></p>
+    <div class="act"><button id="again">もう一度見る</button><button id="reply" class="go">お返しを作る</button></div>
+    <a class="ie" href="https://iejimai123.jp/" target="_blank" rel="noopener">家じまい123</a>
+  </article>
+  <div id="ld0"><b>めぇ〜</b><span>はがきを配達しています</span></div>
+</section>
+<main id="maker" hidden>
+  <header><div class="tx"><h1>羊2027匹が、<br>相手の名前になる<br>年賀はがき</h1><p>相手を選んで、お名前を入れるだけ。<br>登録なしで、LINEで送れます。</p><button id="demo">まず見本を見る</button></div><img src="a/mochi.webp" alt="おもちを食べながら扇子を持つ羊" width="712" height="758"></header>
+  <div class="cols">
+  <form id="f" autocomplete="off">
+    <fieldset><legend>送る相手</legend><div id="rels" class="chips"></div></fieldset>
+    <fieldset><legend>相手のお名前</legend><div class="row"><label class="grow">お名前<input id="to" maxlength="24" placeholder="例：花子"></label><label>呼び方<select id="hon"></select></label></div>
+      <label>会社名・肩書き（なくても送れます）<input id="co" maxlength="30"></label></fieldset>
+    <fieldset><legend>あいさつ</legend><div id="greets" class="chips"></div><label>自由に書く<input id="g" maxlength="24"></label><p class="note" id="gn" hidden>「迎春」「賀正」「あけおめ」は略したあいさつです。目上の方には「謹賀新年」「恭賀新年」が安心です。</p></fieldset>
+    <fieldset><legend>文面</legend><div id="tones" class="chips"></div><label>自由に書き換えられます<textarea id="m" rows="5" maxlength="160"></textarea></label><p class="note"><span id="mc"></span></p></fieldset>
+    <fieldset><legend>あなたのお名前</legend><label>お名前<input id="from" maxlength="24" placeholder="例：太郎"></label><label>会社名・肩書き（なくても送れます）<input id="fco" maxlength="30"></label><label>日付<select id="date"></select></label></fieldset>
+  </form>
+  <aside><div class="pvw"><canvas id="pv" role="img" aria-label="羊の群れで書いたお名前の見本"></canvas></div>
+    <button id="play">動きを確かめる</button><a id="line" target="_blank" rel="noopener" href="#">LINEで送る</a><button id="copy">リンクをコピー</button>
+    <p id="msg" role="status" class="note"></p><input id="url" readonly aria-label="送るリンク" hidden>
+    <p class="note">お名前と文面は、送るリンクとお使いの端末の中にだけ入ります。喪中の方へは送らないよう、お気をつけください。</p><p class="note"><a href="https://iejimai123.jp/">家じまい123</a>がお届けする無料のカードです。</p></aside>
+  </div>
+</main>
+<script src="config.js?v=1"></script><script src="meta.js?v=1"></script><script src="data.js?v=1"></script><script src="sound.js?v=1"></script><script src="flock.js?v=1"></script><script src="scene.js?v=1"></script><script src="app.js?v=1"></script>
+<script>/* 家じまい123：作成画面を開いている間、画面の一番下に「LINEで送る」を常に出す */(function(){var bar=document.createElement('a');bar.id='iej-linebar';bar.textContent='LINEで送る';bar.target='_blank';bar.rel='noopener';bar.href='#';bar.setAttribute('role','button');bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:2147483000;width:min(92vw,420px);min-height:54px;box-sizing:border-box;padding:16px 10px;border-radius:14px;background:#06C755;color:#fff;text-align:center;text-decoration:none;font:700 18px/1.2 sans-serif;letter-spacing:.06em;box-shadow:0 6px 20px rgba(0,0,0,.35);display:none;cursor:pointer;-webkit-tap-highlight-color:transparent';function real(){var L=document.querySelectorAll('a,button');for(var i=0;i<L.length;i++){var e=L[i];if(e===bar||!/LINE/.test(e.textContent)||e.closest('[hidden]'))continue;if(!e.closest('form,#sheet,#make,#form,#m-form,.sheet,dialog'))continue;var r=e.getBoundingClientRect();if(r.width>0&&r.height>0)return e}return null}bar.addEventListener('click',function(ev){var e=real();if(!e){ev.preventDefault();return}if(e.tagName==='A'){var h=e.getAttribute('href');if(!h||h==='#'){ev.preventDefault();e.click();return}bar.href=e.href;if(typeof e.onclick==='function'){e.onclick(ev)}}else{ev.preventDefault();e.click()}});function tick(){var e=real(),show=false;if(e){var r=e.getBoundingClientRect();show=r.top>innerHeight-70||r.bottom<0;if(e.tagName==='A'&&e.href)bar.href=e.href}bar.style.display=show?'block':'none'}function add(){if(!bar.parentNode&&document.body)document.body.appendChild(bar)}document.addEventListener('DOMContentLoaded',add);add();setInterval(tick,300);addEventListener('scroll',tick,true);addEventListener('input',function(){setTimeout(tick,0)},true)})();</script>
+<script>/* 家じまい123：LINEで送るとき、名前入りの長いリンクを短いリンク（https://iejimai123.jp/s/…）だけにする。あいさつ文はLINEの紹介カードに出る */(function(){var C={},T=null;function find(t){var m=String(t).match(/https:\/\/iejimai123\.jp\/[a-z0-9-]+\/[^\s]*#[^\s]+/);return m?m[0]:null}function parts(href){var u;try{u=new URL(href)}catch(e){return null}if(u.hostname!=='line.me')return null;var text=null,mode='';if(/^\/R\/share/.test(u.pathname)){text=u.searchParams.get('text');mode='share'}else if(/^\/R\/msg\/text\//.test(u.pathname)){try{text=decodeURIComponent(String(href).split('/R/msg/text/?')[1]||'')}catch(e){}mode='msg'}if(!text)return null;var L=find(text);if(!L)return null;var R=text.split(L).join('').replace(/\n{2,}/g,'\n').trim();return{L:L,K:L+'|'+R,R:R,make:function(s){var t=s===L?text:s;return mode==='share'?'https://line.me/R/share?text='+encodeURIComponent(t):'https://line.me/R/msg/text/?'+encodeURIComponent(t)}}}function shorten(p){var L=p.L,K=p.K;if(C[K])return Promise.resolve(C[K]);return Promise.race([fetch('/api/s.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:L,t:p.R})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.url){C[K]=j.url;return j.url}return L}),new Promise(function(res){setTimeout(function(){res(L)},2500)})]).catch(function(){return L})}var O=window.open;function go(href,tab){var p=parts(href);if(!p)return false;if(C[p.K]){var h=p.make(C[p.K]);if(tab)O.call(window,h,'_blank','noopener');else location.href=h;return true}shorten(p).then(function(s){location.href=p.make(s)});return true}window.open=function(u){if(typeof u==='string'&&/^https:\/\/line\.me\/R\//.test(u)&&parts(u)){go(u,true);return null}return O.apply(window,arguments)};window.iejLineGo=function(u){if(!go(u,false))location.href=u};document.addEventListener('click',function(e){if(e.defaultPrevented)return;var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||!parts(a.href))return;e.preventDefault();go(a.href,true)},false);function pre(a){var p=parts(a.href);if(p)shorten(p)}document.addEventListener('pointerdown',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(a)pre(a)},true);try{new MutationObserver(function(ms){clearTimeout(T);T=setTimeout(function(){document.querySelectorAll('a[href^="https://line.me/R/"]').forEach(function(a){if(a.offsetParent)pre(a)})},1500)}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['href','hidden','class']})}catch(e){}})();</script>
+</body></html>
