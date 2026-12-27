@@ -90,6 +90,9 @@ CARDS = [
  dict(id='tegami', ln=('ミドル', '約1分20秒'), href='../neko-tegami/', make='../neko-tegami/#make', img='tegami', name='とどかなかった手紙', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='ねこのありがとう製造所の6匹が、宛名の読めない古い手紙を雪の夜に届けに行く物語。屋根の上で塔になって、風にさらわれた手紙をつかまえます。手紙のあとは、ミニゲーム「雪の夜の配達」でも遊べます。',
       facts=['タップ3回で手紙まで', 'ミニゲーム付き', '名前と文章を入れて送れる', '曲あり']),
+ dict(id='okurimono', ln=('ショート', '約50秒'), href='../okurimono/', make='../okurimono/#make', img='okurimono', name='大きすぎる贈り物', kind='oiwai', tag='お祝い・誕生日・出産・開店・新築', s=None, e=None,
+      desc='お誕生日・出産・開店・新築のお祝いに。開けても開けても箱、最後に花があふれる贈り物。',
+      facts=['猫とクマのお話', '名前とメッセージを入れて送れる', '曲あり']),
  dict(id='kinen', ln=('ショート', '約50秒'), href='../kinenshashin/', make='../kinenshashin/#make', img='kinen', name='失敗だらけの記念写真', kind='oiwai', tag='お祝い', s=None, e=None,
       desc='結婚・卒業・成人・入学のお祝いに。撮るたびに失敗する、猫とクマの記念写真。',
       facts=['結婚・卒業・成人・入学', '名前とメッセージを入れて送れる', '曲あり']),
@@ -210,7 +213,7 @@ JS = '''<script>
 
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('shashin', '写真の子猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('hoka', 'そのほか')]
 SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6',
-             'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'mikan': 'kuma',
+             'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'mikan': 'kuma',
              'sora': 'shashin', 'tobira': 'shashin', 'ashiato': 'shashin', 'ushiro': 'shashin', 'hanbun': 'shashin', 'michi': 'shashin', 'senaka': 'shashin', 'renshu': 'shashin',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'hatsuhi': 'hitsuji',
              'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
