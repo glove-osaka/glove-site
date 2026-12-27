@@ -43,7 +43,9 @@ button,input,textarea,a{font:inherit}
 #st{margin:10px 0 0;font-size:14px}
 .line{background:#0a7a3a}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#foot .b{min-height:44px;padding:6px 18px}@media(max-width:370px){#foot{gap:8px}#foot .b{font-size:15px;padding:6px 13px}}/*foot2*/@media(min-aspect-ratio:1/1){#cap{top:5%}}</style></head><body>
+#foot .b{min-height:44px;padding:6px 18px}@media(max-width:370px){#foot{gap:8px}#foot .b{font-size:15px;padding:6px 13px}}/*foot2*/@media(min-aspect-ratio:1/1){#cap{top:5%}}</style><!-- 家じまい123：利用数の計測（名前などが入る # 以降は送らない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNP2M55C5M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SNP2M55C5M",{page_location:location.origin+location.pathname+location.search.replace(/[?&]ag=[^&]*/,""),page_title:document.title});gtag("event","card_open",{card:"birthday-waltz",received:/^#c-/.test(location.hash)?"yes":"no",make:location.hash==="#make"?"yes":"no"});document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a,button");if(a&&/LINE/.test(a.textContent||""))gtag("event","card_line",{card:"birthday-waltz"});},true);</script>
+</head><body>
 <canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
 <header class="top" id="intro"><p id="toI"></p><p id="frI"></p></header>
 <section class="top fin off" id="msg" aria-live="polite"><h2 class="gold" id="nm"></h2><h1 class="gold" id="mc">お誕生日おめでとう</h1><p id="body"></p><p id="frM"></p></section>
@@ -75,11 +77,11 @@ const unhex=h=>new TextDecoder().decode(new Uint8Array((h.match(/../g)||[]).map(
 const cut=(s,n)=>[...String(s||'').trim()].slice(0,n).join('');
 let card={...CARD},made=false;if(card.kind==null)card.kind=3;
 const readHash=()=>{const m=location.hash.match(/^#c-([0-9a-f]+)$/);if(!m)return;
-  try{const[a,b,c,k]=JSON.parse(unhex(m[1]));if(cut(a,12))card={from:cut(a,12),to:cut(b,12),msg:cut(c,40)||CARD.msg,kind:[0,1,2,3].includes(k)?k:3}}catch(e){}};
+  try{const[a,b,c,k]=JSON.parse(unhex(m[1]));if(cut(a,12)||cut(b,12))card={from:cut(a,12),to:cut(b,12),msg:cut(c,40)||CARD.msg,kind:[0,1,2,3].includes(k)?k:3}}catch(e){}};
 const san=s=>/(さん|様|さま|ちゃん|くん|君|先生|ママ|パパ|123|会社.*)$/.test(s)?s:s+'さん';
 const texts=()=>{$('nm').textContent=card.to?san(card.to):'あなたへ';
   $('toI').textContent=card.to?san(card.to)+'へ':'';$('toI').hidden=!card.to;$('frI').textContent='古い小箱が、ひとつ。';
-  $('body').textContent=card.msg;$('frM').textContent=card.from+'より'};
+  $('body').textContent=card.msg;$('frM').textContent=card.from?card.from+'より':''};
 readHash();texts();
 
 /* ── 音楽：box.mp3＝オルゴールの場面、party.mp3＝大広間の場面（曲は「あなたが来た朝」） ── */
@@ -249,7 +251,7 @@ size();setup();Promise.all(['P','L','Pd','Ld','fc','fb','fd','rc','rb','rd','key
 const vals=()=>[cut($('fFrom').value,12),cut($('fTo').value,12),cut($('fMsg').value,40),+(document.querySelector('#kinds input:checked')?.value??3)];
 const url=()=>PAGE_URL+'#c-'+hex(JSON.stringify(vals()));
 const line=()=>{$('line').href='https://line.me/R/msg/text/?'+encodeURIComponent('舞踏会への招待状です。オルゴールのねじを回してみてください。\n'+url())};
-const need=()=>{const[a,b]=vals();if(a&&b)return true;$('st').textContent=b?'送り主の名前を入れてください。':'お誕生日の人の名前を入れてください。';$(b?'fFrom':'fTo').focus();return false};
+const need=()=>{const[a,b]=vals();if(b)return true;$('st').textContent='お誕生日の人の名前を入れてください。';$('fTo').focus();return false};
 $('sheet').addEventListener('input',()=>{$('st').textContent='';line()});
 $('first').onclick=$('make').onclick=()=>{$('sheet').hidden=false;if(!$('fMsg').value)$('fMsg').value=card.msg;line();$('fTo').focus()};
 $('x').onclick=()=>{$('sheet').hidden=true};
@@ -261,4 +263,7 @@ $('again').onclick=()=>start();
 addEventListener('hashchange',()=>{readHash();start()});
 
 }
-</script></body></html>
+</script><script>/* 家じまい123：作成画面を開いている間、画面の一番下に「LINEで送る」を常に出す */(function(){var bar=document.createElement('a');bar.id='iej-linebar';bar.textContent='LINEで送る';bar.target='_blank';bar.rel='noopener';bar.href='#';bar.setAttribute('role','button');bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:2147483000;width:min(92vw,420px);min-height:54px;box-sizing:border-box;padding:16px 10px;border-radius:14px;background:#06C755;color:#fff;text-align:center;text-decoration:none;font:700 18px/1.2 sans-serif;letter-spacing:.06em;box-shadow:0 6px 20px rgba(0,0,0,.35);display:none;cursor:pointer;-webkit-tap-highlight-color:transparent';function real(){var L=document.querySelectorAll('a,button');for(var i=0;i<L.length;i++){var e=L[i];if(e===bar||!/LINE/.test(e.textContent)||e.closest('[hidden]'))continue;if(!e.closest('form,#sheet,#make,#form,#m-form,.sheet,dialog'))continue;var r=e.getBoundingClientRect();if(r.width>0&&r.height>0)return e}return null}bar.addEventListener('click',function(ev){var e=real();if(!e){ev.preventDefault();return}if(e.tagName==='A'){var h=e.getAttribute('href');if(!h||h==='#'){ev.preventDefault();e.click();return}bar.href=e.href;if(typeof e.onclick==='function'){e.onclick(ev)}}else{ev.preventDefault();e.click()}});function tick(){var e=real(),show=false;if(e){var r=e.getBoundingClientRect();show=r.top>innerHeight-70||r.bottom<0;if(e.tagName==='A'&&e.href)bar.href=e.href}bar.style.display=show?'block':'none'}function add(){if(!bar.parentNode&&document.body)document.body.appendChild(bar)}document.addEventListener('DOMContentLoaded',add);add();setInterval(tick,300);addEventListener('scroll',tick,true);addEventListener('input',function(){setTimeout(tick,0)},true)})();</script>
+<script>/* 家じまい123：LINEで送るとき、名前入りの長いリンクを短いリンク（https://iejimai123.jp/s/…）だけにする。あいさつ文はLINEの紹介カードに出る */(function(){var C={},T=null;function find(t){var m=String(t).match(/https:\/\/iejimai123\.jp\/[a-z0-9-]+\/[^\s]*#[^\s]+/);return m?m[0]:null}function parts(href){var u;try{u=new URL(href)}catch(e){return null}if(u.hostname!=='line.me')return null;var text=null,mode='';if(/^\/R\/share/.test(u.pathname)){text=u.searchParams.get('text');mode='share'}else if(/^\/R\/msg\/text\//.test(u.pathname)){try{text=decodeURIComponent(String(href).split('/R/msg/text/?')[1]||'')}catch(e){}mode='msg'}if(!text)return null;var L=find(text);if(!L)return null;var R=text.split(L).join('').replace(/\n{2,}/g,'\n').trim();return{L:L,K:L+'|'+R,R:R,make:function(s){var t=s===L?text:s;return mode==='share'?'https://line.me/R/share?text='+encodeURIComponent(t):'https://line.me/R/msg/text/?'+encodeURIComponent(t)}}}function shorten(p){var L=p.L,K=p.K;if(C[K])return Promise.resolve(C[K]);return Promise.race([fetch('/api/s.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:L,t:p.R})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.url){C[K]=j.url;return j.url}return L}),new Promise(function(res){setTimeout(function(){res(L)},2500)})]).catch(function(){return L})}var O=window.open;function go(href,tab){var p=parts(href);if(!p)return false;if(C[p.K]){var h=p.make(C[p.K]);if(tab)O.call(window,h,'_blank','noopener');else location.href=h;return true}shorten(p).then(function(s){location.href=p.make(s)});return true}window.open=function(u){if(typeof u==='string'&&/^https:\/\/line\.me\/R\//.test(u)&&parts(u)){go(u,true);return null}return O.apply(window,arguments)};window.iejLineGo=function(u){if(!go(u,false))location.href=u};document.addEventListener('click',function(e){if(e.defaultPrevented)return;var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||!parts(a.href))return;e.preventDefault();go(a.href,true)},false);function pre(a){var p=parts(a.href);if(p)shorten(p)}document.addEventListener('pointerdown',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(a)pre(a)},true);try{new MutationObserver(function(ms){clearTimeout(T);T=setTimeout(function(){document.querySelectorAll('a[href^="https://line.me/R/"]').forEach(function(a){if(a.offsetParent)pre(a)})},1500)}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['href','hidden','class']})}catch(e){}})();</script>
+<script>/* 家じまい123：アドレスの最後が #make のときは、作る画面をすぐ開く */addEventListener('load',function(){if(location.hash==='#make')setTimeout(function(){var e=document.getElementById('make');if(e)e.click()},1200)});</script>
+</body></html>
