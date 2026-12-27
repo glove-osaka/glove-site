@@ -87,6 +87,9 @@ CARDS = [
  dict(id='mikan', ln=('ショート', '約50秒'), href='../mikan/', make='../mikan/#make', img='mikan', name='最後のみかん', kind='itsudemo', tag='お礼・冬のごあいさつ', s=None, e=None,
       desc='お礼や夫婦・家族、冬のごあいさつに。最後の一つを取り合う、猫とクマのこたつのお話。',
       facts=['お礼・夫婦・家族・冬のごあいさつ', '名前とメッセージを入れて送れる', '曲あり']),
+ dict(id='hashi', ln=('ミドル', '約1分20秒'), href='../neko-hashi/', make='../neko-hashi/#make', img='hashi', name='昼の3匹と、夜の3匹', kind='itsudemo', tag='いつでも・二人で完成', s=None, e=None,
+      desc='二人で完成させるカード。あなたが橋を半分かけて、のこりの半分は、受け取った人がかけます。',
+      facts=['お返事で橋がつながる', '名前と文面を入れて送れる', '曲あり']),
  dict(id='bijutsukan', ln=('ミドル', '約1分20秒'), href='../neko-bijutsukan/', make='../neko-bijutsukan/#make', img='bijutsukan', name='夜の美術館と、動いてはいけない6匹', kind='itsudemo', tag='お礼・お誕生日・卒業・退職・長寿のお祝い', s=None, e=None,
       desc='まっくらな美術館を、懐中電灯で照らしてみてください。だれかが、置物のふりをしています。',
       facts=['一年中使える', '名前と文面を入れて送れる', '曲あり']),
@@ -221,7 +224,7 @@ JS = '''<script>
 </script>'''
 
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('hoka', 'そのほか')]
-SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6',
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'hatsuhi': 'hitsuji',
