@@ -214,10 +214,10 @@ JS = '''<script>
 })();
 </script>'''
 
-SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('shashin', '写真の子猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('hoka', 'そのほか')]
+SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('hoka', 'そのほか')]
 SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'mikan': 'kuma',
-             'sora': 'shashin', 'tobira': 'shashin', 'ashiato': 'shashin', 'ushiro': 'shashin', 'hanbun': 'shashin', 'michi': 'shashin', 'senaka': 'shashin', 'renshu': 'shashin',
+             'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'hatsuhi': 'hitsuji',
              'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
 
