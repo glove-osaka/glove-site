@@ -127,7 +127,7 @@ def card_li(c):
         btn = '<a class="p" href="%s" data-card="%s">見る</a><a class="s" href="%s" data-card="%s">作って送る</a>' % (c['href'], c['id'], c['make'], c['id'])
     else:
         btn = '<a class="p" href="%s" data-card="%s">見る・カードを作る</a>' % (c['href'], c['id'])
-    season = ' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else ''
+    season = (' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else '') + ' data-sr="%s"' % SERIES_OF.get(c['id'], 'hoka')
     facts = ''.join('<li>%s</li>' % E(f) for f in c['facts'])
     return ('<li class="fc" data-kind="%s" data-len="%s" id="c-%s"%s><a class="fc-img" href="%s" tabindex="-1" aria-hidden="true"><picture><source srcset="img/%s.webp" type="image/webp"><img src="img/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture></a>'
             '<div class="fc-b"><div class="fc-top"><span class="fc-t">%s</span><span class="fc-now" hidden>今のおすすめ</span><span class="fc-len %s">%s</span></div><h3>%s</h3><p>%s</p><ul class="fc-f">%s</ul><div class="fc-btn">%s</div></div></li>') % (
@@ -192,10 +192,11 @@ JS = '''<script>
     if(md>=v(li.dataset.s)&&md<=v(li.dataset.e)){li.classList.add('now');li.querySelector('.fc-now').hidden=false;hit.push(li);if(!first)first=li}
   });
   for(var i=hit.length-1;i>=0;i--)hit[i].parentNode.insertBefore(hit[i],hit[i].parentNode.firstChild);
-  var K='all',Lq='all';
-  function apply(){document.querySelectorAll('.fc').forEach(function(li){var a=(K==='all'||li.dataset.kind===K||(K==='nenmatsu'&&li.id==='c-thanks')),b=(Lq==='all'||li.dataset.len===Lq);li.hidden=!(a&&b)})}
+  var K='all',Lq='all',Sr='all';
+  function apply(){document.querySelectorAll('.fc').forEach(function(li){var a=(K==='all'||li.dataset.kind===K||(K==='nenmatsu'&&li.id==='c-thanks')),b=(Lq==='all'||li.dataset.len===Lq),c=(Sr==='all'||li.dataset.sr===Sr);li.hidden=!(a&&b&&c)})}
   document.querySelectorAll('.cd-fl button[data-k]').forEach(function(b,_,all){b.addEventListener('click',function(){document.querySelectorAll('.cd-fl button[data-k]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});K=b.dataset.k;apply()})});
   document.querySelectorAll('.cd-fl button[data-l]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.cd-fl button[data-l]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});Lq=b.dataset.l;apply()})});
+  document.querySelectorAll('.cd-fl button[data-sr]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.cd-fl button[data-sr]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});Sr=b.dataset.sr;apply()})});
   var cp=document.getElementById('cd-copy');
   if(cp)cp.addEventListener('click',function(){var u='https://iejimai123.jp/cards/';
     function ok(){cp.textContent='コピーしました';setTimeout(function(){cp.textContent='このページのリンクをコピー'},2000)}
@@ -203,6 +204,13 @@ JS = '''<script>
   document.querySelectorAll('a[data-card]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','card_open',{card:a.dataset.card,how:a.className==='s'?'make':'view'})}catch(e){}})});
 })();
 </script>'''
+
+SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('shashin', '写真の子猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('hoka', 'そのほか')]
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6',
+             'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'mikan': 'kuma',
+             'sora': 'shashin', 'tobira': 'shashin', 'ashiato': 'shashin', 'ushiro': 'shashin', 'hanbun': 'shashin', 'michi': 'shashin', 'senaka': 'shashin', 'renshu': 'shashin',
+             'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'hatsuhi': 'hitsuji',
+             'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
 
 def build():
     s = open('about/index.html', encoding='utf-8').read()
@@ -230,6 +238,7 @@ def build():
     cards = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="sec-h"><h2>カードを選ぶ</h2><p>季節やお相手に合わせて選べます。「作って送る」から、名前とメッセージを入れられます。</p></div>'
              '<div class="cd-fl" role="group" aria-label="カードの種類で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', n) for k, n in FILTERS) + '</div>'
              '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
+             '<div class="cd-fl cd-fl2" role="group" aria-label="シリーズで絞り込む">' + ''.join('<button type="button" data-sr="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', n) for k, n in SERIES) + '</div>'
              '<p class="cd-lg"><span><b class="fc-len s">ショート</b> 1分未満</span><span><b class="fc-len m">ミドル</b> 1分〜1分半</span><span><b class="fc-len l">ロング</b> 1分半より長い</span></p><ul class="fcl">' + ''.join(card_li(c) for c in CARDS) + '</ul></div></section>')
     scenes = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>たとえば、こんな方へ</h2></div><ul class="cd-sc">'
               + ''.join('<li><b>%s</b><span>%s</span></li>' % (E(a), E(b)) for a, b in SCENES) + '</ul></div></section>')
