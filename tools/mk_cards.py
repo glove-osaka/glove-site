@@ -84,6 +84,9 @@ CARDS = [
  dict(id='mikan', ln=('ショート', '約50秒'), href='../mikan/', make='../mikan/#make', img='mikan', name='最後のみかん', kind='itsudemo', tag='お礼・冬のごあいさつ', s=None, e=None,
       desc='お礼や夫婦・家族、冬のごあいさつに。最後の一つを取り合う、猫とクマのこたつのお話。',
       facts=['お礼・夫婦・家族・冬のごあいさつ', '名前とメッセージを入れて送れる', '曲あり']),
+ dict(id='uragawa', ln=('ミドル', '約1分20秒'), href='../neko-uragawa/', make='../neko-uragawa/#make', img='uragawa', name='ただいま、うらがわで準備中', kind='itsudemo', tag='お礼・お誕生日・お祝い・お父さんへ・応援', s=None, e=None,
+      desc='画面のはしをめくると、うらがわで猫たちが準備中。散らばった文字を、指で集めてあげてください。',
+      facts=['一年中使える', '名前と文面を入れて送れる', '曲あり']),
  dict(id='thanks', ln=('ミドル', '約1分15秒'), href='../thanks-cat/', make='../thanks-cat/#make', img='thanks', name='ねこのありがとうカード', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='ねこたちの工場を動かして、「ありがとう」の手紙を届ける動くカードです。1月1日からは新年版に切り替わります。家族へ、友人へ、お世話になった方へ。',
       facts=['ねこを選べる', 'メッセージの見本あり', '曲あり']),
@@ -212,7 +215,7 @@ JS = '''<script>
 </script>'''
 
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('shashin', '写真の子猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('hoka', 'そのほか')]
-SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6',
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'mikan': 'kuma',
              'sora': 'shashin', 'tobira': 'shashin', 'ashiato': 'shashin', 'ushiro': 'shashin', 'hanbun': 'shashin', 'michi': 'shashin', 'senaka': 'shashin', 'renshu': 'shashin',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'hatsuhi': 'hitsuji',
