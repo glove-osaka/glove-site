@@ -236,7 +236,7 @@ if (!$res) $res = fallback($last, $kind, $night, array_map(fn($m) => $m['content
 $reply = cut((string)$res['reply'], 400);
 if (preg_match('/\d[\d,]*\s*(円|万円)/u', $reply)) { $reply = '費用は事前に説明し、納得いただいてから進めます。お見積りは無料です。くわしくは下の窓口からお気軽にどうぞ。'; $res['exit'] = true; }
 $reply = str_replace(['絶対に', '必ず'], ['', ''], $reply);
-$choices = array_values(array_slice(array_filter(array_map(fn($c) => cut((string)$c, 14), (array)($res['choices'] ?? []))), 0, 4));
+$choices = array_values(array_slice(array_filter(array_map(fn($c) => cut((string)$c, 14), (array)($res['choices'] ?? []))), 0, 5));
 $exit = !empty($res['exit']);
 
 $log['mode'] = $mode;
