@@ -214,12 +214,12 @@ JS = '''<script>
 })();
 </script>'''
 
-SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('hoka', 'そのほか')]
+SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('hoka', 'そのほか')]
 SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'hatsuhi': 'hitsuji',
-             'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
+             'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
 
 def build():
     s = open('about/index.html', encoding='utf-8').read()
