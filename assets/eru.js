@@ -105,6 +105,7 @@
     B.hidden = false; L.setAttribute('aria-expanded', 'true');
     if (!started) {
       started = true; add('eru-a', OPEN.t); hist.push({ r: 'a', t: OPEN.t });
+      add('eru-n', '家じまい123は、売りつけや契約の押しつけはしません。適正な価格の業者をご紹介し、間に立ってサポートする無料の相談窓口です。安心してお話しください。');
       if (night) add('eru-n', NIGHT);
       choices(OPEN.c); armIdle();
     }
