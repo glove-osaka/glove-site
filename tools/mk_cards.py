@@ -72,6 +72,9 @@ CARDS = [
  dict(id='senaka', ln=('ミドル', '約1分'), href='../senaka-neko/', make='../senaka-neko/#make', img='senaka', name='小さくなる背中', kind='itsudemo', tag='いつでも・文面を選べる', s=None, e=None,
       desc='出かけていく子猫を、よびとめてみてください。何度もふり返りながら遠ざかった背中は、最後に、あなたの家のドアへ帰ってきます。猫の色と文面を選んで、だれでも送れます。',
       facts=['猫の色を選べる', '指でよびとめて進む', '曲あり']),
+ dict(id='otoshimono', ln=('ミドル', '約1分'), href='../otoshimono-neko/', make='../otoshimono-neko/#make', img='otoshimono', name='ねこの落とし物屋', kind='itsudemo', tag='いつでも・はげまし', s=None, e=None,
+      desc='子猫の落とし物屋が、「わらい声」「ひるね」「ひと休み」を返してくれます。最後にあずかり証をひらくと、とどけてくれた人の名前が分かります。疲れている人、がんばっている人へ。猫の色と文面を選んで、だれでも送れます。',
+      facts=['猫の色を選べる', 'あずかり証に名前が出る', '曲あり']),
  dict(id='renshu', ln=('ミドル', '約1分'), href='../renshu-neko/', make='../renshu-neko/#make', img='renshu', name='練習する猫', kind='oiwai', tag='お祝い・誕生日・合格・結婚', s=None, e=None,
       desc='幕のうらで、お祝いのことばを練習する子猫を、そっとのぞいてみてください。拍手で幕が開くと、100回目の本番で、ひとことだけ伝えてくれます。誕生日、合格、結婚などに。猫の色と文面を選んで、だれでも送れます。',
       facts=['猫の色を選べる', 'たたいて拍手で進む', '曲あり']),
@@ -220,7 +223,7 @@ JS = '''<script>
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('hoka', 'そのほか')]
 SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'mikan': 'kuma',
-             'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon',
+             'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'hatsuhi': 'hitsuji',
              'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
 
