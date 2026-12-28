@@ -9,6 +9,9 @@ D = '家じまい123から、どなたでも無料で使えるカードです。
 
 # 季節：s=開始(月,日) e=終了(月,日)。おすすめの表示に使う
 CARDS = [
+ dict(id='toshikoshi', ln=('ショート', '約30秒'), href='../toshikoshi/#mihon', make='../toshikoshi/#make', img='toshikoshi', name='年を越す挨拶状', kind='nenmatsu', tag='年末のご挨拶・年賀状', s=(12, 1), e=(1, 15),
+      desc='鐘をつくと、午年の白馬が春夏秋冬を駆けぬけ、一年のお礼を届けます。年が明けてから開くと、羊が年を受け取り、初日の出と新年のご挨拶に変わる、二度楽しめる挨拶状です。送る相手に合わせた文例つきです。',
+      facts=['年内と年明けで2度楽しめる', '相手に合わせた文例つき', 'お返しも送れる']),
  dict(id='sora', ln=('ミドル', '約1分半'), href='../sora-neko/', make='../sora-neko/#make', img='sora', name='空からの、さいごの配達', kind='nenmatsu', tag='年末のあいさつ', s=(12, 26), e=(12, 31),
       desc='雲の上の小さな郵便局で働く猫のえるちゃんが、今年さいごの手紙を届けに飛び立ちます。光をあつめ、風に飛ばされた手紙を追いかけて。最後にえるちゃんをなでると、手紙の言葉がよみがえります。',
       facts=['指で操作して進む', '名前と文章を入れて送れる', '音あり']),
@@ -230,7 +233,7 @@ SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma',
 SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
-             'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'hatsuhi': 'hitsuji',
+             'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'hatsuhi': 'hitsuji',
              'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
 
 def build():

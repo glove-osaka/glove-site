@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>年を越す挨拶状</title>
+<meta name="description" content="2026年から2027年への年越しの挨拶状。除夜の鐘に触れると、白馬が四季を駆けます。年内は白馬が一年のお礼を届け、年が明けると羊が年を受け取って、初日の出と新年のご挨拶に変わります。相手との関係から文例を選び、名前と文面を自由に入れて、リンクやLINEで送れます。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="年越しのご挨拶が届いています"><meta property="og:description" content="鐘に触れてみてください。年が明けると、中身が変わります。"><link rel="canonical" href="https://iejimai123.jp/toshikoshi/"><meta property="og:url" content="https://iejimai123.jp/toshikoshi/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta property="og:image" content="https://iejimai123.jp/toshikoshi/assets/og.jpg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=5"></head>
+<body>
+<section id="stage" hidden aria-label="年越しの挨拶状">
+  <canvas id="cv"></canvas>
+  <div id="top"><button id="back" class="ghost" hidden>編集に戻る</button><a id="home" href="https://iejimai123.jp/" target="_blank" rel="noopener" hidden>家じまい123</a><span></span><button id="skip" class="ghost" hidden>手紙を開く</button><button id="snd" class="ghost" aria-pressed="true">音 入</button></div>
+  <p id="who"></p><p id="sea" aria-hidden="true"></p><p id="hint"></p>
+  <p id="tips" hidden>羊に触れると、今年の運勢<br>手紙に触れると、裏の絵</p>
+  <div id="omi" hidden role="status"><b></b><span></span></div>
+  <div id="end" hidden><button id="again">もう一度見る</button><button id="reply" class="main">お返しを送る</button></div>
+  <div id="ld"><i></i><span>ご挨拶をお届けしています</span></div>
+  <p id="sr" class="sr" aria-live="polite"></p>
+</section>
+<main id="maker" hidden>
+  <header><div class="art"><img src="assets/hero.webp" alt="雲海の上で、正装した白馬がおじぎをする場面" width="780" height="1040"></div>
+    <div><h1>年内と年明けで、<br>中身が変わる挨拶状</h1><p>大晦日までは午年の白馬が「良いお年を」を届けます。年が明けると羊が年を受け取り、初日の出と新年のご挨拶に変わります。</p><div class="chips"><button id="demo" class="lite">見本（年内）</button><button id="demo2" class="lite">見本（年明け）</button></div></div></header>
+  <div class="cols"><form id="f" autocomplete="off">
+    <fieldset><legend>送る相手</legend><div id="rels" class="chips"></div></fieldset>
+    <fieldset><legend>相手のお名前</legend><div class="row"><label class="grow">お名前<input id="to" maxlength="40" placeholder="山田 花子"></label><label>敬称<select id="hon"></select></label></div>
+      <p id="onc" class="note" hidden>「御中」は会社や団体あての敬称です。お名前の欄には会社名を入れてください。個人あてなら「様」が合います。</p>
+      <label>会社名・肩書き（なくても送れます）<input id="co" maxlength="40"></label></fieldset>
+    <fieldset class="box"><legend>年内に開いた時</legend><div id="greets" class="chips"></div><label>大きく出るあいさつ（自由に書けます）<input id="g" maxlength="30"></label><p class="sub">文例</p><div id="tpls" class="chips"></div><label>文面（自由に書き換えられます）<textarea id="m" rows="6" maxlength="200"></textarea></label><p class="cnt"><span id="mc"></span></p></fieldset>
+    <fieldset class="box ny"><legend>年が明けてから開いた時</legend><div id="greets2" class="chips"></div><label>大きく出るあいさつ（自由に書けます）<input id="g2" maxlength="30"></label><p id="gnote" class="note" hidden>「迎春」「賀正」などの短い言葉は略式です。目上の方や取引先には「謹賀新年」「恭賀新年」が安心です。</p><p class="sub">文例</p><div id="tpls2" class="chips"></div><label>文面（自由に書き換えられます）<textarea id="m2" rows="6" maxlength="200"></textarea></label><p class="cnt"><span id="mc2"></span></p></fieldset>
+    <fieldset><legend>あなたのお名前</legend><label>お名前<input id="from" maxlength="40" placeholder="鈴木 一郎"></label><label>会社名・肩書き（なくても送れます）<input id="fco" maxlength="40"></label><label>住所・電話など（なくても送れます）<input id="ex" maxlength="60"></label></fieldset>
+    <fieldset><legend>文字の向き</legend><div id="dirs" class="chips"></div><p id="vnote" class="note" hidden>文字が多いため、読みやすいよこ書きで表示しています。文面を短くすると、たて書きに戻ります。</p></fieldset>
+  </form>
+  <aside><div id="sides" class="chips"></div><canvas id="pv" role="img" aria-label="手紙の仕上がり見本"></canvas><button id="play" class="main big">動きを確かめる</button>
+    <div class="send"><a id="line" class="line" target="_blank" rel="noopener">LINEで送る</a><button id="copy" class="lite">リンクをコピー</button></div>
+    <p id="msg" class="note" role="status"></p><input id="url" readonly aria-label="送るリンク" hidden>
+    <p class="note">お名前と文面は、送るリンクの中にだけ入ります。リンクを知っている人は読めますので、ご注意ください。</p></aside></div>
+  <footer><a href="https://iejimai123.jp/" target="_blank" rel="noopener">家じまい123</a></footer>
+</main>
+<script src="three.min.js?v=5"></script><script src="config.js?v=5"></script><script src="text.js?v=5"></script><script src="letter.js?v=5"></script><script src="sound.js?v=5"></script><script src="base.js?v=5"></script><script src="scene.js?v=5"></script><script src="app.js?v=5"></script>
+</body></html>
