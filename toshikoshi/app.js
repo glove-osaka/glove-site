@@ -66,7 +66,7 @@ $('hon').append(...HONS.map(h=>new Option(h||'なし',h)));
 for(const k of F)$(k).addEventListener('input',()=>{S[k]=$(k).value;if(k==='g'||k==='m')side=0;if(k==='g2'||k==='m2')side=1;/^[gm]/.test(k)?(clearTimeout(fill.t),fill.t=setTimeout(fill,250),upd()):upd()});
 $('f').addEventListener('submit',e=>e.preventDefault());
 function openMaker(){if(location.hash==='#mihon')history.replaceState(null,'','#make');run=false;snd.music('stop');cur=null;stage.hidden=true;maker.hidden=false;fill()}
-const need=()=>{if(!S.from.trim()){say('あなたのお名前を入れると送れます。');$('from').focus();return true}};
+const need=()=>false;
 $('play').onclick=()=>{snd.start();show(card(),true,false,!!side)};$('demo').onclick=()=>{snd.start();show({...SAMPLE},true,true,false)};$('demo2').onclick=()=>{snd.start();show({...SAMPLE},true,true,true)};
 $('line').onclick=e=>{if(need())e.preventDefault()};
 $('copy').onclick=async()=>{if(need())return;const u=linkOf(card());$('url').value=u;try{await navigator.clipboard.writeText(u);say('リンクをコピーしました。メールやメッセージに貼り付けて送れます。')}catch(e){$('url').hidden=false;$('url').select();say('下のリンクを長押ししてコピーしてください。')}};

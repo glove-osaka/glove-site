@@ -108,7 +108,7 @@
   form.addEventListener('input', () => { $('done').hidden = true; try { localStorage.setItem(KEY, JSON.stringify(take())); } catch { /* 同上 */ } });
   $('make').onclick = () => { form.hidden = false; form.scrollTop = 0; showPick(); }; $('f-close').onclick = () => { form.hidden = true; idle = performance.now(); };
   $('f-try').onclick = () => { card = take(); form.hidden = true; Snd.rest(); story(); };
-  form.onsubmit = e => { e.preventDefault(); const u = (PAGE_URL || location.href.split('#')[0]) + '#' + pack(take()); $('url').value = u; $('msg').textContent = 'リンクができました。'; $('line').href = 'https://line.me/R/share?text=' + encodeURIComponent('町の明かりが、ひとつだけ残っています。\n' + u); $('done').hidden = false; $('done').scrollIntoView({ block: 'end' }); };
+  form.onsubmit = e => { e.preventDefault(); const u = (PAGE_URL || location.href.split('#')[0]) + '#' + pack(take()); $('url').value = u; $('msg').textContent = 'リンクができました。'; $('line').href = 'https://line.me/R/share?text=' + encodeURIComponent('町の明かりが、ひとつだけ残っています。\n' + u); $('done').hidden = false; $('done').scrollIntoView({ block: 'end' }); window.open($('line').href, '_blank', 'noopener'); };
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('url').value); $('msg').textContent = 'コピーしました。貼り付けて送れます。'; } catch { $('url').focus(); $('url').select(); $('msg').textContent = '下の文字を長押しして、コピーしてください。'; } };
   window.__card = { ended: () => ended, cat, plateAt, sceneNow: () => coming ? '' : scene, omo, omoR, omoY, box: () => { const e = catBox().edge, q = ground(); return [e[0] + q, e[1], e[2] + q, e[3]]; }, env, map, moving: () => tweens.size };
   addEventListener('hashchange', () => { const c = read(); if (c) { card = c; form.hidden = true; story(); } });

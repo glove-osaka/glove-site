@@ -87,7 +87,7 @@ CARDS = [
  dict(id='otoshimono', ln=('ミドル', '約1分'), href='../otoshimono-neko/', make='../otoshimono-neko/#make', img='otoshimono', name='ねこの落とし物屋', kind='itsudemo', tag='いつでも・はげまし', s=None, e=None,
       desc='子猫の落とし物屋が、「わらい声」「ひるね」「ひと休み」を返してくれます。最後にあずかり証をひらくと、とどけてくれた人の名前が分かります。疲れている人、がんばっている人へ。猫の色と文面を選んで、だれでも送れます。',
       facts=['猫の色を選べる', 'あずかり証に名前が出る', '曲あり']),
- dict(id='oyasumi', ln=('ミドル', '約1分'), href='../oyasumi-machi/', make='../oyasumi-machi/', img='oyasumi', name='おやすみ、町', kind='nenmatsu', tag='年末のごあいさつ', s=(12, 1), e=(12, 31),
+ dict(id='oyasumi', ln=('ミドル', '約1分'), href='../oyasumi-machi/', make='../oyasumi-machi/#make', img='oyasumi', name='おやすみ、町', kind='nenmatsu', tag='年末のごあいさつ', s=(12, 1), e=(12, 31),
       desc='年末のごあいさつのカードです。子猫といっしょに町の明かりを一つずつ消すと、この一年の春夏秋冬が浮かびます。最後に残した窓に、送り主の名前が見えます。猫の色と文面を選んで、だれでも送れます。',
       facts=['猫の色を選べる', '窓に送り主の名前が出る', '曲あり']),
  dict(id='renshu', ln=('ミドル', '約1分'), href='../renshu-neko/', make='../renshu-neko/#make', img='renshu', name='練習する猫', kind='oiwai', tag='お祝い・誕生日・合格・結婚', s=None, e=None,
@@ -120,6 +120,9 @@ CARDS = [
  dict(id='tegami', ln=('ミドル', '約1分20秒'), href='../neko-tegami/', make='../neko-tegami/#make', img='tegami', name='とどかなかった手紙', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='ねこのありがとう製造所の6匹が、宛名の読めない古い手紙を雪の夜に届けに行く物語。屋根の上で塔になって、風にさらわれた手紙をつかまえます。手紙のあとは、ミニゲーム「雪の夜の配達」でも遊べます。',
       facts=['タップ3回で手紙まで', 'ミニゲーム付き', '名前と文章を入れて送れる', '曲あり']),
+ dict(id='nidomiru', ln=('ミドル', '約1分半'), href='../nidomiru/', make='../nidomiru/#make', img='nidomiru', name='二度、見てください', kind='itsudemo', tag='いつでも', s=None, e=None,
+      desc='一度目は、いたずら。二度目は――。',
+      facts=['猫と子グマのお話', '名前とメッセージを入れて送れる', '曲あり']),
  dict(id='okurimono', ln=('ショート', '約50秒'), href='../okurimono/', make='../okurimono/#make', img='okurimono', name='大きすぎる贈り物', kind='oiwai', tag='お祝い・誕生日・出産・開店・新築', s=None, e=None,
       desc='お誕生日・出産・開店・新築のお祝いに。開けても開けても箱、最後に花があふれる贈り物。',
       facts=['猫とクマのお話', '名前とメッセージを入れて送れる', '曲あり']),
@@ -243,7 +246,7 @@ JS = '''<script>
 
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('hoka', 'そのほか')]
 SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6',
-             'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'mikan': 'kuma',
+             'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
              'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
