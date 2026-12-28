@@ -1,8 +1,8 @@
 // 音はすべてその場で合成しています（音源ファイルなし）
 const Snd={on:true,ac:null,
- start(){if(!this.ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.ac=new A();this.m=c.createGain();this.m.gain.value=this.on?.8:0;const k=c.createDynamicsCompressor();this.m.connect(k);k.connect(c.destination);this.mu=c.createGain();this.mu.gain.value=.55;this.mu.connect(this.m);
+ start(){if(!this.ac){try{if(navigator.audioSession)navigator.audioSession.type='playback';else if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend'in document){const e=this.sil=new Audio('a/silence.wav');e.loop=true;e.setAttribute('playsinline','')}}catch(e){}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.ac=new A();this.m=c.createGain();this.m.gain.value=this.on?.8:0;const k=c.createDynamicsCompressor();this.m.connect(k);k.connect(c.destination);this.mu=c.createGain();this.mu.gain.value=.55;this.mu.connect(this.m);
    const n=c.sampleRate,b=this.nb=c.createBuffer(1,n,n),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}
-  this.ac.resume&&this.ac.resume()},
+  if(this.ac.state!=='running'){const p=this.ac.resume();p&&p.catch&&p.catch(()=>{})}},
  set(v){this.on=v;if(this.ac)this.m.gain.setTargetAtTime(v?.8:0,this.ac.currentTime,.02)},
  env(g,t,a,p,d){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)},
  osc(ty,f0,f1,dur,p,t,out,a=.005){const c=this.ac;if(!c)return;t=t||c.currentTime;const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);this.env(g,t,a,p,dur);o.connect(g);g.connect(out||this.m);o.start(t);o.stop(t+dur+.1);return o},
@@ -33,3 +33,8 @@ const Snd={on:true,ac:null,
    if(!cal){if(i%8===0||i%8===5)this.taiko(.26,t);if(i%4===2)this.ka(.07,t);if(fast&&i%2===0)this.taiko(.16,t)}
    this.nt+=Q}}
 };
+
+// ---- スマホで確実に音を出す：指をはなした時に開始し、消音スイッチの影響も受けにくくする ----
+{const go=()=>{if(document.hidden)return;Snd.start();const s=Snd.sil;if(s&&s.paused&&Snd.on)s.play().catch(()=>{})};
+for(const e of['touchend','pointerup','click','keydown'])document.addEventListener(e,go,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(Snd.sil)document.hidden?Snd.sil.pause():Snd.on&&Snd.sil.play().catch(()=>{})})}

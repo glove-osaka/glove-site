@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>年越しのごあいさつ</title>
+<meta name="description" content="うま年からひつじ年へ。年内に開くと「よいお年を」、年が明けると「あけまして」に変わる、動く笑える年越しの挨拶状。文例つき、登録なし、無料でLINEから送れます。">
+<link rel="canonical" href="https://iejimai123.jp/toshikoshi-2026/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1034">
+<meta property="og:title" content="年越しのごあいさつが届いています"><meta property="og:description" content="除夜の鐘を、ひとつ ついてみてください。"><meta property="og:type" content="website"><meta property="og:image" content="https://iejimai123.jp/toshikoshi-2026/a/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://iejimai123.jp/toshikoshi-2026/"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css?v=2">
+<link rel="stylesheet" href="style.css?v=2"></head>
+<body>
+<section id="stage" hidden aria-label="動く年越しの挨拶状">
+  <canvas id="cv" tabindex="0" role="button" aria-label="雪の境内。さわると進みます"></canvas>
+  <div id="top"><button id="back" hidden>作成に戻る</button><span></span><button id="skip">とばす</button><button id="snd" aria-pressed="true">音 あり</button></div>
+  <p id="hint" aria-live="polite"></p>
+  <article id="let" hidden>
+    <div class="in"><p id="lto"></p><h2 id="lg"></h2><p id="lm"></p><div id="lf"><p id="ld"></p><p id="lfc"></p><p id="lfn"></p></div></div>
+    <p class="cd" id="cd" hidden></p>
+    <div class="act"><button id="again">もう一度見る</button><button id="reply" class="go">お返しを作る</button></div>
+    <a class="ie" href="https://iejimai123.jp/" target="_blank" rel="noopener">家じまい123</a>
+  </article>
+  <div id="ld0"><b>ゴーン</b><span>境内の雪をはらっています</span></div>
+</section>
+<main id="maker" hidden>
+  <header><div class="tx"><h1>馬、たすきを<br>渡さない。</h1><p>年内に開くと「よいお年を」。<br>年が明けると「あけまして」。<br>ひとりでに変わる、年越しの挨拶状です。</p><button id="demo">まず見本を見る</button></div><canvas id="hero" role="img" aria-label="雪の境内でたすきを取り合う馬と羊"></canvas></header>
+  <div class="cols">
+  <form id="f" autocomplete="off">
+    <fieldset><legend>送る相手</legend><div id="rels" class="chips"></div></fieldset>
+    <fieldset><legend>相手のお名前</legend><div class="row"><label class="grow">お名前<input id="to" maxlength="24" placeholder="例：花子"></label><label>呼び方<select id="hon"></select></label></div>
+      <label>会社名・肩書き（なくても送れます）<input id="co" maxlength="30"></label></fieldset>
+    <fieldset><legend>あなたのお名前</legend><label>お名前<input id="from" maxlength="24" placeholder="例：太郎"></label><label>会社名・肩書き（なくても送れます）<input id="fco" maxlength="30"></label></fieldset>
+    <fieldset id="gb" class="grp"><legend>年内に開いた時</legend><p class="note">12月31日までに開くと、こちらが出ます。</p><b class="s">あいさつ</b><div id="grb" class="chips"></div><label>自由に書く<input id="gbi" maxlength="24"></label>
+      <b class="s">文面</b><div id="tnb" class="chips"></div><label>自由に書き換えられます<textarea id="mb" rows="4" maxlength="160"></textarea></label></fieldset>
+    <fieldset id="ga" class="grp"><legend>年が明けてから開いた時</legend><p class="note">元日の0時を過ぎると、同じリンクがこちらに変わります。</p><b class="s">あいさつ</b><div id="gra" class="chips"></div><label>自由に書く<input id="gai" maxlength="24"></label><p class="note" id="gn" hidden>「迎春」「賀正」「あけおめ」は略したあいさつです。目上の方には「謹賀新年」「恭賀新年」が安心です。</p>
+      <b class="s">文面</b><div id="tna" class="chips"></div><label>自由に書き換えられます<textarea id="ma" rows="4" maxlength="160"></textarea></label></fieldset>
+    </form>
+  <aside><div class="pvw"><canvas id="pv" role="img" aria-label="光で書いたお名前の見本"></canvas></div>
+    <button id="playb" class="pl">年内の動きを確かめる</button><button id="playa" class="pl">年明けの動きを確かめる</button><a id="line" target="_blank" rel="noopener" href="#">LINEで送る</a><button id="copy">リンクをコピー</button>
+    <p id="msg" role="status" class="note"></p><input id="url" readonly aria-label="送るリンク" hidden>
+    <p class="note">お名前と文面は、送るリンクとお使いの端末の中にだけ入ります。喪中の方へは、年が明けると新年のあいさつに変わるため、送らないようお気をつけください。</p><p class="note"><a href="https://iejimai123.jp/">家じまい123</a>がお届けする無料のカードです。</p></aside>
+  </div>
+</main>
+<script src="config.js?v=2"></script><script src="meta.js?v=2"></script><script src="data.js?v=2"></script><script src="music.js?v=2"></script><script src="sound.js?v=2"></script><script src="flock.js?v=2"></script><script src="scene.js?v=2"></script><script src="app.js?v=2"></script>
+</body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>小さな星の年賀状</title>
+<meta name="description" content="2027年ひつじ年の動く年賀状。大きな2026の0が小さな立体の星になっていて、ポニーが四季を一周し、除夜の鐘のあと羊へたすきを渡すと相手の名前が空に広がり、数字が2027に変わります。相手別の年賀の文例、自由な文面、LINEで送る機能つき。デジタル年賀状。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="年賀状が届いています"><meta property="og:description" content="2026の中の小さな星に、そっとふれてみてください。"><link rel="canonical" href="https://iejimai123.jp/hoshi-nenga/"><meta property="og:url" content="https://iejimai123.jp/hoshi-nenga/"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta property="og:image" content="https://iejimai123.jp/hoshi-nenga/assets/og.jpg">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="stage" hidden aria-label="動く年賀状"><canvas id="cv"></canvas><div id="fl"></div>
+ <div id="top"><button id="back" hidden>編集に戻る</button><i></i><button id="skip" hidden>手紙を見る</button><button id="snd">音あり</button></div>
+ <p id="cnt" aria-live="polite"></p>
+ <article id="letter"><div id="lt"><p id="lm"></p><footer><p id="ld"></p><p id="lx"></p><p id="lc"></p><p id="lf"></p></footer></div></article>
+ <button id="hint" hidden></button>
+ <div id="end" hidden><button id="again">もう一度見る</button><button id="reply" class="main">年賀状を送る</button></div>
+ <div id="ld0"><span>年賀状をお届けしています</span><div><i id="ldb"></i></div></div><p id="sr" class="sr" aria-live="polite"></p></section>
+<main id="maker" hidden>
+ <header class="hero"><div><div class="tx"><h1>小さな星の<br>年賀状</h1><p>2026の「0」は、小さな星。ポニーが春夏秋冬を一周し、羊へたすきを渡すと、相手のお名前が空に広がって新しい年が来ます。</p><button id="demo" class="main">見本を見る</button></div><div class="pic"><img src="assets/hero.webp" alt="大きな2026の数字と、ポニーが歩く小さな星" width="1100" height="800"></div></div></header>
+ <div class="wrap"><form id="f0" autocomplete="off">
+  <fieldset><legend>送る相手</legend><div id="rels" class="chips"></div><p id="keep" class="note" hidden>書き換えた文面はそのまま残しました。下の文例を押すと入れ替わります。</p></fieldset>
+  <fieldset><legend>お名前</legend><div class="row"><label>相手のお名前<input id="to" maxlength="24" placeholder="山田 花子"></label><label>敬称<select id="h"></select></label></div><p class="note">姓と名の間を空けると、たすきに読みやすく入ります。</p><label>あなたのお名前<input id="f" maxlength="24" placeholder="鈴木 一郎"></label></fieldset>
+  <fieldset><legend>あいさつ</legend><div id="greets" class="chips"></div><label>自由に入れる<input id="g" maxlength="24"></label><p id="gn" class="note" hidden>この言葉は略式です。目上の方や取引先には「謹賀新年」「恭賀新年」が安心です。</p></fieldset>
+  <fieldset><legend>手紙</legend><div id="tpls" class="chips"></div><label>自由に書き換える<textarea id="m" rows="8" maxlength="200"></textarea></label><p class="note" id="mc"></p><div id="dirs" class="chips"></div></fieldset>
+  <fieldset><legend>会社名や住所</legend><p class="note">空のままでも送れます。</p><label>会社名、肩書き<input id="c" maxlength="40"></label><label>住所、電話など<input id="x" maxlength="60"></label></fieldset></form>
+  <aside><div id="vw" class="chips"></div><div id="pv" role="img" aria-label="仕上がりの見本"></div><div id="mp"></div>
+   <div class="send"><button id="play" class="main">動きを確かめる</button><a id="line" class="line" target="_blank" rel="noopener">LINEで送る</a><button id="copy">リンクをコピー</button></div><p id="need" class="note">相手とあなたのお名前を入れると、送る準備ができます。</p><p id="msg" class="note" role="status"></p><input id="url" readonly hidden aria-label="送るリンク"></aside></div></main>
+<script src="three.min.js"></script><script src="data.js"></script><script src="sound.js"></script><script src="world.js"></script><script src="planet.js"></script><script src="app.js"></script></body></html>

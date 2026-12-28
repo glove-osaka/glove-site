@@ -9,6 +9,15 @@ D = '家じまい123から、どなたでも無料で使えるカードです。
 
 # 季節：s=開始(月,日) e=終了(月,日)。おすすめの表示に使う
 CARDS = [
+ dict(id='kumori', ln=('ショート', '約35秒'), href='../kumori-mado/', make='../kumori-mado/', img='kumori', name='くもり窓のありがとう', kind='nenmatsu', tag='年末のごあいさつ', s=(12, 1), e=(12, 31),
+      desc='年内に送る、年末のごあいさつです。くもった窓に相手のお名前が書かれ、指でふくとポニーが待っています。窓が開くと、感謝の言葉が灯りになって夜空へ昇ります。文例は14種類の相手別。だれでも名前を入れて送れます。',
+      facts=['触れるのは2回', '文例は14種類の相手別', '開くとすぐ作る画面']),
+ dict(id='toshi26', ln=('ショート', '約1分'), href='../toshikoshi-2026/#mihon', make='../toshikoshi-2026/#make', img='toshi26', name='年越しのごあいさつ', kind='nenmatsu', tag='年末のごあいさつ', s=(12, 1), e=(1, 1),
+      desc='除夜の鐘を、ひとつ ついてみてください。名前と文面を入れて、年越しのごあいさつを送れます。',
+      facts=['鐘をついて始まる', '名前と文面を入れて送れる', '曲あり']),
+ dict(id='hoshinenga', ln=('ショート', '約45秒'), href='../hoshi-nenga/', make='../hoshi-nenga/', img='hoshinenga', name='小さな星の年賀状', kind='nenmatsu', tag='年賀状・お正月', s=(1, 1), e=(1, 15),
+      desc='大きな2026の中に、小さな星がひとつ。ポニーが春夏秋冬を歩き、除夜の鐘のあと、羊へたすきを渡します。たすきには相手のお名前。文例は14種類の相手別。だれでも名前を入れて送れます。',
+      facts=['触れるのは2回', '文例は14種類の相手別', '開くとすぐ作る画面']),
  dict(id='toshikoshi', ln=('ショート', '約30秒'), href='../toshikoshi/#mihon', make='../toshikoshi/#make', img='toshikoshi', name='年を越す挨拶状', kind='nenmatsu', tag='年末のご挨拶・年賀状', s=(12, 1), e=(1, 15),
       desc='鐘をつくと、午年の白馬が春夏秋冬を駆けぬけ、一年のお礼を届けます。年が明けてから開くと、羊が年を受け取り、初日の出と新年のご挨拶に変わる、二度楽しめる挨拶状です。送る相手に合わせた文例つきです。',
       facts=['年内と年明けで2度楽しめる', '相手に合わせた文例つき', 'お返しも送れる']),
@@ -78,6 +87,9 @@ CARDS = [
  dict(id='otoshimono', ln=('ミドル', '約1分'), href='../otoshimono-neko/', make='../otoshimono-neko/#make', img='otoshimono', name='ねこの落とし物屋', kind='itsudemo', tag='いつでも・はげまし', s=None, e=None,
       desc='子猫の落とし物屋が、「わらい声」「ひるね」「ひと休み」を返してくれます。最後にあずかり証をひらくと、とどけてくれた人の名前が分かります。疲れている人、がんばっている人へ。猫の色と文面を選んで、だれでも送れます。',
       facts=['猫の色を選べる', 'あずかり証に名前が出る', '曲あり']),
+ dict(id='oyasumi', ln=('ミドル', '約1分'), href='../oyasumi-machi/', make='../oyasumi-machi/', img='oyasumi', name='おやすみ、町', kind='nenmatsu', tag='年末のごあいさつ', s=(12, 1), e=(12, 31),
+      desc='年末のごあいさつのカードです。子猫といっしょに町の明かりを一つずつ消すと、この一年の春夏秋冬が浮かびます。最後に残した窓に、送り主の名前が見えます。猫の色と文面を選んで、だれでも送れます。',
+      facts=['猫の色を選べる', '窓に送り主の名前が出る', '曲あり']),
  dict(id='renshu', ln=('ミドル', '約1分'), href='../renshu-neko/', make='../renshu-neko/#make', img='renshu', name='練習する猫', kind='oiwai', tag='お祝い・誕生日・合格・結婚', s=None, e=None,
       desc='幕のうらで、お祝いのことばを練習する子猫を、そっとのぞいてみてください。拍手で幕が開くと、100回目の本番で、ひとことだけ伝えてくれます。誕生日、合格、結婚などに。猫の色と文面を選んで、だれでも送れます。',
       facts=['猫の色を選べる', 'たたいて拍手で進む', '曲あり']),
@@ -233,7 +245,7 @@ SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma',
 SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
-             'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'hatsuhi': 'hitsuji',
+             'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
              'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
 
 def build():
