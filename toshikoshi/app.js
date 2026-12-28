@@ -14,7 +14,7 @@ function sea(v){const e=$('sea');e.classList.remove('on');if(v){e.textContent=v;
 // 新年までの残り時間
 const left=()=>{let m=Math.max(0,Math.ceil((NEWYEAR-Date.now())/6e4));const d=m/1440|0,h=m%1440/60|0;m%=60;return d?`あと${d}日と${h}時間`:h?`あと${h}時間${m}分`:`あと${m}分`};
 function tick(){if(!N||stage.hidden)return;if(N.state==='idle')$('who').textContent=N.isAfter?'新しい年になりました':'新年まで '+(N.force===false&&Date.now()>=NEWYEAR?'あと少し':left());
-  if(N.state==='letter')$('tips').innerHTML=N.isAfter?'<span>羊に触れると運勢、</span><span>手紙に触れると裏の絵</span>':`<span>新年まで ${left()}</span><br><span>年明けに羊へ替わります</span>`}
+  if(N.state==='letter')$('tips').innerHTML=N.isAfter?'<span>羊に触れると運勢、</span><span>手紙に触れると裏の絵</span>':`<span>新年まで ${left()}</span><br><span>このハガキは年越しと共に年賀状に変わります。</span><br><span>年を越したら、再度開いてみて下さい</span>`}
 setInterval(tick,15000);
 async function show(d,isPrev,isDemo,force){
   cur=d;preview=!!isPrev;maker.hidden=true;stage.hidden=false;scrollTo(0,0);$('ld').classList.remove('off');$('end').hidden=$('tips').hidden=true;$('omi').hidden=true;$('skip').hidden=true;$('back').hidden=!isPrev;hint('');$('who').textContent='';$('sr').textContent='';
