@@ -25,7 +25,7 @@ async function show(d,isPrev,isDemo,force){
   }catch(e){console.error(e);N=null;return plain(d)}
   if(cur!==d)return;
   Object.assign(N.on,{idle(){sea('');hint('鐘に、そっと触れてください');$('end').hidden=$('tips').hidden=true;$('home').hidden=true;$('skip').hidden=true;tick()},
-    show(){hint('');$('who').textContent='';$('end').hidden=$('tips').hidden=true;$('skip').hidden=false},season(v){sea(v)},thanks(){sea(N.isAfter?'昨年は、ありがとう':'一年間、ありがとう');setTimeout(()=>sea(''),3000)},
+    show(){hint('');$('who').textContent='';$('end').hidden=$('tips').hidden=true;$('skip').hidden=false},season(v){sea(v)},thanks(){sea(N.isAfter?'昨年は\nありがとうございました':'一年間\nありがとうございました');setTimeout(()=>sea(''),3000)},
     letter(){hint('');sea('');$('who').textContent='';$('skip').hidden=true;$('end').hidden=$('tips').hidden=false;$('home').hidden=preview&&N.pw<400;tick();const c=N.d;$('sr').textContent=[c.g,c.co,(c.to||'')+(c.hon||''),c.m,c.d,c.fco,c.from,c.ex].filter(Boolean).join('。')}});
   N.force=force==null?null:force;N.src=N.d=d;fit();N.go('idle');N.th=[];window.__card=N;
   if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}
