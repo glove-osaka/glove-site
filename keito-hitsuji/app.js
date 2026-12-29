@@ -44,9 +44,9 @@ const S={};
 function reset(){Object.assign(S,{ph:'arrive',t:0,T:0,p:0,vel:0,auto:false,grab:null,pom:[259,-330],rope:null,parts:[],tap:[0,0,9],tapT:9,jump:0,hop:[],cnt:0,cam:0,last:0,snd:0,pose:'sleep',spin:0,mx:0,my:0,tx:0,ty:0,let:0});$('letter').classList.remove('on');$('end').hidden=true;$('back').hidden=mode!=='try';$('skip').hidden=false;$('cnt').textContent='';hint('')}
 function hint(s,act){const h=$('hint');h.hidden=!s;h.textContent=s;h.dataset.a=act||''}
 function go(p){S.ph=p;S.t=0;
- if(p==='sleep'){hint('羊をそっと 起こしてください','tap');$('sr').textContent=`${D.to||'あなた'}${hon(D)}あての年賀状です。羊が眠っています。`}
+ if(p==='sleep'){hint('羊をそっと 起こしてください','tap');$('sr').textContent=`${D.to?D.to+hon(D):'あなた'}あての年賀状です。羊が眠っています。`}
  if(p==='wake'){hint('');Snd.go();Snd.boing();Snd.baa(.15,1.15)}
- if(p==='pull'){S.p=.2;hint('毛糸のはしを 引いてください','pull');$('sr').textContent=`${D.to||'あなた'}${hon(D)}、というお名前が編み上がりました。毛糸を引くとほどけます。`}
+ if(p==='pull'){S.p=.2;hint('毛糸のはしを 引いてください','pull');$('sr').textContent=`${D.to?D.to+hon(D):'あなた'}、というお名前が編み上がりました。毛糸を引くとほどけます。`}
  if(p==='burst'){hint('');Snd.boing()}
  if(p==='end'){$('skip').hidden=true;$('end').hidden=false;S.pose='kimono';$('sr').textContent=`${D.g} ${D.m} ${D.f}`}}
 const rnd=(a,b)=>a+Math.random()*(b-a),PINK=[[.95,.45,.52],[.98,.68,.72],[.87,.2,.28]],GOLD=[.88,.67,.24];
