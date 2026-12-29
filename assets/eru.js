@@ -5,7 +5,7 @@
    ・公開前のテスト中は、アドレスの最後に ?eru=1 を付けたときだけ動く（ERU_LIVE を true にすると全員に表示） */
 (function () {
   'use strict';
-  var ERU_LIVE = false;
+  var ERU_LIVE = true;
   if (window.__eru) return; window.__eru = 1;
   var D = document, W = window;
   function store(t, k, v) { try { var s = t === 's' ? sessionStorage : localStorage; if (v === undefined) return s.getItem(k); s.setItem(k, v); } catch (e) { return null; } }
