@@ -26,7 +26,7 @@ if (!is_array($in)) out(['ok' => false, 'error' => 'json'], 400);
 if (!is_dir($PRIV)) { @mkdir($PRIV, 0700, true); @file_put_contents($PRIV . '/.htaccess', "Require all denied\n"); }
 $cfg = is_file($PRIV . '/config.json') ? (json_decode((string)file_get_contents($PRIV . '/config.json'), true) ?: []) : [];
 $cfg += [
-  'api_key' => '', 'api_url' => 'https://api.anthropic.com/v1/messages', 'model' => 'claude-haiku-5-5', 'limit_yen' => 30000, 'stop_ratio' => 0.95, 'yen_per_usd' => 160,
+  'api_key' => '', 'api_url' => 'https://api.anthropic.com/v1/messages', 'model' => 'claude-haiku-5-5', 'limit_yen' => 15000, 'stop_ratio' => 0.95, 'yen_per_usd' => 160,
   // 1百万トークンあたりの料金（ドル）。使うAIの料金表に合わせて config.json で直せる
   'usd_in' => 1.0, 'usd_out' => 5.0, 'usd_cache_read' => 0.10, 'usd_cache_write' => 1.25,
 ];

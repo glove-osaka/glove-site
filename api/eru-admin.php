@@ -84,7 +84,7 @@ if (($_GET['do'] ?? '') === 'csv') {
 }
 
 $use = is_file($PRIV . '/usage-' . $month . '.json') ? (json_decode((string)file_get_contents($PRIV . '/usage-' . $month . '.json'), true) ?: []) : [];
-$lim = (int)($cfg['limit_yen'] ?? 30000);
+$lim = (int)($cfg['limit_yen'] ?? 15000);
 page_head('える 管理');
 echo ($msg ? '<p class="okm">' . h($msg) . '</p>' : '');
 echo '<div class="box"><b>今月（' . h($month) . '）</b>　会話 ' . count(glob($PRIV . '/logs/' . $month . '/*.json') ?: []) . ' 件　／　AIの利用料 約 ' . number_format((float)($use['yen'] ?? 0)) . ' 円（上限 ' . number_format($lim) . ' 円、95%で停止）　／　AI：' . (!empty($cfg['api_key']) ? '<span class="okm">鍵あり</span>' : '<span class="ng">鍵なし（見本モードで動作中）</span>') . '</div>';
