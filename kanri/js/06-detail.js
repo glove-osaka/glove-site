@@ -71,7 +71,7 @@ function render(v,r){var o=r.row,isNew=!o.id,h='',t=TB[v];
  if(t==='staff'&&!isNew)h+=sub('ログインIDとパスワード（担当者のアカウント）','<p class="hint">'+(o.login_id?'今のログインID：<b>'+esc(o.login_id)+'</b>。パスワードを忘れたときは、ここで新しく決め直します。':'まだログインできません。ログインIDとパスワードを決めて「設定する」を押し、本人に伝えてください。')+'</p><div class="grid"><div class="fld"><label for="sLid">ログインID（半角の英字と数字）</label><input type="text" id="sLid" value="'+esc(o.login_id||'')+'" autocapitalize="off" spellcheck="false"></div><div class="fld"><label for="sPw">パスワード（英字と数字をまぜて8文字以上）</label><input type="text" id="sPw" autocomplete="off"></div></div><button type="button" class="small-btn" id="sSet">設定する</button>'+(o.login_id&&isAdm()?' <button type="button" class="small-btn" data-pv="staff">今のパスワードを見る</button><p class="hint" id="pvOut"></p>':'')+(o.ref_code?'<p class="hint">この担当者専用の申し込みページ：<b>'+esc((window.KEIYAKU_SITE_URL||'https://iejimai123.jp/')+'kyoryoku/?r='+o.ref_code)+'</b></p>':''));
  if(t==='staff'&&!isNew&&isAdm()){var cur=String(o.perms||''),L=(OPTS.staffPerms||[]),on=function(p){return cur?(cur!=='none'&&cur.split(',').indexOf(p[0])>=0):p[2]};
   h+=sub('この担当者に使わせる機能（権限）','<p class="hint">印を付けた機能だけを、この担当者が使えます。お客様の相談・取次ぎ・お客様の名簿・担当者の管理・操作の記録は、印に関係なく担当者には見えません。</p><div class="chk">'+L.map(function(p){return '<label><input type="checkbox" class="pmk" value="'+esc(p[0])+'"'+(on(p)?' checked':'')+'> '+esc(p[1])+'</label>'}).join('')+'</div><button type="button" class="small-btn" id="pSet">権限を保存する</button>')}
- if(!isNew&&isAdm()&&t!=='staff')h+='<div class="danger"><button type="button" class="small-btn warn" id="eDel">この記録を消す</button></div>';
+ if(!isNew&&isAdm())h+='<div class="danger"><button type="button" class="small-btn warn" id="eDel">'+({staff:'この担当者を削除する',partner:'この提携先を削除する',case:'この相談の記録を削除する'}[t]||'この記録を消す')+'</button>'+(t==='staff'?'<p class="hint">削除すると、この担当者はログインできなくなります。一時的に止めるだけなら、ログインのパスワードを作り直してください。</p>':t==='partner'?'<p class="hint">削除すると、この提携先はログインできなくなり、一覧からも消えます。元には戻せません。</p>':'')+'</div>';
  showEd(v,h);
  if(t==='partner'){var bx=$('e_partner_categories');pcats(o).forEach(function(x){bnRow(bx,x)});if(!bx.children.length)bnRow(bx)}
  if(t==='case')treeWire('tc');
@@ -116,7 +116,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
  if(b.dataset.invx){api('kanri.invpdf',{id:b.dataset.invx}).then(function(r){dlBlob(r.pdf,'application/pdf',r.filename)}).catch(function(x){$('errE').textContent=x.message})}
  if(b.dataset.kvx){api('admin.view',{id:b.dataset.kvx}).then(function(r){showDoc(r,false)}).catch(function(x){$('errE').textContent=x.message})}
  if(b.id==='sSet'){b.disabled=true;api('kanri.staffpass',{id:CUR.row.id,login_id:$('sLid').value.trim(),pass:$('sPw').value}).then(function(){toast('ログインIDとパスワードを設定しました。本人に伝えてください');openEd('staff',CUR.row.id)}).catch(function(x){$('errE').textContent=x.message;b.disabled=false})}
- if(b.id==='eDel'){if(!confirm('この記録を消しますか？元には戻せません。'))return;var v2=CUR.v;api('kanri.remove',{table:CUR.t,id:CUR.row.id}).then(function(){toast('消しました');closeEd(v2);load(v2)}).catch(function(x){$('errE').textContent=x.message})}
+ if(b.id==='eDel'){var dn=CUR.row.name||CUR.row.company||CUR.row.id;if(!confirm('「'+dn+'」を削除しますか？\n\n元には戻せません。'))return;if(CUR.t!=='ref'&&!confirm('本当に削除してよろしいですか？（もう一度確認しています）'))return;var v2=CUR.v;api('kanri.remove',{table:CUR.t,id:CUR.row.id}).then(function(){toast('消しました');closeEd(v2);load(v2)}).catch(function(x){$('errE').textContent=x.message})}
  if(b.id==='openForm'||b.id==='openForm2'){openForm()}
 });
 
