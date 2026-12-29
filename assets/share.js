@@ -1,4 +1,4 @@
-/* 家じまい123：各カードに「このカードを紹介する」（X・Facebook・Threads・LINE・スマホの共有・リンクのコピー）を付ける 2026-12-30
+/* 家じまい123：各カードに（2026-12-30 改：置き場所をカードごとに決め、ほかのボタンと重なったら自動でよける）「このカードを紹介する」（X・Facebook・Threads・LINE・スマホの共有・リンクのコピー）を付ける 2026-12-30
    ・共有するのはカードの紹介ページ（/カード名/）だけ。受け取った手紙の中身（#以降）は共有しない
    ・作る画面を開いている間（下に「LINEで送る」が出ている間）はかくす */
 (function () {
@@ -20,9 +20,14 @@
     + '#iej-share .gr a,#iej-share .gr button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:0;font:700 14px/1.2 sans-serif;color:#fff;text-decoration:none;cursor:pointer;text-align:center;padding:4px}'
     + '#iej-share .x{background:#000}#iej-share .fb{background:#1877F2}#iej-share .th{background:#101010}#iej-share .ln{background:#06C755}#iej-share .ot{background:#5b6470}#iej-share .cp{background:#1f7a4d}'
     + '#iej-share .cl{display:block;width:100%;margin-top:12px;min-height:46px;border-radius:12px;border:1px solid #ccc;background:#f4f4f4;color:#222;font:700 15px sans-serif;cursor:pointer}';
-  // カードの画面にあるボタンと重ならない位置（ふつうは右上）
-  var POS = { 'neko-mirai': 'right:auto;left:calc(env(safe-area-inset-left,0px) + 10px)', 'kaiun-2027': 'top:calc(env(safe-area-inset-top,0px) + 62px)', 'nenga-neko': 'top:calc(env(safe-area-inset-top,0px) + 62px)', 'nenmatsu-neko': 'top:calc(env(safe-area-inset-top,0px) + 62px)' };
-  if (POS[dir]) css.textContent += '#iej-share-btn{' + POS[dir] + '}';
+  // 置き場所：tl＝左上 tr＝右上 br＝右下 bl＝左下 tc＝上の中央。全カードの各場面で、ほかのボタンと重ならない所を調べて決めた（2026-12-30）
+  var PL = { tl: 'top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);right:auto;bottom:auto;transform:none',
+    tr: 'top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);left:auto;bottom:auto;transform:none',
+    br: 'bottom:calc(env(safe-area-inset-bottom,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);top:auto;left:auto;transform:none',
+    bl: 'bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);top:auto;right:auto;transform:none',
+    tc: 'top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;right:auto;bottom:auto;transform:translateX(-50%)' };
+  var POS = {"ashiato-neko": "bl", "birthday": "tl", "birthday-waltz": "tl", "candle": "br", "hanbun-no-e": "tl", "hatsuhinode-2027": "br", "hitsuji-2027": "br", "hitsuji-nenga": "br", "hoshi-nenga": "tl", "itodenwa": "br", "kaiun-2027": "tl", "keito-hitsuji": "tl", "kinenshashin": "br", "koneko-nenga": "br", "kumori-mado": "tl", "michi-neko": "tl", "mikan": "br", "neko-bijutsukan": "br", "neko-choco": "br", "neko-eki": "tl", "neko-haha": "br", "neko-hashi": "br", "neko-hina": "br", "neko-mamemaki": "br", "neko-mirai": "tl", "neko-naisho": "br", "neko-tegami": "br", "neko-uragawa": "br", "nenga-neko": "br", "nenmatsu-neko": "br", "nidomiru": "br", "okurimono": "br", "otoshimono-neko": "tl", "oyasumi-machi": "tl", "red-thread": "br", "renshu-neko": "tl", "senaka-neko": "tl", "sora-neko": "tc", "thanks-cat": "br", "tobidasu-nenga": "br", "tobira-neko": "bl", "toshikoshi": "tl", "toshikoshi-2026": "br", "ushiromuki-neko": "tl", "xmas": "tl", "xmas-kuma": "tl", "yukidama-hitsuji": "tl"};
+  var first = POS[dir] || 'tl', ORDER = [first].concat(['tl', 'tr', 'br', 'bl', 'tc'].filter(function (k) { return k !== first; })), cur = '';
   D.head.appendChild(css);
   var b = D.createElement('button'); b.type = 'button'; b.id = 'iej-share-btn'; b.setAttribute('aria-label', 'このカードを紹介する');
   b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/></svg>紹介する';
@@ -62,7 +67,29 @@
     }
   });
   // 作る画面（下の「LINEで送る」）が出ている間はかくす
-  function sync() { var bar = D.getElementById('iej-linebar'); var busy = bar && bar.style.display !== 'none' && bar.offsetParent !== null; b.style.display = busy ? 'none' : 'flex'; }
-  function start() { D.body.appendChild(b); D.body.appendChild(sh); sync(); setInterval(sync, 600); }
+  function place(k) { cur = k; b.style.cssText = PL[k] + ';display:flex'; }
+  // ボタンの下に、押せるもの（カードのボタンなど）があるか。画面いっぱいの「タップで開く」は数えない
+  function covered() {
+    var r = b.getBoundingClientRect(); if (!r.width) return false;
+    var vw = innerWidth, vh = innerHeight, pts = [[r.left + 3, r.top + 3], [r.right - 3, r.top + 3], [r.left + 3, r.bottom - 3], [r.right - 3, r.bottom - 3], [(r.left + r.right) / 2, (r.top + r.bottom) / 2]];
+    b.style.visibility = 'hidden';
+    var hit = pts.some(function (p) {
+      var e = D.elementFromPoint(p[0], p[1]); if (!e || sh.contains(e)) return false;
+      var t = e.closest('button,a,input,select,textarea,label,[role=button],[onclick]');
+      return t && !(t.offsetWidth >= vw * 0.9 && t.offsetHeight >= vh * 0.8);
+    });
+    b.style.visibility = ''; return hit;
+  }
+  function sync() {
+    if (sh.classList.contains('on')) return;
+    var bar = D.getElementById('iej-linebar'); var busy = bar && getComputedStyle(bar).display !== 'none' && bar.getClientRects().length > 0;
+    if (busy) { b.style.display = 'none'; return; }
+    if (!cur || b.style.display === 'none') place(cur || first);
+    if (!covered()) return;
+    // 重なったら、空いている角へ移す。どこも空いていなければ、いったんかくす
+    for (var i = 0; i < ORDER.length; i++) { place(ORDER[i]); if (!covered()) return; }
+    b.style.display = 'none';
+  }
+  function start() { D.body.appendChild(b); D.body.appendChild(sh); place(first); sync(); setInterval(sync, 500); }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })();
