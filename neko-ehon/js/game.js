@@ -1,0 +1,21 @@
+/* ゲーム『ふってくる、にぼしを うけとめろ！』 */
+'use strict';
+{
+const t9=NK.t,T=THREE,{wait,tween,until,shot,clamp,rnd,mix}=NK,S=Math.sin,$=i=>document.getElementById(i),TIME=40;
+const DAN=[[0,'はらぺこ みならい','つぎは、みんなの ぶんも とれるかな。'],[12,'にぼし ひろい','ちゃトラが、しっぽを ふっているよ。'],[24,'ざるの めいじん','こんやは、ごちそうだ！'],[38,'むらの だいりょうし','カラスの ひなたちも、おおよろこび。'],[54,'でんせつの うけとめねこ','いけの ぬしが、はくしゅを しています。']];
+NK.game=async()=>{const U=NK.ui,A=NK.audio,B=NK.B,X=NK.story,c=NK.cats;NK.newRun();const run=NK.run();U.clear();U.show('mokujiB',false);U.show('title',false);document.body.classList.add('asobi');A.music('matsuri');Object.values(c).forEach(k=>{k.look=null;k.act=''});shot({x:0,y:1.95,z:2.0,w:5.8,h:5.2,pitch:.24,yaw:0},1);if(B.cur===null)await B.open('mura');else await B.turn('mura');
+  Object.values(c).forEach(k=>{k.on=false;k.moving=0;k.fold=0;k.pose(null).face('normal').snap();k.tiltG.rotation.set(0,0,0);k.tiltG.position.set(0,0,0);k.blob.visible=true;if(k.mochi){k.sqG.remove(k.mochi);k.mochi=null}});B.rise();
+  const k=c.chatora;k.at(0,3.05);k.sc=.86;k.on=true;k.pose({alx:-2.75,arx:-2.75,alz:.12,arz:.12}).face('hunt');['hachi','kuro'].forEach((n,i)=>{const q=c[n];q.at(i?2.6:-2.6,1.55,i?-.4:.4);q.sc=.70;q.on=true;q.act='dance';q.face('happy')});
+  const z=B.zaru();B.G.add(z);z.scale.set(1.05,1,1.05);const zy=1.98;let tx=0,ten=0,ren=0,mx=0,left=TIME,sp=.5,stun=0,L=[];const pool={nibo:[],kin:[],gin:[]};
+  const de=()=>{const r=Math.random(),t=1-left/TIME,kind=r<.70-.10*t?'nibo':r<.90?'kin':'gin';const o=pool[kind].pop()||B.sakana(kind,kind==='nibo'?.50:kind==='kin'?.62:.46);o.kind=kind;o.position.set(rnd(-2.45,2.45),5.4,3.05);o.rotation.set(0,0,rnd(-.6,.6));o.vy=-(1.25+1.5*t+Math.random()*.5);o.vr=(Math.random()-.5)*4;o.visible=true;B.G.add(o);L.push(o)};
+  const hud=()=>{$('gten').textContent=ten;$('gbyo').textContent=Math.ceil(left);$('gren').textContent=ren>=3?t9('{n}れんぞく！',{n:ren}):''};hud();U.show('ghud');U.guide(t9('ゆびで みぎ ひだりに うごかして、\nにぼしを うけとめてね。きんは かたいよ！'));
+  const go=x=>{tx=clamp(NK.unproject(x,innerHeight*.5,3.05).x,-2.5,2.5)};U.drag=(x,y,m)=>{if(m<2)go(x)};const key=e=>{if(e.key==='ArrowLeft')tx=Math.max(-2.5,tx-.45);if(e.key==='ArrowRight')tx=Math.min(2.5,tx+.45)};addEventListener('keydown',key);
+  for(const n of['3','2','1']){$('gren').textContent=n;A.sfx('tick',3);await wait(.75)}$('gren').textContent=t9('それっ！');A.sfx('whistle');wait(2.2).then(()=>{if(run===NK.run())U.show('txt',false)});
+  const pop=(x,y,t,cl)=>{const e=document.createElement('i');e.textContent=t;e.className=cl||'';const p=NK.project(new T.Vector3(x,y,3.3));e.style.left=p.x+'px';e.style.top=p.y+'px';$('ghud').append(e);setTimeout(()=>e.remove(),900)};
+  await until(dt=>{left-=dt;stun=Math.max(0,stun-dt);const o=k.root.position.x;let x=o+(tx-o)*(1-Math.exp(-(stun?2:13)*dt));k.root.position.x=x;k.moving=Math.abs(x-o)/dt>.5&&!stun?2.6:0;k.root.rotation.y=clamp((tx-x)*.9,-.6,.6);z.position.set(x,zy+k.sqG.position.y,3.10);z.rotation.z=clamp((x-tx)*.25,-.3,.3);
+    sp-=dt;if(sp<=0&&left>1.6){de();sp=mix(.88,.40,1-left/TIME)*(.75+Math.random()*.5)}
+    L=L.filter(f=>{const y0=f.position.y;f.position.y+=f.vy*dt;f.rotation.z+=f.vr*dt;const y=f.position.y;if(y0>zy+.32&&y<=zy+.32&&Math.abs(f.position.x-x)<.72){f.visible=false;pool[f.kind].push(f);if(f.kind==='kin'){ren=0;stun=.8;ten=Math.max(0,ten-1);A.sfx('clang');NK.cam.shake=.6;k.face('shock');pop(x,zy+.6,t9('カチン！'),'bad');wait(.7).then(()=>k.face('hunt'))}else{ren++;mx=Math.max(mx,ren);const g=(f.kind==='gin'?3:1)+(ren%5===0?2:0);ten+=g;A.sfx('ting',ren%11);if(ren%5===0)A.sfx('find');pop(x,zy+.6,'+'+g,g>1?'big':'')}return false}
+      if(y<.05){f.visible=false;pool[f.kind].push(f);if(f.kind!=='kin'&&ren){ren=0}return false}return true});hud();return left<=0});
+  removeEventListener('keydown',key);U.drag=null;L.forEach(f=>f.visible=false);k.moving=0;k.face('happy').pose({alx:-2.4,arx:-2.4});A.sfx('chime');$('gren').textContent=t9('おしまい！');await wait(1.1);
+  let best=0;try{best=+localStorage.getItem('eh-best')||0;if(ten>best)localStorage.setItem('eh-best',ten)}catch(e){}const d=DAN.filter(q=>ten>=q[0]).pop();$('gdan').textContent=t9(d[1]);$('gtok').textContent=ten;$('gkoto').textContent=t9(d[2]);$('gbest').textContent=ten>best?t9('さいこう きろく！'):t9('さいこう きろく {n}てん',{n:best});$('gmai').textContent=t9('いちばん つづいた かず {n}',{n:mx});document.body.classList.remove('asobi');U.show('ghud',false);U.show('gkekka')};
+}

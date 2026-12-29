@@ -26,7 +26,8 @@
     br: 'bottom:calc(env(safe-area-inset-bottom,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);top:auto;left:auto;transform:none',
     bl: 'bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);top:auto;right:auto;transform:none',
     tc: 'top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;right:auto;bottom:auto;transform:translateX(-50%)' };
-  var POS = {"ashiato-neko": "bl", "birthday": "tl", "birthday-waltz": "tl", "candle": "br", "hanbun-no-e": "tl", "hatsuhinode-2027": "br", "hitsuji-2027": "br", "hitsuji-nenga": "br", "hoshi-nenga": "tl", "itodenwa": "br", "kaiun-2027": "tl", "keito-hitsuji": "tl", "kinenshashin": "br", "koneko-nenga": "br", "kumori-mado": "tl", "michi-neko": "tl", "mikan": "br", "neko-bijutsukan": "br", "neko-choco": "br", "neko-eki": "tl", "neko-haha": "br", "neko-hashi": "br", "neko-hina": "br", "neko-mamemaki": "br", "neko-mirai": "tl", "neko-naisho": "br", "neko-tegami": "br", "neko-uragawa": "br", "nenga-neko": "br", "nenmatsu-neko": "br", "nidomiru": "br", "okurimono": "br", "otoshimono-neko": "tl", "oyasumi-machi": "tl", "red-thread": "br", "renshu-neko": "tl", "senaka-neko": "tl", "sora-neko": "tc", "thanks-cat": "br", "tobidasu-nenga": "br", "tobira-neko": "bl", "toshikoshi": "tl", "toshikoshi-2026": "br", "ushiromuki-neko": "tl", "xmas": "tl", "xmas-kuma": "tl", "yukidama-hitsuji": "tl"};
+  var POS = {"neko-ehon": "tl", "ashiato-neko": "bl", "birthday": "tl", "birthday-waltz": "tl", "candle": "br", "hanbun-no-e": "tl", "hatsuhinode-2027": "br", "hitsuji-2027": "br", "hitsuji-nenga": "br", "hoshi-nenga": "tl", "itodenwa": "br", "kaiun-2027": "tl", "keito-hitsuji": "tl", "kinenshashin": "br", "koneko-nenga": "br", "kumori-mado": "tl", "michi-neko": "tl", "mikan": "br", "neko-bijutsukan": "br", "neko-choco": "br", "neko-eki": "tl", "neko-haha": "br", "neko-hashi": "br", "neko-hina": "br", "neko-mamemaki": "br", "neko-mirai": "tl", "neko-naisho": "br", "neko-tegami": "br", "neko-uragawa": "br", "nenga-neko": "br", "nenmatsu-neko": "br", "nidomiru": "br", "okurimono": "br", "otoshimono-neko": "tl", "oyasumi-machi": "tl", "red-thread": "br", "renshu-neko": "tl", "senaka-neko": "tl", "sora-neko": "tc", "thanks-cat": "br", "tobidasu-nenga": "br", "tobira-neko": "bl", "toshikoshi": "tl", "toshikoshi-2026": "br", "ushiromuki-neko": "tl", "xmas": "tl", "xmas-kuma": "tl", "yukidama-hitsuji": "tl"};
+  var HIDE = { 'neko-ehon': /(^|\s)(yomu|asobi)(\s|$)/ };
   var first = POS[dir] || 'tl', ORDER = [first].concat(['tl', 'tr', 'br', 'bl', 'tc'].filter(function (k) { return k !== first; })), cur = '';
   D.head.appendChild(css);
   var b = D.createElement('button'); b.type = 'button'; b.id = 'iej-share-btn'; b.setAttribute('aria-label', 'このカードを紹介する');
@@ -83,6 +84,8 @@
   function sync() {
     if (sh.classList.contains('on')) return;
     var bar = D.getElementById('iej-linebar'); var busy = bar && getComputedStyle(bar).display !== 'none' && bar.getClientRects().length > 0;
+    // 物語やゲームの間はかくすカード（表紙の画面だけに出す）
+    if (!busy && HIDE[dir] && HIDE[dir].test(D.body.className)) busy = true;
     if (busy) { b.style.display = 'none'; return; }
     if (!cur || b.style.display === 'none') place(cur || first);
     if (!covered()) return;

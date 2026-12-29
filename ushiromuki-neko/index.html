@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>うしろ向きの猫</title>
+<title>うしろ向きの猫</title><link rel="canonical" href="https://iejimai123.jp/ushiromuki-neko/">
 <meta name="description" content="すねている子猫をつつくと、春夏秋冬の景色が広がり、最後に手紙が届く、さわって楽しむメッセージカード。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="あなたに会いたがっている猫がいます。">
@@ -54,6 +54,6 @@
 <script>/* 家じまい123：アドレスの最後が #make のときは、作る画面をすぐ開く */addEventListener('load',function(){if(location.hash==='#make')setTimeout(function(){var e=document.getElementById('make');if(e)e.click()},400)});</script>
 <script>/* 家じまい123：LINEで送るとき、名前入りの長いリンクを短いリンク（https://iejimai123.jp/s/…）だけにする。あいさつ文はLINEの紹介カードに出る */(function(){var C={},T=null;function find(t){var m=String(t).match(/https:\/\/iejimai123\.jp\/[a-z0-9-]+\/[^\s]*#[^\s]+/);return m?m[0]:null}function parts(href){var u;try{u=new URL(href)}catch(e){return null}if(u.hostname!=='line.me')return null;var text=null,mode='';if(/^\/R\/share/.test(u.pathname)){text=u.searchParams.get('text');mode='share'}else if(/^\/R\/msg\/text\//.test(u.pathname)){try{text=decodeURIComponent(String(href).split('/R/msg/text/?')[1]||'')}catch(e){}mode='msg'}if(!text)return null;var L=find(text);if(!L)return null;var R=text.split(L).join('').replace(/\n{2,}/g,'\n').trim();return{L:L,K:L+'|'+R,R:R,make:function(s){var t=s===L?text:s;return mode==='share'?'https://line.me/R/share?text='+encodeURIComponent(t):'https://line.me/R/msg/text/?'+encodeURIComponent(t)}}}function shorten(p){var L=p.L,K=p.K;if(C[K])return Promise.resolve(C[K]);return Promise.race([fetch('/api/s.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:L,t:p.R})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.url){C[K]=j.url;return j.url}return L}),new Promise(function(res){setTimeout(function(){res(L)},2500)})]).catch(function(){return L})}var O=window.open;function go(href,tab){var p=parts(href);if(!p)return false;if(C[p.K]){var h=p.make(C[p.K]);if(tab)O.call(window,h,'_blank','noopener');else location.href=h;return true}shorten(p).then(function(s){location.href=p.make(s)});return true}window.open=function(u){if(typeof u==='string'&&/^https:\/\/line\.me\/R\//.test(u)&&parts(u)){go(u,true);return null}return O.apply(window,arguments)};window.iejLineGo=function(u){if(!go(u,false))location.href=u};document.addEventListener('click',function(e){if(e.defaultPrevented)return;var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||!parts(a.href))return;e.preventDefault();go(a.href,true)},false);function pre(a){var p=parts(a.href);if(p)shorten(p)}document.addEventListener('pointerdown',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(a)pre(a)},true);try{new MutationObserver(function(ms){clearTimeout(T);T=setTimeout(function(){document.querySelectorAll('a[href^="https://line.me/R/"]').forEach(function(a){if(a.offsetParent)pre(a)})},1500)}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['href','hidden','class']})}catch(e){}})();</script>
 <script src="/assets/minna.js?v=20261229a" defer></script>
-<script src="/assets/share.js?v=20261230b" defer></script>
+<script src="/assets/share.js?v=20261230c" defer></script>
 </body>
 </html>

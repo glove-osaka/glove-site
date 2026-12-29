@@ -105,6 +105,9 @@ CARDS = [
  dict(id='mirai', ln=('ロング', 'じっくり遊ぶ物語'), href='../neko-mirai/', make='../neko-mirai/#make', img='mirai', name='未来から届いた、一通の手紙。', kind='itsudemo', tag='お礼・お祝い・記念日・応援', s=None, e=None,
       desc='10年後の消印の手紙が届きました。6匹の猫と謎を解いて、あなたあての言葉を受け取る物語。全10章、結末は7つ。',
       facts=['途中でやめても続きから', '手紙だけなら、すぐ読める', '曲と動画あり']),
+ dict(id='ehon1', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon/', make='../neko-ehon/#make', img='ehon1', name='ねこの動くえほん 第1話『金のさかなと、ちいさなうそ』', kind='itsudemo', tag='仲直り・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='さわると動く、飛び出す絵本。12匹のねこが、「ごめんなさい」と言う勇気のお話をお届けします。13の言葉で読めます。',
+      facts=['さわると動く', '13の言葉', 'ミニゲーム付き']),
  dict(id='tantei', ln=('ロング', '約7分'), href='../neko-tantei/', make='../neko-tantei/#make', img='tantei', name='6匹の探偵団 第1話『消えた、大きな鯛』', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='大きな鯛が、消えました。犯人は、6匹の猫の中にいます。話を聞き、虫めがねで調べて、うそを見破ってください。宙に舞った小物を指で回すと、犯人の姿と、送り主のお名前が浮かび上がります。',
       facts=['謎解きつき', 'みんなに送るも選べる', '曲あり']),
@@ -169,7 +172,7 @@ E = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').
 
 def card_li(c):
     if c['make']:
-        btn = '<a class="p" href="%s" data-card="%s">見る</a><a class="s" href="%s" data-card="%s">作って送る</a>' % (c['href'], c['id'], c['make'], c['id'])
+        btn = '<a class="p" href="%s" data-card="%s">%s</a><a class="s" href="%s" data-card="%s">%s</a>' % (c['href'], c['id'], c.get('bp', '見る'), c['make'], c['id'], c.get('bs', '作って送る'))
     else:
         btn = '<a class="p" href="%s" data-card="%s">見る・カードを作る</a>' % (c['href'], c['id'])
     season = (' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else '') + ' data-sr="%s"' % SERIES_OF.get(c['id'], 'hoka')
@@ -250,8 +253,8 @@ JS = '''<script>
 })();
 </script>'''
 
-SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('hoka', 'そのほか')]
-SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6',
+SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('ehon', 'ねこの動くえほん'), ('hoka', 'そのほか')]
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
