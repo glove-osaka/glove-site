@@ -64,7 +64,8 @@
         '<details><summary>支払いを記録する</summary><div class="fld"><label for="agYm">対象の月</label><input type="text" id="agYm" value="' + new Date().toISOString().slice(0, 7) + '"></div><div class="fld"><label for="agAmt">支払った金額（円）</label><input type="text" id="agAmt" value="' + (c.unpaid || '') + '"></div><div class="fld"><label for="agMemo">メモ</label><input type="text" id="agMemo"></div><div class="btns"><button type="button" class="btn" id="agPay">記録する</button></div></details>' +
         '<h3>振込先</h3><p>' + (a.bank ? esc(a.bank).replace(/\n/g, '<br>') : '<span class="hint">未登録（代理店ページからも入れられます）</span>') + '</p>' +
         '<h3>代理店契約書</h3><p>「電子契約」のタブから、ひな形「' + (isT ? '提携店紹介代理店契約書' : '顧客紹介代理店契約書') + '」を選んで送ってください。 <button type="button" class="small-btn" id="agK">電子契約を開く</button></p>' +
-        (a.memo ? '<h3>社内メモ</h3><p>' + esc(a.memo).replace(/\n/g, '<br>') + '</p>' : '');
+        (a.memo ? '<h3>社内メモ</h3><p>' + esc(a.memo).replace(/\n/g, '<br>') + '</p>' : '') +
+        '<h3>代理店の削除</h3><p class="hint">一時的に止めるだけなら「内容を直す」で状態を「停止」にしてください（記録は残り、ログインだけできなくなります）。削除すると代理店の登録は元に戻せません。紹介の記録と支払いの記録は消えずに残ります。</p><div class="btns"><button type="button" class="btn o" id="agDel" style="color:#B3261E;border-color:#B3261E">この代理店を削除する</button></div>';
       open(a.name, h);
       $g('agEdit').onclick = function () { form(a); };
       if ($g('agPv')) $g('agPv').onclick = function () { api('kanri.passview', { kind: 'agent', id: a.id }).then(function (x) { $g('agPvOut').textContent = 'パスワード：' + (x.pass || '（控えなし）'); }).catch(derr); };
@@ -74,6 +75,13 @@
       $g('agPay').onclick = function () { var b = this; b.disabled = true; api('kanri.agentPay', { id: a.id, ym: $g('agYm').value, amount: $g('agAmt').value, memo: $g('agMemo').value }).then(function () { load(); view(a.id); }).catch(derr).then(function () { b.disabled = false; }); };
       $g('agBody').querySelectorAll('[data-paycancel]').forEach(function (b) { b.onclick = function () { if (!confirm('この支払いの記録を取り消しますか？')) return; api('kanri.agentPay', { id: a.id, cancel: b.dataset.paycancel }).then(function () { load(); view(a.id); }).catch(derr); }; });
       $g('agK').onclick = function () { close(); go('keiyaku'); };
+      $g('agDel').onclick = function () {
+        var b = this, warn = (c.count ? '\n\nこの代理店には紹介が ' + c.count + ' 件あります。' : '') + (c.unpaid ? '\n未払いの報酬が ' + yen(c.unpaid) + ' 残っています。' : '');
+        if (!confirm('代理店「' + a.name + '」を削除しますか？' + warn + '\n\n削除すると元に戻せません。')) return;
+        if ((c.count || c.unpaid) && !confirm('本当に削除してよろしいですか？（もう一度確認しています）')) return;
+        b.disabled = true;
+        api('kanri.remove', { table: 'agent', id: a.id }).then(function () { close(); load(); if (window.toast) toast('代理店を削除しました'); }).catch(function (x) { derr(x); b.disabled = false; });
+      };
     }).catch(function (x) { $g('agErr').textContent = x.message; });
   }
   function alertBox(t) { var p = document.createElement('p'); p.className = 'note'; p.style.whiteSpace = 'pre-wrap'; p.textContent = t; $g('agBody').insertBefore(p, $g('agBody').firstChild); }
