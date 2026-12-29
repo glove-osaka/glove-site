@@ -641,7 +641,7 @@ function admPset(v){const P=S.partners||{};
 let GL=[],CANDS=[]; /* 候補企業の早見表は、運営でログインしたときだけサーバーから受け取ります */
 function glance(o){const n=(o.name||"").toLowerCase();const g=GL.find(x=>n.startsWith(x[0].toLowerCase())||n.includes(x[0].toLowerCase()));
   const y=parseInt(String(o.founded||"").slice(0,4));const age=y>1800?(new Date().getFullYear()-y)+"年":"不明";
-  return g?{role:g[1],ind:g[2],one:g[3],pos:g[4],diff:g[5],age,ceoAge:o.ceoAge||"不明"}:{role:o.role||"未判定",ind:o.ind||"",one:o.biz||"",pos:o.pos||"未判定",diff:o.diff||"未判定",age,ceoAge:o.ceoAge||"不明"}}
+  return g?{role:g[1],ind:g[2],one:g[3],pos:g[4],diff:g[5],age,ceoAge:o.ceoAge||"不明"}:{role:o.role||"未判定",ind:o.ind||"",one:o.biz||"",pos:o.pos||({A:"高",B:"中",C:"低"})[o.prio]||"未判定",diff:o.diff||"未判定",age,ceoAge:o.ceoAge||"不明"}}
 /* 国ごとの送り方の決まり（初回メール） */
 const RULE={"日本":["ok","会社が仕事用に公表しているアドレスなら送れます（特定電子メール法）。送り主の名前・住所・配信停止の方法を入れ、公表先に「営業メールお断り」とあれば送りません。"],"韓国":["ng","事前の同意がない相手には送れません。展示会・紹介・相手からの問い合わせを待つ方法で進めます。"],"インド":["ng","同意が前提の国です。いきなりのメールは避け、紹介や相手からの問い合わせで進めます。"],"アラブ首長国連邦":["ng","メールでの営業は事前の同意が前提です（消費者保護法・通信規制庁の規則）。一斉送信はせず、ドバイの創業パートナーの紹介、展示会、相手からの問い合わせで進めます。"],"ドイツ":["ng","会社あてでも事前の同意が必要です。"],
  "アメリカ":["ok","本文の最後に「配信停止の方法」と「会社の住所」を必ず入れます。"],"シンガポール":["ok","件名の最初に <ADV> を付け、配信停止の方法を入れます。"],"カナダ":["ok","相手が公表しているアドレスで、受信お断りの表示がない場合のみ。配信停止の方法を入れます。"],"イギリス":["ok","会社あて（個人事業主を除く）なら送れます。送り主の名前と配信停止の方法を入れます。"],"オーストラリア":["ok","相手が目立つ形で公表している業務用アドレスで、相手の仕事に関係する内容の場合のみ。送り主の名前と配信停止の方法を入れます。"]};
@@ -651,13 +651,42 @@ const pill=(t,good)=>`<span class="pill ${good?"ok":"ng"}" style="white-space:no
 /* ===== 運営：候補企業の台帳 ===== */
 const PF=[["founded","設立"],["biz","事業内容"],["channels","販路"],["strengths","得意分野"],["record","実績"],["ceo","代表者"],["ceoAge","代表者の年齢"]];
 let FLT={r:"",i:"",p:"",c:""};
+/* 台帳の早見（数字とグラフ） */
+const indN=s=>String(s||"").replace(/^リユース：/,"").replace(/（[^）]*）$/,"").trim()||"不明";
+function candDash(L){
+  const mail=o=>/@/.test(o.email||"");const cs=S.cases||[];
+  const stOf=k=>{const c=cs.filter(c=>c.to===k);return c.length?Math.max(...c.map(c=>c.st)):-1};
+  const okSend=o=>mail(o)&&!o.optout&&o.pub!==false&&rule(o.country)[0]==="ok";
+  const n=L.length,nm=L.filter(([,o])=>mail(o)).length,nok=L.filter(([,o])=>okSend(o)).length,
+   nsent=L.filter(([k])=>stOf(k)>=1).length,nrep=L.filter(([k])=>stOf(k)>=2).length,ndeal=L.filter(([k])=>stOf(k)>=5).length,nopt=L.filter(([,o])=>o.optout).length;
+  const pct=(a,b)=>b?Math.round(a*100/b):0;
+  const tile=(num,lab,sub)=>`<div style="background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 16px"><div style="font-size:28px;font-weight:800;color:var(--head);line-height:1.1">${num.toLocaleString()}</div><div style="font-size:13px;margin-top:4px">${lab}</div>${sub?`<div class="note" style="font-size:12px">${sub}</div>`:""}</div>`;
+  const group=(f)=>{const m={};L.forEach(([k,o])=>{const g=f(k,o);if(!g)return;m[g]=m[g]||{n:0,m:0};m[g].n++;if(mail(o))m[g].m++});return Object.entries(m).sort((a,b)=>b[1].n-a[1].n)};
+  const bars=(title,rows,key,cur,note)=>{const mx=Math.max(1,...rows.map(([,v])=>v.n));return `<div style="background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 16px"><h3 style="margin:0 0 4px;font-size:15px">${title}</h3>${note?`<p class="note" style="margin:0 0 8px;font-size:12px">${note}</p>`:""}${rows.map(([lab,v])=>`<button type="button" data-cf="${key}" data-cv="${esc(lab)}" title="押すと、この条件で一覧を絞ります" style="display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:8px;align-items:center;width:100%;background:${cur===lab?"rgba(255,140,40,.12)":"none"};border:0;border-radius:8px;padding:3px 4px;color:inherit;cursor:pointer;text-align:left;font:inherit;font-size:13px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(lab)}</span><span style="height:12px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;display:flex"><span style="width:${v.m*100/mx}%;background:var(--or)"></span><span style="width:${(v.n-v.m)*100/mx}%;background:rgba(255,140,40,.35)"></span></span><b style="font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right">${v.n}</b></button>`).join("")}</div>`};
+  const steps=[["まだ連絡していない",L.filter(([k])=>stOf(k)<0).length],["依頼の預かり",L.filter(([k])=>stOf(k)===0).length],["打診中",L.filter(([k])=>stOf(k)===1).length],["返信あり",L.filter(([k])=>stOf(k)===2).length],["交渉中",L.filter(([k])=>stOf(k)===3).length],["契約手続き",L.filter(([k])=>stOf(k)===4).length],["提携成立",L.filter(([k])=>stOf(k)>=5).length]];
+  const smx=Math.max(1,...steps.map(s=>s[1]));
+  const funnel=`<div style="background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 16px"><h3 style="margin:0 0 8px;font-size:15px">連絡の進み具合</h3>${steps.map(([l,c])=>`<div style="display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:8px;align-items:center;font-size:13px;padding:3px 4px"><span>${l}</span><span style="height:12px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden"><span style="display:block;height:100%;width:${c*100/smx}%;background:${l==="まだ連絡していない"?"rgba(255,255,255,.35)":"var(--or)"}"></span></span><b style="min-width:3.2em;text-align:right">${c}</b></div>`).join("")}</div>`;
+  const posOrder=["高","中","低","未判定"];
+  const posRows=group((k,o)=>glance(o).pos).sort((a,b)=>posOrder.indexOf(a[0])-posOrder.indexOf(b[0]));
+  const ai=group((k,o)=>{const m=String(o.memo||"").match(/集めたAI：([^；]+)/);return m?m[1]:"以前の台帳"});
+  return `<div class="card" style="margin-bottom:18px"><h2>台帳の早見</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr));gap:10px;margin:10px 0 16px">
+   ${tile(n,"候補企業の数","サイトのトップに出している数")}${tile(nm,"メールが分かる",pct(nm,n)+"%")}${tile(nok,"いま送ってよい会社","メールあり・国の決まりで可・お断りなし")}${tile(nsent,"連絡した",pct(nsent,nok)+"%（送ってよい会社のうち）")}${tile(nrep,"返信があった",pct(nrep,nsent)+"%（連絡した会社のうち）")}${tile(ndeal,"提携成立","")}${tile(nopt,"配信停止","")}</div>
+  <p class="note" style="margin:0 0 10px">グラフの濃いオレンジはメールが分かる会社、薄いオレンジはメールが分からない会社です。棒を押すと、下の一覧をその条件で絞れます（もう一度押すと元に戻ります）。</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px">
+   ${bars("国ごと",group((k,o)=>o.country||"不明"),"c",FLT.c)}
+   ${bars("業種ごと",group((k,o)=>indN(glance(o).ind)),"i",FLT.i)}
+   ${bars("提携への前向きさ",posRows,"p",FLT.p,"公開情報やリストの優先度（A＝高・B＝中・C＝低）からの推定です")}
+   ${funnel}
+   ${bars("集めたAIごと",ai,"",null,"リストを作ったAIの内訳です")}
+  </div></div>`}
 function admCands(v){
   const L=Object.entries(S.orgs).filter(([,o])=>!o.member);
-  const LF=L.filter(([,o])=>{const g=glance(o);return(!FLT.r||g.role===FLT.r)&&(!FLT.i||g.ind===FLT.i)&&(!FLT.p||g.pos===FLT.p)&&(!FLT.c||o.country===FLT.c)}).sort((a,b)=>"高中低未".indexOf(glance(a[1]).pos[0])-"高中低未".indexOf(glance(b[1]).pos[0]));
-  v.innerHTML=`<div class="card" style="margin-bottom:18px"><h2>候補企業の台帳</h2><p class="note">ネット上で見つけた、メールアドレスが分かる会社です。サイトには公開しません。会社が自分で公表しているアドレスだけを登録し、出どころのページも残します。</p>
+  const LF=L.filter(([,o])=>{const g=glance(o);return(!FLT.r||g.role===FLT.r)&&(!FLT.i||indN(g.ind)===FLT.i)&&(!FLT.p||g.pos===FLT.p)&&(!FLT.c||o.country===FLT.c)}).sort((a,b)=>"高中低未".indexOf(glance(a[1]).pos[0])-"高中低未".indexOf(glance(b[1]).pos[0]));
+  v.innerHTML=candDash(L)+`<div class="card" style="margin-bottom:18px" id="candList"><h2>候補企業の台帳</h2><p class="note">ネット上で見つけた、メールアドレスが分かる会社です。サイトには公開しません。会社が自分で公表しているアドレスだけを登録し、出どころのページも残します。</p>
   <div class="f2" style="margin:10px 0 14px">
    <div><label for="fr">取引の型で絞る</label><select id="fr"><option value="">すべて</option>${[...new Set(L.map(([,o])=>glance(o).role))].map(x=>`<option ${FLT.r===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
-   <div><label for="fi">業種で絞る</label><select id="fi"><option value="">すべて</option>${[...new Set(L.map(([,o])=>glance(o).ind))].map(x=>`<option ${FLT.i===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+   <div><label for="fi">業種で絞る</label><select id="fi"><option value="">すべて</option>${[...new Set(L.map(([,o])=>indN(glance(o).ind)))].sort().map(x=>`<option ${FLT.i===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
    <div><label for="fp">提携への前向きさ</label><select id="fp"><option value="">すべて</option>${["高","中","低"].map(x=>`<option ${FLT.p===x?"selected":""}>${x}</option>`).join("")}</select></div>
    <div><label for="fc">国で絞る</label><select id="fc"><option value="">すべて</option>${[...new Set(L.map(([,o])=>o.country))].map(x=>`<option ${FLT.c===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div></div>
   <p class="note">${LF.length}社を表示中（全${L.length}社）。「前向きさ」と「難易度」は公開情報からの推定です。</p>
@@ -678,6 +707,7 @@ function admCands(v){
   <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="bp" style="width:18px;min-height:18px;height:18px;accent-color:var(--or)">すべて会社が自分で公表しているアドレスで、「営業メールお断り」の表示がないことを確認した</label>
   <button class="btn" id="badd" style="margin-top:10px">まとめて追加する</button> <span class="note" id="bres"></span></div>`;
   [["#fr","r"],["#fi","i"],["#fp","p"],["#fc","c"]].forEach(([id,f])=>$(id).onchange=e=>{FLT[f]=e.target.value;draw()});
+  v.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{const f=b.dataset.cf;if(!f)return;FLT[f]=FLT[f]===b.dataset.cv?"":b.dataset.cv;draw();setTimeout(()=>{const el=document.getElementById("candList");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},50)});
   document.querySelectorAll(".aim").forEach(b=>b.onclick=()=>aiMail(b.dataset.k));
   $("#badd").onclick=()=>{let n=0,skip=0;const have=new Set(Object.values(S.orgs).map(o=>o.email.toLowerCase()));
     $("#bulk").value.split(/\r?\n/).forEach((ln,i)=>{const f=(ln.includes("\t")?ln.split("\t"):ln.split(",")).map(x=>x.trim());if(f.length<5||!/\S+@\S+\.\S+/.test(f[4])||have.has(f[4].toLowerCase())){if(ln.trim())skip++;return}
