@@ -28,6 +28,10 @@ Header set Cache-Control "max-age=604800"
 <FilesMatch "\.(css|js)$">
 Header set Cache-Control "max-age=86400"
 </FilesMatch>
+# 全カード共通の部品（紹介する・みんなに送る）は、直したらすぐ届くよう毎回確かめる
+<FilesMatch "^(share|minna)\.js$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
 # ページ本体（HTML）は毎回新しいか確かめる（直した内容がすぐ出るように）
 <FilesMatch "\.html?$">
 Header set Cache-Control "no-cache"
