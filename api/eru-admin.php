@@ -5,7 +5,7 @@
 declare(strict_types=1);
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
-const SETUP_HASH = '7e3c6515b9c61cebe9b0ecd68984a577ca47b6040642a1ede93ea93e8a05f7c2';
+const SETUP_HASH = 'd3eefde2103218c151c6e134f20c47373cf6ce27292e939b5ca0fb08c901042b';
 $PRIV = dirname(__DIR__, 2) . '/.eru_private';
 if (!is_dir($PRIV)) { @mkdir($PRIV, 0700, true); @file_put_contents($PRIV . '/.htaccess', "Require all denied\n"); }
 $CF = $PRIV . '/config.json';
@@ -22,7 +22,7 @@ if ($post && !hash_equals($csrf, (string)($_POST['csrf'] ?? ''))) { http_respons
 /* ---- 初回の設定 ---- */
 if (empty($cfg['admin_hash'])) {
   if ($post && ($_POST['do'] ?? '') === 'setup') {
-    $code = trim((string)($_POST['code'] ?? ''));
+    $code = strtoupper(preg_replace('/\s+/u', '', mb_convert_kana((string)($_POST['code'] ?? ''), 'as')));
     $pw = (string)($_POST['pw'] ?? '');
     if (!hash_equals(SETUP_HASH, hash('sha256', $code))) $msg = '設定用の番号がちがいます。';
     elseif (mb_strlen($pw) < 8) $msg = '合言葉は8文字以上にしてください。';
