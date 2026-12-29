@@ -105,6 +105,9 @@ CARDS = [
  dict(id='mirai', ln=('ロング', 'じっくり遊ぶ物語'), href='../neko-mirai/', make='../neko-mirai/#make', img='mirai', name='未来から届いた、一通の手紙。', kind='itsudemo', tag='お礼・お祝い・記念日・応援', s=None, e=None,
       desc='10年後の消印の手紙が届きました。6匹の猫と謎を解いて、あなたあての言葉を受け取る物語。全10章、結末は7つ。',
       facts=['途中でやめても続きから', '手紙だけなら、すぐ読める', '曲と動画あり']),
+ dict(id='eki', ln=('ロング', '約7分（手紙だけなら、すぐ読める）'), href='../neko-eki/', make='../neko-eki/#make', img='eki', name='一日だけ、開く駅', kind='itsudemo', tag='お礼・仲直り・卒業・年末年始のあいさつ', s=None, e=None,
+      desc='言えなかった言葉が、列車に乗りに来る駅。6匹の猫と切符を集めると、夜空にあなたの名前が浮かびます。ミニゲーム付き。',
+      facts=['途中でやめても続きから', '手紙だけなら、すぐ読める', 'みんなに送るも選べる']),
  dict(id='hashi', ln=('ミドル', '約1分20秒'), href='../neko-hashi/', make='../neko-hashi/#make', img='hashi', name='昼の3匹と、夜の3匹', kind='itsudemo', tag='いつでも・二人で完成', s=None, e=None,
       desc='二人で完成させるカード。あなたが橋を半分かけて、のこりの半分は、受け取った人がかけます。',
       facts=['お返事で橋がつながる', '名前と文面を入れて送れる', '曲あり']),
@@ -245,7 +248,7 @@ JS = '''<script>
 </script>'''
 
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('hoka', 'そのほか')]
-SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6',
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',

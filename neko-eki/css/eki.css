@@ -1,0 +1,41 @@
+/* この作品だけの見た目 */
+[hidden]{display:none!important}
+#masu{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));z-index:6;pointer-events:none;background:#fff8e4;color:#3a2414;border-radius:16px;padding:10px 16px 14px;text-align:center;box-shadow:0 6px 24px #0007}
+#masu p{margin:0 0 8px;font:600 18px/1.4 "NK Klee",serif;white-space:nowrap}#masu div{display:flex;gap:7px;justify-content:center}
+#masu b{width:46px;height:46px;border-radius:10px;border:2px dashed #b98a4a;font:600 28px/42px "NK Klee",serif;color:#8a2f1a;box-sizing:border-box}
+#masu b.now{border:3px solid #d8622a;line-height:40px;background:#fff}#masu b.got{border-style:solid;background:#ffe6a8}
+#load #hajime{margin-top:22px;font:500 21px/1 "NK Kiwi",sans-serif;color:#3a2414;background:#ffe2a0;border:0;border-radius:32px;padding:20px 38px;min-height:62px;box-shadow:0 6px 20px #0008}
+#load.ok .lb0{display:none}#load.ok p{display:none}
+@media(orientation:landscape) and (max-height:520px){#masu{top:8px;padding:6px 14px 8px}#masu p{display:inline-block;margin:0 10px 4px 0;font-size:16px}#masu div{display:inline-flex}#masu b{width:36px;height:36px;font-size:22px;line-height:32px}#masu b.now{line-height:30px}}
+#menu{background:linear-gradient(transparent 20%,#140a06e6 62%)}
+#menu .mb p{font-size:17px}
+#rosen{position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + env(safe-area-inset-top));z-index:6;touch-action:none;filter:drop-shadow(0 6px 18px #0008)}
+@media(orientation:landscape){#rosen{top:8px}}
+.m3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#menu .m3 button{padding:0 4px;font-size:16px;min-width:0}
+#load #at{display:block!important;margin:18px 0 0;font:600 18px/1.5 "NK Klee",serif;color:#ffe9c0;max-width:88vw}
+#load #at[hidden]{display:none!important}
+#load #tsuzuki{margin-top:14px;font:500 17px/1 "NK Kiwi",sans-serif;color:#ffe9c0;background:none;border:2px solid #c79a52;border-radius:28px;padding:16px 26px;min-height:52px}
+#menu .ml{margin:4px 0 0;font-size:15px!important;opacity:.85}#menu .m3 button{min-height:48px;font-size:15px}
+@media(orientation:landscape) and (max-height:520px){#menu{background:linear-gradient(270deg,#140a06e6 44%,transparent 66%)}#menu .mb{gap:7px}#menu .mb button{min-height:44px}}
+#load #at{white-space:pre-line;text-align:center}
+/* ゲーム */
+#ghud{position:fixed;inset:0;z-index:6;pointer-events:none;font-family:"NK Kiwi",sans-serif;color:#fff}
+#ghud p{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));margin:0;display:flex;gap:8px;font-size:16px}#ghud p span{background:#1c1208d9;border:2px solid #c79a52;border-radius:22px;padding:7px 14px;white-space:nowrap}#ghud p b{font-size:24px;color:#ffe08a;font-weight:500;display:inline-block;min-width:1.2em;text-align:center}
+#ghud.last p span:first-child{background:#a8261f;border-color:#ffd98a}
+#ghud em{position:absolute;left:16px;top:calc(66px + env(safe-area-inset-top));font-style:normal;font-size:17px;color:#fff3c8;text-shadow:0 0 6px #000,0 1px 3px #000}
+#ghud i{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-size:30px;color:#fff;text-shadow:0 0 5px #7a3a00,0 2px 6px #7a3a00,0 0 2px #7a3a00;animation:pun .9s ease-out both;white-space:nowrap}#ghud i.g{font-size:42px;color:#ffe45e}#ghud i.s{font-size:20px}#ghud i.m{color:#ffb0a0;font-size:36px}
+@keyframes pun{0%{opacity:0;margin-top:14px}18%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-46px}}
+#gkekka{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top));transform:translateX(-50%);z-index:8;width:min(86vw,360px);box-sizing:border-box;background:#fff6e0;color:#3a2414;border-radius:22px;border:3px solid #c79a52;padding:16px 18px 18px;text-align:center;font-family:"NK Kiwi",sans-serif;box-shadow:0 10px 34px #0009}
+#gkekka p{margin:4px 0;font-size:16px}#gkekka h2{margin:2px 0;font-size:31px;font-weight:500;color:#a8261f}#gkekka .kp{font-size:20px}#gkekka .kp b{font-size:44px;font-weight:500}#gkekka div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#gkekka button{font:500 18px/1 "NK Kiwi",sans-serif;min-height:52px;border-radius:26px;border:2px solid #b98a4a;background:#fff;color:#3a2414}#gkekka button.pri{background:#c4342c;border-color:#c4342c;color:#fff}
+@media(orientation:landscape) and (max-height:520px){#gkekka{left:auto;right:16px;top:58px;transform:none;padding:8px 14px 12px}#gkekka h2{font-size:24px}#gkekka .kp b{font-size:30px}#gkekka p{margin:1px 0;font-size:15px}#gkekka div{margin-top:6px}}
+#gkekka #gkoto{background:#fff;border-radius:14px;padding:9px 10px;margin:10px 0 0;white-space:pre-line;line-height:1.5}
+#gkekka h2{text-align:center;white-space:nowrap}
+@media(orientation:landscape) and (max-height:520px){#gkekka{width:290px;right:10px}#gkekka #gkoto{padding:4px 8px;margin:4px 0 0}#gkekka button{min-height:46px}}
+@media(max-height:600px) and (orientation:portrait){#gkekka{top:62px;padding:10px 14px 12px}#gkekka .kp b{font-size:34px}#gkekka h2{font-size:26px}}
+@media(max-height:600px) and (orientation:portrait){#gkekka .kk,#gkekka #gmai{display:none}#gkekka #gkoto{margin-top:6px;padding:6px}}
+/* ひとりに／みんなに */
+#his [aria-checked=true],#wd [aria-checked=true]{background:#8a4a1c;border-color:#8a4a1c;color:#fff6e2}
+#wd{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 14px;border-radius:26px;overflow:hidden;border:2px solid #cfa468}
+#wd button{border:0;background:#fffaf0;min-height:50px;font-size:16px}
+#wd{margin-bottom:14px}#minna{margin:0 0 6px;font-size:15px;line-height:1.7}#fse{margin:6px 0 0;color:#a8261f;font-size:15px}#fse:empty{display:none}
+#fse{white-space:pre-line}

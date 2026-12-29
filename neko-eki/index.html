@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>一日だけ、開く駅</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="言えなかった言葉が、列車に乗りに来る駅。6匹の猫と、あなたあての言葉を受け取る物語です。登録もログインもいりません。">
+<link rel="canonical" href="https://iejimai123.jp/neko-eki/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/neko-eki/">
+<meta property="og:title" content="あなたあての言葉が、駅に届きました">
+<meta property="og:description" content="一日だけ開く駅で、6匹の猫が待っています。">
+<meta property="og:image" content="https://iejimai123.jp/neko-eki/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#05060c">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/eki.css">
+<!-- 家じまい123：利用数の計測（名前などが入る # 以降は送らない） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNP2M55C5M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SNP2M55C5M",{page_location:location.origin+location.pathname+location.search.replace(/[?&]ag=[^&]*/,""),page_title:document.title});gtag("event","card_open",{card:"neko-eki",received:/^#c-/.test(location.hash)?"yes":"no",make:location.hash==="#make"?"yes":"no"});document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a,button");if(a&&/LINE/.test(a.textContent||""))gtag("event","card_line",{card:"neko-eki"});},true);</script>
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="一日だけ開く駅の物語。画面の物を押すと進みます。"></canvas>
+<div id="vig" aria-hidden="true"></div>
+<header id="title" hidden><p class="en">6匹の猫と、言えなかった言葉</p><h1>一日だけ、<br>開く駅</h1></header>
+<div id="cap" role="status" aria-live="polite"></div>
+<div id="bub" role="status" aria-live="polite"><b></b></div>
+<div id="ring" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 48 48"><path d="M24 44c-9 0-13-5-13-12 0-6 6-11 13-11s13 5 13 11c0 7-4 12-13 12z"/><ellipse cx="8" cy="21" rx="5" ry="7" transform="rotate(-24 8 21)"/><ellipse cx="18" cy="11" rx="5" ry="7.5"/><ellipse cx="30" cy="11" rx="5" ry="7.5"/><ellipse cx="40" cy="21" rx="5" ry="7" transform="rotate(24 40 21)"/></svg></div>
+<div id="fade" class="on" aria-hidden="true"></div>
+<canvas id="rosen" hidden aria-label="線路の図。丸い所を押すと、橋がかかります"></canvas><div id="masu" hidden aria-live="polite"></div>
+<section id="letter" hidden aria-label="手紙">
+  <div class="env"><div class="eback"></div><div class="esheet"></div><div class="efront"><span id="envto"></span></div><div class="eflap"></div><div class="eseal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40c-8 0-11-4-11-10 0-5 5-9 11-9s11 4 11 9c0 6-3 10-11 10z"/><ellipse cx="11" cy="21" rx="4" ry="5.5"/><ellipse cx="19" cy="13" rx="4" ry="6"/><ellipse cx="29" cy="13" rx="4" ry="6"/><ellipse cx="37" cy="21" rx="4" ry="5.5"/></svg></div></div>
+  <div id="pbox" tabindex="0"><div id="paper" class="paper"></div></div>
+</section>
+<button id="read" type="button" hidden>つづきを見る</button>
+
+<div id="ghud" hidden aria-live="off"><p><span>のこり <b id="gbyo">45</b> 秒</span><span><b id="gten">0</b> 点</span></p><em id="gren"></em></div><section id="gkekka" hidden><p class="kk">あなたは……</p><h2 id="gdan"></h2><p class="kp"><b id="gtok">0</b> 点</p><p id="gbest"></p><p id="gmai"></p><p id="gkoto"></p><div><button id="gmou" type="button" class="pri">もう一回</button><button id="gowa" type="button">おわる</button></div></section><section id="menu" hidden><div class="mb"><h2>一日だけ、開く駅</h2><p>言いそびれた言葉は、ありませんか。</p><button id="m1" type="button" class="pri">手紙を作って、だれかに送る</button><button id="m8" type="button" class="asobu">ゲームで遊ぶ『いそげ！ 切符きり』</button><button id="m0" type="button">手紙を、もう一度読む</button><p class="ml">もう一度見る</p><div class="m3"><button id="m5" type="button">最初から</button><button id="m2" type="button">傘</button><button id="m3" type="button">手袋</button><button id="m4" type="button">時計</button><button id="m6" type="button">最後の列車</button><button id="m7" type="button">発車</button></div></div></section>
+<form id="form" hidden novalidate>
+  <div class="fw">
+    <div class="fh"><h2>手紙を作る</h2><button id="fx" type="button" aria-label="閉じる">閉じる</button></div>
+    <p class="fi">相手を選んで、送るだけ。<br>6匹の駅員が、あなたの言葉を届けます。</p>
+    <h3 class="fn" id="tl"><i>1</i>だれに送りますか</h3><div id="wd" role="radiogroup" aria-label="送り方"><button id="wd1" type="button" role="radio">ひとりに送る</button><button id="wd2" type="button" role="radio">みんなに送る</button></div><p id="minna" hidden>同じ手紙を、何人にも送れます。<br>相手の名前は、入れなくて大丈夫です。</p><div id="types" role="radiogroup" aria-labelledby="tl"></div>
+    <h3 class="fn"><i>2</i>お名前<em id="namaeE">なくても送れます</em></h3>
+    <div class="nm" id="aite"><div><label for="fr">相手のお名前</label><input id="fr" maxlength="20" autocomplete="off" placeholder="なければ「あなた」"></div><div class="yb"><label for="fh">呼び方</label><select id="fh"><option value="0">さん</option><option value="1">様</option><option value="2">ちゃん</option><option value="3">くん</option><option value="4">そのまま</option></select></div></div>
+    <label for="fs">あなたのお名前</label><input id="fs" maxlength="20" autocomplete="off" placeholder="なければ「わたし」"><p id="fse" role="status"></p>
+    <h3 class="fn"><i>3</i>手紙の文章</h3>
+    <div id="md" role="radiogroup" aria-label="文章の作り方"><button id="md1" type="button" role="radio">おまかせの文章</button><button id="md2" type="button" role="radio">自分で書く</button></div>
+    <div id="bbox"><div class="bk"><p id="bh"></p><p id="bt"></p></div><div class="tm"><button id="bka" type="button" class="sub">ほかの文章にする</button><button id="bnao" type="button" class="sub">この文章を直す</button></div></div>
+    <div id="jbox" hidden><label for="fm">自由に書いてください<em id="cnt"></em></label><textarea id="fm" rows="10" maxlength="300"></textarea></div>
+    <label for="fa">ひとこと書きたす<em>なくても送れます</em><em id="cna"></em></label><textarea id="fa" rows="3" maxlength="300" placeholder="例：今度の休みに、会いに行くね。"></textarea>
+    <details id="more"><summary><span id="mores">お祝いや記念日の手紙にする</span></summary><div id="his" role="radiogroup" aria-label="お祝いや記念日"></div>
+    <label>記念日の日付<em>なくても送れます</em></label><div class="kd"><select id="fk1" aria-label="記念日の月"></select><select id="fk2" aria-label="記念日の日"></select></div><p id="fke" role="status"></p></details>
+    <div class="send"><h3 class="fn"><i>4</i>送る</h3><p id="matome"></p>
+    <p id="koko">いまは確認用の画面です。サイトに置くまで、このリンクは開けません。</p>
+    <div class="sb"><a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bshare" type="button">そのほかの方法で送る</button></div>
+    <p id="st" role="status" aria-live="polite"></p>
+    <input id="url" readonly aria-label="手紙のリンク">
+    <div class="tm"><button id="bmi" type="button" class="sub" disabled>届く手紙を見る</button><button id="btry" type="button" class="sub" disabled>物語の最初から見る</button></div>
+    <p class="note">お名前と文章は、このリンクの中にだけ入ります。サーバーには保存せず、ほかへも送りません。<b>リンクを知っている人は、だれでも内容を見られます。</b>住所や電話番号などは書かないでください。</p></div>
+  </div>
+  <div class="ft9"><button id="bmi2" type="button" disabled>手紙を見る</button><a id="bmail2">メール</a><a id="bline2" class="line" target="_blank" rel="noopener">LINEで送る</a></div>
+</form>
+<div id="top"><button id="skip" type="button" hidden>手紙を読む</button><button id="snd" type="button" aria-label="音量"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button><div id="vbox" hidden><input id="vol" type="range" min="0" max="100" aria-label="音の大きさ"><button id="mute" type="button">消音</button></div></div>
+<section id="fb" hidden><h2>お届け物です</h2><p>お使いの画面では物語を動かせなかったため、手紙をそのままお届けします。</p><button id="fbgo" type="button">手紙を開く</button></section>
+<div id="load"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 6h14l2 11 8 3 9-7 10 10-7 9 3 8 11 2v14l-11 2-3 8 7 9-10 10-9-7-8 3-2 11H43l-2-11-8-3-9 7-10-10 7-9-3-8-11-2V42l11-2 3-8-7-9 10-10 9 7 8-3zM50 34a16 16 0 100 32 16 16 0 000-32z"/></svg><p>駅を、開けています</p><div class="lb0"><i id="lp"></i></div><p id="at" hidden></p><button id="hajime" type="button" hidden>駅へ 行く</button><button id="tsuzuki" type="button" hidden>さっきの つづきから</button></div>
+<script src="vendor/three.min.js"></script>
+<script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/bun.js"></script><script src="js/pics.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/stage.js"></script><script src="js/ui.js"></script><script src="js/story.js"></script><script src="js/card.js"></script><script src="js/main.js"></script>
+<script>/* 家じまい123：作成画面を開いている間、画面の一番下に「LINEで送る」を常に出す */(function(){var bar=document.createElement('a');bar.id='iej-linebar';bar.textContent='LINEで送る';bar.target='_blank';bar.rel='noopener';bar.href='#';bar.setAttribute('role','button');bar.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:2147483000;width:min(92vw,420px);min-height:54px;box-sizing:border-box;padding:16px 10px;border-radius:14px;background:#06C755;color:#fff;text-align:center;text-decoration:none;font:700 18px/1.2 sans-serif;letter-spacing:.06em;box-shadow:0 6px 20px rgba(0,0,0,.35);display:none;cursor:pointer;-webkit-tap-highlight-color:transparent';function real(){var L=document.querySelectorAll('a,button');for(var i=0;i<L.length;i++){var e=L[i];if(e===bar||!/LINE/.test(e.textContent)||e.closest('[hidden]'))continue;if(!e.closest('form,#sheet,#make,#form,#m-form,.sheet,dialog'))continue;var r=e.getBoundingClientRect();if(r.width>0&&r.height>0)return e}return null}bar.addEventListener('click',function(ev){var e=real();if(!e){ev.preventDefault();return}if(e.tagName==='A'){var h=e.getAttribute('href');if(!h||h==='#'){ev.preventDefault();e.click();return}bar.href=e.href;if(typeof e.onclick==='function'){e.onclick(ev)}}else{ev.preventDefault();e.click()}});function tick(){var e=real(),show=false;if(e){var r=e.getBoundingClientRect();show=r.top>innerHeight-70||r.bottom<0;if(e.tagName==='A'&&e.href)bar.href=e.href}bar.style.display=show?'block':'none'}function add(){if(!bar.parentNode&&document.body)document.body.appendChild(bar)}document.addEventListener('DOMContentLoaded',add);add();setInterval(tick,300);addEventListener('scroll',tick,true);addEventListener('input',function(){setTimeout(tick,0)},true)})();</script><script>/* 家じまい123：LINEで送るとき、名前入りの長いリンクを短いリンク（https://iejimai123.jp/s/…）だけにする。あいさつ文はLINEの紹介カードに出る */(function(){var C={},T=null;function find(t){var m=String(t).match(/https:\/\/iejimai123\.jp\/[a-z0-9-]+\/[^\s]*#[^\s]+/);return m?m[0]:null}function parts(href){var u;try{u=new URL(href)}catch(e){return null}if(u.hostname!=='line.me')return null;var text=null,mode='';if(/^\/R\/share/.test(u.pathname)){text=u.searchParams.get('text');mode='share'}else if(/^\/R\/msg\/text\//.test(u.pathname)){try{text=decodeURIComponent(String(href).split('/R/msg/text/?')[1]||'')}catch(e){}mode='msg'}if(!text)return null;var L=find(text);if(!L)return null;var R=text.split(L).join('').replace(/\n{2,}/g,'\n').trim();return{L:L,K:L+'|'+R,R:R,make:function(s){var t=s===L?text:s;return mode==='share'?'https://line.me/R/share?text='+encodeURIComponent(t):'https://line.me/R/msg/text/?'+encodeURIComponent(t)}}}function shorten(p){var L=p.L,K=p.K;if(C[K])return Promise.resolve(C[K]);return Promise.race([fetch('/api/s.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:L,t:p.R})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok&&j.url){C[K]=j.url;return j.url}return L}),new Promise(function(res){setTimeout(function(){res(L)},2500)})]).catch(function(){return L})}var O=window.open;function go(href,tab){var p=parts(href);if(!p)return false;if(C[p.K]){var h=p.make(C[p.K]);if(tab)O.call(window,h,'_blank','noopener');else location.href=h;return true}shorten(p).then(function(s){location.href=p.make(s)});return true}window.open=function(u){if(typeof u==='string'&&/^https:\/\/line\.me\/R\//.test(u)&&parts(u)){go(u,true);return null}return O.apply(window,arguments)};window.iejLineGo=function(u){if(!go(u,false))location.href=u};document.addEventListener('click',function(e){if(e.defaultPrevented)return;var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(!a||!parts(a.href))return;e.preventDefault();go(a.href,true)},false);function pre(a){var p=parts(a.href);if(p)shorten(p)}document.addEventListener('pointerdown',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://line.me/R/"]');if(a)pre(a)},true);try{new MutationObserver(function(ms){clearTimeout(T);T=setTimeout(function(){document.querySelectorAll('a[href^="https://line.me/R/"]').forEach(function(a){if(a.offsetParent)pre(a)})},1500)}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['href','hidden','class']})}catch(e){}})();</script>
+</body>
+</html>
