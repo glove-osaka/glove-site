@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/font/mincho-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=1225">
 <!-- 家じまい123：利用数の計測（名前などが入る # 以降は送らない） -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNP2M55C5M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SNP2M55C5M",{page_location:location.origin+location.pathname+location.search.replace(/[?&]ag=[^&]*/,""),page_title:document.title});gtag("event","card_open",{card:"kaiun-2027",received:/^#c-/.test(location.hash)?"yes":"no",make:location.hash==="#make"?"yes":"no"});document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a,button");if(a&&/LINE/.test(a.textContent||""))gtag("event","card_line",{card:"kaiun-2027"});},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNP2M55C5M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SNP2M55C5M",{page_location:location.origin+location.pathname+location.search.replace(/[?&]ag=[^&]*/,""),page_title:document.title});gtag("event","card_open",{card:"kaiun-2027",received:(location.hash.length>2&&!/^#(make|mihon|test)$/.test(location.hash))?"yes":"no",make:location.hash==="#make"?"yes":"no"});document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a,button");if(a&&/LINE/.test(a.textContent||""))gtag("event","card_line",{card:"kaiun-2027"});},true);</script>
 </head>
 <body>
 <main id="stage" aria-label="開運 ― 2027　Web年賀状">
@@ -106,7 +106,7 @@
   <h3>送る</h3>
   <div class="sb"><a id="bline" class="pri" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bshare" type="button">ほかの方法で送る</button></div>
   <p id="st" role="status" aria-live="polite"></p>
-  <p class="note">お名前と一言は、送るリンクの中にだけ入ります。どこにも保存されません。リンクを知っている人は内容を見られるので、住所や電話番号は書かないでください。</p>
+  <p class="note">お名前と一言は、送るリンクの中にだけ入ります。リンクを知っている人は内容を見られるので、住所や電話番号は書かないでください。</p>
   <p class="note">喪中の方には、寒中見舞いが選べる<a id="others" target="_blank" rel="noopener">ほかのカード</a>をお使いください。</p>
 </div></form>
 <div id="rotate">縦向きでご覧ください。</div>

@@ -42,9 +42,6 @@ CARDS = [
  dict(id='tobidasu', ln=('ショート', '約35秒'), href='../tobidasu-nenga/#mihon', make='../tobidasu-nenga/#make', img='tobidasu', name='町が飛び出す年賀状', kind='nenmatsu', tag='年賀状・お正月', s=(1, 1), e=(1, 15),
       desc='水引をほどくと、雪の町が立体で立ち上がります。羊がともした灯りが相手のお名前になり、初日の出とともにお手紙が届きます。送る相手に合わせた文例つきです。',
       facts=['触れるのは2回', '相手に合わせた文例つき', 'お返しも送れる']),
- dict(id='keito', ln=('ショート', '約30秒'), href='../keito-hitsuji/', make='../keito-hitsuji/', img='keito', name='毛糸をほどく年賀状', kind='nenmatsu', tag='年賀状・お正月', s=(1, 1), e=(1, 15),
-      desc='眠っている羊を起こすと、毛糸で相手のお名前を編んでくれます。毛糸の端を引くとするするほどけて、年賀状が現れます。文例は14種類の相手別。だれでも名前を入れて送れます。',
-      facts=['触れるのは2回', '文例は14種類の相手別', '開くとすぐ作る画面']),
  dict(id='h2027', ln=('ミドル', '約1分'), href='../hitsuji-2027/#mihon', make='../hitsuji-2027/#make', img='h2027', name='羊2027匹の年賀はがき', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
       desc='おもちを引っぱると、羊がはがきを突き破って大脱走。数えるうちに2027匹に増え、空から見ると相手のお名前に。笑える年賀はがきです。文例は16種類の相手に48通り。',
       facts=['おもちを引っぱって進む', '文例は16種類の相手に48通り', 'お返しも作れる']),
@@ -203,7 +200,7 @@ SCENES = [('親へ', '離れて暮らす両親に、一年の「ありがとう�
           ('友人・仕事の仲間へ', '年末のごあいさつや、助けてもらったお礼に。')]
 FAQ = [('本当に無料ですか？', 'はい。どなたでも無料で、何回でも使えます。お金がかかることはありません。'),
        ('登録やアプリは必要ですか？', 'いりません。送る人も受け取る人も、スマホやパソコンのブラウザで開くだけです。'),
-       ('入れた名前やメッセージは保存されますか？', '保存しません。名前とメッセージは、送るリンクの中にだけ入ります。リンクを知っている人は内容を見られるので、住所や電話番号は書かないでください。'),
+       ('入れた名前やメッセージは、だれが見られますか？', '名前とメッセージは、送るリンクの中に入ります。リンクを知っている人は内容を見られるので、住所や電話番号は書かないでください。'),
        ('音が出ません。', '画面を一度タップすると曲が流れる作りです。iPhoneはマナーモードだと音が出ないことがあります。音量と、カード右上の音のボタンもお確かめください。'),
        ('LINEで送るにはどうすればよいですか？', 'カードを作ったあとに出る「LINEで送る」を押すと、送る相手を選べます。リンクをコピーして、メールやメッセージに貼ることもできます。')]
 
@@ -296,7 +293,7 @@ SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma',
 SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon', 'ehon6': 'ehon', 'ehon7': 'ehon', 'ehon8': 'ehon', 'uranai': 'neko6', 'juni1': 'neko6', 'juni2': 'neko6', 'juni3': 'neko6', 'juni4': 'neko6', 'juni5': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
-             'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
+             'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
              'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
 
 def build():
@@ -321,7 +318,7 @@ def build():
             '<nav aria-label="現在地"><ol class="crumbs"><li><a href="../">トップ</a></li><li aria-current="page">無料で使えるカード</li></ol></nav>'
             '<h1>大切な人に、「ありがとう」を届けるカード</h1>'
             '<p class="lead2">いつもそばにいてくれる人に、遠くで暮らす家族に。言葉にしにくい感謝の気持ちを、動くカードにのせて届けませんか。家じまい123から、どなたでも自由に使えるカードをご用意しました。</p>'
-            '<ul class="cd-pts"><li>無料</li><li>登録・ログイン不要</li><li>LINE・メールで送れる</li><li>名前は保存しません</li></ul></div></div></section>')
+            '<ul class="cd-pts"><li>無料</li><li>登録・ログイン不要</li><li>LINE・メールで送れる</li></ul></div></div></section>')
     cards = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="sec-h"><h2>カードを選ぶ</h2><p>季節やお相手に合わせて選べます。「作って送る」から、名前とメッセージを入れられます。</p></div>'
              '<div class="cd-fl" role="group" aria-label="カードの種類で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', n) for k, n in FILTERS) + '</div>'
              '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
@@ -333,7 +330,7 @@ def build():
              '<li><b>カードを選ぶ</b><span>上の一覧から、送りたいカードを選んで開きます。</span></li>'
              '<li><b>名前とメッセージを入れる</b><span>送る人と受け取る人の名前、メッセージを入れます。カードによっては、見本の文から選ぶこともできます。</span></li>'
              '<li><b>LINE・メールで送る</b><span>できたリンクを送ります。受け取った人は、開くだけでカードが始まります。</span></li></ol>'
-             '<div class="sec-h" style="margin-top:40px"><h2>安心してお使いください</h2></div><ul class="cd-ok"><li>どなたでも無料、何回でも</li><li>登録・ログイン・アプリは不要</li><li>名前とメッセージは保存しません</li><li>スマホでもパソコンでも見られます</li></ul></div></section>')
+             '<div class="sec-h" style="margin-top:40px"><h2>安心してお使いください</h2></div><ul class="cd-ok"><li>どなたでも無料、何回でも</li><li>登録・ログイン・アプリは不要</li><li>スマホでもパソコンでも見られます</li></ul></div></section>')
     faq = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>よくある質問</h2></div><div class="faq-list">'
            + ''.join('<details class="blk"><summary><h3 style="font-size:1.05rem;margin:0;display:inline">%s</h3></summary><div class="blk-b"><p>%s</p></div></details>' % (E(q), E(a)) for q, a in FAQ) + '</div></div></section>')
     share_txt = '大切な人に「ありがとう」を届ける無料カード https://iejimai123.jp/cards/'

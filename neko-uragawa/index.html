@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/style.css">
 <!-- 家じまい123：利用数の計測（名前などが入る # 以降は送らない） -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNP2M55C5M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SNP2M55C5M",{page_location:location.origin+location.pathname+location.search.replace(/[?&]ag=[^&]*/,""),page_title:document.title});gtag("event","card_open",{card:"neko-uragawa",received:/^#c-/.test(location.hash)?"yes":"no",make:location.hash==="#make"?"yes":"no"});document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a,button");if(a&&/LINE/.test(a.textContent||""))gtag("event","card_line",{card:"neko-uragawa"});},true);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNP2M55C5M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-SNP2M55C5M",{page_location:location.origin+location.pathname+location.search.replace(/[?&]ag=[^&]*/,""),page_title:document.title});gtag("event","card_open",{card:"neko-uragawa",received:(location.hash.length>2&&!/^#(make|mihon|test)$/.test(location.hash))?"yes":"no",make:location.hash==="#make"?"yes":"no"});document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a,button");if(a&&/LINE/.test(a.textContent||""))gtag("event","card_line",{card:"neko-uragawa"});},true);</script>
 </head>
 <body>
 <canvas id="stage" tabindex="0" aria-label="カードのうらがわの物語。画面のはしをめくったり、文字をなぞったりすると進みます。"></canvas>
@@ -64,7 +64,7 @@
     <div class="sb"><a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bshare" type="button">そのほかの方法で送る</button></div>
     <p id="st" role="status" aria-live="polite"></p>
     <input id="url" readonly aria-label="カードのリンク">
-    <p class="note">お名前と文章は、このリンクの中にだけ入ります。サーバーには保存せず、ほかへも送りません。リンクを知っている人は内容を見られますので、住所や電話番号などは書かないでください。</p></div>
+    <p class="note">お名前と文章は、このリンクの中にだけ入ります。リンクを知っている人は内容を見られますので、住所や電話番号などは書かないでください。</p></div>
   </div>
 </form>
 

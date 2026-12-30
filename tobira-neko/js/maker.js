@@ -30,7 +30,7 @@ window.CardMaker = (function () {
       var c = el("button", { type: "button", className: "sub", text: "リンクをコピー" }); c.onclick = function () { window.cardCopy(made); c.textContent = "コピーしました"; setTimeout(function () { c.textContent = "リンクをコピー"; }, 1800); };
       out.appendChild(el("h2", { text: x.to ? x.to + (x.honor ? " " + x.honor : "") + " へのカードができました" : "カードができました" })); out.appendChild(u);
       out.appendChild(el("div", { className: "row" }, [el("a", { className: "line", href: "https://line.me/R/share?text=" + encodeURIComponent(T.share + "\n" + made), target: "_blank", rel: "noopener", text: "LINEで送る" }), c]));
-      out.appendChild(el("p", { className: "note", text: "宛名と文章は、このリンクの中だけに入り、サイトには保存されません。リンクを知っている人は読めます。" })); out.hidden = false; out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      out.appendChild(el("p", { className: "note", text: "宛名と文章は、このリンクの中に入ります。リンクを知っている人は読めます。" })); out.hidden = false; out.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
     var pv = el("button", { type: "button", className: "sub", text: "プレビュー" }), mk = el("button", { type: "button", className: "main", text: "LINEで送る" }); pv.onclick = function () { if (!bad()) preview(now()); }; mk.onclick = function () { if (bad()) return; make(); var T = window.CARDS[now().card].text; window.open("https://line.me/R/share?text=" + encodeURIComponent(T.share + "\n" + made), "_blank", "noopener"); };
     drawTypes(); drawLook();
