@@ -5,7 +5,7 @@ $b=body(); $who=me(); if(!($who&&$who['role']==='admin') && !admin_ok($b['key']?
 $a=$b['action']??'';
 if($a==='ping'){ cfg(); out(['ok'=>true,'limit'=>(int)(cfg()['daily_limit']??20),'from'=>cfg()['from'],'days'=>cfg()['followup_days']??[3,7,14]]); }
 if($a==='send'){
-  foreach(['case','to','subject','body'] as $k) if(empty($b[$k])) out(['error'=>"$k がありません"],400);
+  foreach(['case','to','subject','body'] as $k) if(empty($b[$k])) out(['error'=>(['case'=>'相談','to'=>'送り先','subject'=>'件名','body'=>'本文'][$k]).'がありません'],400);
   if(!filter_var($b['to'],FILTER_VALIDATE_EMAIL)) out(['error'=>'宛先のアドレスが正しくありません'],400);
   $id=preg_replace('/[^A-Za-z0-9-]/','',$b['case']);
   $r=lockrun(function()use($b,$id){ $d=load();
