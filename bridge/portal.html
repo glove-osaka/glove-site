@@ -650,7 +650,7 @@ const pill=(t,good)=>`<span class="pill ${good?"ok":"ng"}" style="white-space:no
 
 /* ===== 運営：候補企業の台帳 ===== */
 const PF=[["founded","設立"],["biz","事業内容"],["channels","販路"],["strengths","得意分野"],["record","実績"],["ceo","代表者"],["ceoAge","代表者の年齢"]];
-let FLT={r:"",i:"",p:"",c:""};
+let FLT={r:"",i:"",p:"",c:"",q:""};
 /* 台帳の早見（数字とグラフ） */
 const indN=s=>String(s||"").replace(/^リユース：/,"").replace(/（[^）]*）$/,"").trim()||"不明";
 function candDash(L){
@@ -678,18 +678,19 @@ function candDash(L){
    ${bars("業種ごと",group((k,o)=>indN(glance(o).ind)),"i",FLT.i)}
    ${bars("提携への前向きさ",posRows,"p",FLT.p,"公開情報やリストの優先度（A＝高・B＝中・C＝低）からの推定です")}
    ${funnel}
+   ${bars("依頼ごと",group((k,o)=>o.req||"依頼なし（一般の台帳）"),"q",FLT.q,"取引先探しの依頼を受けて集めた会社の内訳です")}
    ${bars("集めたAIごと",ai,"",null,"リストを作ったAIの内訳です")}
   </div></div>`}
 function admCands(v){
   const L=Object.entries(S.orgs).filter(([,o])=>!o.member);
-  const LF=L.filter(([,o])=>{const g=glance(o);return(!FLT.r||g.role===FLT.r)&&(!FLT.i||indN(g.ind)===FLT.i)&&(!FLT.p||g.pos===FLT.p)&&(!FLT.c||o.country===FLT.c)}).sort((a,b)=>"高中低未".indexOf(glance(a[1]).pos[0])-"高中低未".indexOf(glance(b[1]).pos[0]));
+  const LF=L.filter(([,o])=>{const g=glance(o);return(!FLT.r||g.role===FLT.r)&&(!FLT.i||indN(g.ind)===FLT.i)&&(!FLT.p||g.pos===FLT.p)&&(!FLT.c||o.country===FLT.c)&&(!FLT.q||(o.req||"依頼なし（一般の台帳）")===FLT.q)}).sort((a,b)=>"高中低未".indexOf(glance(a[1]).pos[0])-"高中低未".indexOf(glance(b[1]).pos[0]));
   v.innerHTML=candDash(L)+`<div class="card" style="margin-bottom:18px" id="candList"><h2>候補企業の台帳</h2><p class="note">ネット上で見つけた、メールアドレスが分かる会社です。サイトには公開しません。会社が自分で公表しているアドレスだけを登録し、出どころのページも残します。</p>
   <div class="f2" style="margin:10px 0 14px">
    <div><label for="fr">取引の型で絞る</label><select id="fr"><option value="">すべて</option>${[...new Set(L.map(([,o])=>glance(o).role))].map(x=>`<option ${FLT.r===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
    <div><label for="fi">業種で絞る</label><select id="fi"><option value="">すべて</option>${[...new Set(L.map(([,o])=>indN(glance(o).ind)))].sort().map(x=>`<option ${FLT.i===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
    <div><label for="fp">提携への前向きさ</label><select id="fp"><option value="">すべて</option>${["高","中","低"].map(x=>`<option ${FLT.p===x?"selected":""}>${x}</option>`).join("")}</select></div>
    <div><label for="fc">国で絞る</label><select id="fc"><option value="">すべて</option>${[...new Set(L.map(([,o])=>o.country))].map(x=>`<option ${FLT.c===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div></div>
-  <p class="note">${LF.length}社を表示中（全${L.length}社）。「前向きさ」と「難易度」は公開情報からの推定です。</p>
+  <p class="note">${FLT.q?`<b>${esc(FLT.q)}</b> で絞り込み中（<a href="#" id="fqx">解除</a>）。`:""}${LF.length}社を表示中（全${L.length}社）。「前向きさ」と「難易度」は公開情報からの推定です。</p>
   <table class="stack"><thead><tr><th>会社名・何をしている会社か</th><th>取引の型</th><th>業種</th><th>創業から</th><th>社長の年齢</th><th>前向きさ</th><th>難易度</th><th>国・メール</th><th></th></tr></thead><tbody>${LF.map(([k,o])=>{const g=glance(o);return `<tr><td data-l="会社名">${esc(o.name)}<br><b style="font-size:13px">${esc(g.one)}</b>${PF.some(([f])=>o[f])?`<details style="margin-top:6px"><summary class="note" style="cursor:pointer">会社の詳しい情報</summary><div style="font-size:13px;margin-top:6px">${PF.filter(([f])=>o[f]).map(([f,l])=>`<div><span class="note">${l}：</span>${esc(o[f])}</div>`).join("")}<div class="note">${esc(o.memo||"")}</div></div></details>`:""}</td>
    <td data-l="取引の型">${pill(g.role,/仕入れ|両方/.test(g.role))}</td><td data-l="業種">${esc(g.ind)}</td><td data-l="創業から">${esc(g.age)}</td><td data-l="社長の年齢">${esc(g.ceoAge)}</td>
    <td data-l="前向きさ">${pill(g.pos,g.pos==="高")}</td><td data-l="難易度">${pill(g.diff,/^易/.test(g.diff))}</td>
@@ -707,6 +708,7 @@ function admCands(v){
   <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="bp" style="width:18px;min-height:18px;height:18px;accent-color:var(--or)">すべて会社が自分で公表しているアドレスで、「営業メールお断り」の表示がないことを確認した</label>
   <button class="btn" id="badd" style="margin-top:10px">まとめて追加する</button> <span class="note" id="bres"></span></div>`;
   [["#fr","r"],["#fi","i"],["#fp","p"],["#fc","c"]].forEach(([id,f])=>$(id).onchange=e=>{FLT[f]=e.target.value;draw()});
+  {const x=document.getElementById("fqx");if(x)x.onclick=e=>{e.preventDefault();FLT.q="";draw()}}
   v.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{const f=b.dataset.cf;if(!f)return;FLT[f]=FLT[f]===b.dataset.cv?"":b.dataset.cv;draw();setTimeout(()=>{const el=document.getElementById("candList");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},50)});
   document.querySelectorAll(".aim").forEach(b=>b.onclick=()=>aiMail(b.dataset.k));
   $("#badd").onclick=()=>{let n=0,skip=0;const have=new Set(Object.values(S.orgs).map(o=>o.email.toLowerCase()));
