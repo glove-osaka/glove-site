@@ -8,7 +8,7 @@ const fallback=()=>{NK.dead=true;$('load').hidden=true;for(const i of['title','t
 try{await NK.initLang();NK.card.init();/* 届いた絵本：自分で選んだことがなければ、子ども向けの用件（お子さん・お孫さん・園や学校）はひらがな、ほかは漢字入りで始める */if(!NK.yomiSet&&NK.card.made&&![0,1,5].includes(NK.card.data.t))await NK.setYomi('k');bar(14);await Promise.race([Promise.all([document.fonts.load('40px "NK Kiwi"',NK.EP.title+'団'),document.fonts.load('600 20px "NK Klee"')]),new Promise(r=>setTimeout(r,6000))]).catch(()=>{});bar(30);await raf();
   NK.init($('stage'));NK.makeTextures();B.init();bar(42);await raf();NK.makeCats();bar(74);await raf()}catch(e){console.error(e);fallback();return}
 X.setup();U.bind($('stage'));
-const pad=()=>{const t=innerWidth>innerHeight;document.body.classList.toggle('yoko',t);NK.pad={top:t?46:58,bottom:t?Math.min(150,innerHeight*.26):Math.max(178,Math.min(216,innerHeight*.262))};document.documentElement.style.setProperty('--pb',NK.pad.bottom+'px')};
+const pad=()=>{const t=innerWidth>innerHeight;document.body.classList.toggle('yoko',t);NK.pad={top:t?46:58,bottom:t?Math.min(160,innerHeight*.33):Math.max(178,Math.min(216,innerHeight*.262))};document.documentElement.style.setProperty('--pb',NK.pad.bottom+'px')};
 const resize=()=>{pad();NK.resize()};resize();let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(resize,60)});$('stage').addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
 /* ── 言葉の切りかえ ── */
 const YO=[];const kotoba=()=>{NK.apply();for(const e of YO){e.hidden=NK.lang!=='ja';for(const b of e.children)b.setAttribute('aria-checked',b.dataset.y===NK.yomi)}for(const b of $('mkL').children)b.textContent=`${+b.dataset.i+1}　${NK.t(b.p.n)}`;NK.card.kotoba();NK.hyoushi&&NK.hyoushi()};

@@ -1,0 +1,15 @@
+/* ゲーム『ろっぴき リズム！』：落ちてくる音符が輪に重なったら、そのねこを押す */
+'use strict';
+{
+const T=THREE,{clamp,rnd,mix,wait}=NK,F=NK.FD,me=NK.me,mt=NK.mt,PI=Math.PI,N=['hachi','shiro','chatora'],XX=[-1.65,0,1.65],COL=['#e07ab0','#5fb870','#f2a03a'],YR=1.72,TOP=5.0,ZZ=3.5;let L,sp,pool,wa,last;
+const mk=i=>{const g=new T.Group(),m=mt(COL[i],{emissive:COL[i],emissiveIntensity:.35});const b=me(new T.SphereGeometry(.20,16,12),m,g);b.scale.set(1.2,.92,.6);me(new T.CylinderGeometry(.03,.03,.62,8),m,g,.20,.32);me(new T.BoxGeometry(.24,.10,.05),m,g,.31,.60);return g};
+const utsu=(i,g)=>{const A=NK.audio,k=NK.cats[N[i]];k.hopUp(.22,.28);last[i]=1;let b=null,d=9;for(const q of L)if(q.i===i&&Math.abs(q.position.y-YR)<d){d=Math.abs(q.position.y-YR);b=q}if(b&&d<.62){b.visible=false;L.splice(L.indexOf(b),1);pool[i].push(b);const v=g.yoshi(d<.26?2:1);g.pop(XX[i],2.5,ZZ,NK.t(d<.26?'ぴったり！':'いいね！'),d<.26?'big':'');A.sfx(i===0?'thud':i===1?'tile':'whistle',g.ren%8);k.face('happy');if(g.ren%10===0)['saba','boss','kuro','mike'].forEach((n,j)=>wait(j*.06).then(()=>NK.cats[n].hopUp(.35,.35)))}else{A.sfx('clack');if(g.ren>0)g.pop(XX[i],2.5,ZZ,NK.t('おっと！'),'bad');g.ren=0}};
+NK.game=()=>NK.GM({sp:'butai',shot:{x:0,y:1.95,z:2.4,w:5.4,h:5.2,pitch:.14,yaw:0},time:40,music:'hatsu',guide:'おんぷが わに かさなったら、\nその ねこを さわってね。',
+ dan:[[0,'おんがくたい みならい','だいじょうぶ、おとは たのしいよ。'],[18,'リズム じょうず','ハチワレが、しっぽで ひょうしを とって いるよ。'],[40,'えんそうの めいじん','かいじょうが、ゆれて います！'],[64,'まちの おおスター','アンコール、アンコール！'],[90,'でんせつの おんがくねこ','よぞらの ほしまで、おどりだしました。']],
+ init(g){L=[];pool=[[],[],[]];sp=.7;last=[0,0,0];N.forEach((n,i)=>{const k=g.put(n,XX[i],3.2,0,0,.80);NK.H.nose(k,NK.GAKKI[['taiko','mokkin','rappa'][i]](),.6,.62,.86);k.face('happy')});[['saba',-2.3],['boss',-.8],['kuro',.8],['mike',2.3]].forEach(([n,x])=>{const k=g.put(n,x,1.55,0,0,.76);k.act='dance';k.face('happy')});wa=XX.map((x,i)=>{const o=new T.Mesh(new T.TorusGeometry(.36,.035,8,40),new T.MeshBasicMaterial({color:COL[i],depthTest:false,transparent:true}));o.position.set(x,YR,ZZ);o.renderOrder=6;NK.B.G.add(o);return o})},
+ drag(x,y,m,g){if(m!==0||g.left<=0)return;let b=0,d=1e9;XX.forEach((q,i)=>{const p=NK.project(new T.Vector3(q,1.4,ZZ));if(Math.abs(p.x-x)<d){d=Math.abs(p.x-x);b=i}});utsu(b,g)},
+ key(k,g){const i=['ArrowLeft','ArrowDown','ArrowRight'].indexOf(k);if(i<0)return false;utsu(i,g);return true},
+ step(dt,g){const t=1-g.left/g.time,v=mix(1.55,2.35,t);sp-=dt;if(sp<=0&&g.left>2.2){const i=Math.floor(Math.random()*3),add=j=>{const q=pool[j].pop()||mk(j);q.i=j;q.visible=true;q.position.set(XX[j],TOP,ZZ);NK.B.G.add(q);L.push(q)};add(i);if(t>.45&&Math.random()<.18)add((i+1+Math.floor(Math.random()*2))%3);sp=mix(.95,.50,t)*(Math.random()<.22?.55:1)}
+  L=L.filter(q=>{q.position.y-=v*dt;q.rotation.z=.14*Math.sin(NK.time*6+q.i);if(q.position.y<YR-.7){q.visible=false;pool[q.i].push(q);if(g.ren)g.ren=0;return false}return true});wa.forEach((o,i)=>{last[i]*=Math.exp(-6*dt);o.scale.setScalar(1+last[i]*.25)})},
+ end(){L.forEach(q=>q.visible=false);wa.forEach(o=>o.visible=false);[...N,'saba','boss','kuro','mike'].forEach(n=>{NK.cats[n].act='';NK.cats[n].face('happy');NK.cats[n].hopUp(.4,.4)})}})
+}

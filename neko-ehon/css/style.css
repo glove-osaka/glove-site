@@ -59,3 +59,5 @@ html:lang(ja) #txt p{white-space:pre}html:lang(ja) #bub{max-width:none}html:lang
 .yomi{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:26px;background:rgba(53,26,16,.78);border:2px solid rgba(255,248,232,.85)}.yomi[hidden]{display:none}.yomi button{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;align-content:center;gap:0 7px;min-height:44px;border:0;border-radius:21px;padding:4px 6px;background:none;color:var(--washi);font:500 17px/1.2 "NK Kiwi",sans-serif}.yomi b{font-weight:500}.yomi small{font-size:13px}.yomi button[aria-checked=true]{background:#ffe9b8;color:#7a1f18}
 #gengo .yomi{margin-top:16px;border-color:transparent}.yoko .tb .yomi{position:fixed;top:calc(64px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:216px}.yoko .tb .yomi button{padding:4px 2px;flex-direction:column;align-items:center;font-size:15px}
 @media(max-height:660px) and (orientation:portrait){.tb .yomi button{min-height:38px}.tb .btn,.tb .pri{min-height:48px;padding:7px 14px}}
+/* さわる場面では、文の枠の下にある物も押せるように */
+#txt:not(.go){pointer-events:none}

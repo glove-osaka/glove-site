@@ -111,6 +111,15 @@ CARDS = [
  dict(id='ehon2', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-2/', make='../neko-ehon-2/#make', img='ehon2', name='ねこの動くえほん 第2話『ゆきみちと、いつつのかさ』', kind='itsudemo', tag='分け合う・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='北風と太陽、うさぎとかめ、かさじぞうが、ひとつのお話になりました。分け合うあたたかさを届ける、飛び出す絵本。ひらがなと漢字入りを選べ、13の言葉で読めます。',
       facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon3', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-3/', make='../neko-ehon-3/#make', img='ehon3', name='ねこの動くえほん 第3話『おにの しまの、まめの き』', kind='itsudemo', tag='友だち・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='雲の上で泣いていた鬼と、12匹のねこが友だちになるお話。桃太郎、ジャックと豆の木、美女と野獣が、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon4', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-4/', make='../neko-ehon-4/#make', img='ehon4', name='ねこの動くえほん 第4話『ろっぴきの おんがくたい』', kind='itsudemo', tag='はげまし・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='苦手なことがあるから、いっしょに奏でられる。ブレーメンの音楽隊、大きなかぶ、三びきのこぶたが、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon5', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-5/', make='../neko-ehon-5/#make', img='ehon5', name='ねこの動くえほん 第5話『はるを まつ、ちいさな たね』', kind='itsudemo', tag='応援・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='いちばん遅い芽が、いちばん大きな花の木に。アリとキリギリス、花咲かじいさん、みにくいアヒルの子が、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
  dict(id='tantei', ln=('ロング', '約7分'), href='../neko-tantei/', make='../neko-tantei/#make', img='tantei', name='6匹の探偵団 第1話『消えた、大きな鯛』', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='大きな鯛が、消えました。犯人は、6匹の猫の中にいます。話を聞き、虫めがねで調べて、うそを見破ってください。宙に舞った小物を指で回すと、犯人の姿と、送り主のお名前が浮かび上がります。',
       facts=['謎解きつき', 'みんなに送るも選べる', '曲あり']),
@@ -257,7 +266,7 @@ JS = '''<script>
 </script>'''
 
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('ehon', 'ねこの動くえほん'), ('hoka', 'そのほか')]
-SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon',
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
