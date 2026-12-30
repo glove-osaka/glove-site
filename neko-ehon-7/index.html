@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>うみの そこの、わすれもの</title>
+<meta name="claude:search" content="楽しすぎて約束を忘れた猫が帰り道をたどる、飛び出す絵本。「浦島太郎」「人魚姫」「ヘンゼルとグレーテル」を一つにつなげた物語を、衣装を着た12匹の猫が演じる。海にもぐる、貝の道しるべをたどる仕掛けと、順番を覚えるゲームつき。">
+<meta name="description" content="さわると動く、飛び出す絵本。竜宮城で約束を忘れてしまったねこと、待っていた友だちのお話をお届けします。登録もログインもいりません。">
+<link rel="canonical" href="https://iejimai123.jp/neko-ehon-7/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://iejimai123.jp/neko-ehon-7/">
+<meta property="og:title" content="えほんが とどきました"><meta property="og:description" content="さわって読む、ねこの動くえほん『うみの そこの、わすれもの』">
+<meta property="og:image" content="https://iejimai123.jp/neko-ehon-7/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0f3f50">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="飛び出す絵本。さわると進みます。"></canvas>
+<section id="title" hidden><div><h1 data-i>うみの そこの、わすれもの</h1><p class="sr" data-i>ねこの 動くえほん</p><p class="sub" data-i>第7話　浦島太郎・人魚姫・ヘンゼルとグレーテル</p><p id="tT" hidden></p></div><div class="tb"><button id="hajime" class="pri" type="button" data-i>えほんを ひらく</button><button id="tsuzuki" class="btn" type="button" hidden data-i>つづきから よむ</button><button id="mk0" class="btn" type="button" data-i>だれかに おくる</button></div></section>
+<div id="bub" role="status" aria-live="polite"><b id="bubN"></b><span id="bubT"></span></div>
+<div id="ring" aria-hidden="true"><i></i><svg viewBox="0 0 44 50"><path d="M15 4c3 0 5 2 5 5v11l12 3c4 1 6 4 5 8l-3 12c-1 3-3 4-6 4H18c-3 0-5-1-7-4L3 31c-1-3 1-5 4-5l3 2V9c0-3 2-5 5-5z" fill="#fff" stroke="#35241c" stroke-width="2.6" stroke-linejoin="round"/></svg></div>
+<div id="choice" role="group" aria-label="えらんでね" hidden></div>
+<div id="txt" role="status" aria-live="polite" hidden><p id="narr"></p></div>
+<div id="ghud" hidden><p><span><em data-i>のこり</em> <b id="gbyo">40</b></span><span><b id="gten">0</b> <em data-i>てん</em></span></p><em id="gren" style="font-style:normal"></em></div>
+<section id="gkekka" class="ov" hidden><div><p data-i>あなたは……</p><h2 id="gdan"></h2><p class="ten"><b id="gtok">0</b> <em data-i>てん</em></p><p id="gmai"></p><p id="gbest"></p><p id="gkoto"></p><button id="gmou" class="pri" type="button" data-i>もういちど あそぶ</button><button id="gowa" class="btn" type="button" data-i>おわる</button></div></section>
+<section id="oshie" class="ov" hidden><div><h2 data-i>きょうの たからもの</h2><div class="tk"><blockquote data-r="人にして信なくんば、其の可なるを知らざるなり。"><ruby>人<rt>ひと</rt></ruby>にして<ruby>信<rt>しん</rt></ruby>なくんば、<br><ruby>其<rt>そ</rt></ruby>の<ruby>可<rt>か</rt></ruby>なるを<ruby>知<rt>し</rt></ruby>らざるなり。</blockquote><p class="src" data-r="『論語』孔子の ことば">『<ruby>論語<rt>ろんご</rt></ruby>』<ruby>孔子<rt>こうし</rt></ruby>の ことば</p><p class="imi" data-i>やくそくを まもる ひとは、みんなから しんじて もらえる。</p></div>
+<div class="tk t2"><blockquote data-r="場所と時節とを察せざるべからず。"><ruby>場所<rt>ばしょ</rt></ruby>と<ruby>時節<rt>じせつ</rt></ruby>とを<br><ruby>察<rt>さっ</rt></ruby>せざるべからず。</blockquote><p class="src" data-r="『学問のすゝめ』福沢諭吉の ことば">『<ruby>学問<rt>がくもん</rt></ruby>のすゝめ』<ruby>福沢諭吉<rt>ふくざわゆきち</rt></ruby>の ことば</p><p class="imi" data-i>たのしい ときも、いまは なにを する ときか、かんがえよう。</p></div>
+<div class="tk t3"><blockquote data-r="願わくはわれらにおのが日を数うることを教えて、智慧の心を得しめたまえ。"><ruby>願<rt>ねが</rt></ruby>わくは われらに<br>おのが<ruby>日<rt>ひ</rt></ruby>を<ruby>数<rt>かぞ</rt></ruby>うることを<ruby>教<rt>おし</rt></ruby>えて、<br><ruby>智慧<rt>ちえ</rt></ruby>の<ruby>心<rt>こころ</rt></ruby>を<ruby>得<rt>え</rt></ruby>しめたまえ。</blockquote><p class="src" data-r="『聖書』詩篇の ことば">『<ruby>聖書<rt>せいしょ</rt></ruby>』<ruby>詩篇<rt>しへん</rt></ruby>の ことば</p><p class="imi" data-i>いちにち いちにちは、もどらない たからもの。たいせつに つかおう。</p></div>
+<p id="oCall"></p><h3 data-i>おうちの ひとと はなそう</h3><ul><li data-i>ちゃトラは、どうして やくそくを わすれて しまったのかな？</li><li data-i>はこの なかの えにっきを みて、どんな きもちに なった？</li><li data-i>あなたが、だれかと した やくそくは なに？</li></ul><button id="oOK" class="pri" type="button" data-i>うん、わかった！</button></div></section>
+<section id="letter" class="ov" hidden><div><p id="ltT"></p><p id="ltB"></p><p id="ltF"></p><button id="ltOK" class="pri" type="button" data-i>よみおわった</button></div></section>
+<section id="menu" class="ov" hidden><div><h2 data-i>おしまい</h2><p data-i>よんでくれて、ありがとう。</p><button id="m1" class="pri" type="button" data-i>ゲームで あそぶ『かいがら みちしるべ』</button><button id="m2" class="btn" type="button" data-i>この えほんを だれかに おくる</button><button id="m3" class="btn" type="button" data-i>もういちど よむ</button><a id="m5" class="btn" hidden data-i>ほかの カードや えほんを みる</a><button id="m4" class="btn" type="button" data-i>すきな ページを ひらく</button></div></section>
+<section id="mokuji" class="ov" hidden><div><h2 data-i>もくじ</h2><div id="mkL"></div><button id="mkX" class="pri" type="button" data-i>とじる</button><button id="mkH" class="btn" type="button" data-i>ひょうしに もどる</button></div></section>
+<section id="gengo" class="ov" hidden><div><h2>ことば ・ Language</h2><div id="geL"></div><button id="geX" class="btn" type="button" data-i>とじる</button></div></section>
+<form id="form" hidden novalidate><div>
+<div class="fh"><h2 data-i>この絵本を送る</h2><button id="fx" type="button" data-i>閉じる</button></div>
+<p class="note" data-i>相手のお名前がお話の中に出てきて、最後にあなたの手紙が届きます。</p>
+<h3 data-i>1　だれに送りますか</h3><div id="wd" role="radiogroup" aria-label="送り方"><button id="wd1" type="button" role="radio" data-i>ひとりに送る</button><button id="wd2" type="button" role="radio" data-i>みんなに送る</button></div><p id="minna" hidden data-i>同じ絵本を、何人にも送れます。どなたが読んでも違和感のない文章です。</p><div id="types" role="radiogroup" aria-label="用件"></div>
+<h3 data-i>2　お名前（なくても送れます）</h3><div id="aite"><div><label for="fr" data-i>相手のお名前</label><input id="fr" maxlength="20" autocomplete="off" data-p="なければ「あなた」"></div><div><label for="fh" data-i>呼び方</label><select id="fh"><option value="0">さん</option><option value="1">様</option><option value="2">ちゃん</option><option value="3">くん</option><option value="4">そのまま</option></select></div></div><label for="fs" data-i>あなたのお名前</label><input id="fs" maxlength="20" autocomplete="off" data-p="なければ「ないしょ」">
+<h3 data-i>3　最後に届く手紙</h3><p class="note"><em data-i>このまま送れます。自由に直しても送れます。</em> <span id="cnt"></span></p><textarea id="fm" maxlength="300" aria-label="手紙の文章"></textarea><button id="modosu" class="btn" type="button" hidden data-i>もとの文章にもどす</button>
+<h3 data-i>4　送る</h3><p id="matome"></p><p id="koko" data-i>いまは確認用の画面です。サイトに載せるまで、このリンクは開けません。</p><a id="bline" class="btn line" target="_blank" rel="noopener" data-i>LINEで送る</a><p></p><a id="bmail" class="btn" data-i>メールで送る</a><p></p><button id="bcopy" class="btn" type="button" data-i>リンクをコピー</button><p id="st" role="status" aria-live="polite"></p><input id="url" readonly aria-label="絵本のリンク"><p></p><button id="btry" class="btn" type="button" data-i>届く絵本を、ためしに見る</button>
+<p class="note" data-i>お名前と文章は、リンクの中に入ります。「LINEで送る」を押すと、短いリンクを作るために、家じまい123のサーバーに中身を預けます。リンクを知っている人は、だれでも内容を見られます。住所や電話番号などは書かないでください。</p>
+</div></form>
+<div id="top"><button id="mokujiB" type="button" hidden><em data-i>もくじ</em> <span id="nom"></span></button><button id="gengoB" type="button" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true" class="gl"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18"/></svg><span id="geN"></span></button><button id="snd" type="button" aria-label="音を消す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
+<section id="fb" hidden><div><h2 data-i>うみの そこの、わすれもの</h2><p data-i>ちゃトラは、かめを たすけた おれいに うみの そこの りゅうぐうへ いきました。「ゆうやけまでに かえる」と、ハチワレに やくそくして。でも、おどりも ごちそうも たのしくて、あと ちょっと、あと ちょっと。うみの そこの ひとときは、うえでは なんにちもの じかんでした。ひかる かいの みちしるべを たどって かえると、ハチワレが はこを さしだします。なかには、まって いた まいにちの えにっき。ちゃトラは こころから あやまり、こんどこそ やくそくの はなびを みんなで みました。</p></div></section>
+<div id="load"><p data-i>えほんを はこんでいます</p><div class="lb"><i id="lp"></i></div></div>
+<script src="vendor/three.min.js"></script>
+<script src="js/engine.js"></script><script src="js/config.js"></script><script src="lang/src.js"></script><script src="js/lang.js"></script><script src="js/bun.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/wear.js"></script><script src="js/stage.js"></script><script src="js/ui.js"></script><script src="js/core.js"></script><script src="js/base.js"></script><script src="js/pages.js"></script><script src="js/story.js"></script><script src="js/game.js"></script><script src="js/card.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
+</body>
+</html>
