@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>十二匹と、化け猫の宿 第二夜</title>
+<meta name="claude:search" content="十二匹と化け猫の宿の第二夜。占い猫を名のる2匹の、どちらがにせものかを見破る、人狼ゲームのような物語カード。">
+<meta name="description" content="占い猫を名のる、二匹の猫。うそをついているのは、どっち。水鉢の占いと、みんなの話をつないで見破る、第二夜の物語です。登録もログインもいりません。">
+<link rel="canonical" href="https://iejimai123.jp/neko-juni2/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/neko-juni2/">
+<meta property="og:title" content="雪の宿から、二通目の招待状です">
+<meta property="og:description" content="占い猫が、二匹。うそつきは、どっち？">
+<meta property="og:image" content="https://iejimai123.jp/neko-juni2/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#05060c">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/juni.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="十二匹と化け猫の宿の物語。画面の物を押すと進みます。"></canvas>
+<div id="vig" aria-hidden="true"></div>
+<header id="title" hidden><p class="en">6匹の探偵団　大作シリーズ</p><h1>十二匹と、<br>化け猫の宿</h1><p class="yoru" id="yoru">第二夜　二匹の占い猫</p></header>
+<div id="cap" role="status" aria-live="polite"></div>
+<div id="bub" role="status" aria-live="polite"><b></b></div>
+<div id="ring" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 48 48"><path d="M24 44c-9 0-13-5-13-12 0-6 6-11 13-11s13 5 13 11c0 7-4 12-13 12z"/><ellipse cx="8" cy="21" rx="5" ry="7" transform="rotate(-24 8 21)"/><ellipse cx="18" cy="11" rx="5" ry="7.5"/><ellipse cx="30" cy="11" rx="5" ry="7.5"/><ellipse cx="40" cy="21" rx="5" ry="7" transform="rotate(24 40 21)"/></svg></div>
+<div id="fade" class="on" aria-hidden="true"></div>
+<canvas id="shoji" hidden aria-label="水鉢や、井戸の水にうつるもの"></canvas>
+<div id="husuma" hidden aria-hidden="true"><i></i><i></i></div>
+<button id="techoB" type="button" hidden>手帳</button>
+<button id="suzuB" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1.6 1.6 0 011.6 1.6A7 7 0 0119 11.5c0 4-3.100 7.500-7 7.500s-7-3.500-7-7.500a7 7 0 015.400-6.900A1.600 1.600 0 0112 3z" fill="#d8a53a"/><path d="M5 12.500h14" stroke="#6a4312" stroke-width="1.600"/><circle cx="12" cy="15.500" r="1.500" fill="#3a2208"/><path d="M12 16v3" stroke="#3a2208" stroke-width="1.300"/></svg>鈴を 鳴らす<b id="suzuN"></b></button>
+<div id="hyou" hidden aria-live="polite"><b id="hyouN"></b><span id="hyouK"></span></div>
+<div id="basho" hidden role="group" aria-label="選ぶ"></div>
+<section id="yadocho" hidden aria-live="polite"><div><h2>宿　帳</h2><ol id="yadoL"></ol><p id="yadoM"></p></div></section>
+<section id="mushi" hidden aria-live="polite"><div><canvas id="mushiC" width="640" height="640"></canvas><p id="mushiT"></p><button id="mushiX" type="button">とじる</button></div></section>
+<section id="techo" hidden aria-label="手帳"><div><h2>手帳</h2><p class="ts" id="techoS"></p><ul id="techoL"></ul><button id="techoX" type="button">とじる</button></div></section>
+<section id="letter" hidden aria-label="手紙">
+  <div class="env"><div class="eback"></div><div class="esheet"></div><div class="efront"><span id="envto"></span></div><div class="eflap"></div><div class="eseal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40c-8 0-11-4-11-10 0-5 5-9 11-9s11 4 11 9c0 6-3 10-11 10z"/><ellipse cx="11" cy="21" rx="4" ry="5.5"/><ellipse cx="19" cy="13" rx="4" ry="6"/><ellipse cx="29" cy="13" rx="4" ry="6"/><ellipse cx="37" cy="21" rx="4" ry="5.5"/></svg></div></div>
+  <div id="pbox" tabindex="0"><div id="paper" class="paper"></div></div>
+</section>
+<button id="read" type="button" hidden>つづきを見る</button>
+
+<div id="ghud" hidden aria-live="off"><p><span><b id="gbyo">1</b> だん目</span><span><b id="gten">0</b> 点</span></p><p id="gtai"></p><em id="gren"></em></div><section id="gkekka" hidden><p class="kk">あなたは……</p><h2 id="gdan"></h2><p class="kp"><b id="gtok">0</b> 点</p><p id="gbest"></p><p id="gmai"></p><p id="gkoto"></p><div><button id="gmou" type="button" class="pri">もう一回</button><button id="gowa" type="button">おわる</button></div></section><section id="menu" hidden><div class="mb"><h2>化け猫の宿</h2><p id="menuP">第三夜へ、つづく。</p><button id="mTsugi" type="button" class="pri" hidden>第三夜へ</button><button id="m1" type="button">だれかを、この宿に招く</button><button id="m8" type="button" class="asobu">ゲームで遊ぶ『鈴は、どの水鉢？』</button><button id="m0" type="button">手紙を、もう一度読む</button><button id="m5" type="button">第二夜を、もう一度</button><button id="m9" type="button" hidden>第一夜へ</button></div></section>
+<form id="form" hidden novalidate>
+  <div class="fw">
+    <div class="fh"><h2>招待状を作る</h2><button id="fx" type="button" aria-label="閉じる">閉じる</button></div>
+    <p class="fi">あなたが、宿の招き主になります。<br>宿帳に相手の名前が、最後にあなたの名前と文章が出ます。</p>
+    <h3 class="fn" id="tl"><i>1</i>どんな用件ですか</h3><div id="wd" role="radiogroup" aria-label="送り方"><button id="wd1" type="button" role="radio">ひとりに送る</button><button id="wd2" type="button" role="radio">みんなに送る</button></div><p id="minna" hidden>同じ招待状を、何人にも送れます。<br>どなたが読んでも失礼のない、ていねいな文章です。</p><div id="types" role="radiogroup" aria-labelledby="tl"></div>
+    <h3 class="fn"><i>2</i>お名前<em id="namaeE">なくても送れます</em></h3>
+    <div class="nm" id="aite"><div><label for="fr">相手のお名前</label><input id="fr" maxlength="20" autocomplete="off" placeholder="なければ「あなた」"></div><div class="yb"><label for="fh">呼び方</label><select id="fh"><option value="0">さん</option><option value="1">様</option><option value="2">ちゃん</option><option value="3">くん</option><option value="4">そのまま</option></select></div></div>
+    <label for="fs">あなたのお名前</label><input id="fs" maxlength="20" autocomplete="off" placeholder="なければ「ないしょ」"><p id="fse" role="status"></p>
+    <h3 class="fn"><i>3</i>最後に出る文章</h3>
+    <div id="md" role="radiogroup" aria-label="文章の作り方"><button id="md1" type="button" role="radio">おまかせの文章</button><button id="md2" type="button" role="radio">自分で書く</button></div>
+    <p id="tei">定型文です。このまま送れます。直しても送れます。</p><div id="bbox"><div class="bk"><p id="bh"></p><p id="bt"></p></div><div class="tm"><button id="bka" type="button" class="sub">ほかの文章にする</button><button id="bnao" type="button" class="sub">この文章を直して送る</button></div></div>
+    <div id="jbox" hidden><label for="fm">自由に書いてください<em id="cnt"></em></label><textarea id="fm" rows="10" maxlength="300"></textarea></div>
+    <label for="fa">ひとこと書きたす<em>なくても送れます</em><em id="cna"></em></label><textarea id="fa" rows="3" maxlength="300" placeholder="例：今度の休みに、会いに行くね。"></textarea>
+    <div class="send"><h3 class="fn"><i>4</i>送る</h3><p id="matome"></p>
+    <p id="koko">いまは確認用の画面です。サイトに置くまで、このリンクは開けません。</p>
+    <div class="sb"><a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bshare" type="button">そのほかの方法で送る</button></div>
+    <p id="st" role="status" aria-live="polite"></p>
+    <input id="url" readonly aria-label="カードのリンク">
+    <div class="tm"><button id="bmi" type="button" class="sub" disabled>届く文章を見る</button><button id="btry" type="button" class="sub" disabled>物語の最初から見る</button></div>
+    <p class="note">お名前と文章は、リンクの中に入ります。「LINEで送る」を押すと、短いリンクを作るために、家じまい123のサーバーに中身を預けます。<b>リンクを知っている人は、だれでも内容を見られます。</b>住所や電話番号などは書かないでください。</p></div>
+  </div>
+  <div class="ft9"><button id="bmi2" type="button" disabled>文章を見る</button><a id="bmail2">メール</a><a id="bline2" class="line" target="_blank" rel="noopener">LINEで送る</a></div>
+</form>
+<div id="top"><button id="skip" type="button" hidden>手紙まで とばす</button><button id="snd" type="button" aria-label="音量"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button><div id="vbox" hidden><input id="vol" type="range" min="0" max="100" aria-label="音の大きさ"><button id="mute" type="button">消音</button></div></div>
+<section id="fb" hidden><h2>お届け物です</h2><p>お使いの画面では物語を動かせなかったため、手紙をそのままお届けします。</p><button id="fbgo" type="button">手紙を開く</button></section>
+<div id="load"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M43 6h14l2 11 8 3 9-7 10 10-7 9 3 8 11 2v14l-11 2-3 8 7 9-10 10-9-7-8 3-2 11H43l-2-11-8-3-9 7-10-10 7-9-3-8-11-2V42l11-2 3-8-7-9 10-10 9 7 8-3zM50 34a16 16 0 100 32 16 16 0 000-32z"/></svg><p>雪道を、歩いています</p><div class="lb0"><i id="lp"></i></div><p id="at" hidden></p><button id="hajime" type="button" hidden>宿の戸を たたく</button><button id="tsuzuki" type="button" hidden>さっきの つづきから</button></div>
+<script src="vendor/three.min.js"></script>
+<script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/bun.js"></script><script src="js/pics.js"></script><script src="js/audio.js"></script><script src="js/jinro.js"></script><script src="js/jinro2.js"></script><script src="js/cats.js"></script><script src="js/stage.js"></script><script src="js/ui.js"></script><script src="js/story.js"></script><script src="js/card.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
+</body>
+</html>

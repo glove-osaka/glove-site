@@ -120,6 +120,21 @@ CARDS = [
  dict(id='ehon5', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-5/', make='../neko-ehon-5/#make', img='ehon5', name='ねこの動くえほん 第5話『はるを まつ、ちいさな たね』', kind='itsudemo', tag='応援・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='いちばん遅い芽が、いちばん大きな花の木に。アリとキリギリス、花咲かじいさん、みにくいアヒルの子が、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
       facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='juni1', ln=('ロング', '長編・全5話の第一夜'), href='../neko-juni/', make='../neko-juni/#make', img='juni1', name='十二匹と、化け猫の宿 第一夜', kind='itsudemo', tag='謎解き・第一夜からどうぞ', s=None, e=None,
+      desc='【第一夜からどうぞ】大雪の夜、古い宿に集まった12匹の猫。夜ごと1匹が消えて、屏風の絵になります。化け猫は、だれ。話し合いで見破る物語です。',
+      facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
+ dict(id='juni2', ln=('ロング', '長編・全5話の第二夜'), href='../neko-juni2/', make='../neko-juni2/#make', img='juni2', name='十二匹と、化け猫の宿 第二夜', kind='itsudemo', tag='謎解き・第一夜のつづき', s=None, e=None,
+      desc='占い猫を名のる、二匹の猫。うそをついているのは、どっち。水鉢の占いと、みんなの話をつないで見破る、第二夜の物語です。',
+      facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
+ dict(id='juni3', ln=('ロング', '長編・全5話の第三夜'), href='../neko-juni3/', make='../neko-juni3/#make', img='juni3', name='十二匹と、化け猫の宿 第三夜', kind='itsudemo', tag='謎解き・第二夜のつづき', s=None, e=None,
+      desc='離れにいるのは二匹なのに、足音は三つ。止まった時計と雪の足あとをたどり、みんなの話の順番から見破る、第三夜の物語です。',
+      facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
+ dict(id='juni4', ln=('ロング', '長編・全5話の第四夜'), href='../neko-juni4/', make='../neko-juni4/#make', img='juni4', name='十二匹と、化け猫の宿 第四夜', kind='itsudemo', tag='謎解き・第三夜のつづき', s=None, e=None,
+      desc='屏風のうらから「あけて」と声がする。入った先は、右も左もさかさまの世界。本物とうつし身を見分けて、宿の秘密にたどりつく、第四夜の物語です。',
+      facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
+ dict(id='juni5', ln=('ロング', '長編・全5話の最終話'), href='../neko-juni5/', make='../neko-juni5/#make', img='juni5', name='十二匹と、化け猫の宿 最終話', kind='itsudemo', tag='謎解き・第四夜のつづき', s=None, e=None,
+      desc='朝が来れば、宿は消える。十二匹の思い出をたよりに、化け猫のほんとうの名前をさがす、最終話の物語です。結末は三つあります。',
+      facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
  dict(id='tantei', ln=('ロング', '約7分'), href='../neko-tantei/', make='../neko-tantei/#make', img='tantei', name='6匹の探偵団 第1話『消えた、大きな鯛』', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='大きな鯛が、消えました。犯人は、6匹の猫の中にいます。話を聞き、虫めがねで調べて、うそを見破ってください。宙に舞った小物を指で回すと、犯人の姿と、送り主のお名前が浮かび上がります。',
       facts=['謎解きつき', 'みんなに送るも選べる', '曲あり']),
@@ -265,8 +280,8 @@ JS = '''<script>
 })();
 </script>'''
 
-SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('ehon', 'ねこの動くえほん'), ('hoka', 'そのほか')]
-SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon',
+SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('ehon', 'ねこの動くえほん'), ('juni', '十二匹と、化け猫の宿'), ('hoka', 'そのほか')]
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon', 'juni1': 'juni', 'juni2': 'juni', 'juni3': 'juni', 'juni4': 'juni', 'juni5': 'juni',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'keito': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
