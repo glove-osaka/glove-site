@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>占猫術（せんびょうじゅつ） 24匹の猫占い｜6匹の猫シリーズ</title>
+<meta name="claude:search" content="生年月日から、24匹のうちの1匹と、毎月の猫神様が分かる、生まれた日で決まる無料の猫占い。">
+<meta name="description" content="生年月日から、あなたの猫（24種類）と、一年十二か月をまもる猫神様、今日の運勢、相性が分かる、生まれた日で決まる無料の猫占いです。生まれた時間が分からなくても占えます。登録もログインもいりません。">
+<link rel="canonical" href="https://iejimai123.jp/neko-uranai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/neko-uranai/">
+<meta property="og:title" content="占猫術 あなたは、どの猫？">
+<meta property="og:description" content="24匹の猫と、20柱の猫神様。生まれた日の猫占い（6匹の猫シリーズ）">
+<meta property="og:image" content="https://iejimai123.jp/neko-uranai/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#05060c">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/juni.css"><link rel="stylesheet" href="css/uranai.css">
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="占猫術の物語。画面を押すと進みます。"></canvas>
+<div id="vig" aria-hidden="true"></div>
+<header id="title" hidden><p class="en">6匹の猫シリーズ</p><h1>占猫術</h1><p class="yoru">せんびょうじゅつ</p></header>
+<div id="cap" role="status" aria-live="polite"></div>
+<div id="bub" role="status" aria-live="polite"><b></b></div>
+<div id="ring" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 48 48"><path d="M24 44c-9 0-13-5-13-12 0-6 6-11 13-11s13 5 13 11c0 7-4 12-13 12z"/><ellipse cx="8" cy="21" rx="5" ry="7" transform="rotate(-24 8 21)"/><ellipse cx="18" cy="11" rx="5" ry="7.5"/><ellipse cx="30" cy="11" rx="5" ry="7.5"/><ellipse cx="40" cy="21" rx="5" ry="7" transform="rotate(24 40 21)"/></svg></div>
+<div id="fade" class="on" aria-hidden="true"></div>
+<canvas id="shoji" hidden aria-label="同じ猫を さがすゲーム"></canvas>
+<section id="iri" hidden aria-label="生年月日を入れる"><div class="iw"><h2>あなたのことを、<br>猫たちに 教えてください</h2>
+<label for="in">お名前<em>入れなくても占えます</em></label><input id="in" maxlength="12" autocomplete="off" placeholder="例：花子">
+<p class="lb">生年月日</p><div class="ymd"><select id="iy" aria-label="生まれた年"></select><select id="im" aria-label="生まれた月"></select><select id="id" aria-label="生まれた日"></select></div>
+<label for="ih">生まれた時間<em>分からないままで大丈夫です</em></label><select id="ih"></select>
+<p id="ie" role="status"></p><button id="igo" type="button" class="pri">占う</button><p class="nt">入れた内容は、このスマホの中だけで使います。<br>どこにも送りません。</p></div></section>
+<section id="kek" hidden aria-label="占いの結果"><div id="ksw" role="group" aria-label="見かた"><button type="button" data-m="k">かんたん版</button><button type="button" data-m="h">本格版</button></div><nav id="ktab" role="tablist"><button type="button" role="tab" data-t="neko">わたし</button><button type="button" role="tab" data-t="sogo">総合</button><button type="button" role="tab" data-t="kou">項目</button><button type="button" role="tab" data-t="tsuki">月ごと</button><button type="button" role="tab" data-t="hi">今日</button><button type="button" role="tab" data-t="sagasu">日さがし</button><button type="button" role="tab" data-t="ju">十年</button><button type="button" role="tab" data-t="ai">相性</button><button type="button" role="tab" data-t="mei">柱</button><button type="button" role="tab" data-t="shiku">しくみ</button></nav><div id="kbody" tabindex="0"></div><button type="button" id="jbt" hidden>助言を聞く</button><div id="jgn" role="dialog" aria-label="助言を聞く" hidden></div></section>
+<section id="zukan" hidden aria-label="猫と猫神様の一覧"><div class="zh"><h2>猫と、猫神様</h2><button id="zx" type="button">とじる</button></div><div id="zl"></div></section>
+<section id="gazou" hidden aria-label="結果の絵"><div><p id="gzt">絵を長く押すと、保存できます</p><img id="gzi" alt="占いの結果の絵"><div class="gb"><button id="gzs" type="button" class="pri">送る・保存する</button><button id="gzx" type="button">とじる</button></div></div></section>
+<section id="letter" hidden aria-label="手紙">
+  <div class="env"><div class="eback"></div><div class="esheet"></div><div class="efront"><span id="envto"></span></div><div class="eflap"></div><div class="eseal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40c-8 0-11-4-11-10 0-5 5-9 11-9s11 4 11 9c0 6-3 10-11 10z"/><ellipse cx="11" cy="21" rx="4" ry="5.5"/><ellipse cx="19" cy="13" rx="4" ry="6"/><ellipse cx="29" cy="13" rx="4" ry="6"/><ellipse cx="37" cy="21" rx="4" ry="5.5"/></svg></div></div>
+  <div id="pbox" tabindex="0"><div id="paper" class="paper"></div></div>
+</section>
+<button id="read" type="button" hidden>つづきを見る</button>
+
+<div id="ghud" hidden aria-live="off"><p><span>のこり <b id="gbyo">50</b> 秒</span><span><b id="gten">0</b> 点</span></p><p id="gtai"></p><em id="gren"></em></div><section id="gkekka" hidden><p class="kk">あなたは……</p><h2 id="gdan"></h2><p class="kp"><b id="gtok">0</b> 点</p><p id="gbest"></p><p id="gmai"></p><p id="gkoto"></p><div><button id="gmou" type="button" class="pri">もう一回</button><button id="gowa" type="button">おわる</button></div></section>
+<form id="form" hidden novalidate>
+  <div class="fw">
+    <div class="fh"><h2>だれかに、すすめる</h2><button id="fx" type="button" aria-label="閉じる">閉じる</button></div>
+    <p class="fi">相手の方も、自分の猫を占えます。<br>占いのあとに、猫があなたの文章を届けます。</p>
+    <h3 class="fn" id="tl"><i>1</i>どんな気持ちで送りますか</h3><div id="wd" role="radiogroup" aria-label="送り方"><button id="wd1" type="button" role="radio">ひとりに送る</button><button id="wd2" type="button" role="radio">みんなに送る</button></div><p id="minna" hidden>同じおさそいを、何人にも送れます。<br>どなたが読んでも失礼のない、ていねいな文章です。</p><div id="types" role="radiogroup" aria-labelledby="tl"></div>
+    <h3 class="fn"><i>2</i>お名前<em id="namaeE">なくても送れます</em></h3>
+    <div class="nm" id="aite"><div><label for="fr">相手のお名前</label><input id="fr" maxlength="20" autocomplete="off" placeholder="なければ「あなた」"></div><div class="yb"><label for="fh">呼び方</label><select id="fh"><option value="0">さん</option><option value="1">様</option><option value="2">ちゃん</option><option value="3">くん</option><option value="4">そのまま</option></select></div></div>
+    <label for="fs">あなたのお名前</label><input id="fs" maxlength="20" autocomplete="off" placeholder="なければ「ないしょ」"><p id="fse" role="status"></p>
+    <h3 class="fn"><i>3</i>最後に出る文章</h3>
+    <div id="md" role="radiogroup" aria-label="文章の作り方"><button id="md1" type="button" role="radio">おまかせの文章</button><button id="md2" type="button" role="radio">自分で書く</button></div>
+    <p id="tei">定型文です。このまま送れます。直しても送れます。</p><div id="bbox"><div class="bk"><p id="bh"></p><p id="bt"></p></div><div class="tm"><button id="bka" type="button" class="sub">ほかの文章にする</button><button id="bnao" type="button" class="sub">この文章を直して送る</button></div></div>
+    <div id="jbox" hidden><label for="fm">自由に書いてください<em id="cnt"></em></label><textarea id="fm" rows="10" maxlength="300"></textarea></div>
+    <label for="fa">ひとこと書きたす<em>なくても送れます</em><em id="cna"></em></label><textarea id="fa" rows="3" maxlength="300" placeholder="例：今度の休みに、会いに行くね。"></textarea>
+    <label id="nekoB" class="ck" hidden><input type="checkbox" id="neko1" checked><span>わたしの猫も、いっしょに送る<small>相手の画面に、ふたりの相性が出ます。生年月日は送りません</small></span></label>
+    <div class="send"><h3 class="fn"><i>4</i>送る</h3><p id="matome"></p>
+    <p id="koko">いまは確認用の画面です。サイトに置くまで、このリンクは開けません。</p>
+    <div class="sb"><a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bshare" type="button">そのほかの方法で送る</button></div>
+    <p id="st" role="status" aria-live="polite"></p>
+    <input id="url" readonly aria-label="カードのリンク">
+    <div class="tm"><button id="bmi" type="button" class="sub" disabled>届く文章を見る</button><button id="btry" type="button" class="sub" disabled>相手の画面を見る</button></div>
+    <p class="note">お名前と文章は、リンクの中に入ります。「LINEで送る」を押すと、短いリンクを作るために、家じまい123のサーバーに中身を預けます。<b>リンクを知っている人は、だれでも内容を見られます。</b>住所や電話番号などは書かないでください。</p></div>
+  </div>
+  <div class="ft9"><button id="bmi2" type="button" disabled>文章を見る</button><a id="bmail2">メール</a><a id="bline2" class="line" target="_blank" rel="noopener">LINEで送る</a></div>
+</form>
+<div id="top"><button id="skip" type="button" hidden>手紙を 先に読む</button><button id="snd" type="button" aria-label="音量"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button><div id="vbox" hidden><input id="vol" type="range" min="0" max="100" aria-label="音の大きさ"><button id="mute" type="button">消音</button></div></div>
+<section id="fb" hidden><h2>お届け物です</h2><p>お使いの画面では占いを動かせなかったため、手紙をそのままお届けします。</p><button id="fbgo" type="button">手紙を開く</button></section>
+<div id="load"><div id="lt"><i>6匹の猫シリーズ</i><b>占猫術</b><span>せんびょうじゅつ</span><em>24匹の中に 1匹だけ、
+あなたを 待っている猫がいる</em></div><div id="ln" aria-hidden="true"><img src="neko/12.webp" alt=""><img src="neko/00.webp" alt=""><img src="neko/22.webp" alt=""></div><p>夜の路地を、歩いています</p><div class="lb0"><i id="lp"></i></div><p id="at" hidden></p><button id="hajime" type="button" hidden>のれんを くぐる</button><button id="tsuzuki" type="button" hidden>さっきの つづきから</button></div>
+<script src="vendor/three.min.js"></script>
+<script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/bun.js"></script><script src="js/bunsho.js"></script><script src="js/fukaku.js"></script><script src="js/koyomi.js"></script><script src="js/unsei.js"></script><script src="js/pics.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/stage.js"></script><script src="js/ui.js"></script><script src="js/story.js"></script><script src="js/card.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
+</body>
+</html>
