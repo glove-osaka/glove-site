@@ -1,0 +1,35 @@
+/* 第2章『じょおうの たんじょう』 */
+'use strict';
+{
+const T=THREE,{wait,tween,shot,mix,rnd}=NK,H=NK.H,{X,B,enter,read,guide,lookAll,hop,add,burst,fly,osu,V,sfx,hiku,harau,hitotsu,nose,toku,na}=H,{say,HC}=NK.HM,t=NK.t,me=NK.me;let c;
+NK.HM.onset(()=>{c=H.c});
+/* 女王のかんむり：金の帯と、まが玉（形は想像） */
+const kan=on=>NK.HM.kan(on);
+
+const magat=(col='#4aa886',s=1)=>{const g=new T.Group();me(NK.maga(),new T.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.18,roughness:.15,envMap:NK.env}),g).scale.setScalar(1.6*s);return g};
+
+NK.SHO({no:2,t:'じょおうの たんじょう§女王の誕生',music:{yakata:'yami',murayo:'yami',mura:'mura',dai:'matsuri',kuni:'matsuri'},
+Q:[['だい1もん。\nくにぐにが みんなで えらんだ\nじょおうは、だれ？',['ひみこ','むらさきしきぶ','かぐやひめ'],0,'せいかい！ ひみこは、\nくにぐにが はなしあって\nえらんだ じょおうだよ。'],['だい2もん。\nひみこが いた くにの なまえは？',['江戸（えど）','邪馬台国（やまたいこく）','平安京（へいあんきょう）'],1,'せいかい！ 邪馬台国は、\nテストにも よく でる\nなまえだよ。'],['だい3もん。\nひみこの もとに まとまった くには、\nおよそ いくつ？',['3つ','300','30'],2,'せいかい！ およそ30の\nくにが、ひみこの もとに\nまとまったんだ。']],
+R:{d:[['卑弥呼','ひみこ'],'と ',['邪馬台国','やまたいこく']],w:'2世紀の おわりごろ§2世紀の終わりごろ',i:'くにぐにが はなしあい、ひとりの じょせいを おうに えらんだ。',s:'せりふ、いのりの ばめん、じょおうに なる 日の ようすは、そうぞうです。かんむりの かたちも そうぞうです。§せりふ、祈りの場面、女王になる日の様子は、想像です。冠の形も想像です。',L:['卑弥呼は「鬼道（きどう）」を おこない、人びとの こころを つかんで いた。','けっこんは して いなかった。おとうとが、くにの しごとを たすけた。','ちゅうごくと つかいの やりとりを する くには、およそ30あった。','邪馬台国が どこに あったかは、まだ きまって いない。']},
+G:{n:'くにつなぎ§国つなぎ'},P:[{n:'おうたちの はなしあい',async f(){
+  await enter('yakata',[['sabi',0,1.45,0,.27,.84],['boss',-1.15,3.35,.5,0,.82],['saba',1.20,3.35,-.5,0,.82],['ginge',-2.20,2.60,.6,0,.78],['gin',2.20,2.60,-.6,0,.78]]);await read('くにぐにの リーダーが、\nひとつの ばしょに\nあつまりました。');await say('boss','わしが おうに なったら、\nどうや？',{f:'happy'});await say('saba','なら、おれが なる！\nおまえの したには\nつかねえ！',{f:'angry',k:'big'});await say('sabi','これでは、また\nあらそいに なって\nしまうのう……。',{f:'sad'});await read('だれが なっても、\nほかの くにが おこります。\nみんな、だまって しまいました。');await say('ginge','……むらに、ひみこと いう\nおなごが おる。\nうらないの じょうずな ひとじゃ。',{f:'normal'});['boss','saba','sabi','gin'].forEach(n=>c[n].face('wide'));sfx('find');await say('gin','あの ひとの ことばなら、\nうちの くにの ものも\nよく きく。',{f:'normal'});
+}},
+{n:'いのる ひと',async f(){
+  await enter('murayo',[['shiro',0,2.75,0,0,.86],['hachi',-1.35,3.30,.4,0,.74],['mike',1.35,3.30,-.4,0,.76],['cream',-2.30,3.55,.6,0,.70],['kuro',2.30,3.55,-.6,0,.76]]);const R=B.ref;c.shiro.act='';await read('ひみこは、「きどう」と いう\nいのりや うらないを して、\n人びとの こころを つかんで いました。');guide('がめんを ながく おして、\nいのりの ひを ともそう！');c.shiro.face('sleep');await osu(()=>V(0,1.2,3.0),2.6,v=>R.hi.forEach((h,i)=>h.tomosu(Math.max(0,Math.min(1,v*2.2-(i===1?0:.7))))),0);sfx('bigbell');burst(0,1.7,3.0,30,['#ffb04a','#ffe27a','#fff']);c.shiro.face('normal');await say('mike','ひみこさま。\nあしたは、あめが\nふりますか。',{f:'normal',q:1});c.shiro.pose({alx:-2.3,arx:-2.3,alz:.3,arz:.3});sfx('sparkle');await wait(.9);c.shiro.pose({alx:0,arx:0,alz:.12,arz:.12});await say('shiro','にしの そらが、くもって いるわ。\nたねを まくなら、\nあしたが いいでしょう。',{f:'happy'});await read('（「きどう」が どんな ものだったか、\nくわしい ことは わかって いません。\nこの ばめんは そうぞうです）');
+}},
+{n:'みんなの おねがい',async f(){
+  kan(false);await enter('mura',[['shiro',0,2.60,0,0,.86],['hachi',.88,2.42,-.2,0,.74],['boss',-1.35,3.55,.5,0,.80],['saba',1.55,3.55,-.5,0,.80],['sabi',-2.30,2.85,.7,0,.78],['gin',2.45,2.80,-.7,0,.76]]);await say('boss','ひみこさん。\nわしらの じょおうに、\nなって くれへんか。',{f:'normal'});await say('shiro','わたしが……？\nわたしに、できるかしら。',{f:'wide'});await say('hachi','ねえさんなら、できるよ。\nぼくが、てつだう！',{f:'happy',k:'big'});await read('くにぐにの リーダーは、\nやくそくの しるしに、\nまが玉を さしだしました。');
+  const C=['#c88a2a','#7a8fc8','#4aa886','#c86a7a'],W=['boss','saba','sabi','gin'],Q=[[-1.02,4.25],[1.18,4.25],[-.36,4.50],[.48,4.50]],L=W.map((n,i)=>{const o=magat(C[i]);add(o,Q[i][0],.42,Q[i][1]);o.scale.setScalar(.01);wait(i*.1).then(()=>tween(.35,v=>o.scale.setScalar(v+.01),'back'));B.fx.push((dt,tm)=>{if(!o.tonda)o.rotation.y=.5*Math.sin(tm*1.4+i)});return o});
+  await hitotsu(L.map((o,i)=>({o,i,pos:()=>o.position.clone()})),'まが玉を さわって、\nひみこに とどけよう！\n（あと {n}こ）',async(q,i)=>{q.o.tonda=1;sfx('whoosh');await fly(q.o,0,.95,3.15,.7,.7);sfx('chime');sfx('ting',i*3);burst(0,1.0,3.2,12,[C[q.i],'#fff']);await tween(.2,v=>q.o.scale.setScalar(Math.max(.01,1-v)));q.o.visible=false;c[W[q.i]].face('happy');hop(W[q.i],.2)},{r:60});
+  await say('shiro','わかりました。\nみんなが もう\nあらそわないなら。',{f:'happy'});
+}},
+{n:'じょおうの たんじょう',async f(){
+  kan(false);await enter('dai',[['shiro',0,1.35,0,.46,.88],['hachi',-1.05,3.10,.3,0,.74],['boss',1.05,3.10,-.3,0,.80],['saba',2.10,3.35,-.5,0,.80],['sabi',-2.10,3.35,.5,0,.78],['chatora',-.45,4.25,.1,0,.70],['mike',.50,4.25,-.1,0,.70]]);const R=B.ref,A=['hachi','boss','saba','sabi','chatora','mike'];lookAll(A,V(0,1.6,1.35));await read('いよいよ、\nあたらしい おうが\nきまる あさです。');guide('ゆびを うえへ うごかして、\nおひさまを のぼらせよう！');B.light(B.LT.hinode,3.2);await hiku(()=>V(0,2.4,.9),'up',v=>R.hi(v),{len:.38,sp:.40,sfx:'ting',n:8});kan(true);sfx('bigbell');burst(0,3.1,.9,40,['#ffe27a','#fff','#ffb04a']);kan(true);c.shiro.face('happy');await read('みんなで えらんだ、じょおう。\nひみこの たんじょうです！');A.forEach((n,i)=>wait(i*.09).then(()=>{c[n].face('happy');hop(n,.3)}));sfx('chime');await say('chatora','じょおうさま、\nばんざーい！',{f:'happy',k:'big'});await say('saba','……もう、たたかわなくて\nいいんだな。',{f:'happy'});await read('ひみこが じょおうに なった 年は、\nかかれて いません。2世紀の\nおわりごろと かんがえられて います。');
+}},
+{n:'30の くに',async f(){
+  kan(true);await enter('kuni',[['shiro',0,1.50,0,0,.80],['hachi',-.95,1.35,.3,0,.66],['sabi',.98,1.35,-.3,0,.70]]);const R=B.ref;await read('ひみこが いたのは、\n「邪馬台国（やまたいこく）」と\nいう くにです。');await hitotsu(R.atsu.map((o,i)=>({o,i,pos:()=>o.position.clone().add(V(0,.2,0))})),'ひかる くにを さわって、\nひみこと つなごう！\n（あと {n}つ）',async(q,i)=>{sfx('lamp',i);const o=q.o,m=R.michi[q.i];tween(.4,v=>o.hikaru(v));await tween(.6,v=>m.dasu(v),'lin');sfx('chime');sfx('ting',i*2);burst(o.position.x,.4,o.position.z,14,HC);hop('shiro',.12)},{r:78});await read('ひみこの もとに まとまった くには、\nおよそ30。みんなで ひとつの\nなかまに なったのです。');await say('sabi','くには べつべつでも、\nこころは ひとつじゃ。',{f:'happy'});await say('hachi','邪馬台国って、\nどこに あったの？',{f:'wide',q:1});await read('じつは、いまも わかって いません。\nきゅうしゅうと いう せつと、\nきんきと いう せつが あります。');
+}},
+{n:'しずかな あさ',async f(){
+  kan(true);await enter('mura',[['shiro',-.95,3.05,.2,0,.84],['hachi',.05,3.45,0,0,.76],['tare',-2.05,3.45,.4,0,.64],['kijishiro',1.15,3.15,-.3,0,.74],['chashiro',2.20,3.00,-.5,0,.76],['koge',2.05,3.95,-.4,0,.70]]);await read('あらそいは、おさまりました。\nたんぼには、また\nいねが みのります。');const L=[-1.5,-.5,.5,1.5].map((x,i)=>{const o=B.ine(.01,'#a8d860','#6ab04a');add(o,x,.03,4.62);tween(.4,v=>o.scale.setScalar(.95*v+.01),'back');return o});await hitotsu(L.map((o,i)=>({o,i,pos:()=>o.position.clone().add(V(0,.3,0))})),'いねを さわって、\nみのらせよう！\n（あと {n}かぶ）',async(q,i)=>{const p=q.o.position;sfx('grow');const n=B.ine(.01);add(n,p.x,p.y,p.z);await tween(.45,v=>{n.scale.setScalar(1.15*v+.01);q.o.scale.setScalar(Math.max(.01,.95*(1-v)))},'back');q.o.visible=false;sfx('ting',i*3);burst(p.x,.5,p.z,12,['#ffe27a','#e0b84a'])},{r:62});await say('chashiro','ゆうべは、\nぐっすり ねむれたよ〜。',{f:'happy'});await say('hachi','ねえさん、すごいや！\n……あれ、どこへ いくの？',{f:'wide',q:1});await say('shiro','じょおうに なったら、\nもう、みんなの まえには\nでないの。',{f:'normal'});['hachi','tare','koge'].forEach(n=>c[n].face('wide'));await read('ひみこの くらしは、\nこの日を さかいに\nすっかり かわるのです。§卑弥呼の暮らしは、\nこの日を境に\nすっかり変わるのです。');
+}}]});
+}

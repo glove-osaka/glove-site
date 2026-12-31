@@ -162,6 +162,18 @@ CARDS = [
  dict(id='ehon17', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-17/', make='../neko-ehon-17/#make', img='ehon17', name='ねこの動くえほん 第17話『あらしの うみと、たからの ちず』', kind='itsudemo', tag='勇気・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='こわがりのねこが船長になり、一歩ずつ宝の島をめざすお話。宝島、シンドバッドの冒険、西遊記が、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
       facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon18', ln=('ロング', '13の言葉で読める'), href='../neko-ehon-18/', make='../neko-ehon-18/#make', img='ehon18', name='ねこの動くえほん 第18話『ねこの いない じゅうにし』', kind='itsudemo', tag='お正月・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='十二支に入れなかったねこたちが、ねこだけの役目をもらう、お正月のお話。十二支のはじまり、いなばの白うさぎ、ねずみのすもうが、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon19', ln=('ロング', '13の言葉で読める'), href='../neko-ehon-19/', make='../neko-ehon-19/#make', img='ehon19', name='ねこの動くえほん 第19話『きえる みのと、わらう てんぐ』', kind='itsudemo', tag='ごめんなさい・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='姿が消えるみのでいたずらをしたねこが、「ごめんなさい」を言うまでのお話。天狗のかくれみの、こぶとりじいさん、おむすびころりんが、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon20', ln=('ロング', '13の言葉で読める'), href='../neko-ehon-20/', make='../neko-ehon-20/#make', img='ehon20', name='ねこの動くえほん 第20話『ゆきの もりの、おおきな てぶくろ』', kind='itsudemo', tag='冬・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='雪の森に落ちた大きな手ぶくろへ、みんなが「どうぞ」と集まるお話。てぶくろ、火の鳥、ラプンツェルが、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='himiko', ln=('ロング', '全10章・ゲーム10本'), href='../neko-himiko/', make='../neko-himiko/#make', img='himiko', name='ひみこ ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='劇団猫まみれの24匹の猫が演じる、さわって読む歴史絵本。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全10章・ゲーム10本）。ひらがなだけ・漢字入りを選べます。',
+      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
  dict(id='zense', ln=('ミドル', ''), href='../neko-zense/', make='../neko-zense/#make', img='zense', name='前世の、忘れもの', kind='itsudemo', tag='前世の仕事・いつでも', s=None, e=None, bp='調べる', bs='送る',
       desc='生年月日と3つの質問に答えると、猫が前世の仕事と忘れものを届けてくれます。昔の日本に本当にあった24の仕事が登場。家族や友だちとの「ふたりの前世」も調べられます。',
       facts=['生年月日と3つの質問', 'ふたりの前世も分かる', '名前を入れて送れる']),
@@ -322,7 +334,7 @@ JS = '''<script>
 </script>'''
 
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('ehon', 'ねこの動くえほん'), ('hoka', 'そのほか')]
-SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon', 'ehon6': 'ehon', 'ehon7': 'ehon', 'ehon8': 'ehon', 'ehon9': 'ehon', 'ehon10': 'ehon', 'ehon11': 'ehon', 'ehon12': 'ehon', 'ehon13': 'ehon', 'ehon14': 'ehon', 'ehon15': 'ehon', 'ehon16': 'ehon', 'ehon17': 'ehon', 'uranai': 'neko6', 'myoji': 'neko6', 'zense': 'neko6', 'juni1': 'neko6',
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon', 'ehon6': 'ehon', 'ehon7': 'ehon', 'ehon8': 'ehon', 'ehon9': 'ehon', 'ehon10': 'ehon', 'ehon11': 'ehon', 'ehon12': 'ehon', 'ehon13': 'ehon', 'ehon14': 'ehon', 'ehon15': 'ehon', 'ehon16': 'ehon', 'ehon17': 'ehon', 'ehon18': 'ehon', 'ehon19': 'ehon', 'ehon20': 'ehon', 'himiko': 'ehon', 'uranai': 'neko6', 'myoji': 'neko6', 'zense': 'neko6', 'juni1': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
@@ -344,14 +356,14 @@ def group(name):
     if name == 'asobu':
         return [BY[i] for i in GAME if i in BY]
     if name == 'ehon':
-        return sorted([c for c in CARDS if SERIES_OF.get(c['id']) == 'ehon'], key=lambda c: int(c['id'][4:]))
+        return sorted([c for c in CARDS if SERIES_OF.get(c['id']) == 'ehon'], key=lambda c: int(c['id'][4:]) if c['id'][4:].isdigit() else 999)
     if name == 'message':
         return [c for c in CARDS if SERIES_OF.get(c['id']) not in ('neko6', 'ehon')]
 
 CATS = [
     ('neko6', '6匹の猫シリーズ', '6匹の猫が主役の、物語のあるカード。自分を知る・謎解き・メッセージ・季節の行事の4シリーズ。家じまい123のいちばんの人気シリーズです。', 'thanks', '6匹の猫が主役の、物語のあるカードです。「自分を知る」「謎解き」「メッセージ」「季節の行事」の4つのシリーズで、6匹の個性あふれるお話を楽しめます。'),
     ('asobu', '遊べる・謎解き', '謎を解く、選んで進める、二人で完成させる。遊びながら気持ちを届けるカード。', 'juni1', '謎解きや、選んで進める物語、ミニゲームなど、遊ぶ楽しさが大きいカードを集めました。じっくり遊べるものが多いので、時間のある時にどうぞ。'),
-    ('ehon', 'ねこの動くえほん', 'さわると動く、飛び出す絵本。昔話をもとにした全11話。ひらがなと漢字を選べ、13の言葉で読めます。', 'ehon1', 'さわると動く、飛び出す絵本です。昔話や童話をもとにした、12匹のねこのお話。ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
+    ('ehon', 'ねこの動くえほん', 'さわると動く、飛び出す絵本。昔話をもとにした全20話と、猫が演じる歴史絵本『ひみこ ものがたり』。', 'ehon1', 'さわると動く、飛び出す絵本です。昔話や童話をもとにした、12匹のねこのお話。ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
     ('message', 'メッセージカード', '年賀状、年末のあいさつ、誕生日、お祝い、クリスマス。短くて送りやすいカード。', 'redthread', '年賀状や年末のごあいさつ、誕生日、お祝い、クリスマスなど、季節や行事に合わせて送れるカードです。短く見られるものが多く、たくさんの人へ送るのにも向いています。'),
 ]
 SUBCSS = '''<style>
@@ -491,7 +503,9 @@ def build_sub(k):
                  '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
                  '<p class="cd-lg"><span><b class="fc-len s">ショート</b> 1分未満</span><span><b class="fc-len m">ミドル</b> 1分〜1分半</span><span><b class="fc-len l">ロング</b> 1分半より長い</span></p><ul class="fcl">' + ''.join(card_li(c, '../') for c in lst) + '</ul>')
     elif k == 'ehon':
-        body += '<p class="cd-lg">どの話からでも読めます。「読む」で絵本を開き、「送る」で名前とメッセージを入れて届けられます。</p><ul class="fcl">' + ''.join(card_li(c, '../') for c in lst) + '</ul>'
+        body += '<p class="cd-lg">どの話からでも読めます。「読む」で絵本を開き、「送る」で名前とメッセージを入れて届けられます。</p><ul class="fcl">' + ''.join(card_li(c, '../') for c in lst if c['id'] != 'himiko') + '</ul>'
+        if 'himiko' in BY:
+            body += '<h2 class="ct-h3" id="rekishi">猫の歴史絵本<small>（全10章で1作）</small></h2><p class="cd-lg">劇団猫まみれの24匹の猫が演じる、歴史のお話です。遊んでいる気分のまま歴史の勉強ができ、どの章も最後に3問のクイズと楽しいゲームが付いています。もくじから、どの章からでも読めます。</p><ul class="fcl">' + card_li(BY['himiko'], '../') + '</ul>'
     else:
         body += '<p class="cd-lg">遊ぶ時間が長めのカードです。『十二匹と、化け猫の宿』は第一夜から順にどうぞ。</p><ul class="fcl">' + ''.join(card_li(c, '../') for c in lst) + '</ul>'
     body += '</div></section>'
