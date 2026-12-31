@@ -325,6 +325,7 @@ SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki'
              'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu', 'mochinenga': 'shogatsu', 'omochi': 'kuma'}
 
 GAME = ['juni1', 'juni2', 'juni3', 'juni4', 'juni5', 'tantei', 'mirai', 'eki', 'uranai', 'myoji', 'hashi', 'bijutsukan', 'nidomiru']
+JIBUN = ['uranai', 'myoji']
 NEKO6_MSG = ['thanks', 'tegami', 'naisho', 'uragawa', 'haha', 'choco', 'hina', 'mamemaki']
 BY = {c['id']: c for c in CARDS}
 
@@ -340,7 +341,7 @@ def group(name):
         return [c for c in CARDS if SERIES_OF.get(c['id']) not in ('neko6', 'ehon')]
 
 CATS = [
-    ('neko6', '6匹の猫シリーズ', '6匹の猫が主役の、物語のあるカード。手紙を届けるもの、謎解き、占いまで。家じまい123のいちばんの人気シリーズです。', 'thanks', '6匹の猫が主役の、物語のあるカードです。お礼や誕生日の手紙を届けるものから、謎解き・占いまで、6匹の個性あふれるお話を楽しめます。'),
+    ('neko6', '6匹の猫シリーズ', '6匹の猫が主役の、物語のあるカード。手紙を届けるもの、謎解き、占いまで。家じまい123のいちばんの人気シリーズです。', 'thanks', '6匹の猫が主役の、物語のあるカードです。お礼や誕生日の手紙を届けるもの、自分を知るシリーズ（占い・苗字）、謎解きまで、6匹の個性あふれるお話を楽しめます。'),
     ('asobu', '遊べる・謎解き', '謎を解く、選んで進める、二人で完成させる。遊びながら気持ちを届けるカード。', 'juni1', '謎解きや、選んで進める物語、ミニゲームなど、遊ぶ楽しさが大きいカードを集めました。じっくり遊べるものが多いので、時間のある時にどうぞ。'),
     ('ehon', 'ねこの動くえほん', 'さわると動く、飛び出す絵本。昔話をもとにした全11話。ひらがなと漢字を選べ、13の言葉で読めます。', 'ehon1', 'さわると動く、飛び出す絵本です。昔話や童話をもとにした、12匹のねこのお話。ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
     ('message', 'メッセージカード', '年賀状、年末のあいさつ、誕生日、お祝い、クリスマス。短くて送りやすいカード。', 'redthread', '年賀状や年末のごあいさつ、誕生日、お祝い、クリスマスなど、季節や行事に合わせて送れるカードです。短く見られるものが多く、たくさんの人へ送るのにも向いています。'),
@@ -471,9 +472,10 @@ def build_sub(k):
     h = hero(name, long, [('無料で使えるカード', '../'), (name, None)], 2)
     body = '<section class="sec cd-sec" id="cards"><div class="wrap">' + nav(k, '../')
     if k == 'neko6':
-        a = [c for c in lst if c['id'] not in GAME]; g = [c for c in lst if c['id'] in GAME]
+        a = [c for c in lst if c['id'] not in GAME and c['id'] not in JIBUN]; j = [c for c in lst if c['id'] in JIBUN]; g = [c for c in lst if c['id'] in GAME and c['id'] not in JIBUN]
         body += ('<h2 class="ct-h3">手紙を届けるカード<small>お礼・誕生日・行事に（%d作）</small></h2><ul class="fcl">' % len(a) + ''.join(card_li(c, '../') for c in a) + '</ul>'
-                 '<h2 class="ct-h3">遊べる物語・謎解き・占い<small>じっくり楽しむ（%d作）</small></h2><p class="cd-lg">『十二匹と、化け猫の宿』は第一夜から順にお楽しみください。</p><ul class="fcl">' % len(g) + ''.join(card_li(c, '../') for c in g) + '</ul>')
+                 '<h2 class="ct-h3" id="jibun">自分を知るシリーズ<small>生まれた日・苗字から、自分のことが分かる（%d作）</small></h2><p class="cd-lg">ひとりで楽しめて、家族や友だちとくらべることもできます。</p><ul class="fcl">' % len(j) + ''.join(card_li(c, '../') for c in j) + '</ul>'
+                 '<h2 class="ct-h3">遊べる物語・謎解き<small>じっくり楽しむ（%d作）</small></h2><p class="cd-lg">『十二匹と、化け猫の宿』は第一夜から順にお楽しみください。</p><ul class="fcl">' % len(g) + ''.join(card_li(c, '../') for c in g) + '</ul>')
     elif k == 'message':
         body += ('<div class="cd-fl" role="group" aria-label="行事で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (kk, 'true' if kk == 'all' else 'false', n) for kk, n in FILTERS) + '</div>'
                  '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
