@@ -1194,7 +1194,8 @@ $('pSend').addEventListener('click',function(){var b=this,row={name:$('pName').v
 </html>
 """
 open(os.path.join(OUT, "partner.html"), "w", encoding="utf-8").write(PARTNER_PAGE)
-open(os.path.join(OUT, "admin.html"), "w", encoding="utf-8").write(HEAD("管理画面") + ADMIN_BODY + '<script src="config.js"></script>\n<script src="api.js"></script>\n' + ADM_DATA + ZONE_DATA + ZONE_JS + ADMIN_JS.replace("\n})();\n</script>\n", "\n" + JZ_ADMIN_JS.replace("<script>", "").replace("</script>", "") + LD_ADMIN_JS + AK_ADMIN_JS + "})();\n</script>\n") + ADM_HELP + "</body>\n</html>\n")
+ADMIN_JS_FULL = ADMIN_JS.replace("\n})();\n</script>\n", "\n" + JZ_ADMIN_JS.replace("<script>", "").replace("</script>", "") + LD_ADMIN_JS + AK_ADMIN_JS + "})();\n</script>\n")
+open(os.path.join(OUT, "admin.html"), "w", encoding="utf-8").write(HEAD("管理画面") + ADMIN_BODY + '<script src="config.js"></script>\n<script src="api.js"></script>\n' + ADM_DATA + ZONE_DATA + ZONE_JS + ADMIN_JS_FULL + ADM_HELP + "</body>\n</html>\n")
 
 # ---------- Apps Script 一式 ----------
 gs = "/* このファイルは make_keiyaku.py が作りました。直すときは元のファイルを直してください */\n" + TEXTS + CORE + "\n" + open(os.path.join(HERE, "keiyaku_gas_main.js"), encoding="utf-8").read() + "\n" + open(os.path.join(HERE, "jinzai_gas.js"), encoding="utf-8").read() + "\n" + open(os.path.join(HERE, "leads_gas.js"), encoding="utf-8").read() + "\n" + open(os.path.join(HERE, "aki_gas.js"), encoding="utf-8").read()
@@ -1203,7 +1204,7 @@ shim = ("<script>window.IN_GAS=true;\n(function(){" + TEXTS + CORE +
         "window.jaErr=jaErr;window.KEIYAKU_CORE={TEMPLATES:TEMPLATES,FIELDS:FIELDS,normCond:normCond,buildBody:buildBody,yen:yen,MEMBER_LABEL:MEMBER_LABEL,teikeiText:teikeiText,teikeiCheck:teikeiCheck,normTeikei:normTeikei};})();\n"
         "window.keiyakuApi=function(a,d){return new Promise(function(res,rej){google.script.run.withSuccessHandler(function(r){r&&r.ok?res(r):rej(new Error(jaErr(r&&r.error||'うまくいきませんでした')))}).withFailureHandler(function(e){rej(new Error(jaErr(e&&e.message||String(e))))}).adminCall(a,d)})};</script>\n")
 gas_admin = ('<!doctype html><html lang="ja"><head><base target="_top"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap"><style>'
-             + css + '</style></head><body>' + ADMIN_BODY.replace('href="../index.html"', 'href="https://119cm.net/"') + shim + ADM_DATA + ZONE_DATA + ZONE_JS + ADMIN_JS + "</body></html>\n")
+             + css + '</style></head><body>' + ADMIN_BODY.replace('href="../index.html"', 'href="https://119cm.net/"') + shim + ADM_DATA + ZONE_DATA + ZONE_JS + ADMIN_JS_FULL + "</body></html>\n")
 open(os.path.join(GAS, "admin.html"), "w", encoding="utf-8").write(gas_admin)
 # 古い api.js・config.js が残らないよう、中身から作った番号を付ける
 for _f in ("api.js", "config.js"):
