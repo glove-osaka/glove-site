@@ -165,20 +165,9 @@ CARDS = [
  dict(id='uranai', ln=('ロング', '生まれた日の猫占い'), href='../neko-uranai/', make='../neko-uranai/#make', img='uranai', name='占猫術（せんびょうじゅつ）', kind='itsudemo', tag='生まれた日の猫占い', s=None, e=None, bp='占う', bs='送る',
       desc='24匹の中に1匹だけ、あなたを待っている猫がいます。生まれた日で分かる、猫の占い。一年、十二か月、今日の運勢と、助言つき。',
       facts=['生まれた日の猫占い', '今日の運勢と助言', 'ミニゲーム付き']),
- dict(id='juni1', ln=('ロング', '長編・全5話の第一夜'), href='../neko-juni/', make='../neko-juni/#make', img='juni1', name='十二匹と、化け猫の宿 第一夜', kind='itsudemo', tag='謎解き・第一夜からどうぞ', s=None, e=None,
-      desc='【第一夜からどうぞ】大雪の夜、古い宿に集まった12匹の猫。夜ごと1匹が消えて、屏風の絵になります。化け猫は、だれ。話し合いで見破る物語です。',
-      facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
- dict(id='juni2', ln=('ロング', '長編・全5話の第二夜'), href='../neko-juni2/', make='../neko-juni2/#make', img='juni2', name='十二匹と、化け猫の宿 第二夜', kind='itsudemo', tag='謎解き・第一夜のつづき', s=None, e=None,
-      desc='占い猫を名のる、二匹の猫。うそをついているのは、どっち。水鉢の占いと、みんなの話をつないで見破る、第二夜の物語です。',
-      facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
- dict(id='juni3', ln=('ロング', '長編・全5話の第三夜'), href='../neko-juni3/', make='../neko-juni3/#make', img='juni3', name='十二匹と、化け猫の宿 第三夜', kind='itsudemo', tag='謎解き・第二夜のつづき', s=None, e=None,
-      desc='離れにいるのは二匹なのに、足音は三つ。止まった時計と雪の足あとをたどり、みんなの話の順番から見破る、第三夜の物語です。',
-      facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
- dict(id='juni4', ln=('ロング', '長編・全5話の第四夜'), href='../neko-juni4/', make='../neko-juni4/#make', img='juni4', name='十二匹と、化け猫の宿 第四夜', kind='itsudemo', tag='謎解き・第三夜のつづき', s=None, e=None,
-      desc='屏風のうらから「あけて」と声がする。入った先は、右も左もさかさまの世界。本物とうつし身を見分けて、宿の秘密にたどりつく、第四夜の物語です。',
-      facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
- dict(id='juni5', ln=('ロング', '長編・全5話の最終話'), href='../neko-juni5/', make='../neko-juni5/#make', img='juni5', name='十二匹と、化け猫の宿 最終話', kind='itsudemo', tag='謎解き・第四夜のつづき', s=None, e=None,
-      desc='朝が来れば、宿は消える。十二匹の思い出をたよりに、化け猫のほんとうの名前をさがす、最終話の物語です。結末は三つあります。',
+ dict(id='juni1', ln=('ロング', '長編・全5話'), href='../neko-juni/', make='../neko-juni/#make', img='juni1', name='十二匹と、化け猫の宿（全5話）', kind='itsudemo', tag='謎解き・全5話の長編', s=None, e=None, bp='第一夜から読む', bs='送る',
+      chap=[('第一夜', '../neko-juni/'), ('第二夜', '../neko-juni2/'), ('第三夜', '../neko-juni3/'), ('第四夜', '../neko-juni4/'), ('最終話', '../neko-juni5/')],
+      desc='大雪の夜、古い宿に集まった12匹の猫。夜ごと1匹が消えて、屏風の絵になります。化け猫は、だれ。話し合いで見破る、全5話の物語です。第一夜から順にどうぞ。続きの話は、下のボタンから選べます。',
       facts=['全5話の物語', '謎解きつき', 'みんなに送るも選べる']),
  dict(id='tantei', ln=('ロング', '約7分'), href='../neko-tantei/', make='../neko-tantei/#make', img='tantei', name='6匹の探偵団 第1話『消えた、大きな鯛』', kind='itsudemo', tag='感謝・いつでも', s=None, e=None,
       desc='大きな鯛が、消えました。犯人は、6匹の猫の中にいます。話を聞き、虫めがねで調べて、うそを見破ってください。宙に舞った小物を指で回すと、犯人の姿と、送り主のお名前が浮かび上がります。',
@@ -250,6 +239,8 @@ def card_li(c, pre=''):
         btn = '<a class="p" href="%s" data-card="%s">見る・カードを作る</a>' % (c['href'], c['id'])
     season = (' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else '') + ' data-sr="%s"' % SERIES_OF.get(c['id'], 'hoka')
     facts = ''.join('<li>%s</li>' % E(f) for f in c['facts'])
+    if c.get('chap'):
+        btn = '<div class="fc-ch" role="group" aria-label="話を選ぶ">' + ''.join('<a href="%s%s" data-card="%s">%s</a>' % (pre, h, c['id'], E(n)) for n, h in c['chap']) + '</div>' + btn
     return ('<li class="fc" data-kind="%s" data-len="%s" id="c-%s"%s><a class="fc-img" href="%s" tabindex="-1" aria-hidden="true"><picture><source srcset="%simg/%s.webp" type="image/webp"><img src="%simg/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture></a>'
             '<div class="fc-b"><div class="fc-top"><span class="fc-t">%s</span><span class="fc-now" hidden>今のおすすめ</span><span class="fc-len %s">%s</span></div><h3>%s</h3><p>%s</p><ul class="fc-f">%s</ul><div class="fc-btn">%s</div></div></li>') % (
         c['kind'], {'ショート':'s','ミドル':'m','ロング':'l'}[c['ln'][0]], c['id'], season, c['href'], pre, c['img'], pre, c['img'], E(c['tag']), {'ショート':'s','ミドル':'m','ロング':'l'}[c['ln'][0]], '見る時間：' + c['ln'][0] + ('（%s）' % c['ln'][1] if c['ln'][1] else ''), E(c['name']), E(c['desc']), facts, btn)
@@ -265,6 +256,7 @@ CSS = '''<style>
 .fc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
 .fc.now{border:2px solid var(--gold-bright);box-shadow:0 6px 24px rgba(138,98,28,.16)}
 .fc[hidden]{display:none}
+.fc-ch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}.fc-ch a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;border:1.5px solid var(--pine);color:var(--pine);font-weight:700;font-size:.88rem;text-decoration:none;background:var(--surface);word-break:keep-all;text-align:center;padding:2px}
 .fc-img{display:block;aspect-ratio:720/378;background:#1D2B26;overflow:hidden}.fc-img img{display:block;width:100%;height:100%;object-fit:cover}
 .fc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .fc-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -327,16 +319,16 @@ JS = '''<script>
 </script>'''
 
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('ehon', 'ねこの動くえほん'), ('hoka', 'そのほか')]
-SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon', 'ehon6': 'ehon', 'ehon7': 'ehon', 'ehon8': 'ehon', 'ehon9': 'ehon', 'ehon10': 'ehon', 'ehon11': 'ehon', 'ehon12': 'ehon', 'ehon13': 'ehon', 'ehon14': 'ehon', 'ehon15': 'ehon', 'ehon16': 'ehon', 'ehon17': 'ehon', 'uranai': 'neko6', 'myoji': 'neko6', 'juni1': 'neko6', 'juni2': 'neko6', 'juni3': 'neko6', 'juni4': 'neko6', 'juni5': 'neko6',
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon', 'ehon6': 'ehon', 'ehon7': 'ehon', 'ehon8': 'ehon', 'ehon9': 'ehon', 'ehon10': 'ehon', 'ehon11': 'ehon', 'ehon12': 'ehon', 'ehon13': 'ehon', 'ehon14': 'ehon', 'ehon15': 'ehon', 'ehon16': 'ehon', 'ehon17': 'ehon', 'uranai': 'neko6', 'myoji': 'neko6', 'juni1': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
              'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu', 'mochinenga': 'shogatsu', 'omochi': 'kuma'}
 
-GAME = ['juni1', 'juni2', 'juni3', 'juni4', 'juni5', 'tantei', 'mirai', 'eki', 'uranai', 'myoji', 'hashi', 'bijutsukan', 'nidomiru']
+GAME = ['juni1', 'tantei', 'mirai', 'eki', 'uranai', 'myoji', 'hashi', 'bijutsukan', 'nidomiru']
 JIBUN = ['uranai', 'myoji']
 N6S = [('jibun', '自分を知るシリーズ', '生まれた日や苗字から、自分のことが分かる', 'ひとりで楽しめて、家族や友だちとくらべることもできます。', ['uranai', 'myoji']),
-       ('nazo', '謎解きシリーズ', '受け取った人が謎を解く', '『十二匹と、化け猫の宿』は第一夜から順にお楽しみください。', ['juni1', 'juni2', 'juni3', 'juni4', 'juni5', 'tantei']),
+       ('nazo', '謎解きシリーズ', '受け取った人が謎を解く', '『十二匹と、化け猫の宿』は全5話です。第一夜から順にお楽しみください。', ['juni1', 'tantei']),
        ('message', 'メッセージシリーズ', 'お礼・誕生日・記念日に、物語で気持ちを届ける', '最後に、あなたの手紙が届きます。', ['thanks', 'tegami', 'naisho', 'uragawa', 'mirai', 'eki', 'bijutsukan', 'hashi']),
        ('gyoji', '季節の行事シリーズ', '節分・ひな祭り・バレンタイン・母の日に', '行事の時期には「今のおすすめ」の印が付きます。', ['mamemaki', 'hina', 'choco', 'haha'])]
 NEKO6_MSG = ['thanks', 'tegami', 'naisho', 'uragawa', 'haha', 'choco', 'hina', 'mamemaki']
