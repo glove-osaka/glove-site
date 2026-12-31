@@ -74,9 +74,10 @@ if ($act === 'ryou') {
   $content = array_merge($im, [['type' => 'text', 'text' => '部屋の写真です。' . ($note !== '' ? "補足：$note" : '') . '　片付けの量の目安をお願いします。']]);
 } elseif ($act === 'yomu') {
   $im = imgs($in, 3); if (!$im) out(['ok' => false, 'error' => 'img'], 400);
-  $sys = $COMMON . "\n片付け・遺品整理・解体・引越しなどの見積書の写真を読み取り、分かりやすく整理します。値段が高い・安いの判断や、相場の金額は言いません。"
-    . "\nJSON：{\"yometa\":true/false（見積書として読めたか）,\"koumoku\":[{\"na\":\"項目名\",\"kin\":\"書かれた金額（無ければ空）\",\"setsumei\":\"どんな作業か一言\"}],\"gokei\":\"書かれた合計（無ければ空）\",\"nuke\":[\"書かれていない・はっきりしない点（追加料金の条件、作業日、処分費、リサイクル料、搬出の条件、キャンセル料、支払い方法、会社の連絡先・許可番号など。あてはまるものだけ）\"],\"kiku\":[\"業者に確かめるとよい質問（3〜5個）\"],\"hitokoto\":\"やさしい一言（60字まで）\"}";
+  $sys = $COMMON . "\n片付け・遺品整理・解体・引越しなどの見積書の写真を読み取り、分かりやすく整理します。値段が高い・安いの判断や、相場の金額は言いません。見積書として読めない写真のときは yometa を false にします。項目は12個まで。"
+    . "\nJSON：{\"yometa\":true,\"koumoku\":[{\"na\":\"項目名\",\"kin\":\"書かれた金額（無ければ空）\",\"setsumei\":\"どんな作業か一言\"}],\"gokei\":\"書かれた合計（無ければ空）\",\"nuke\":[\"書かれていない・はっきりしない点（追加料金の条件、作業日、処分費、リサイクル料、搬出の条件、キャンセル料、支払い方法、会社の連絡先・許可番号など。あてはまるものだけ）\"],\"kiku\":[\"業者に確かめるとよい質問（3〜5個）\"],\"hitokoto\":\"やさしい一言（60字まで）\"}";
   $content = array_merge($im, [['type' => 'text', 'text' => '業者から受け取った見積書です。読み取って整理してください。']]);
+  $maxTok = 1800;
 } elseif ($act === 'kaigi') {
   $p = [];
   foreach (array_slice((array)($in['people'] ?? []), 0, 6) as $x) {
@@ -113,7 +114,9 @@ $fp = fopen($uf, 'c+'); if ($fp) { flock($fp, LOCK_EX); $cur = json_decode((stri
   $cur['yen'] += $usd * $cfg['yen_per_usd']; $cur['calls']++; $cur['in'] += $ti; $cur['out'] += $to; $cur['tools'][$act] = (int)($cur['tools'][$act] ?? 0) + 1;
   ftruncate($fp, 0); rewind($fp); fwrite($fp, json_encode($cur)); flock($fp, LOCK_UN); fclose($fp); }
 $txt = ''; foreach (($j['content'] ?? []) as $c) if (($c['type'] ?? '') === 'text') $txt .= $c['text'];
+$txt = preg_replace('/^```(?:json)?\s*|\s*```$/m', '', trim($txt));
 $res = preg_match('/\{.*\}/s', $txt, $m) ? json_decode($m[0], true) : null;
+if (!is_array($res) && isset($m[0])) $res = json_decode(preg_replace('/,\s*([}\]])/', '$1', $m[0]), true);
 if (!is_array($res)) out(['ok' => false, 'error' => 'parse']);
 
 /* ---- 念のため：見積書以外で金額が出たら消す ---- */
