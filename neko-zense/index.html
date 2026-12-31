@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>前世の、忘れもの</title>
+<meta name="description" content="生年月日と3つの質問に答えると、6匹の猫が前世台帳をめくり、前世の仕事と忘れものを届けてくれる無料の遊び。扇売り、貸本屋、電話交換手など、昔の日本に本当にあった24の仕事が登場。家族や友だちとの「ふたりの前世」も調べられます。">
+<link rel="canonical" href="https://iejimai123.jp/neko-zense/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/neko-zense/">
+<meta property="og:title" content="前世の、忘れもの　あなたは何の仕事だった？">
+<meta property="og:description" content="猫が、前世のあなたの忘れものを あずかっています（6匹の猫　自分を知るシリーズ）">
+<meta property="og:image" content="https://iejimai123.jp/neko-zense/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="生年月日と3つの質問から、6匹の猫が前世台帳をめくり、前世の仕事・口ぐせ・今も残るクセ・忘れものを届ける作品。昔の日本に本当にあった24の仕事を使う。ふたりの前世、ゲーム、LINEで送る画面付き。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0a0c18">
+<link rel="stylesheet" href="css/machi.css"><link rel="stylesheet" href="css/card.css"><link rel="stylesheet" href="css/mae.css"></head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="前世の、忘れもの。画面を押すと進みます。"></canvas>
+<header id="title" hidden><p>6匹の猫　自分を知るシリーズ</p><h1>前世の、<br>忘れもの</h1></header>
+<div id="cap" role="status" aria-live="polite"></div>
+<div id="bub" role="status" aria-live="polite"><b></b></div>
+<div id="ring" aria-hidden="true"><i></i><i></i></div>
+<div id="fade" class="on" aria-hidden="true"></div>
+<section id="ume" hidden aria-label="生年月日"><h2>生年月日を 教えてニャ</h2><div class="ymd"><select id="uy" aria-label="年"></select><select id="um" aria-label="月"></select><select id="ud" aria-label="日"></select></div><button id="ugo" type="button" class="pri">前世を さがしてもらう</button><p class="cc">生年月日は、このスマホの中だけで使います。送りません。</p></section>
+<section id="toi" hidden aria-label="猫の質問"><h2 id="tq"></h2><div id="ta"></div></section>
+<section id="chou" hidden aria-label="前世台帳"><div class="hon"><div class="pg" id="p0"></div><div class="pg" id="p1"></div></div><p id="cs" role="status"></p><button id="cgo" type="button" class="pri">台帳を めくる</button></section>
+<section id="tsu" hidden aria-label="忘れもの"><div class="hk"></div><button id="tsb" type="button" aria-label="つつみを ほどく"><svg viewBox="0 0 200 190" aria-hidden="true"><path class="a" d="M22 92Q18 172 40 178H160Q182 172 178 92Q100 62 22 92Z" fill="#7a4aa0"/><path d="M22 92Q100 132 178 92Q170 150 100 156Q30 150 22 92Z" fill="#935fbc"/><g fill="#e8c8f4" opacity=".75"><circle cx="58" cy="152" r="7"/><circle cx="100" cy="168" r="7"/><circle cx="143" cy="150" r="7"/><circle cx="76" cy="124" r="5"/><circle cx="126" cy="124" r="5"/></g><path d="M100 88Q60 20 22 34Q30 74 100 88Q170 74 178 34Q140 20 100 88Z" fill="#a874ce"/><path d="M100 88Q74 52 40 44M100 88Q126 52 160 44" stroke="#6a3c90" stroke-width="3" fill="none"/><ellipse cx="100" cy="88" rx="19" ry="16" fill="#6a3c90"/></svg><img id="tsi" alt="" hidden><span id="tsn" hidden>絵が ここに<br>入ります</span></button><p id="tst"></p></section>
+<section id="kek" hidden role="dialog" aria-label="あなたの前世"><div><div id="kek0"></div><button id="k1" type="button" class="pri">つぎへ</button></div></section>
+<button id="gm" type="button" hidden>あそぶ・送る</button>
+<section id="menu" hidden role="dialog" aria-label="あそぶ・送る"><div><h3>つぎは、何をする？</h3><button id="m1" type="button" class="pri">ふたりの前世を 調べる<small>家族や友だちと、どんな仲だった？</small></button><button id="m2" type="button" class="pri mi2">だれかに、すすめる<small>LINEで送れます</small></button><button id="m3" type="button">ゲーム『だれの 忘れもの？』</button><button id="m6" type="button">前世の札を もう一度</button><button id="m4" type="button">前世台帳（24の仕事）</button><button id="m5" type="button" hidden>とどいた手紙を もう一度</button><button id="m7" type="button">はじめから 調べる</button></div></section>
+<section id="ait" hidden role="dialog" aria-label="ふたりの前世"><div><h3>だれとの 前世？</h3><label for="an">お名前<em>なくても大丈夫</em></label><input id="an" maxlength="12" autocomplete="off" placeholder="例：お母さん"><label>相手の 生年月日</label><div class="ymd"><select id="ay" aria-label="年"></select><select id="am" aria-label="月"></select><select id="ad" aria-label="日"></select></div><button id="ago" type="button" class="pri">ふたりの前世を 見る</button><button id="ax" type="button">やめる</button><p class="cc">入れた内容は、このスマホの中だけで使います。</p></div></section>
+<section id="futa" hidden role="dialog" aria-label="ふたりの前世"><div><p class="fk">ふたりの前世</p><h3 id="ft"></h3><div class="fj" id="fj"></div><div id="fmm"></div><p id="fi"></p><button id="f1" type="button" class="pri mi2">だれかに、すすめる</button><button id="f2" type="button">ほかの人とも 調べる</button><button id="f3" type="button">とじる</button></div></section>
+<section id="gam" hidden aria-label="ゲーム だれの忘れもの？"><div><p class="gh"><span id="g1"></span><b id="g2"></b></p><div id="g3"></div><h3 id="g4"></h3><div id="g5"></div><p id="g6"></p><button id="g7" type="button" class="pri" hidden>つぎへ</button><button id="g8" type="button">やめる</button></div></section>
+<section id="zuk" hidden role="dialog" aria-label="前世台帳"><div><h3>前世台帳</h3><p id="zn"></p><div id="zg"></div><button id="zx" type="button" class="pri">とじる</button></div></section>
+<section id="letter" hidden aria-label="手紙"><div id="pbox" tabindex="0"><div id="paper"></div></div><button id="lgo" type="button" class="pri">つづきを見る</button></section>
+<form id="form" hidden novalidate>
+  <div class="fw">
+    <div class="fh"><h2>だれかに、すすめる</h2><button id="fx" type="button" aria-label="閉じる">閉じる</button></div>
+    <p class="fi">相手の方も、自分の前世を調べられます。<br>忘れものと いっしょに、あなたの文章が届きます。</p>
+    <h3 class="fn" id="tl"><i>1</i>どんな気持ちで送りますか</h3><div id="wd" role="radiogroup" aria-label="送り方"><button id="wd1" type="button" role="radio">ひとりに送る</button><button id="wd2" type="button" role="radio">みんなに送る</button></div><p id="minna" hidden>同じおさそいを、何人にも送れます。<br>どなたが読んでも失礼のない、ていねいな文章です。</p><div id="types" role="radiogroup" aria-labelledby="tl"></div>
+    <h3 class="fn"><i>2</i>お名前<em id="namaeE">なくても送れます</em></h3>
+    <div class="nm" id="aite"><div><label for="fr">相手のお名前</label><input id="fr" maxlength="20" autocomplete="off" placeholder="なければ「あなた」"></div><div class="yb"><label for="fh">呼び方</label><select id="fh"><option value="0">さん</option><option value="1">様</option><option value="2">ちゃん</option><option value="3">くん</option><option value="4">そのまま</option></select></div></div>
+    <label for="fs">あなたのお名前</label><input id="fs" maxlength="20" autocomplete="off" placeholder="なければ「ないしょ」"><p id="fse" role="status"></p>
+    <h3 class="fn"><i>3</i>最後に出る文章</h3>
+    <div id="md" role="radiogroup" aria-label="文章の作り方"><button id="md1" type="button" role="radio">おまかせの文章</button><button id="md2" type="button" role="radio">自分で書く</button></div>
+    <p id="tei">定型文です。このまま送れます。直しても送れます。</p><div id="bbox"><div class="bk"><p id="bh"></p><p id="bbt"></p></div><div class="tm"><button id="bka" type="button" class="sub">ほかの文章にする</button><button id="bnao" type="button" class="sub">文章を直して送る</button></div></div>
+    <div id="jbox" hidden><label for="fm">自由に書いてください<em id="cnt"></em></label><textarea id="fm" rows="10" maxlength="300"></textarea></div>
+    <label for="fa">ひとこと書きたす<em>なくても送れます</em><em id="cna"></em></label><textarea id="fa" rows="3" maxlength="300" placeholder="例：今度の休みに、会いに行くね。"></textarea>
+    <label id="nekoB" class="ck"><input type="checkbox" id="neko1"><span>わたしの前世も 送る<small>相手の画面で、ふたりの前世の関係が 出ます。生年月日は 送りません</small></span></label>
+    <div class="send"><h3 class="fn"><i>4</i>送る</h3><p id="matome"></p>
+    <p id="koko">いまは確認用の画面です。サイトに置くまで、このリンクは開けません。</p>
+    <div class="sb"><a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bshare" type="button">そのほかの方法で送る</button></div>
+    <p id="st" role="status" aria-live="polite"></p>
+    <input id="url" readonly aria-label="カードのリンク">
+    <div class="tm"><button id="bmi" type="button" class="sub" disabled>届く文章を見る</button><button id="btry" type="button" class="sub" disabled>相手の画面を見る</button></div>
+    <p class="note">お名前と文章は、リンクの中に入ります。「LINEで送る」を押すと、短いリンクを作るために、家じまい123のサーバーに中身を預けます。<b>リンクを知っている人は、だれでも内容を見られます。</b>住所や電話番号などは書かないでください。</p></div>
+  </div>
+  <div class="ft9"><button id="bmi2" type="button" disabled>文章を見る</button><a id="bmail2">メール</a><a id="bline2" class="line" target="_blank" rel="noopener">LINEで送る</a></div>
+</form>
+<button id="snd" type="button" aria-label="音を消す">♪</button>
+<div id="load"><p>6匹の猫　自分を知るシリーズ</p><b>前世の、<br>忘れもの</b><span>あなたの忘れもの、猫が あずかっています</span><p id="at" hidden></p><div class="lb"><i id="lp"></i></div><button id="hajime" type="button" hidden>受け取りに行く</button></div>
+<script src="vendor/three.min.js"></script><script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/stage.js"></script><script src="js/mae.js"></script><script src="js/shigusa.js"></script><script src="js/ui.js"></script><script src="js/story.js"></script><script src="js/card.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
+</body></html>
