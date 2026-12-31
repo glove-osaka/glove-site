@@ -326,6 +326,10 @@ SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki'
 
 GAME = ['juni1', 'juni2', 'juni3', 'juni4', 'juni5', 'tantei', 'mirai', 'eki', 'uranai', 'myoji', 'hashi', 'bijutsukan', 'nidomiru']
 JIBUN = ['uranai', 'myoji']
+N6S = [('jibun', '自分を知るシリーズ', '生まれた日や苗字から、自分のことが分かる', 'ひとりで楽しめて、家族や友だちとくらべることもできます。', ['uranai', 'myoji']),
+       ('nazo', '謎解きシリーズ', '受け取った人が謎を解く', '『十二匹と、化け猫の宿』は第一夜から順にお楽しみください。', ['juni1', 'juni2', 'juni3', 'juni4', 'juni5', 'tantei']),
+       ('message', 'メッセージシリーズ', 'お礼・誕生日・記念日に、物語で気持ちを届ける', '最後に、あなたの手紙が届きます。', ['thanks', 'tegami', 'naisho', 'uragawa', 'mirai', 'eki', 'bijutsukan', 'hashi']),
+       ('gyoji', '季節の行事シリーズ', '節分・ひな祭り・バレンタイン・母の日に', '行事の時期には「今のおすすめ」の印が付きます。', ['mamemaki', 'hina', 'choco', 'haha'])]
 NEKO6_MSG = ['thanks', 'tegami', 'naisho', 'uragawa', 'haha', 'choco', 'hina', 'mamemaki']
 BY = {c['id']: c for c in CARDS}
 
@@ -341,7 +345,7 @@ def group(name):
         return [c for c in CARDS if SERIES_OF.get(c['id']) not in ('neko6', 'ehon')]
 
 CATS = [
-    ('neko6', '6匹の猫シリーズ', '6匹の猫が主役の、物語のあるカード。手紙を届けるもの、謎解き、占いまで。家じまい123のいちばんの人気シリーズです。', 'thanks', '6匹の猫が主役の、物語のあるカードです。お礼や誕生日の手紙を届けるもの、自分を知るシリーズ（占い・苗字）、謎解きまで、6匹の個性あふれるお話を楽しめます。'),
+    ('neko6', '6匹の猫シリーズ', '6匹の猫が主役の、物語のあるカード。自分を知る・謎解き・メッセージ・季節の行事の4シリーズ。家じまい123のいちばんの人気シリーズです。', 'thanks', '6匹の猫が主役の、物語のあるカードです。「自分を知る」「謎解き」「メッセージ」「季節の行事」の4つのシリーズで、6匹の個性あふれるお話を楽しめます。'),
     ('asobu', '遊べる・謎解き', '謎を解く、選んで進める、二人で完成させる。遊びながら気持ちを届けるカード。', 'juni1', '謎解きや、選んで進める物語、ミニゲームなど、遊ぶ楽しさが大きいカードを集めました。じっくり遊べるものが多いので、時間のある時にどうぞ。'),
     ('ehon', 'ねこの動くえほん', 'さわると動く、飛び出す絵本。昔話をもとにした全11話。ひらがなと漢字を選べ、13の言葉で読めます。', 'ehon1', 'さわると動く、飛び出す絵本です。昔話や童話をもとにした、12匹のねこのお話。ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
     ('message', 'メッセージカード', '年賀状、年末のあいさつ、誕生日、お祝い、クリスマス。短くて送りやすいカード。', 'redthread', '年賀状や年末のごあいさつ、誕生日、お祝い、クリスマスなど、季節や行事に合わせて送れるカードです。短く見られるものが多く、たくさんの人へ送るのにも向いています。'),
@@ -368,8 +372,9 @@ SUBCSS = '''<style>
 .hb-tiles h3{margin:0;font-size:1.3rem;color:var(--pine)}.hb-tiles p{margin:0;color:var(--muted);flex:1}
 .hb-tiles .go{align-self:flex-start;background:var(--pine);color:var(--on-pine);font-weight:700;border-radius:12px;padding:10px 16px}
 .hb-n{font-size:.9rem;font-weight:700;color:var(--gold)}
-.ct-h3{margin:34px 0 14px;font-size:1.35rem;color:var(--pine)}
-.ct-h3 small{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:8px}
+.ct-h3{margin:34px 0 14px;font-size:1.35rem;color:var(--pine);scroll-margin-top:80px}\n.n6j a.jump{font-weight:700;padding:9px 16px;border-radius:99px;border:1.5px solid var(--pine);background:var(--surface);color:var(--pine);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ct-h3 small{display:block;font-size:.92rem;color:var(--muted);font-weight:400;margin-top:4px}
+.n6j{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:0 0 10px}.n6j a.jump{justify-content:center;text-align:center;border-radius:12px;flex-direction:column;word-break:keep-all;font-size:.95rem;line-height:1.35;padding:8px 6px}.n6j a.jump small{font-weight:400;font-size:.82rem}
 @media (max-width:720px){.hb-main{grid-template-columns:1fr}.hb-main h3{font-size:1.45rem}}
 </style>'''
 
@@ -472,10 +477,11 @@ def build_sub(k):
     h = hero(name, long, [('無料で使えるカード', '../'), (name, None)], 2)
     body = '<section class="sec cd-sec" id="cards"><div class="wrap">' + nav(k, '../')
     if k == 'neko6':
-        a = [c for c in lst if c['id'] not in GAME and c['id'] not in JIBUN]; j = [c for c in lst if c['id'] in JIBUN]; g = [c for c in lst if c['id'] in GAME and c['id'] not in JIBUN]
-        body += ('<h2 class="ct-h3">手紙を届けるカード<small>お礼・誕生日・行事に（%d作）</small></h2><ul class="fcl">' % len(a) + ''.join(card_li(c, '../') for c in a) + '</ul>'
-                 '<h2 class="ct-h3" id="jibun">自分を知るシリーズ<small>生まれた日・苗字から、自分のことが分かる（%d作）</small></h2><p class="cd-lg">ひとりで楽しめて、家族や友だちとくらべることもできます。</p><ul class="fcl">' % len(j) + ''.join(card_li(c, '../') for c in j) + '</ul>'
-                 '<h2 class="ct-h3">遊べる物語・謎解き<small>じっくり楽しむ（%d作）</small></h2><p class="cd-lg">『十二匹と、化け猫の宿』は第一夜から順にお楽しみください。</p><ul class="fcl">' % len(g) + ''.join(card_li(c, '../') for c in g) + '</ul>')
+        ids = [c['id'] for c in lst]; inn = sum((x[4] for x in N6S), [])
+        assert sorted(ids) == sorted(inn), set(ids) ^ set(inn)
+        body += '<nav class="n6j" aria-label="シリーズへ移動">' + ''.join('<a class="jump" href="#%s">%s<small>%d作</small></a>' % (a, E(b), len(m)) for a, b, _, _, m in N6S) + '</nav>'
+        for a, b, sm, note, m in N6S:
+            body += '<h2 class="ct-h3" id="%s">%s<small>%s（%d作）</small></h2><p class="cd-lg">%s</p><ul class="fcl">' % (a, E(b), E(sm), len(m), E(note)) + ''.join(card_li(BY[x], '../') for x in m) + '</ul>'
     elif k == 'message':
         body += ('<div class="cd-fl" role="group" aria-label="行事で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (kk, 'true' if kk == 'all' else 'false', n) for kk, n in FILTERS) + '</div>'
                  '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
