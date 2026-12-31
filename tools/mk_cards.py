@@ -357,13 +357,17 @@ def group(name):
         return [BY[i] for i in GAME if i in BY]
     if name == 'ehon':
         return sorted([c for c in CARDS if SERIES_OF.get(c['id']) == 'ehon'], key=lambda c: int(c['id'][4:]) if c['id'][4:].isdigit() else 999)
+    if name == 'manabu':
+        return [BY[i] for s in MANABU for i in s[3] if i in BY]
     if name == 'message':
         return [c for c in CARDS if SERIES_OF.get(c['id']) not in ('neko6', 'ehon')]
 
+MANABU = [('shakai', '社会', '歴史を、24匹の猫のお芝居で', ['himiko'])]
 CATS = [
     ('neko6', '6匹の猫シリーズ', '6匹の猫が主役の、物語のあるカード。自分を知る・謎解き・メッセージ・季節の行事の4シリーズ。家じまい123のいちばんの人気シリーズです。', 'thanks', '6匹の猫が主役の、物語のあるカードです。「自分を知る」「謎解き」「メッセージ」「季節の行事」の4つのシリーズで、6匹の個性あふれるお話を楽しめます。'),
     ('asobu', '遊べる・謎解き', '謎を解く、選んで進める、二人で完成させる。遊びながら気持ちを届けるカード。', 'juni1', '謎解きや、選んで進める物語、ミニゲームなど、遊ぶ楽しさが大きいカードを集めました。じっくり遊べるものが多いので、時間のある時にどうぞ。'),
     ('ehon', 'ねこの動くえほん', 'さわると動く、飛び出す絵本。昔話をもとにした全20話と、猫が演じる歴史絵本『ひみこ ものがたり』。', 'ehon1', 'さわると動く、飛び出す絵本です。昔話や童話をもとにした、12匹のねこのお話。ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
+    ('manabu', '学習シリーズ', '遊んでいる気分のまま、勉強ができる。お話のあとにクイズとゲーム付き。まずは社会（歴史）から。', 'himiko', '遊んでいる気分のまま、楽しく勉強ができるシリーズです。お話を読んだあとに、3問のクイズと楽しいゲームで、覚えたことを確かめられます。第1弾は社会（歴史）の『ひみこ ものがたり』です。'),
     ('message', 'メッセージカード', '年賀状、年末のあいさつ、誕生日、お祝い、クリスマス。短くて送りやすいカード。', 'redthread', '年賀状や年末のごあいさつ、誕生日、お祝い、クリスマスなど、季節や行事に合わせて送れるカードです。短く見られるものが多く、たくさんの人へ送るのにも向いています。'),
 ]
 SUBCSS = '''<style>
@@ -506,6 +510,10 @@ def build_sub(k):
         body += '<p class="cd-lg">どの話からでも読めます。「読む」で絵本を開き、「送る」で名前とメッセージを入れて届けられます。</p><ul class="fcl">' + ''.join(card_li(c, '../') for c in lst if c['id'] != 'himiko') + '</ul>'
         if 'himiko' in BY:
             body += '<h2 class="ct-h3" id="rekishi">猫の歴史絵本<small>（全10章で1作）</small></h2><p class="cd-lg">劇団猫まみれの24匹の猫が演じる、歴史のお話です。遊んでいる気分のまま歴史の勉強ができ、どの章も最後に3問のクイズと楽しいゲームが付いています。もくじから、どの章からでも読めます。</p><ul class="fcl">' + card_li(BY['himiko'], '../') + '</ul>'
+    elif k == 'manabu':
+        body += '<nav class="n6j" aria-label="教科へ移動">' + ''.join('<a class="jump" href="#%s">%s<small>%d作</small></a>' % (a, E(b), len(ids)) for a, b, _, ids in MANABU) + '</nav>'
+        for a, b, sm, ids in MANABU:
+            body += '<h2 class="ct-h3" id="%s">%s<small>%s（%d作）</small></h2><ul class="fcl">' % (a, E(b), E(sm), len(ids)) + ''.join(card_li(BY[x], '../') for x in ids) + '</ul>'
     else:
         body += '<p class="cd-lg">遊ぶ時間が長めのカードです。『十二匹と、化け猫の宿』は第一夜から順にどうぞ。</p><ul class="fcl">' + ''.join(card_li(c, '../') for c in lst) + '</ul>'
     body += '</div></section>'
