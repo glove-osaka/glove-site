@@ -48,6 +48,9 @@ CARDS = [
  dict(id='hatsuhi', ln=('ミドル', '約1分'), href='../hatsuhinode-2027/#mihon', make='../hatsuhinode-2027/#make', img='hatsuhi27', name='初日の出の正体', kind='nenmatsu', tag='年賀状', s=(1, 1), e=(1, 15),
       desc='静かな雪山から、初日の出が昇ります。……よく見ると、何かがおかしい。最後に笑える年賀状です。文例は16種類の相手に48通り。',
       facts=['見るだけで進む', '文例は16種類の相手に48通り', 'お返しも作れる']),
+ dict(id='mochinenga', ln=('ショート', '約30秒'), href='../mochi-nenga/', make='../mochi-nenga/#make', img='mochinenga', name='ふくらみすぎた、お餅', kind='nenmatsu', tag='年賀状・お正月', s=(1, 1), e=(1, 15),
+      desc='雪の夜の神社で、着物姿の猫・クマ・犬がお餅つき。3回ついてみてください。……あれ、お餅の様子が何かおかしい。だれでも名前を入れて送れます。',
+      facts=['タップは3回だけ', '猫・クマ・犬・みんなから選べる', '曲あり']),
  dict(id='yukidama', ln=('ショート', '約30秒'), href='../yukidama-hitsuji/', make='../yukidama-hitsuji/', img='yukidama', name='雪玉の中の年賀状', kind='nenmatsu', tag='年賀状・お正月', s=(1, 1), e=(1, 15),
       desc='眠る羊のそばの雪玉をゆらすと、羊の夢の村へ。家々に灯りがともり、夜空の雪が相手のお名前になります。文例は14種類の相手別。だれでも名前を入れて送れます。',
       facts=['触れるのは2回', '文例は14種類の相手別', '開くとすぐ作る画面']),
@@ -294,7 +297,7 @@ SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki'
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
-             'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu'}
+             'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu', 'mochinenga': 'shogatsu'}
 
 def build():
     s = open('about/index.html', encoding='utf-8').read()
