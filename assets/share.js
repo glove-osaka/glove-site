@@ -19,7 +19,7 @@
     + '#iej-share .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}'
     + '#iej-share .gr a,#iej-share .gr button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:0;font:700 14px/1.2 sans-serif;color:#fff;text-decoration:none;cursor:pointer;text-align:center;padding:4px}'
     + '#iej-share .x{background:#000}#iej-share .fb{background:#1877F2}#iej-share .th{background:#101010}#iej-share .ln{background:#06C755}#iej-share .ot{background:#5b6470}#iej-share .cp{background:#1f7a4d}'
-    + '#iej-share .cl{display:block;width:100%;margin-top:12px;min-height:46px;border-radius:12px;border:1px solid #ccc;background:#f4f4f4;color:#222;font:700 15px sans-serif;cursor:pointer}';
+    + '#iej-share p.br{margin:12px 0 0;font-size:13px;line-height:1.7;color:#333}#iej-share p.br a{color:#1f6b45;font-weight:700}#iej-share .cl{display:block;width:100%;margin-top:12px;min-height:46px;border-radius:12px;border:1px solid #ccc;background:#f4f4f4;color:#222;font:700 15px sans-serif;cursor:pointer}';
   // 置き場所：tl＝左上 tr＝右上 br＝右下 bl＝左下 tc＝上の中央。全カードの各場面で、ほかのボタンと重ならない所を調べて決めた（2026-12-30）
   var PL = { tl: 'top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 10px);right:auto;bottom:auto;transform:none',
     tr: 'top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);left:auto;bottom:auto;transform:none',
@@ -40,7 +40,7 @@
     + '<a class="ln" data-n="line" target="_blank" rel="noopener">LINE</a>'
     + '<button type="button" class="ot" data-n="native">そのほか<br>（インスタ等）</button>'
     + '<button type="button" class="cp" data-n="copy">リンクを<br>コピー</button>'
-    + '</div><button type="button" class="cl">閉じる</button></div>';
+    + '</div><p class="br">家族が集まるときに：<a href="/omoide/" target="_blank" rel="noopener">思い出の品の台帳</a>・<a href="/tetsuzuki/" target="_blank" rel="noopener">手続きのしおり</a>（どちらも無料）</p><button type="button" class="cl">閉じる</button></div>';
   function fill() {
     var t = text();
     sh.querySelector('.x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t + '\n#WEBカード') + '&url=' + encodeURIComponent(url('x'));

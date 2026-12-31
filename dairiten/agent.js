@@ -55,6 +55,7 @@
     h += a.links.map(function (l, i) {
       return '<div class="lk"><div class="lkt"><b>' + esc(l.label) + '</b><input type="text" readonly value="' + esc(l.url) + '" aria-label="' + esc(l.label) + 'のリンク"><div class="btns"><button type="button" class="btn small" data-copy="' + i + '">コピー</button><a class="btn small line" target="_blank" rel="noopener" href="https://line.me/R/share?text=' + encodeURIComponent((isT ? '家じまい123の提携先の登録はこちらから（無料）\n' : '家じまい123（家じまいの無料相談）はこちら\n') + l.url) + '">LINEで送る</a><button type="button" class="btn small o" data-qr="' + i + '">QRコード</button></div></div><div class="qr" id="qr' + i + '" hidden></div></div>';
     }).join('');
+    if (!isT) { var agm = String((a.links[0] || {}).url || '').match(/[?&]ag=([0-9a-f]{8})/); h += '<h2>代わりに相談を申し込む</h2><p class="hint">ご本人かご家族の同意をいただいたうえで、あなたが代わりに状況を入力して家じまい123へつなぐこともできます。このボタンから申し込むと、あなたのご紹介として記録されます。</p><p><a class="btn small" href="../../shokai-moto/' + (agm ? '?ag=' + agm[1] : '') + '" target="_blank" rel="noopener">紹介のフォームを開く</a></p>'; }
     h += '<h2>報酬のお振込先</h2><p class="hint">銀行名・支店名・口座の種類・口座番号・名義を入れてください。</p><textarea id="bank" rows="3">' + esc(a.bank) + '</textarea><div class="btns"><button type="button" class="btn small" id="bankBtn">保存する</button><span id="bankMsg" class="hint" role="status"></span></div>';
     h += '<p style="margin-top:24px"><button type="button" class="btn o small" id="aboutBtn">代理店制度の説明を見る</button></p><p class="hint" style="margin-top:12px">内容についてのお問い合わせは、家じまい123（info@iejimai123.jp）までお知らせください。</p>';
     $('dashBody').innerHTML = h;

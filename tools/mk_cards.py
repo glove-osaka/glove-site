@@ -351,8 +351,8 @@ def build():
     share_txt = '大切な人に「ありがとう」を届ける無料カード https://iejimai123.jp/cards/'
     share = ('<section class="sec cd-sec"><div class="wrap"><div class="sec-h"><h2>このページを紹介する</h2><p>ご家族やお友だちにも、気軽に教えてあげてください。</p></div>'
              '<div class="cd-share"><a class="ln" href="https://line.me/R/share?text=%s" target="_blank" rel="noopener">LINEで紹介する</a><button type="button" id="cd-copy">このページのリンクをコピー</button></div>'
-             '<div class="cd-next" style="margin-top:44px"><h2>「ありがとう」を伝えたら、家のことも少しだけ</h2><p>年末年始は、家族が集まる数少ない機会です。実家のこと、これからの住まいのことを話すきっかけに、無料の手引き書をお使いください。</p>'
-             '<a href="../tebiki/">家じまいの手引き書（無料）</a><a class="s" href="../column/iejimai.html">家じまいとは</a></div></div></section>') % __import__('urllib.parse').parse.quote(share_txt)
+             '<div class="cd-next" style="margin-top:44px"><h2>「ありがとう」を伝えたら、家のことも少しだけ</h2><p>年末年始は、家族が集まる数少ない機会です。実家のこと、これからの住まいのことを話すきっかけに、家族で品物の行き先を決める台帳や、無料の手引き書をお使いください。</p>'
+             '<a href="../omoide/">思い出の品の台帳（無料）</a><a class="s" href="../tebiki/">家じまいの手引き書</a><a class="s" href="../tetsuzuki/">手続きのしおり</a><a class="s" href="../column/iejimai.html">家じまいとは</a></div></div></section>') % __import__('urllib.parse').parse.quote(share_txt)
     main = '<main id="main">' + hero + CSS + cards + scenes + steps + faq + share + JS + '</main>'
     s = re.sub(r'<main id="main">.*?</main>', lambda m: main, s, count=1, flags=re.S)
     os.makedirs('cards', exist_ok=True)

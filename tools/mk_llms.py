@@ -68,7 +68,7 @@ for name, folder in [('サービス', 'services'), ('こんな時に（状況別
                      ('対応地域', 'area'), ('くわしい解説（コラム）', 'column')]:
     parts.append(section(name, folder))
 basic = ['## 基本のページ']
-for p in ['about/index.html', 'flow/index.html', 'faq/index.html', 'company/index.html', 'privacy/index.html', 'terms/index.html', 'tetsuzuki/index.html']:
+for p in ['about/index.html', 'flow/index.html', 'faq/index.html', 'company/index.html', 'privacy/index.html', 'terms/index.html', 'tetsuzuki/index.html', 'omoide/index.html', 'ai/index.html', 'shokai-moto/index.html']:
     if os.path.isfile(os.path.join(ROOT, p)):
         m = meta(p)
         if m:
