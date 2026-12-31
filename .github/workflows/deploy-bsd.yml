@@ -1,3 +1,4 @@
+# 【移転済み】企業支援サイト（bsd.osaka）の公開は glove-osaka/bsd-osaka から行う。この仕組みは止めてある
 # 企業支援 総合相談窓口（https://bsd.osaka/）を Xサーバーへ自動で載せる
 # sites/bsd.osaka/ が変わったときに動く。手動でも動かせる（Actions → この仕組み → Run workflow）
 # 必要な設定（リポジトリの Settings → Secrets and variables → Actions）
@@ -5,10 +6,7 @@
 #   FTPアカウントの接続先は /home/madvi/bsd.osaka/public_html（＝公開フォルダ）
 name: 企業支援サイトをXサーバーへ公開
 on:
-  push:
-    branches: [main]
-    paths: ["sites/bsd.osaka/**"]
-  workflow_dispatch:
+  workflow_dispatch:   # 2026-12-31 企業支援サイトは専用の保管場所 glove-osaka/bsd-osaka に移転。ここからは自動で公開しない
 concurrency:
   group: deploy-bsd
   cancel-in-progress: false
