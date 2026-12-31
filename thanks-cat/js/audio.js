@@ -8,10 +8,10 @@ const T={};let cur=null,want=null;
 A.unlock=()=>{if(started){if(ac&&ac.state!=='running')ac.resume().catch(()=>{});return}started=true;
   try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createDynamicsCompressor();master.threshold.value=-10;master.ratio.value=5;master.connect(ac.destination);sfxG=ac.createGain();sfxG.connect(master);
     noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;ac.resume().catch(()=>{})}catch(e){ac=null}
-  for(const k of['story','letter']){T[k]=mk('audio/bgm-'+k+'.mp3');const t=T[k];t.e.loop=k==='story';if(ac&&http)try{t.g=ac.createGain();t.g.gain.value=0;ac.createMediaElementSource(t.e).connect(t.g);t.g.connect(master)}catch(e){t.g=null}
+  for(const k of['story','letter']){T[k]=mk('audio/bgm-'+k+'.mp3');const t=T[k];t.e.loop=true;/* 2026-12-31 手紙の曲も、読み終わるまで途切れないようにくり返す */if(ac&&http)try{t.g=ac.createGain();t.g.gain.value=0;ac.createMediaElementSource(t.e).connect(t.g);t.g.connect(master)}catch(e){t.g=null}
     t.e.muted=true;const p=t.e.play();if(p)p.then(()=>{if(want!==k){t.e.pause()}t.e.muted=false;if(want===k)A.apply()}).catch(()=>{t.e.muted=false})}
   A.apply()};
-const BGM=.6;/* 2026-12-31 MAの指示で曲を小さく（もとの6割） */const setV=(t,v)=>{v*=BGM;if(t.g)t.g.gain.value=v;else try{t.e.volume=Math.min(1,v)}catch(e){}t.e.muted=muted&&!t.g};
+const BGM=.3;/* 2026-12-31 MAの指示で曲を小さく（もとの3割） */const setV=(t,v)=>{v*=BGM;if(t.g)t.g.gain.value=v;else try{t.e.volume=Math.min(1,v)}catch(e){}t.e.muted=muted&&!t.g};
 A.apply=()=>{if(sfxG)sfxG.gain.value=muted?0:vol*.85;for(const k in T)setV(T[k],muted?0:T[k].v*vol)};
 /* 曲：name=story/letter、at=開始位置（秒）、v=音量
    2026-12-31 家じまい123で修正：同じ曲が鳴っている途中なら頭出しせずに続ける（途中で飛ぶ・くり返すのを防ぐ）／別の曲へ替える時は、前の曲を0.5秒ほどで消す（2曲が重なるのを防ぐ） */
