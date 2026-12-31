@@ -221,16 +221,17 @@ FAQ = [('本当に無料ですか？', 'はい。どなたでも無料で、何�
 
 E = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
-def card_li(c):
+def card_li(c, pre=''):
+    c = dict(c, href=pre + c['href'], make=(pre + c['make']) if c['make'] else c['make'])
     if c['make']:
         btn = '<a class="p" href="%s" data-card="%s">%s</a><a class="s" href="%s" data-card="%s">%s</a>' % (c['href'], c['id'], c.get('bp', '見る'), c['make'], c['id'], c.get('bs', '作って送る'))
     else:
         btn = '<a class="p" href="%s" data-card="%s">見る・カードを作る</a>' % (c['href'], c['id'])
     season = (' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else '') + ' data-sr="%s"' % SERIES_OF.get(c['id'], 'hoka')
     facts = ''.join('<li>%s</li>' % E(f) for f in c['facts'])
-    return ('<li class="fc" data-kind="%s" data-len="%s" id="c-%s"%s><a class="fc-img" href="%s" tabindex="-1" aria-hidden="true"><picture><source srcset="img/%s.webp" type="image/webp"><img src="img/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture></a>'
+    return ('<li class="fc" data-kind="%s" data-len="%s" id="c-%s"%s><a class="fc-img" href="%s" tabindex="-1" aria-hidden="true"><picture><source srcset="%simg/%s.webp" type="image/webp"><img src="%simg/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture></a>'
             '<div class="fc-b"><div class="fc-top"><span class="fc-t">%s</span><span class="fc-now" hidden>今のおすすめ</span><span class="fc-len %s">%s</span></div><h3>%s</h3><p>%s</p><ul class="fc-f">%s</ul><div class="fc-btn">%s</div></div></li>') % (
-        c['kind'], {'ショート':'s','ミドル':'m','ロング':'l'}[c['ln'][0]], c['id'], season, c['href'], c['img'], c['img'], E(c['tag']), {'ショート':'s','ミドル':'m','ロング':'l'}[c['ln'][0]], '見る時間：' + c['ln'][0] + ('（%s）' % c['ln'][1] if c['ln'][1] else ''), E(c['name']), E(c['desc']), facts, btn)
+        c['kind'], {'ショート':'s','ミドル':'m','ロング':'l'}[c['ln'][0]], c['id'], season, c['href'], pre, c['img'], pre, c['img'], E(c['tag']), {'ショート':'s','ミドル':'m','ロング':'l'}[c['ln'][0]], '見る時間：' + c['ln'][0] + ('（%s）' % c['ln'][1] if c['ln'][1] else ''), E(c['name']), E(c['desc']), facts, btn)
 
 CSS = '''<style>
 .cd-hero .lead2{margin-top:14px;font-size:1.08rem;line-height:1.95}
@@ -311,52 +312,172 @@ SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki'
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',
              'kuma': 'party', 'xmas': 'party', 'birthday': 'party', 'bwaltz': 'party', 'nenmatsu': 'shogatsu', 'koneko': 'shogatsu', 'nenga': 'shogatsu', 'mochinenga': 'shogatsu', 'omochi': 'kuma'}
 
-def build():
+GAME = ['juni1', 'juni2', 'juni3', 'juni4', 'juni5', 'tantei', 'mirai', 'eki', 'uranai', 'hashi', 'bijutsukan', 'nidomiru']
+NEKO6_MSG = ['thanks', 'tegami', 'naisho', 'uragawa', 'haha', 'choco', 'hina', 'mamemaki']
+BY = {c['id']: c for c in CARDS}
+
+def group(name):
+    if name == 'neko6':
+        g = [c for c in CARDS if SERIES_OF.get(c['id']) == 'neko6']
+        return sorted(g, key=lambda c: (NEKO6_MSG + GAME).index(c['id']) if c['id'] in NEKO6_MSG + GAME else 99)
+    if name == 'asobu':
+        return [BY[i] for i in GAME if i in BY]
+    if name == 'ehon':
+        return sorted([c for c in CARDS if SERIES_OF.get(c['id']) == 'ehon'], key=lambda c: int(c['id'][4:]))
+    if name == 'message':
+        return [c for c in CARDS if SERIES_OF.get(c['id']) not in ('neko6', 'ehon')]
+
+CATS = [
+    ('neko6', '6匹の猫シリーズ', '6匹の猫が主役の、物語のあるカード。手紙を届けるもの、謎解き、占いまで。家じまい123のいちばんの人気シリーズです。', 'thanks', '6匹の猫が主役の、物語のあるカードです。お礼や誕生日の手紙を届けるものから、謎解き・占いまで、6匹の個性あふれるお話を楽しめます。'),
+    ('asobu', '遊べる・謎解き', '謎を解く、選んで進める、二人で完成させる。遊びながら気持ちを届けるカード。', 'juni1', '謎解きや、選んで進める物語、ミニゲームなど、遊ぶ楽しさが大きいカードを集めました。じっくり遊べるものが多いので、時間のある時にどうぞ。'),
+    ('ehon', 'ねこの動くえほん', 'さわると動く、飛び出す絵本。昔話をもとにした全11話。ひらがなと漢字を選べ、13の言葉で読めます。', 'ehon1', 'さわると動く、飛び出す絵本です。昔話や童話をもとにした、12匹のねこのお話。ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
+    ('message', 'メッセージカード', '年賀状、年末のあいさつ、誕生日、お祝い、クリスマス。短くて送りやすいカード。', 'redthread', '年賀状や年末のごあいさつ、誕生日、お祝い、クリスマスなど、季節や行事に合わせて送れるカードです。短く見られるものが多く、たくさんの人へ送るのにも向いています。'),
+]
+SUBCSS = '''<style>
+.ct-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin:0 0 24px}
+.ct-nav a{flex-direction:column;line-height:1.35;text-align:center;font-weight:700;padding:10px 8px;word-break:keep-all;border-radius:12px;border:1.5px solid var(--pine);color:var(--pine);text-decoration:none;min-height:48px;display:flex;align-items:center;justify-content:center;background:var(--surface)}
+.ct-nav a[aria-current="page"]{background:var(--pine);color:var(--on-pine)}
+.ct-nav a small{display:block;font-weight:400;font-size:.85rem}
+.hb-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;background:#1D2B26;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.hb-main img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:720/378}
+.hb-main .tx{padding:26px 24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.hb-main .tg{align-self:flex-start;background:var(--gold-bright);color:#2a1d05;font-weight:700;border-radius:99px;padding:3px 14px;font-size:.9rem}
+.hb-main h3{margin:0;font-size:1.7rem;color:#fff}.hb-main p{margin:0;color:#e9efe9;line-height:1.85}
+.hb-main .go{align-self:flex-start;margin-top:6px;background:#fff;color:#1D2B26;font-weight:700;border-radius:12px;padding:12px 20px}
+.hb-pick{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.hb-pick a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.hb-pick img{display:block;width:100%;height:auto;aspect-ratio:720/378;object-fit:cover}
+.hb-pick b{display:block;padding:10px 12px;font-size:.98rem;line-height:1.5}
+.hb-tiles{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.hb-tiles a{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit}
+.hb-tiles img{display:block;width:100%;height:auto;aspect-ratio:720/378;object-fit:cover}
+.hb-tiles .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hb-tiles h3{margin:0;font-size:1.3rem;color:var(--pine)}.hb-tiles p{margin:0;color:var(--muted);flex:1}
+.hb-tiles .go{align-self:flex-start;background:var(--pine);color:var(--on-pine);font-weight:700;border-radius:12px;padding:10px 16px}
+.hb-n{font-size:.9rem;font-weight:700;color:var(--gold)}
+.ct-h3{margin:34px 0 14px;font-size:1.35rem;color:var(--pine)}
+.ct-h3 small{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:8px}
+@media (max-width:720px){.hb-main{grid-template-columns:1fr}.hb-main h3{font-size:1.45rem}}
+</style>'''
+
+def nav(cur, pre):
+    items = [('', 'カードの入口', None)] + [(k, n, len(group(k))) for k, n, *_ in CATS]
+    return '<nav class="ct-nav" aria-label="カードの種類">' + ''.join('<a href="%s"%s>%s%s</a>' % ('../' + (k + '/' if k else ''), ' aria-current="page"' if k == cur else '', E(n), '<small>%d作</small>' % cnt if cnt else '') for k, n, cnt in items) + '</nav>'
+
+def shell(path, title, desc, og_img, crumb_name, depth):
     s = open('about/index.html', encoding='utf-8').read()
-    sub = lambda pat, val: re.sub(pat, lambda m: m.group(1) + val, s, count=1)
-    s = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % T, s, count=1)
-    for k, v in [('<meta name="description" content="', D), ('<meta property="og:description" content="', D), ('<meta property="og:title" content="', T), ('<meta property="og:image" content="', 'https://iejimai123.jp/thanks-cat/og.jpg')]:
+    url = 'https://iejimai123.jp/' + path
+    s = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % title, s, count=1)
+    for k, v in [('<meta name="description" content="', desc), ('<meta property="og:description" content="', desc), ('<meta property="og:title" content="', title), ('<meta property="og:image" content="', og_img)]:
         s = re.sub('(' + re.escape(k) + ')[^"]*', lambda m, v=v: m.group(1) + v, s, count=1)
-    s = s.replace('https://iejimai123.jp/about/#webpage', U + '#webpage').replace('https://iejimai123.jp/about/', U)
+    s = s.replace('https://iejimai123.jp/about/#webpage', url + '#webpage').replace('https://iejimai123.jp/about/', url)
     def fix_ld(m):
         o = json.loads(m.group(2))
-        if o.get('@type') == 'BreadcrumbList': o['itemListElement'][1].update(name='無料で使えるカード', item=U)
+        if o.get('@type') == 'BreadcrumbList':
+            el = o['itemListElement'][:1] + [{"@type": "ListItem", "position": 2, "name": "無料で使えるカード", "item": U}]
+            if depth == 2: el.append({"@type": "ListItem", "position": 3, "name": crumb_name, "item": url})
+            o['itemListElement'] = el
         if '@graph' in o:
             for n in o['@graph']:
-                if n.get('@id', '').endswith('#webpage'): n.update({'@type': 'CollectionPage', 'name': T, 'description': D, 'url': U})
+                if n.get('@id', '').endswith('#webpage'): n.update({'@type': 'CollectionPage', 'name': title, 'description': desc, 'url': url})
         return m.group(1) + json.dumps(o, ensure_ascii=False) + '</script>'
     s = re.sub(r'(<script type="application/ld\+json"[^>]*>)(.*?)</script>', fix_ld, s, flags=re.S)
+    s = re.sub(r'(<a [^>]*?) aria-current="page"([^>]*>窓口について)', r'\1\2', s)
+    if depth == 2:
+        s = re.sub(r'((?:href|src|srcset)=")\.\./', r'\1../../', s)
+        s = re.sub(r'(srcset="[^"]*?, )\.\./', r'\1../../', s)
+    return s
+
+def hero(h1, lead, crumbs, depth):
+    up = '../' * depth
+    cr = '<li><a href="%s">トップ</a></li>' % up + ''.join('<li><a href="%s">%s</a></li>' % (h, E(n)) if h else '<li aria-current="page">%s</li>' % E(n) for n, h in crumbs)
+    return ('<section class="ph cd-hero"><picture><source srcset="%sassets/head-3.webp" type="image/webp"><img class="bg" src="%sassets/head-3.jpg" alt="やわらかな光が差す障子と畳の和室" fetchpriority="high" decoding="async"></picture><div class="wrap"><div>'
+            '<nav aria-label="現在地"><ol class="crumbs">%s</ol></nav><h1>%s</h1><p class="lead2">%s</p>'
+            '<ul class="cd-pts"><li>無料</li><li>登録・ログイン不要</li><li>LINE・メールで送れる</li></ul></div></div></section>') % (up, up, cr, E(h1), E(lead))
+
+def steps_faq(pre_cards):
+    steps = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>送り方は3つの手順だけ</h2></div><ol class="cd-st">'
+             '<li><b>カードを選ぶ</b><span>送りたいカードの「作って送る」を押します。</span></li>'
+             '<li><b>名前とメッセージを入れる</b><span>名前は入れなくても送れます。見本の文から選ぶこともできます。</span></li>'
+             '<li><b>LINE・メールで送る</b><span>「LINEで送る」を押して相手を選ぶだけ。受け取った人は、開くだけでカードが始まります。</span></li></ol></div></section>')
+    faq = ('<section class="sec cd-sec"><div class="wrap"><div class="sec-h"><h2>よくある質問</h2></div><div class="faq-list">'
+           + ''.join('<details class="blk"><summary><h3 style="font-size:1.05rem;margin:0;display:inline">%s</h3></summary><div class="blk-b"><p>%s</p></div></details>' % (E(q), E(a)) for q, a in FAQ) + '</div></div></section>')
+    return steps + faq
+
+def write(path, s, main):
+    s = re.sub(r'<main id="main">.*?</main>', lambda m: main, s, count=1, flags=re.S)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'w', encoding='utf-8').write(s)
+
+PAGEJS = '''<script>
+(function(){
+  var now=new Date(),md=(now.getMonth()+1)*100+now.getDate();function v(s){var a=s.split('-');return +a[0]*100+ +a[1]}
+  var hit=[];document.querySelectorAll('.fc[data-s]').forEach(function(li){if(md>=v(li.dataset.s)&&md<=v(li.dataset.e)){li.classList.add('now');li.querySelector('.fc-now').hidden=false;hit.push(li)}});
+  if(document.body.dataset.reorder==='1')for(var i=hit.length-1;i>=0;i--)hit[i].parentNode.insertBefore(hit[i],hit[i].parentNode.firstChild);
+  var pk=document.getElementById('hb-now');if(pk){var L=[].slice.call(pk.querySelectorAll(':scope>li'));var n=0;L.forEach(function(li){var ok=md>=v(li.dataset.s)&&md<=v(li.dataset.e);li.hidden=!(ok&&n<6);if(ok)n++});if(!n){L.forEach(function(li,i){li.hidden=i>=6||!li.dataset.ever})}}
+  var K='all',Lq='all';function apply(){document.querySelectorAll('.fcl .fc').forEach(function(li){var a=(K==='all'||li.dataset.kind===K),b=(Lq==='all'||li.dataset.len===Lq);li.hidden=!(a&&b)})}
+  document.querySelectorAll('.cd-fl button[data-k]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.cd-fl button[data-k]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});K=b.dataset.k;apply()})});
+  document.querySelectorAll('.cd-fl button[data-l]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.cd-fl button[data-l]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});Lq=b.dataset.l;apply()})});
+  var cp=document.getElementById('cd-copy');
+  if(cp)cp.addEventListener('click',function(){var u=location.href.split('#')[0];function ok(){cp.textContent='コピーしました';setTimeout(function(){cp.textContent='このページのリンクをコピー'},2000)}
+    if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('このリンクをコピーしてください',u)});else prompt('このリンクをコピーしてください',u)});
+  document.querySelectorAll('a[data-card]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','card_open',{card:a.dataset.card,how:a.className==='s'?'make':'view'})}catch(e){}})});
+})();
+</script>'''
+
+def share_block(url, txt):
+    import urllib.parse
+    return ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>このページを紹介する</h2><p>ご家族やお友だちにも、気軽に教えてあげてください。</p></div>'
+            '<div class="cd-share"><a class="ln" href="https://line.me/R/share?text=%s" target="_blank" rel="noopener">LINEで紹介する</a><button type="button" id="cd-copy">このページのリンクをコピー</button></div></div></section>') % urllib.parse.quote(txt + ' ' + url)
+
+def bridge(up):
+    return ('<section class="sec cd-sec"><div class="wrap"><div class="cd-next"><h2>「ありがとう」を伝えたら、家のことも少しだけ</h2><p>年末年始は、家族が集まる数少ない機会です。実家のこと、これからの住まいのことを話すきっかけに、家族で品物の行き先を決める台帳や、無料の手引き書をお使いください。</p>'
+            '<a href="{u}omoide/">思い出の品の台帳（無料）</a><a class="s" href="{u}tebiki/">家じまいの手引き書</a><a class="s" href="{u}tetsuzuki/">手続きのしおり</a><a class="s" href="{u}column/iejimai.html">家じまいとは</a></div></div></section>').format(u=up)
+
+def build_hub():
+    s = shell('cards/', T, D, 'https://iejimai123.jp/thanks-cat/og.jpg', '', 1)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     s = s.replace('</head>', '<script type="application/ld+json" id="ld-faq">%s</script>\n</head>' % json.dumps(faq_ld, ensure_ascii=False), 1)
-    s = re.sub(r'(<a [^>]*?) aria-current="page"([^>]*>窓口について)', r'\1\2', s)
-    hero = ('<section class="ph cd-hero"><picture><source srcset="../assets/head-3.webp" type="image/webp"><img class="bg" src="../assets/head-3.jpg" alt="やわらかな光が差す障子と畳の和室" fetchpriority="high" decoding="async"></picture><div class="wrap"><div>'
-            '<nav aria-label="現在地"><ol class="crumbs"><li><a href="../">トップ</a></li><li aria-current="page">無料で使えるカード</li></ol></nav>'
-            '<h1>大切な人に、「ありがとう」を届けるカード</h1>'
-            '<p class="lead2">いつもそばにいてくれる人に、遠くで暮らす家族に。言葉にしにくい感謝の気持ちを、動くカードにのせて届けませんか。家じまい123から、どなたでも自由に使えるカードをご用意しました。</p>'
-            '<ul class="cd-pts"><li>無料</li><li>登録・ログイン不要</li><li>LINE・メールで送れる</li></ul></div></div></section>')
-    cards = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="sec-h"><h2>カードを選ぶ</h2><p>季節やお相手に合わせて選べます。「作って送る」から、名前とメッセージを入れられます。</p></div>'
-             '<div class="cd-fl" role="group" aria-label="カードの種類で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', n) for k, n in FILTERS) + '</div>'
-             '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
-             '<div class="cd-fl cd-fl2" role="group" aria-label="シリーズで絞り込む">' + ''.join('<button type="button" data-sr="%s" aria-pressed="%s">%s</button>' % (k, 'true' if k == 'all' else 'false', n) for k, n in SERIES) + '</div>'
-             '<p class="cd-lg"><span><b class="fc-len s">ショート</b> 1分未満</span><span><b class="fc-len m">ミドル</b> 1分〜1分半</span><span><b class="fc-len l">ロング</b> 1分半より長い</span></p><ul class="fcl">' + ''.join(card_li(c) for c in CARDS) + '</ul></div></section>')
-    scenes = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>たとえば、こんな方へ</h2></div><ul class="cd-sc">'
-              + ''.join('<li><b>%s</b><span>%s</span></li>' % (E(a), E(b)) for a, b in SCENES) + '</ul></div></section>')
-    steps = ('<section class="sec cd-sec"><div class="wrap"><div class="sec-h"><h2>送り方は3つの手順だけ</h2></div><ol class="cd-st">'
-             '<li><b>カードを選ぶ</b><span>上の一覧から、送りたいカードを選んで開きます。</span></li>'
-             '<li><b>名前とメッセージを入れる</b><span>送る人と受け取る人の名前、メッセージを入れます。カードによっては、見本の文から選ぶこともできます。</span></li>'
-             '<li><b>LINE・メールで送る</b><span>できたリンクを送ります。受け取った人は、開くだけでカードが始まります。</span></li></ol>'
-             '<div class="sec-h" style="margin-top:40px"><h2>安心してお使いください</h2></div><ul class="cd-ok"><li>どなたでも無料、何回でも</li><li>登録・ログイン・アプリは不要</li><li>スマホでもパソコンでも見られます</li></ul></div></section>')
-    faq = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>よくある質問</h2></div><div class="faq-list">'
-           + ''.join('<details class="blk"><summary><h3 style="font-size:1.05rem;margin:0;display:inline">%s</h3></summary><div class="blk-b"><p>%s</p></div></details>' % (E(q), E(a)) for q, a in FAQ) + '</div></div></section>')
-    share_txt = '大切な人に「ありがとう」を届ける無料カード https://iejimai123.jp/cards/'
-    share = ('<section class="sec cd-sec"><div class="wrap"><div class="sec-h"><h2>このページを紹介する</h2><p>ご家族やお友だちにも、気軽に教えてあげてください。</p></div>'
-             '<div class="cd-share"><a class="ln" href="https://line.me/R/share?text=%s" target="_blank" rel="noopener">LINEで紹介する</a><button type="button" id="cd-copy">このページのリンクをコピー</button></div>'
-             '<div class="cd-next" style="margin-top:44px"><h2>「ありがとう」を伝えたら、家のことも少しだけ</h2><p>年末年始は、家族が集まる数少ない機会です。実家のこと、これからの住まいのことを話すきっかけに、家族で品物の行き先を決める台帳や、無料の手引き書をお使いください。</p>'
-             '<a href="../omoide/">思い出の品の台帳（無料）</a><a class="s" href="../tebiki/">家じまいの手引き書</a><a class="s" href="../tetsuzuki/">手続きのしおり</a><a class="s" href="../column/iejimai.html">家じまいとは</a></div></div></section>') % __import__('urllib.parse').parse.quote(share_txt)
-    main = '<main id="main">' + hero + CSS + cards + scenes + steps + faq + share + JS + '</main>'
-    s = re.sub(r'<main id="main">.*?</main>', lambda m: main, s, count=1, flags=re.S)
-    os.makedirs('cards', exist_ok=True)
-    open('cards/index.html', 'w', encoding='utf-8').write(s)
+    h = hero('大切な人に、気持ちを届けるカード', '猫やクマが動くカードと、さわって読む動く絵本。どなたでも無料で、名前とメッセージを入れて送れます。下の4つの入口から、目的に合うものを選んでください。', [('無料で使えるカード', None)], 1)
+    n6 = group('neko6'); k6, n6name, n6short, n6img, n6long = CATS[0]
+    main6 = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="sec-h"><h2>カードを選ぶ</h2><p>まずは種類を選んでください。</p></div>'
+             '<a class="hb-main" href="neko6/"><picture><source srcset="img/thanks.webp" type="image/webp"><img src="img/thanks.jpg" alt="" width="720" height="378" loading="lazy"></picture>'
+             '<span class="tx"><span class="tg">いちばん人気</span><h3>%s</h3><p>%s</p><span class="hb-n" style="color:#f3d58a">全%d作</span><span class="go">6匹の猫シリーズを見る</span></span></a>'
+             '<ul class="hb-pick">%s</ul>') % (E(n6name), E(n6short), len(n6), ''.join('<li><a href="%s" data-card="%s"><picture><source srcset="img/%s.webp" type="image/webp"><img src="img/%s.jpg" alt="" width="720" height="378" loading="lazy"></picture><b>%s</b></a></li>' % (BY[i]['href'], i, BY[i]['img'], BY[i]['img'], E(BY[i]['name'])) for i in ['thanks', 'mirai', 'eki', 'juni1'] if i in BY))
+    tiles = '<ul class="hb-tiles">' + ''.join('<li><a href="%s/"><picture><source srcset="img/%s.webp" type="image/webp"><img src="img/%s.jpg" alt="" width="720" height="378" loading="lazy"></picture><span class="tx"><h3>%s</h3><span class="hb-n">全%d作</span><p>%s</p><span class="go">%sを見る</span></span></a></li>' % (k, BY[img]['img'], BY[img]['img'], E(n), len(group(k)), E(sh), E(n)) for k, n, sh, img, _ in CATS[1:]) + '</ul></div></section>'
+    seas = [c for c in CARDS if c['s']]
+    now = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>今の季節のおすすめ</h2><p>今の時期に送りやすいカードです。</p></div><ul class="fcl" id="hb-now">'
+           + ''.join(card_li(c).replace('<li class="fc"', '<li class="fc" data-ever="1"', 1) for c in seas) + '</ul></div></section>')
+    main = '<main id="main">' + h + CSS + SUBCSS + main6 + tiles + now + steps_faq('') + share_block(U, '大切な人に気持ちを届ける無料カード') + bridge('../') + PAGEJS + '</main>'
+    write('cards/index.html', s, main)
+
+def build_sub(k):
+    _, name, short, img, long = [x for x in CATS if x[0] == k][0]
+    lst = group(k); url = U + k + '/'
+    title = '%s｜無料で使えるカード｜家じまい123' % name
+    s = shell('cards/%s/' % k, title, long, 'https://iejimai123.jp/cards/img/%s.jpg' % BY[img]['img'], name, 2)
+    h = hero(name, long, [('無料で使えるカード', '../'), (name, None)], 2)
+    body = '<section class="sec cd-sec" id="cards"><div class="wrap">' + nav(k, '../')
+    if k == 'neko6':
+        a = [c for c in lst if c['id'] not in GAME]; g = [c for c in lst if c['id'] in GAME]
+        body += ('<h2 class="ct-h3">手紙を届けるカード<small>お礼・誕生日・行事に（%d作）</small></h2><ul class="fcl">' % len(a) + ''.join(card_li(c, '../') for c in a) + '</ul>'
+                 '<h2 class="ct-h3">遊べる物語・謎解き・占い<small>じっくり楽しむ（%d作）</small></h2><p class="cd-lg">『十二匹と、化け猫の宿』は第一夜から順にお楽しみください。</p><ul class="fcl">' % len(g) + ''.join(card_li(c, '../') for c in g) + '</ul>')
+    elif k == 'message':
+        body += ('<div class="cd-fl" role="group" aria-label="行事で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (kk, 'true' if kk == 'all' else 'false', n) for kk, n in FILTERS) + '</div>'
+                 '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
+                 '<p class="cd-lg"><span><b class="fc-len s">ショート</b> 1分未満</span><span><b class="fc-len m">ミドル</b> 1分〜1分半</span><span><b class="fc-len l">ロング</b> 1分半より長い</span></p><ul class="fcl">' + ''.join(card_li(c, '../') for c in lst) + '</ul>')
+    elif k == 'ehon':
+        body += '<p class="cd-lg">どの話からでも読めます。「読む」で絵本を開き、「送る」で名前とメッセージを入れて届けられます。</p><ul class="fcl">' + ''.join(card_li(c, '../') for c in lst) + '</ul>'
+    else:
+        body += '<p class="cd-lg">遊ぶ時間が長めのカードです。『十二匹と、化け猫の宿』は第一夜から順にどうぞ。</p><ul class="fcl">' + ''.join(card_li(c, '../') for c in lst) + '</ul>'
+    body += '</div></section>'
+    main = '<main id="main">' + h + CSS + SUBCSS + body + steps_faq('../') + share_block(url, name + '（無料）') + bridge('../../') + PAGEJS + '</main>'
+    if k == 'message': s = s.replace('<body', '<body data-reorder="1"', 1)
+    write('cards/%s/index.html' % k, s, main)
+
+def build_all():
+    build_hub()
+    for k, *_ in CATS: build_sub(k)
 
 if __name__ == '__main__':
-    build(); print('cards/index.html')
+    build_all(); print('cards/index.html + 4')
