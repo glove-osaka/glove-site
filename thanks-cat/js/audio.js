@@ -13,8 +13,9 @@ A.unlock=()=>{if(started){if(ac&&ac.state!=='running')ac.resume().catch(()=>{});
   A.apply()};
 const setV=(t,v)=>{if(t.g)t.g.gain.value=v;else try{t.e.volume=Math.min(1,v)}catch(e){}t.e.muted=muted&&!t.g};
 A.apply=()=>{if(sfxG)sfxG.gain.value=muted?0:vol*.85;for(const k in T)setV(T[k],muted?0:T[k].v*vol)};
-/* 曲：name=story/letter、at=開始位置（秒）、v=音量 */
-A.music=(name,o={})=>{want=name;if(!started)return;for(const k in T)if(k!==name)T[k].to=0;const t=T[name];if(!t)return;if(o.at!==undefined)try{t.e.currentTime=o.at}catch(e){}t.to=o.v??.75;t.sp=o.fade?1/o.fade:1.2;if(o.cut){t.v=t.to}const p=t.e.play();if(p)p.catch(()=>{});A.apply()};
+/* 曲：name=story/letter、at=開始位置（秒）、v=音量
+   2026-12-31 家じまい123で修正：同じ曲が鳴っている途中なら頭出しせずに続ける（途中で飛ぶ・くり返すのを防ぐ）／別の曲へ替える時は、前の曲を0.5秒ほどで消す（2曲が重なるのを防ぐ） */
+A.music=(name,o={})=>{want=name;if(!started)return;for(const k in T)if(k!==name){T[k].to=0;T[k].sp=Math.max(T[k].sp||0,1.6)}const t=T[name];if(!t)return;const on=!t.e.paused&&t.v>.05;if(o.at!==undefined&&!on)try{t.e.currentTime=o.at}catch(e){}t.to=o.v??.75;t.sp=o.fade?1/o.fade:1.2;if(o.cut){t.v=t.to}const p=t.e.play();if(p)p.catch(()=>{});A.apply()};
 A.duck=(v,fade=.3)=>{const t=T[want];if(t){t.to=v;t.sp=1/fade}};
 A.stop=(fade=.05)=>{for(const k in T){T[k].to=0;T[k].sp=1/fade}want=null};
 A.update=dt=>{for(const k in T){const t=T[k];if(t.v!==t.to){const s=(t.sp||2)*dt;t.v=t.v<t.to?Math.min(t.to,t.v+s):Math.max(t.to,t.v-s);setV(t,muted?0:t.v*vol);if(t.v<=0&&t.to<=0&&!t.e.paused)t.e.pause()}}};
