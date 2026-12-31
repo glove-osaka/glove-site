@@ -26,6 +26,7 @@
     'nenmatsu-neko': { to: 'fr', def: 'minna', chip: '仕事関係の方へ' },
     'thanks-cat': { to: 'fr', def: 'minna', chip: '仕事関係の方へ' },
     'red-thread': { to: 'fTo', def: 'minna', chip: 'お仕事の方へ' },
+    'omochi': { to: 'fTo', def: 'minna', chip: 'あけまして' },
     'sora-neko': { to: 'f-to', def: 'minna', chip: 'お世話になった方', force: 1 },
     'xmas': { to: 'fTo', def: 'minna' },
     'xmas-kuma': { to: 'fTo', def: 'minna' },
