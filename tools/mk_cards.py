@@ -345,13 +345,15 @@ JIBUN = ['uranai', 'myoji', 'zense']
 N6S = [('jibun', '自分を知るシリーズ', '生まれた日や苗字、前世から、自分のことが分かる', 'ひとりで楽しめて、家族や友だちとくらべることもできます。', ['uranai', 'myoji', 'zense']),
        ('nazo', '謎解きシリーズ', '受け取った人が謎を解く', '『十二匹と、化け猫の宿』は全5話です。第一夜から順にお楽しみください。', ['juni1', 'tantei']),
        ('message', 'メッセージシリーズ', 'お礼・誕生日・記念日に、物語で気持ちを届ける', '最後に、あなたの手紙が届きます。', ['thanks', 'tegami', 'naisho', 'uragawa', 'mirai', 'eki', 'bijutsukan', 'hashi']),
-       ('gyoji', '季節の行事シリーズ', '節分・ひな祭り・バレンタイン・母の日に', '行事の時期には「今のおすすめ」の印が付きます。', ['mamemaki', 'hina', 'choco', 'haha'])]
+       ('gyoji', '季節の行事シリーズ', '節分・ひな祭り・バレンタイン・母の日に', '行事の時期には「今のおすすめ」の印が付きます。', ['mamemaki', 'hina', 'choco', 'haha']),
+       ('ehon', '動く絵本シリーズ', 'さわると動く、飛び出す絵本（全20話）', '昔話や童話をもとにしたお話です。ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。', ['ehon%d' % n for n in range(1, 21)]),
+       ('manabu', '学習シリーズ', '遊んでいる気分のまま、勉強ができる', '第1弾は社会（歴史）。劇団猫まみれの『ひみこ ものがたり』です。お話のあとに3問のクイズと楽しいゲームが付いています。', ['himiko'])]
 NEKO6_MSG = ['thanks', 'tegami', 'naisho', 'uragawa', 'haha', 'choco', 'hina', 'mamemaki']
 BY = {c['id']: c for c in CARDS}
 
 def group(name):
     if name == 'neko6':
-        g = [c for c in CARDS if SERIES_OF.get(c['id']) == 'neko6']
+        g = [c for c in CARDS if SERIES_OF.get(c['id']) in ('neko6', 'ehon')]
         return sorted(g, key=lambda c: (NEKO6_MSG + GAME).index(c['id']) if c['id'] in NEKO6_MSG + GAME else 99)
     if name == 'asobu':
         return [BY[i] for i in GAME if i in BY]
@@ -364,7 +366,7 @@ def group(name):
 
 MANABU = [('shakai', '社会', '歴史を、24匹の猫のお芝居で', ['himiko'])]
 CATS = [
-    ('neko6', '6匹の猫シリーズ', '6匹の猫が主役の、物語のあるカード。自分を知る・謎解き・メッセージ・季節の行事の4シリーズ。家じまい123のいちばんの人気シリーズです。', 'thanks', '6匹の猫が主役の、物語のあるカードです。「自分を知る」「謎解き」「メッセージ」「季節の行事」の4つのシリーズで、6匹の個性あふれるお話を楽しめます。'),
+    ('neko6', '6匹の猫シリーズ', '6匹の猫が主役の、物語のあるカード。自分を知る・謎解き・メッセージ・季節の行事・動く絵本・学習の6シリーズ。家じまい123のいちばんの人気シリーズです。', 'thanks', '6匹の猫が主役の、物語のあるカードです。「自分を知る」「謎解き」「メッセージ」「季節の行事」「動く絵本」「学習」の6つのシリーズで、6匹の個性あふれるお話を楽しめます。'),
     ('asobu', '遊べる・謎解き', '謎を解く、選んで進める、二人で完成させる。遊びながら気持ちを届けるカード。', 'juni1', '謎解きや、選んで進める物語、ミニゲームなど、遊ぶ楽しさが大きいカードを集めました。じっくり遊べるものが多いので、時間のある時にどうぞ。'),
     ('ehon', 'ねこの動くえほん', 'さわると動く、飛び出す絵本。昔話をもとにした全20話と、猫が演じる歴史絵本『ひみこ ものがたり』。', 'ehon1', 'さわると動く、飛び出す絵本です。昔話や童話をもとにした、12匹のねこのお話。ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
     ('manabu', '学習シリーズ', '遊んでいる気分のまま、勉強ができる。お話のあとにクイズとゲーム付き。まずは社会（歴史）から。', 'himiko', '遊んでいる気分のまま、楽しく勉強ができるシリーズです。お話を読んだあとに、3問のクイズと楽しいゲームで、覚えたことを確かめられます。第1弾は社会（歴史）の『ひみこ ものがたり』です。'),
@@ -476,7 +478,7 @@ def build_hub():
     s = shell('cards/', T, D, 'https://iejimai123.jp/thanks-cat/og.jpg', '', 1)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     s = s.replace('</head>', '<script type="application/ld+json" id="ld-faq">%s</script>\n</head>' % json.dumps(faq_ld, ensure_ascii=False), 1)
-    h = hero('大切な人に、気持ちを届けるカード', '猫やクマが動くカードと、さわって読む動く絵本。どなたでも無料で、名前とメッセージを入れて送れます。下の4つの入口から、目的に合うものを選んでください。', [('無料で使えるカード', None)], 1)
+    h = hero('大切な人に、気持ちを届けるカード', '猫やクマが動くカードと、さわって読む動く絵本。どなたでも無料で、名前とメッセージを入れて送れます。下の入口から、目的に合うものを選んでください。', [('無料で使えるカード', None)], 1)
     n6 = group('neko6'); k6, n6name, n6short, n6img, n6long = CATS[0]
     main6 = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="sec-h"><h2>カードを選ぶ</h2><p>まずは種類を選んでください。</p></div>'
              '<a class="hb-main" href="neko6/"><picture><source srcset="img/thanks.webp" type="image/webp"><img src="img/thanks.jpg" alt="" width="720" height="378" loading="lazy"></picture>'
