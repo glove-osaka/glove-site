@@ -142,6 +142,23 @@ API = "/* 電子契約：通信と、設定前のお試し表示（この端末�
     if (action === "admin.partnerAdd") { var r0 = d.row || {}; if (PTL.some(function (p) { return p.name === r0.name; })) return Promise.reject(new Error("「" + r0.name + "」はもう登録されています")); r0.by = ME.name; r0.state = "登録済み"; r0.since = new Date().toISOString().slice(0, 10); PTL.push(r0); savePt(PTL); return wait({ ok: true, partners: PTL.filter(function (p) { return p.by === ME.name; }) }); }
     if (action === "admin.partnerInvite") return wait({ ok: true });
     if (action === "admin.logout") return wait({ ok: true });
+    if (action === "admin.akiList") return wait({ ok: true, members: 4, list: [{ id: "AK-DEMO-001", created: new Date().toISOString(), org: "見本病院 地域連携室", person: "見本 太郎", email: "renkei@example.jp", tel: "06-0000-9999", kinds: ["介護老人保健施設", "ショートステイ"], areas: "大阪府 堺市堺区", care: "要介護3", med: ["たんの吸引"], note: "", status: "照会中", sent: 2, yes: 1, maybe: 0, no: 1 }] });
+    if (action === "admin.leadsState") return wait({ ok: true, import: { done: true, i: 33, n: 33, rows: 6, started: new Date().toISOString(), finished: new Date().toISOString(), err: 0 } });
+    if (action === "admin.leadsImport") return wait({ ok: true, done: false, i: 1, n: 33, rows: 0 });
+    if (action === "admin.leadSet") { var LDS = (function () { try { return JSON.parse(localStorage.getItem(KEY + "ld") || "{}"); } catch (e) { return {}; } })(); LDS[d.key] = Object.assign(LDS[d.key] || {}, d.status != null ? { status: d.status } : {}, d.memo != null ? { memo: d.memo } : {}); localStorage.setItem(KEY + "ld", JSON.stringify(LDS)); return wait({ ok: true }); }
+    if (action === "admin.leads") {
+      var LDS2 = (function () { try { return JSON.parse(localStorage.getItem(KEY + "ld") || "{}"); } catch (e) { return {}; } })(), F = d.filter || {}, ST = ["未接触", "案内済み", "商談中", "会員", "対象外"];
+      var S = [["150-2770000001", "指定通所介護", "見本デイサービス 北", "株式会社見本ケア", "大阪市北区", "大阪府大阪市北区梅田1-1-1", 34.7025, 135.4959, "06-0000-0001", "会員"],
+        ["110-2770000002", "指定訪問介護", "見本ヘルパーステーション", "株式会社見本ケア", "大阪市北区", "大阪府大阪市北区天満2-2-2", 34.6990, 135.5130, "06-0000-0002", "商談中"],
+        ["430-2770000003", "指定居宅介護支援", "見本ケアプランセンター", "医療法人 見本会", "大阪市生野区", "大阪府大阪市生野区勝山南3-3-3", 34.6585, 135.5340, "06-0000-0003", "未接触"],
+        ["510-2770000004", "介護老人福祉施設", "特別養護老人ホーム 見本の里", "社会福祉法人 見本福祉会", "堺市堺区", "大阪府堺市堺区南瓦町4-4", 34.5733, 135.4830, "072-000-0004", "案内済み"],
+        ["130-2770000005", "指定訪問看護", "見本訪問看護ステーション", "合同会社 見本", "吹田市", "大阪府吹田市泉町5-5-5", 34.7615, 135.5160, "06-0000-0005", "未接触"],
+        ["320-2770000006", "認知症対応型共同生活介護", "グループホーム 見本", "株式会社見本ライフ", "東大阪市", "大阪府東大阪市荒本北6-6", 34.6797, 135.6010, "06-0000-0006", "対象外"]];
+      var all = S.map(function (x, i) { var o = LDS2[x[0]] || {}; return { row: i + 2, key: x[0], no: x[0].split("-")[1], svc: x[1], name: x[2], corp: x[3], city: x[4], addr: x[5], lat: x[6], lng: x[7], tel: x[8], fax: "", cap: "", url: "", seen: "", status: o.status || x[9], memo: o.memo || "", updated: "", by: "" }; });
+      var cnt = {}; ST.forEach(function (s) { cnt[s] = all.filter(function (x) { return x.status === s; }).length; });
+      var hit = all.filter(function (x) { return (!F.city || x.city === F.city) && (!F.svc || x.svc === F.svc) && (!F.status || x.status === F.status) && (!F.q || (x.name + x.corp + x.addr + x.tel).indexOf(F.q) >= 0); });
+      return wait({ ok: true, total: all.length, count: cnt, hit: hit.length, list: hit, points: hit.map(function (h) { return [h.lat, h.lng, h.status, h.name, h.key]; }), cities: all.map(function (x) { return x.city; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(), svcs: all.map(function (x) { return x.svc; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(), statuses: ST, corps: 5 });
+    }
     if (action.indexOf("admin.jinzai") === 0) return (window.JZ_DEMO ? Promise.resolve() : new Promise(function (ok, ng) { var sc = document.createElement("script"); sc.src = "../jinzai/demo.js"; sc.onload = ok; sc.onerror = function () { ng(new Error("見本を読み込めませんでした")); }; document.head.appendChild(sc); })).then(function () { return window.JZ_DEMO(action, d); });
     if (action === "admin.forgot") return wait({ ok: true });
     if (action === "admin.reset") return d.code && d.pass ? wait({ ok: true, id: "demo" }) : Promise.reject(new Error("確認コードとパスワードを入れてください"));
@@ -431,6 +448,7 @@ document.querySelector('.tab[data-v="jinzai"]').addEventListener('click',functio
 </script>
 '''
 
+exec(open(os.path.join(HERE, "leads_admin.py"), encoding="utf-8").read())
 ADMIN_BODY = f'''
 <div class="demo" id="demoBar" hidden>お試し表示です（メールは送られず、この端末の中だけで動きます）</div>
 <header class="top"><div class="in"><span class="brand">{MARK}<span><b>医療介護支援会</b><small>管理画面（担当者用）</small></span></span></div></header>
@@ -466,7 +484,7 @@ ADMIN_BODY = f'''
 <div id="panel" hidden>
 <div class="adm-top"><label class="actor" id="actorW">操作する人 <select id="actorSel" aria-label="操作する人"></select></label><button type="button" class="small-btn" id="logout">ログアウト</button></div>
 <section class="card todo" id="todo"><div class="todo-h"><h2>今やること</h2><span class="hint" id="todoAt"></span><button type="button" class="small-btn" id="tourBtn">はじめての方へ：操作の案内</button></div><ol class="todo-l" id="todoList"><li class="hint">読み込み中…</li></ol></section>
-<nav class="tabs" role="tablist"><button type="button" role="tab" class="tab on adm-only" data-v="inbox">案件管理<span class="cnt" id="newCnt" hidden></span></button><button type="button" role="tab" class="tab" data-v="keiyaku">電子契約</button><button type="button" role="tab" class="tab adm-only" data-v="roster">会員・相談者の名簿</button><button type="button" role="tab" class="tab" data-v="route" id="tabRoute">設定（提携先・担当者）</button><button type="button" role="tab" class="tab adm-only" data-v="log">対応ログ</button><button type="button" role="tab" class="tab adm-only" data-v="jinzai">人材スカウト</button><button type="button" class="small-btn adm-only" id="snd" aria-pressed="true" style="margin-left:auto">警告音：オン</button></nav>
+<nav class="tabs" role="tablist"><button type="button" role="tab" class="tab on adm-only" data-v="inbox">案件管理<span class="cnt" id="newCnt" hidden></span></button><button type="button" role="tab" class="tab" data-v="keiyaku">電子契約</button><button type="button" role="tab" class="tab adm-only" data-v="roster">会員・相談者の名簿</button><button type="button" role="tab" class="tab" data-v="route" id="tabRoute">設定（提携先・担当者）</button><button type="button" role="tab" class="tab adm-only" data-v="log">対応ログ</button><button type="button" role="tab" class="tab adm-only" data-v="jinzai">人材スカウト</button><button type="button" role="tab" class="tab adm-only" data-v="leads">営業台帳</button><button type="button" role="tab" class="tab adm-only" data-v="aki">空き照会</button><button type="button" class="small-btn adm-only" id="snd" aria-pressed="true" style="margin-left:auto">警告音：オン</button></nav>
 <div data-view="inbox">
 <details class="howto" id="howInbox"><summary>この画面の使い方（案件管理）</summary><div>
 <ol><li><b>赤い印の案件から</b>対応します。新しい受付ほど上に出ます。</li><li>案件の「受付の内容を見る」を押して、内容を読みます。</li><li>読んだら「状態」を進め、「振分け先」「担当」「次の対応予定日」を入れて<b>「保存」</b>を押します。</li><li>お客様に伝えることがあれば「お客様へ報告を作る」を押します。文面は自動で作られます。<b>送るかどうかは自分で決めます</b>（電話で伝えた・今回は送らない、も選べます）。</li><li>いちばん上の<b>種別</b>（企業・事業者／働く方／利用者・ご本人／ご家族／提携・協業の申込み／要望・ご意見／会員登録）を押すと、その種別だけを管理できます。状態・振分け先・対応の種類は種別ごとに変わります。</li><li>その下の数字のボタンを押すと、その状態の案件だけを表示します。</li></ol>
@@ -497,7 +515,7 @@ ADMIN_BODY = f'''
 <p class="err" id="errLog" role="alert"></p>
 </section>
 </div>
-{JZ_ADMIN_VIEW}<div data-view="route" hidden>
+{JZ_ADMIN_VIEW}{LD_ADMIN_VIEW}{AK_ADMIN_VIEW}<div data-view="route" hidden>
 <details class="howto"><summary>この画面の使い方（設定）</summary><div><ol><li><b>担当者</b>：案件の「担当」で選べる名前を登録します。</li><li><b>提携先の登録</b>：振分け先にする提携企業・専門家を、大分類・中分類・小分類・連絡先とあわせて登録します。案件では、分類を選ぶと当てはまる提携先だけが一覧に出ます。<b>メールを登録した提携先には、案件の「提携先へ送る」で案件を送れます。</b>登録済みの提携先は、一覧の「直す」「削除」で変えられます（その場で保存されます）。</li><li>新しい受付は、相談の内容から分類を自動で決め、当てはまる提携先がいれば振分け先に自動で入ります。</li><li>担当者は「担当者を保存する」を押すと反映されます。</li></ol></div></details>
 <section class="card" id="meSec">
 <h2>あなたのアカウント</h2>
@@ -1176,10 +1194,10 @@ $('pSend').addEventListener('click',function(){var b=this,row={name:$('pName').v
 </html>
 """
 open(os.path.join(OUT, "partner.html"), "w", encoding="utf-8").write(PARTNER_PAGE)
-open(os.path.join(OUT, "admin.html"), "w", encoding="utf-8").write(HEAD("管理画面") + ADMIN_BODY + '<script src="config.js"></script>\n<script src="api.js"></script>\n' + ADM_DATA + ZONE_DATA + ZONE_JS + ADMIN_JS.replace("\n})();\n</script>\n", "\n" + JZ_ADMIN_JS.replace("<script>", "").replace("</script>", "") + "})();\n</script>\n") + ADM_HELP + "</body>\n</html>\n")
+open(os.path.join(OUT, "admin.html"), "w", encoding="utf-8").write(HEAD("管理画面") + ADMIN_BODY + '<script src="config.js"></script>\n<script src="api.js"></script>\n' + ADM_DATA + ZONE_DATA + ZONE_JS + ADMIN_JS.replace("\n})();\n</script>\n", "\n" + JZ_ADMIN_JS.replace("<script>", "").replace("</script>", "") + LD_ADMIN_JS + AK_ADMIN_JS + "})();\n</script>\n") + ADM_HELP + "</body>\n</html>\n")
 
 # ---------- Apps Script 一式 ----------
-gs = "/* このファイルは make_keiyaku.py が作りました。直すときは元のファイルを直してください */\n" + TEXTS + CORE + "\n" + open(os.path.join(HERE, "keiyaku_gas_main.js"), encoding="utf-8").read() + "\n" + open(os.path.join(HERE, "jinzai_gas.js"), encoding="utf-8").read()
+gs = "/* このファイルは make_keiyaku.py が作りました。直すときは元のファイルを直してください */\n" + TEXTS + CORE + "\n" + open(os.path.join(HERE, "keiyaku_gas_main.js"), encoding="utf-8").read() + "\n" + open(os.path.join(HERE, "jinzai_gas.js"), encoding="utf-8").read() + "\n" + open(os.path.join(HERE, "leads_gas.js"), encoding="utf-8").read() + "\n" + open(os.path.join(HERE, "aki_gas.js"), encoding="utf-8").read()
 open(os.path.join(GAS, "コード.gs"), "w", encoding="utf-8").write(gs)
 shim = ("<script>window.IN_GAS=true;\n(function(){" + TEXTS + CORE +
         "window.jaErr=jaErr;window.KEIYAKU_CORE={TEMPLATES:TEMPLATES,FIELDS:FIELDS,normCond:normCond,buildBody:buildBody,yen:yen,MEMBER_LABEL:MEMBER_LABEL,teikeiText:teikeiText,teikeiCheck:teikeiCheck,normTeikei:normTeikei};})();\n"

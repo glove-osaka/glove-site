@@ -390,6 +390,7 @@ function doPost(e) {
     if (d.kind === "inbox") { lock.waitLock(20000); return json(inbox_(d)); }
     if (a.indexOf("admin.") === 0) return json(adminPost_(a, d));
     if (a.indexOf("jz.") === 0 || a.indexOf("co.") === 0) { lock.waitLock(20000); return json(jinzai_(a, d)); }
+    if (a.indexOf("aki.") === 0) { lock.waitLock(20000); return json(aki_(a, d)); }
     if (a.indexOf("client.") !== 0) return json({ ok: false, error: "この操作はできません" });
     lock.waitLock(20000);
     if (a === "client.apply") return json(apply_(d));
@@ -743,6 +744,8 @@ function adminDo_(a, d, S) {
     if (a === "admin.issue") { d._issuer = S.name; var ri = issue_(d), ti = tplOf(d.template), pp = d.party || {}; hist_(ri.id, d.draft ? "契約書の下書きを送った" : "契約書を送った", (ti && ti.base ? memberTitle(ti.mtype) : ti ? ti.title : "") + "\n" + (pp.company ? pp.company + " " : "") + (pp.name || "") + "（" + (pp.email || "") + "）", "", null, "電子契約"); return ri; }
     if (a === "admin.list") return { ok: true, rows: rows_().reverse().filter(function (r) { return S.role === "admin" || String(r.issuer || "") === S.name; }).slice(0, 300).map(function (r) { return { id: r.id, title: r.title, party_name: r.party_name, party_company: r.party_company, party_email: r.party_email, status: r.status, template: r.template, paid: r.paid ? new Date(r.paid).toISOString() : "", created: r.created ? new Date(r.created).toISOString() : "", viewed: r.viewed ? new Date(r.viewed).toISOString() : "", signed: r.signed ? new Date(r.signed).toISOString() : "", draft: r.draft, refcode: r.refcode || "", typeLabel: (function () { var c = parse_(r.cond, null); return c && MEMBER_LABEL[c.type] || ""; })(), pay: (function () { var c = parse_(r.cond, null); return c ? c.pay : ""; })(), phone: (parse_(r.values, {}) || {}).phone || "", billed: parse_(r.billed, []).slice(-1)[0] || "", stopped: r.stopped ? new Date(r.stopped).toISOString() : "", case_no: String(r.case_no || ""), feedback: parse_(r.feedback, null), prev: String(r.prev || ""), issuer: String(r.issuer || "") }; }) };
     if (a.indexOf("admin.jinzai") === 0) return jzAdmin_(a, d);
+    if (a.indexOf("admin.lead") === 0) return leadsAdmin_(a, d);
+    if (a.indexOf("admin.aki") === 0) return akAdmin_(a, d);
     var o = find_("id", d.id); if (!o) throw new Error("見つかりません");
     if (S.role !== "admin" && String(o.issuer || "") !== S.name) throw new Error("自分が送った契約書だけを見たり操作したりできます");
     if (a === "admin.get") return getForEdit_(o);

@@ -220,7 +220,7 @@ body.role-staff .adm-only{display:none!important}.me-badge{display:inline-flex;a
 <div id="panel" hidden>
 <div class="adm-top"><label class="actor" id="actorW">操作する人 <select id="actorSel" aria-label="操作する人"></select></label><button type="button" class="small-btn" id="logout">ログアウト</button></div>
 <section class="card todo" id="todo"><div class="todo-h"><h2>今やること</h2><span class="hint" id="todoAt"></span><button type="button" class="small-btn" id="tourBtn">はじめての方へ：操作の案内</button></div><ol class="todo-l" id="todoList"><li class="hint">読み込み中…</li></ol></section>
-<nav class="tabs" role="tablist"><button type="button" role="tab" class="tab on adm-only" data-v="inbox">案件管理<span class="cnt" id="newCnt" hidden></span></button><button type="button" role="tab" class="tab" data-v="keiyaku">電子契約</button><button type="button" role="tab" class="tab adm-only" data-v="roster">会員・相談者の名簿</button><button type="button" role="tab" class="tab" data-v="route" id="tabRoute">設定（提携先・担当者）</button><button type="button" role="tab" class="tab adm-only" data-v="log">対応ログ</button><button type="button" role="tab" class="tab adm-only" data-v="jinzai">人材スカウト</button><button type="button" class="small-btn adm-only" id="snd" aria-pressed="true" style="margin-left:auto">警告音：オン</button></nav>
+<nav class="tabs" role="tablist"><button type="button" role="tab" class="tab on adm-only" data-v="inbox">案件管理<span class="cnt" id="newCnt" hidden></span></button><button type="button" role="tab" class="tab" data-v="keiyaku">電子契約</button><button type="button" role="tab" class="tab adm-only" data-v="roster">会員・相談者の名簿</button><button type="button" role="tab" class="tab" data-v="route" id="tabRoute">設定（提携先・担当者）</button><button type="button" role="tab" class="tab adm-only" data-v="log">対応ログ</button><button type="button" role="tab" class="tab adm-only" data-v="jinzai">人材スカウト</button><button type="button" role="tab" class="tab adm-only" data-v="leads">営業台帳</button><button type="button" role="tab" class="tab adm-only" data-v="aki">空き照会</button><button type="button" class="small-btn adm-only" id="snd" aria-pressed="true" style="margin-left:auto">警告音：オン</button></nav>
 <div data-view="inbox">
 <details class="howto" id="howInbox"><summary>この画面の使い方（案件管理）</summary><div>
 <ol><li><b>赤い印の案件から</b>対応します。新しい受付ほど上に出ます。</li><li>案件の「受付の内容を見る」を押して、内容を読みます。</li><li>読んだら「状態」を進め、「振分け先」「担当」「次の対応予定日」を入れて<b>「保存」</b>を押します。</li><li>お客様に伝えることがあれば「お客様へ報告を作る」を押します。文面は自動で作られます。<b>送るかどうかは自分で決めます</b>（電話で伝えた・今回は送らない、も選べます）。</li><li>いちばん上の<b>種別</b>（企業・事業者／働く方／利用者・ご本人／ご家族／提携・協業の申込み／要望・ご意見／会員登録）を押すと、その種別だけを管理できます。状態・振分け先・対応の種類は種別ごとに変わります。</li><li>その下の数字のボタンを押すと、その状態の案件だけを表示します。</li></ol>
@@ -260,7 +260,30 @@ body.role-staff .adm-only{display:none!important}.me-badge{display:inline-flex;a
 <div id="jzImg" hidden style="margin-top:16px"><p><b id="jzImgT"></b> <button type="button" class="small-btn" id="jzImgX">閉じる</button></p><img id="jzImgI" alt="資格証の写真" style="max-width:100%;border:1px solid var(--line);border-radius:8px"></div>
 </section>
 </div>
-<div data-view="route" hidden>
+<div data-view="leads" hidden>
+<details class="howto"><summary>この画面の使い方（営業台帳）</summary><div><ol>
+<li>大阪府の介護事業所をすべて載せた台帳です。元は厚生労働省「介護サービス情報の公表システム」の公開データです（年2回更新。出典を表示すれば自由に使えます）。</li>
+<li><b>はじめて使うとき・半年ごと</b>：「公開データを取り込む」を押します。全部で20〜40分ほど、自動で何回かに分けて取り込みます。途中で画面を閉じてもかまいません。</li>
+<li>地域・サービス・状態で絞り込むと、地図と一覧が変わります。地図の点の色は状態です（灰＝未接触、青＝案内済み、橙＝商談中、緑＝会員、薄灰＝対象外）。</li>
+<li>一覧の「状態」を変えると、すぐ保存されます。電話した内容などは「メモ」に書いて「保存」。</li>
+<li>案内状を送りたい先にチェックを付けて「選んだ先の案内状を作る」を押すと、1枚ずつ印刷できる案内状が開きます（郵送・FAX用）。印刷したら状態を「案内済み」にしてください。</li>
+<li>電子契約で会員になった法人・事業所は、自動で「会員」になります。</li></ol></div></details>
+<section class="card"><div class="todo-h"><h2>営業台帳（大阪府の介護事業所）</h2><button type="button" class="small-btn" id="ldImp">公開データを取り込む</button><button type="button" class="small-btn" id="ldReload">最新にする</button></div>
+<p class="hint" id="ldState"></p><p class="hint" id="ldSum"></p><p class="err" id="ldErr" role="alert"></p>
+<div class="filters"><label>市区町村 <select id="ldCity"><option value="">すべて</option></select></label><label>サービス <select id="ldSvc"><option value="">すべて</option></select></label><label>状態 <select id="ldSt"><option value="">すべて</option></select></label><label>さがす <input type="text" id="ldQ" placeholder="事業所名・法人名・住所・電話"></label><button type="button" class="small-btn fw-b" id="ldGo">絞り込む</button></div>
+<div id="ldMap" style="height:440px;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:#eef1f1"></div>
+<p class="hint" id="ldHit"></p>
+<p><button type="button" class="small-btn fw-b" id="ldLetters">選んだ先の案内状を作る</button> <label style="margin-left:8px"><input type="checkbox" id="ldAll"> 表示中をすべて選ぶ</label></p>
+<div class="tbl"><table class="list"><thead><tr><th></th><th>事業所</th><th>サービス</th><th>所在地・連絡先</th><th>状態</th><th>メモ</th></tr></thead><tbody id="ldBody"><tr><td colspan="6">「営業台帳」を開くと読み込みます</td></tr></tbody></table></div>
+<p class="fine">出典：厚生労働省「介護サービス情報の公表システム」オープンデータ（CC BY 4.0）を加工して作成</p>
+</section>
+</div>
+<div data-view="aki" hidden>
+<div class="card"><h2>空き即時照会板</h2><p class="hint">病院・ケアマネジャーなどからの空き照会と、会員施設の返事の数です。条件に合う会員施設がなかった照会（「候補なし」）は、支援会から照会元へ連絡してください。会員施設は、営業台帳の事業所と、電子契約の会社名が一致したものが照会の対象になります（台帳の取込が必要）。</p>
+<p id="akMem" class="hint"></p><button type="button" class="small-btn" id="akLoad">読み込み直す</button> <a class="small-btn" href="../aki/index.html" target="_blank" rel="noopener">照会ページを開く</a>
+<p class="err" id="akAdmErr" role="alert"></p>
+<div class="tbl"><table class="list"><thead><tr><th>番号・日時</th><th>照会元</th><th>条件</th><th>状態</th><th>返事</th></tr></thead><tbody id="akBody"></tbody></table></div></div>
+</div><div data-view="route" hidden>
 <details class="howto"><summary>この画面の使い方（設定）</summary><div><ol><li><b>担当者</b>：案件の「担当」で選べる名前を登録します。</li><li><b>提携先の登録</b>：振分け先にする提携企業・専門家を、大分類・中分類・小分類・連絡先とあわせて登録します。案件では、分類を選ぶと当てはまる提携先だけが一覧に出ます。<b>メールを登録した提携先には、案件の「提携先へ送る」で案件を送れます。</b>登録済みの提携先は、一覧の「直す」「削除」で変えられます（その場で保存されます）。</li><li>新しい受付は、相談の内容から分類を自動で決め、当てはまる提携先がいれば振分け先に自動で入ります。</li><li>担当者は「担当者を保存する」を押すと反映されます。</li></ol></div></details>
 <section class="card" id="meSec">
 <h2>あなたのアカウント</h2>

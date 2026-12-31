@@ -554,6 +554,7 @@ function doPost(e) {
     if (d.kind === "inbox") { lock.waitLock(20000); return json(inbox_(d)); }
     if (a.indexOf("admin.") === 0) return json(adminPost_(a, d));
     if (a.indexOf("jz.") === 0 || a.indexOf("co.") === 0) { lock.waitLock(20000); return json(jinzai_(a, d)); }
+    if (a.indexOf("aki.") === 0) { lock.waitLock(20000); return json(aki_(a, d)); }
     if (a.indexOf("client.") !== 0) return json({ ok: false, error: "この操作はできません" });
     lock.waitLock(20000);
     if (a === "client.apply") return json(apply_(d));
@@ -907,6 +908,8 @@ function adminDo_(a, d, S) {
     if (a === "admin.issue") { d._issuer = S.name; var ri = issue_(d), ti = tplOf(d.template), pp = d.party || {}; hist_(ri.id, d.draft ? "契約書の下書きを送った" : "契約書を送った", (ti && ti.base ? memberTitle(ti.mtype) : ti ? ti.title : "") + "\n" + (pp.company ? pp.company + " " : "") + (pp.name || "") + "（" + (pp.email || "") + "）", "", null, "電子契約"); return ri; }
     if (a === "admin.list") return { ok: true, rows: rows_().reverse().filter(function (r) { return S.role === "admin" || String(r.issuer || "") === S.name; }).slice(0, 300).map(function (r) { return { id: r.id, title: r.title, party_name: r.party_name, party_company: r.party_company, party_email: r.party_email, status: r.status, template: r.template, paid: r.paid ? new Date(r.paid).toISOString() : "", created: r.created ? new Date(r.created).toISOString() : "", viewed: r.viewed ? new Date(r.viewed).toISOString() : "", signed: r.signed ? new Date(r.signed).toISOString() : "", draft: r.draft, refcode: r.refcode || "", typeLabel: (function () { var c = parse_(r.cond, null); return c && MEMBER_LABEL[c.type] || ""; })(), pay: (function () { var c = parse_(r.cond, null); return c ? c.pay : ""; })(), phone: (parse_(r.values, {}) || {}).phone || "", billed: parse_(r.billed, []).slice(-1)[0] || "", stopped: r.stopped ? new Date(r.stopped).toISOString() : "", case_no: String(r.case_no || ""), feedback: parse_(r.feedback, null), prev: String(r.prev || ""), issuer: String(r.issuer || "") }; }) };
     if (a.indexOf("admin.jinzai") === 0) return jzAdmin_(a, d);
+    if (a.indexOf("admin.lead") === 0) return leadsAdmin_(a, d);
+    if (a.indexOf("admin.aki") === 0) return akAdmin_(a, d);
     var o = find_("id", d.id); if (!o) throw new Error("見つかりません");
     if (S.role !== "admin" && String(o.issuer || "") !== S.name) throw new Error("自分が送った契約書だけを見たり操作したりできます");
     if (a === "admin.get") return getForEdit_(o);
@@ -1325,5 +1328,248 @@ function jzAdmin_(a, d) {
     PropertiesService.getScriptProperties().setProperty("JZ_OPEN", d.open ? "1" : "0"); hist_("", "人材スカウトの受付", d.open ? "開始した" : "止めた", "", null, "人材");
     return { ok: true, open: jzOpen_() };
   }
+  throw new Error("不明な操作です");
+}
+
+
+/* ================================================================
+   営業台帳（大阪の全介護事業所）
+   厚生労働省「介護サービス情報の公表システム」のオープンデータ（CC BY 4.0）を取り込み、
+   会員／未会員／商談中を管理する。取込は数回に分けて自動で続ける（1回6分の上限があるため）。
+   ================================================================ */
+var LD = "営業台帳", LD_TMP = "営業台帳_取込";
+var LD_COLS = ["key", "no", "svc", "name", "corp", "corp_no", "city", "addr", "lat", "lng", "tel", "fax", "cap", "url", "seen", "status", "memo", "updated", "by"];
+var LD_STATUS = ["未接触", "案内済み", "商談中", "会員", "対象外"];
+var LD_SRC = "https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html";
+var LD_PREF = "大阪府";
+
+function ldList_() {
+  var html = UrlFetchApp.fetch(LD_SRC, { muteHttpExceptions: true }).getContentText("UTF-8");
+  var m = html.match(/https?:\/\/[^"']*jigyosho_\d+_all_\d+\.csv|\/content\/\d+\/jigyosho_\d+_all_\d+\.csv/g) || [], best = {};
+  m.forEach(function (u) {
+    if (u.charAt(0) === "/") u = "https://www.mhlw.go.jp" + u;
+    var p = u.match(/jigyosho_(\d+)_all_(\d+)\.csv/); if (!p) return;
+    if (!best[p[1]] || best[p[1]].t < p[2]) best[p[1]] = { u: u, t: p[2] };
+  });
+  return Object.keys(best).sort().map(function (k) { return best[k].u; });
+}
+function ldSheet_(name) {
+  var sh = sheetOf_(name, LD_COLS);
+  if (sh.getLastColumn() < LD_COLS.length) sh.getRange(1, 1, 1, LD_COLS.length).setValues([LD_COLS]);
+  return sh;
+}
+/* 取込を始める（管理画面のボタン、または編集画面から） */
+function leadsImport() {
+  var files = ldList_();
+  if (!files.length) throw new Error("厚生労働省のページからデータの場所を読み取れませんでした。少しおいてもう一度お試しください。");
+  var tmp = ldSheet_(LD_TMP); if (tmp.getLastRow() > 1) tmp.getRange(2, 1, tmp.getLastRow() - 1, LD_COLS.length).clearContent();
+  PropertiesService.getScriptProperties().setProperty("LD_IMPORT", JSON.stringify({ files: files, i: 0, rows: 0, started: new Date().toISOString() }));
+  hist_("", "営業台帳の取込を始めた", files.length + " 種類のサービスのデータ", "", null, "設定");
+  return leadsImportCont();
+}
+function leadsImportCont() {
+  var pr = PropertiesService.getScriptProperties(), st = parse_(pr.getProperty("LD_IMPORT"), null);
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "leadsImportCont") ScriptApp.deleteTrigger(t); });
+  if (!st || st.done) return { ok: true, done: true };
+  var t0 = Date.now(), tmp = ldSheet_(LD_TMP), today = Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyy-MM-dd");
+  while (st.i < st.files.length && Date.now() - t0 < 240000) {
+    var u = st.files[st.i], code = (u.match(/jigyosho_(\d+)_/) || [])[1];
+    try {
+      var res = UrlFetchApp.fetch(u, { muteHttpExceptions: true });
+      if (res.getResponseCode() === 200) {
+        var txt = res.getContentText("UTF-8");
+        if (txt.indexOf("都道府県") < 0) txt = res.getContentText("Shift_JIS");
+        var lines = txt.split(/\r?\n/), head = Utilities.parseCsv(lines[0])[0], pick = lines.filter(function (l, k) { return k > 0 && l.indexOf("," + LD_PREF + ",") >= 0; });
+        if (pick.length) {
+          var H = {}; head.forEach(function (h, k) { H[h.replace(/^\uFEFF/, "")] = k; });
+          var col = function (r, n) { var k = H[n]; return k == null ? "" : String(r[k] || "").trim(); };
+          var out = Utilities.parseCsv(pick.join("\n")).filter(function (r) { return col(r, "都道府県名") === LD_PREF; }).map(function (r) {
+            var no = col(r, "事業所番号") || col(r, "No");
+            return [code + "-" + no, no, col(r, "サービスの種類"), col(r, "事業所名"), col(r, "法人の名称"), col(r, "法人番号"), col(r, "市区町村名"), col(r, "住所") + (col(r, "方書（ビル名等）") ? " " + col(r, "方書（ビル名等）") : ""),
+              +col(r, "緯度") || "", +col(r, "経度") || "", "'" + col(r, "電話番号"), "'" + col(r, "FAX番号"), col(r, "定員"), col(r, "URL"), today, "", "", "", ""];
+          });
+          if (out.length) tmp.getRange(tmp.getLastRow() + 1, 1, out.length, LD_COLS.length).setValues(out);
+          st.rows += out.length;
+        }
+      }
+    } catch (e) { Logger.log(u + " " + e); st.err = (st.err || 0) + 1; }
+    st.i++;
+    pr.setProperty("LD_IMPORT", JSON.stringify(st));
+  }
+  if (st.i < st.files.length) {
+    ScriptApp.newTrigger("leadsImportCont").timeBased().after(60 * 1000).create();
+    return { ok: true, done: false, i: st.i, n: st.files.length, rows: st.rows };
+  }
+  ldMerge_();
+  st.done = true; st.finished = new Date().toISOString(); pr.setProperty("LD_IMPORT", JSON.stringify(st));
+  hist_("", "営業台帳の取込が終わった", st.rows + " 件（" + st.files.length + " 種類）" + (st.err ? "／読めなかったデータ " + st.err + " 件" : ""), "", null, "設定");
+  return { ok: true, done: true, rows: st.rows };
+}
+/* 取込分を本台帳にまとめる（状態・メモは残す） */
+function ldMerge_() {
+  var main = ldSheet_(LD), tmp = ldSheet_(LD_TMP);
+  var old = main.getLastRow() > 1 ? main.getRange(2, 1, main.getLastRow() - 1, LD_COLS.length).getValues() : [];
+  var keep = {}; old.forEach(function (r) { keep[r[0]] = r; });
+  var nv = tmp.getLastRow() > 1 ? tmp.getRange(2, 1, tmp.getLastRow() - 1, LD_COLS.length).getValues() : [];
+  var seen = {}, out = [];
+  nv.forEach(function (r) {
+    if (seen[r[0]]) return; seen[r[0]] = 1;
+    var o = keep[r[0]]; if (o) { r[15] = o[15]; r[16] = o[16]; r[17] = o[17]; r[18] = o[18]; }
+    r[10] = "'" + String(r[10]).replace(/^'/, ""); r[11] = "'" + String(r[11]).replace(/^'/, "");
+    out.push(r);
+  });
+  old.forEach(function (r) { if (!seen[r[0]] && (r[15] || r[16])) { r[10] = "'" + String(r[10]).replace(/^'/, ""); r[11] = "'" + String(r[11]).replace(/^'/, ""); out.push(r); } }); // 公表から消えても、手を付けた先は残す
+  if (main.getLastRow() > 1) main.getRange(2, 1, main.getLastRow() - 1, LD_COLS.length).clearContent();
+  for (var i = 0; i < out.length; i += 5000) main.getRange(2 + i, 1, Math.min(5000, out.length - i), LD_COLS.length).setValues(out.slice(i, i + 5000));
+  tmp.getRange(2, 1, Math.max(1, tmp.getLastRow() - 1), LD_COLS.length).clearContent();
+  CacheService.getScriptCache().remove("ld_all");
+}
+/* 会員かどうか（電子契約で入金済み・退会していない会員と、法人名・事業所名が合うか） */
+function ldMembers_() {
+  var n = function (s) { return String(s || "").replace(/[\s　]/g, "").replace(/株式会社|有限会社|合同会社|一般社団法人|社会福祉法人|医療法人社団|医療法人|特定非営利活動法人|NPO法人|（株）|\(株\)|（有）|\(有\)/g, "").toLowerCase(); };
+  var set = {};
+  rows_().forEach(function (r) { if (String(r.template).indexOf("kaiin") === 0 && String(r.status) === "締結済み" && !r.stopped) { var v = n(r.party_company); if (v.length >= 2) set[v] = 1; } });
+  return { norm: n, set: set };
+}
+function ldAll_() {
+  var sh = ldSheet_(LD); if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, LD_COLS.length).getValues();
+}
+function leadsAdmin_(a, d) {
+  if (a === "admin.leadsImport") return leadsImport();
+  if (a === "admin.leadsState") {
+    var st = parse_(PropertiesService.getScriptProperties().getProperty("LD_IMPORT"), null);
+    return { ok: true, import: st ? { done: !!st.done, i: st.i, n: st.files.length, rows: st.rows, started: st.started, finished: st.finished || "", err: st.err || 0 } : null };
+  }
+  if (a === "admin.leads") {
+    var f = d.filter || {}, q = String(f.q || "").trim().toLowerCase(), M = ldMembers_(), rows = ldAll_(), cities = {}, svcs = {}, cnt = {};
+    LD_STATUS.forEach(function (s) { cnt[s] = 0; });
+    var hit = [];
+    rows.forEach(function (r, i) {
+      var st = r[15] || "未接触"; if (st !== "会員" && (M.set[M.norm(r[4])] || M.set[M.norm(r[3])])) st = "会員";
+      cities[r[6]] = 1; svcs[r[2]] = 1; cnt[st] = (cnt[st] || 0) + 1;
+      if (f.city && r[6] !== f.city) return; if (f.svc && r[2] !== f.svc) return; if (f.status && st !== f.status) return;
+      if (q && (r[3] + " " + r[4] + " " + r[7] + " " + r[10]).toLowerCase().indexOf(q) < 0) return;
+      hit.push({ row: i + 2, key: r[0], no: String(r[1]), svc: r[2], name: r[3], corp: r[4], city: r[6], addr: r[7], lat: r[8], lng: r[9], tel: String(r[10]), fax: String(r[11]), cap: r[12], url: r[13], seen: iso_(r[14]) || String(r[14]), status: st, memo: String(r[16] || ""), updated: iso_(r[17]), by: String(r[18] || "") });
+    });
+    var corp = {}; hit.forEach(function (h) { if (h.corp) corp[h.corp] = (corp[h.corp] || 0) + 1; });
+    return { ok: true, total: rows.length, count: cnt, hit: hit.length, list: hit.slice(0, 600), points: hit.slice(0, 4000).filter(function (h) { return h.lat && h.lng; }).map(function (h) { return [h.lat, h.lng, h.status, h.name, h.key]; }),
+      cities: Object.keys(cities).filter(Boolean).sort(), svcs: Object.keys(svcs).filter(Boolean).sort(), statuses: LD_STATUS, corps: Object.keys(corp).length };
+  }
+  if (a === "admin.leadSet") {
+    var sh = ldSheet_(LD), r = +d.row; if (!(r >= 2)) throw new Error("対象が見つかりません");
+    var cur = sh.getRange(r, 1, 1, LD_COLS.length).getValues()[0]; if (cur[0] !== d.key) throw new Error("台帳が更新されています。画面を読み込み直してください。");
+    if (d.status != null) { if (LD_STATUS.indexOf(d.status) < 0) throw new Error("状態の指定が正しくありません"); cur[15] = d.status; }
+    if (d.memo != null) cur[16] = String(d.memo).slice(0, 500);
+    cur[17] = new Date(); cur[18] = ACTOR_ || ""; cur[10] = "'" + String(cur[10]).replace(/^'/, ""); cur[11] = "'" + String(cur[11]).replace(/^'/, "");
+    sh.getRange(r, 1, 1, LD_COLS.length).setValues([cur]);
+    hist_(d.key, "営業台帳を更新", cur[3] + "：" + (d.status || "") + (d.memo ? "（メモ）" : ""), "", null, "設定");
+    return { ok: true };
+  }
+  throw new Error("不明な操作です");
+}
+
+
+/* ================================================================
+   空き即時照会板
+   病院の退院調整の担当者・ケアマネジャーが条件を入れると、条件に合う会員施設へ一斉に照会する。
+   施設はメールのボタンで「受けられる／検討する／今回は難しい」を返し、照会した人は結果を一覧で見る。
+   支援会は照会の取り次ぎだけを行い、施設を選んで薦めることはしない。
+   ご本人の名前など、個人が分かる情報は入れない決まり。
+   ================================================================ */
+var AK = "空き照会", AK_COLS = ["id", "token", "status", "org", "person", "email", "tel", "kinds", "areas", "care", "med", "when", "sex", "budget", "note", "sent", "answers", "created", "confirmed", "log"];
+var AK_KINDS = {
+  "特別養護老人ホーム": ["510", "540"], "介護老人保健施設": ["520"], "介護医療院": ["550"], "有料老人ホーム": ["331", "335", "361"], "サービス付き高齢者向け住宅": ["334", "337", "364"],
+  "ケアハウス・軽費老人ホーム": ["332", "336", "362"], "グループホーム": ["320"], "ショートステイ": ["210", "220", "230", "551"], "小規模多機能・看護小規模多機能": ["730", "770"],
+  "訪問介護": ["110", "710", "760"], "訪問看護": ["130"], "デイサービス": ["150", "780", "720"], "デイケア": ["160"], "居宅介護支援（ケアマネジャー）": ["430"]
+};
+var AK_MED = ["胃ろう・経管栄養", "たんの吸引", "在宅酸素", "インスリン", "人工透析", "床ずれ（褥瘡）の処置", "尿の管（バルーン）", "ストーマ", "認知症の症状が強い", "看取り"];
+var AK_ANS = { yes: "受け入れられる", maybe: "検討する（相談したい）", no: "今回は難しい" };
+function akUrl_(f) { return "https://119cm.net/aki/" + f; }
+function akCut_(x, m) { return String(x == null ? "" : x).trim().slice(0, m || 120); }
+/* 会員施設の一覧（営業台帳の「会員」の事業所と、電子契約の連絡先を結ぶ） */
+function akMembers_() {
+  var M = ldMembers_(), mail = {};
+  rows_().forEach(function (r) { if (String(r.template).indexOf("kaiin") === 0 && String(r.status) === "締結済み" && !r.stopped && r.party_email) { var v = M.norm(r.party_company); if (v.length >= 2) mail[v] = { email: String(r.party_email), company: String(r.party_company), name: String(r.party_name || "") }; } });
+  var out = [];
+  ldAll_().forEach(function (r) {
+    var c = mail[M.norm(r[4])] || mail[M.norm(r[3])]; if (!c) return;
+    out.push({ key: r[0], code: String(r[0]).split("-")[0], name: String(r[3]), corp: String(r[4]), city: String(r[6]), addr: String(r[7]), tel: String(r[10]), email: c.email, contact: c.name });
+  });
+  return out;
+}
+function akMatch_(o) {
+  var codes = [], kinds = parse_(o.kinds, []), areas = String(o.areas || "");
+  kinds.forEach(function (k) { (AK_KINDS[k] || []).forEach(function (c) { codes.push(c); }); });
+  // 地域は「大阪府 大阪市北区」「大阪府 全域」などを「、」でつないだもの。市区町村名の頭が合えば対象（「大阪市」なら市内の全区）
+  var toks = areas.split("、").map(function (t) { t = t.replace(/（.*?）/g, "").trim(); var m = t.match(/^大阪府\s*(.*)$/); return m ? (m[1] || "全域") : null; }).filter(function (t) { return t != null; });
+  return akMembers_().filter(function (m) { return codes.indexOf(m.code) >= 0 && toks.some(function (t) { return t === "全域" || m.city.indexOf(t) === 0; }); });
+}
+function akFind_(t) { return tRows_(AK, AK_COLS).filter(function (x) { return x.token === t && t; })[0] || null; }
+function akView_(o) {
+  return { id: o.id, status: String(o.status), org: String(o.org), kinds: parse_(o.kinds, []), areas: String(o.areas), care: String(o.care), med: parse_(o.med, []), when: String(o.when), sex: String(o.sex), budget: String(o.budget), note: String(o.note), created: iso_(o.created) };
+}
+function aki_(a, d) {
+  try {
+    if (a === "aki.create") {
+      var em = akCut_(d.email, 120).toLowerCase(); if (!jzMailOk_(em)) throw new Error("メールアドレスを正しく入れてください");
+      var kinds = jzList_(d.kinds, 14, 40).filter(function (k) { return AK_KINDS[k]; }); if (!kinds.length) throw new Error("さがしている施設・サービスを1つ以上選んでください");
+      if (!akCut_(d.org, 80)) throw new Error("病院・事業所名を入れてください"); if (!akCut_(d.person, 40)) throw new Error("ご担当者のお名前を入れてください");
+      if (!akCut_(d.areas, 300)) throw new Error("地域を選んでください");
+      var note = akCut_(d.note, 600); if (/様|殿|\d{4}[\/年.-]\d{1,2}[\/月.-]\d{1,2}|昭和|平成|大正/.test(note)) throw new Error("補足に、ご本人のお名前や生年月日など個人が分かることは書かないでください");
+      var cache = CacheService.getScriptCache(), n = +(cache.get("akn_" + em) || 0); if (n >= 5) throw new Error("今日はたくさん照会しています。明日またお試しください。"); cache.put("akn_" + em, String(n + 1), 86400);
+      var all = tRows_(AK, AK_COLS), o = { id: tNewId_("AK-", all), token: newToken_(), status: "確認待ち", org: akCut_(d.org, 80), person: akCut_(d.person, 40), email: em, tel: akCut_(d.tel, 20), kinds: kinds, areas: akCut_(d.areas, 300),
+        care: akCut_(d.care, 20), med: jzList_(d.med, 10, 30).filter(function (m) { return AK_MED.indexOf(m) >= 0; }), when: akCut_(d.when, 30), sex: akCut_(d.sex, 10), budget: akCut_(d.budget, 40), note: note, sent: [], answers: {}, created: new Date() };
+      var cnt = akMatch_(o).length; jzLog_(o, "照会を受け付けた（候補 " + cnt + " 件）"); tSave_(AK, AK_COLS, o);
+      sendMail_({ to: em, name: ISSUER.service, subject: "【" + ISSUER.service + "】空き照会の確認（" + o.id + "）", body: o.org + "　" + o.person + " 様\n\n空き照会を受け付けました（番号 " + o.id + "）。\n下のボタン（リンク）を押すと、条件に合う会員施設 " + cnt + " 件へ照会を送ります。\n\n" + akUrl_("kekka.html?t=" + o.token + "&go=1") + "\n\n施設からの返事は、同じページで見られます。\n※支援会は照会の取り次ぎだけを行います。施設を選んで薦めることはしません。" });
+      hist_(o.id, "空き照会を受け付けた", o.org + "：" + kinds.join("、") + "／" + o.areas + "（候補 " + cnt + "）", "", "照会者", "受付");
+      return { ok: true, id: o.id, count: cnt };
+    }
+    var o2 = akFind_(String(d.t || ""));
+    if (a === "aki.result") {
+      if (!o2) throw new Error("照会が見つかりません。メールのリンクから開き直してください。");
+      if (d.go && o2.status === "確認待ち") akSend_(o2);
+      var ans = parse_(o2.answers, {}), sent = parse_(o2.sent, []);
+      return { ok: true, req: akView_(o2), total: sent.length, list: sent.map(function (s) { var x = ans[s.key] || {}; return { name: s.name, corp: s.corp, city: s.city, addr: s.addr, tel: x.a === "yes" || x.a === "maybe" ? s.tel : "", answer: x.a ? AK_ANS[x.a] : "返事待ち", code: x.a || "", comment: x.c || "", at: x.at || "" }; }) };
+    }
+    if (a === "aki.answerView") {
+      if (!o2) throw new Error("照会が見つかりません");
+      var s0 = parse_(o2.sent, []).filter(function (s) { return s.key === d.k && s.sig === d.s; })[0]; if (!s0) throw new Error("このリンクは使えません");
+      var x0 = parse_(o2.answers, {})[d.k] || {};
+      return { ok: true, req: akView_(o2), facility: s0.name, answer: x0.a || "", comment: x0.c || "", contact: x0.a === "yes" || x0.a === "maybe" ? { org: String(o2.org), person: String(o2.person), email: String(o2.email), tel: String(o2.tel) } : null, closed: o2.status === "終了" };
+    }
+    if (a === "aki.answer") {
+      if (!o2) throw new Error("照会が見つかりません");
+      if (o2.status === "終了") throw new Error("この照会は終わりました");
+      var s1 = parse_(o2.sent, []).filter(function (s) { return s.key === d.k && s.sig === d.s; })[0]; if (!s1) throw new Error("このリンクは使えません");
+      if (!AK_ANS[d.a]) throw new Error("返事を選んでください");
+      var A = parse_(o2.answers, {}), first = !A[d.k]; A[d.k] = { a: d.a, c: akCut_(d.c, 300), at: new Date().toISOString() }; o2.answers = A;
+      jzLog_(o2, s1.name + "：" + AK_ANS[d.a]); tSave_(AK, AK_COLS, o2);
+      if (d.a !== "no") sendMail_({ to: o2.email, name: ISSUER.service, subject: "【" + ISSUER.service + "】" + s1.name + " から返事がありました（" + AK_ANS[d.a] + "）", body: o2.org + "　" + o2.person + " 様\n\n空き照会（" + o2.id + "）に返事がありました。\n\n" + s1.name + "（" + s1.corp + "）\n" + s1.addr + "\n電話 " + s1.tel + "\n返事：" + AK_ANS[d.a] + (A[d.k].c ? "\nひとこと：" + A[d.k].c : "") + "\n\n先方と直接ご連絡ください。ほかの返事はこちら：\n" + akUrl_("kekka.html?t=" + o2.token) });
+      if (first) hist_(o2.id, "空き照会に返事", s1.name + "：" + AK_ANS[d.a], "", s1.name, "受付");
+      return { ok: true, contact: d.a === "no" ? null : { org: String(o2.org), person: String(o2.person), email: String(o2.email), tel: String(o2.tel) } };
+    }
+    if (a === "aki.close") { if (!o2) throw new Error("照会が見つかりません"); o2.status = "終了"; jzLog_(o2, "照会者が終了した"); tSave_(AK, AK_COLS, o2); return { ok: true }; }
+    throw new Error("不明な操作です");
+  } catch (err) { return { ok: false, error: jaErr(err && err.message || err) }; }
+}
+function akSend_(o) {
+  var list = akMatch_(o), v = akView_(o), sent = [];
+  var cond = "さがしている施設・サービス：" + v.kinds.join("、") + "\n地域：" + v.areas + "\n要介護度など：" + (v.care || "―") + "\n医療的なこと：" + (v.med.join("、") || "特になし") + "\n希望の時期：" + (v.when || "―") + "\n性別：" + (v.sex || "―") + "\n費用の目安：" + (v.budget || "―") + (v.note ? "\n補足：" + v.note : "");
+  list.forEach(function (m) {
+    var sig = newToken_().slice(0, 12), base = akUrl_("kaito.html?t=" + o.token + "&k=" + encodeURIComponent(m.key) + "&s=" + sig);
+    sent.push({ key: m.key, sig: sig, name: m.name, corp: m.corp, city: m.city, addr: m.addr, tel: m.tel, email: m.email });
+  });
+  var byMail = {}; sent.forEach(function (s) { (byMail[s.email] = byMail[s.email] || []).push(s); });
+  Object.keys(byMail).forEach(function (em) {
+    var L = byMail[em];
+    sendMail_({ to: em, name: ISSUER.service, subject: "【" + ISSUER.service + "】空きの照会が届きました（" + o.org + "・" + o.id + "）", body: L[0].corp + " ご担当者様\n\n会員の皆さまへ、医療介護支援会の空き照会をお届けします。\n照会元：" + o.org + "（" + o.person + " 様）\n\n" + cond + "\n\n受け入れられるかどうか、下のリンクから返事を選んでください（1分で終わります）。\n「受け入れられる」「検討する」を選ぶと、照会元の連絡先が表示され、照会元にも貴施設の連絡先が届きます。\n\n" + L.map(function (s) { return "■" + s.name + "\n" + akUrl_("kaito.html?t=" + o.token + "&k=" + encodeURIComponent(s.key) + "&s=" + s.sig); }).join("\n\n") + "\n\n※ご本人のお名前などは、照会元と直接やりとりしてください。\n※支援会は照会の取り次ぎだけを行っています。" });
+  });
+  o.sent = sent; o.status = sent.length ? "照会中" : "候補なし"; o.confirmed = new Date(); jzLog_(o, "会員施設 " + sent.length + " 件へ照会を送った"); tSave_(AK, AK_COLS, o);
+  hist_(o.id, sent.length ? "空き照会を送った" : "空き照会：条件に合う会員施設なし", o.org + "：" + sent.length + " 件", "", "照会者", "受付");
+  sendMail_({ to: P("NOTIFY_TO"), name: ISSUER.service, subject: "［空き照会］" + o.id + "　" + o.org + "（送付 " + sent.length + " 件）", body: cond + "\n\n照会元：" + o.org + "　" + o.person + "　" + o.email + "　" + o.tel + (sent.length ? "" : "\n\n条件に合う会員施設がありませんでした。支援会から照会元へ連絡してください。") });
+}
+function akAdmin_(a, d) {
+  if (a === "admin.akiList") return { ok: true, list: tRows_(AK, AK_COLS).reverse().slice(0, 300).map(function (o) { var v = akView_(o), A = parse_(o.answers, {}), S = parse_(o.sent, []); v.person = String(o.person); v.email = String(o.email); v.tel = String(o.tel); v.sent = S.length; v.yes = Object.keys(A).filter(function (k) { return A[k].a === "yes"; }).length; v.maybe = Object.keys(A).filter(function (k) { return A[k].a === "maybe"; }).length; v.no = Object.keys(A).filter(function (k) { return A[k].a === "no"; }).length; v.log = String(o.log || ""); return v; }), members: akMembers_().length };
   throw new Error("不明な操作です");
 }

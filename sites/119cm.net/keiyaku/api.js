@@ -201,6 +201,23 @@ function jaErr(m) {
     if (action === "admin.partnerAdd") { var r0 = d.row || {}; if (PTL.some(function (p) { return p.name === r0.name; })) return Promise.reject(new Error("「" + r0.name + "」はもう登録されています")); r0.by = ME.name; r0.state = "登録済み"; r0.since = new Date().toISOString().slice(0, 10); PTL.push(r0); savePt(PTL); return wait({ ok: true, partners: PTL.filter(function (p) { return p.by === ME.name; }) }); }
     if (action === "admin.partnerInvite") return wait({ ok: true });
     if (action === "admin.logout") return wait({ ok: true });
+    if (action === "admin.akiList") return wait({ ok: true, members: 4, list: [{ id: "AK-DEMO-001", created: new Date().toISOString(), org: "見本病院 地域連携室", person: "見本 太郎", email: "renkei@example.jp", tel: "06-0000-9999", kinds: ["介護老人保健施設", "ショートステイ"], areas: "大阪府 堺市堺区", care: "要介護3", med: ["たんの吸引"], note: "", status: "照会中", sent: 2, yes: 1, maybe: 0, no: 1 }] });
+    if (action === "admin.leadsState") return wait({ ok: true, import: { done: true, i: 33, n: 33, rows: 6, started: new Date().toISOString(), finished: new Date().toISOString(), err: 0 } });
+    if (action === "admin.leadsImport") return wait({ ok: true, done: false, i: 1, n: 33, rows: 0 });
+    if (action === "admin.leadSet") { var LDS = (function () { try { return JSON.parse(localStorage.getItem(KEY + "ld") || "{}"); } catch (e) { return {}; } })(); LDS[d.key] = Object.assign(LDS[d.key] || {}, d.status != null ? { status: d.status } : {}, d.memo != null ? { memo: d.memo } : {}); localStorage.setItem(KEY + "ld", JSON.stringify(LDS)); return wait({ ok: true }); }
+    if (action === "admin.leads") {
+      var LDS2 = (function () { try { return JSON.parse(localStorage.getItem(KEY + "ld") || "{}"); } catch (e) { return {}; } })(), F = d.filter || {}, ST = ["未接触", "案内済み", "商談中", "会員", "対象外"];
+      var S = [["150-2770000001", "指定通所介護", "見本デイサービス 北", "株式会社見本ケア", "大阪市北区", "大阪府大阪市北区梅田1-1-1", 34.7025, 135.4959, "06-0000-0001", "会員"],
+        ["110-2770000002", "指定訪問介護", "見本ヘルパーステーション", "株式会社見本ケア", "大阪市北区", "大阪府大阪市北区天満2-2-2", 34.6990, 135.5130, "06-0000-0002", "商談中"],
+        ["430-2770000003", "指定居宅介護支援", "見本ケアプランセンター", "医療法人 見本会", "大阪市生野区", "大阪府大阪市生野区勝山南3-3-3", 34.6585, 135.5340, "06-0000-0003", "未接触"],
+        ["510-2770000004", "介護老人福祉施設", "特別養護老人ホーム 見本の里", "社会福祉法人 見本福祉会", "堺市堺区", "大阪府堺市堺区南瓦町4-4", 34.5733, 135.4830, "072-000-0004", "案内済み"],
+        ["130-2770000005", "指定訪問看護", "見本訪問看護ステーション", "合同会社 見本", "吹田市", "大阪府吹田市泉町5-5-5", 34.7615, 135.5160, "06-0000-0005", "未接触"],
+        ["320-2770000006", "認知症対応型共同生活介護", "グループホーム 見本", "株式会社見本ライフ", "東大阪市", "大阪府東大阪市荒本北6-6", 34.6797, 135.6010, "06-0000-0006", "対象外"]];
+      var all = S.map(function (x, i) { var o = LDS2[x[0]] || {}; return { row: i + 2, key: x[0], no: x[0].split("-")[1], svc: x[1], name: x[2], corp: x[3], city: x[4], addr: x[5], lat: x[6], lng: x[7], tel: x[8], fax: "", cap: "", url: "", seen: "", status: o.status || x[9], memo: o.memo || "", updated: "", by: "" }; });
+      var cnt = {}; ST.forEach(function (s) { cnt[s] = all.filter(function (x) { return x.status === s; }).length; });
+      var hit = all.filter(function (x) { return (!F.city || x.city === F.city) && (!F.svc || x.svc === F.svc) && (!F.status || x.status === F.status) && (!F.q || (x.name + x.corp + x.addr + x.tel).indexOf(F.q) >= 0); });
+      return wait({ ok: true, total: all.length, count: cnt, hit: hit.length, list: hit, points: hit.map(function (h) { return [h.lat, h.lng, h.status, h.name, h.key]; }), cities: all.map(function (x) { return x.city; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(), svcs: all.map(function (x) { return x.svc; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(), statuses: ST, corps: 5 });
+    }
     if (action.indexOf("admin.jinzai") === 0) return (window.JZ_DEMO ? Promise.resolve() : new Promise(function (ok, ng) { var sc = document.createElement("script"); sc.src = "../jinzai/demo.js"; sc.onload = ok; sc.onerror = function () { ng(new Error("見本を読み込めませんでした")); }; document.head.appendChild(sc); })).then(function () { return window.JZ_DEMO(action, d); });
     if (action === "admin.forgot") return wait({ ok: true });
     if (action === "admin.reset") return d.code && d.pass ? wait({ ok: true, id: "demo" }) : Promise.reject(new Error("確認コードとパスワードを入れてください"));

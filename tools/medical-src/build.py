@@ -564,7 +564,7 @@ ROLE_PHOTO = {
 
 JZ_BAND = {
     "hataraku": '<div class="block"><div class="card" style="border:2px solid var(--pine)"><span class="eyebrow">無料・名前を伏せて登録</span><h2 style="margin-top:6px">人材スカウト</h2><p>医師・看護師・介護士などの資格を持つ方、医療・介護で働きたい方が登録できます。会員の病院・介護事業所から、名前を伏せたままスカウトが届きます。今の職場には表示しない設定もできます。</p><div class="btns" style="flex-wrap:wrap"><a class="btn btn-p" href="../jinzai/touroku.html">登録する（無料）</a><a class="btn btn-o" href="../jinzai/index.html">しくみを見る</a></div></div></div>',
-    "kigyo": '<div class="block"><div class="card" style="border:2px solid var(--pine)"><span class="eyebrow">会員は無料</span><h2 style="margin-top:6px">人材スカウト</h2><p>会員の病院・介護事業所は、登録した有資格者・働きたい方を職種・地域・働き方でさがし、スカウトを送れます。求人票も無料で出せます。紹介料・成功報酬はかかりません。</p><div class="btns" style="flex-wrap:wrap"><a class="btn btn-p" href="../jinzai/kigyo.html">会員企業のログイン</a><a class="btn btn-o" href="../jinzai/index.html">しくみを見る</a></div></div></div>',
+    "kigyo": '<div class="block"><div class="card" style="border:2px solid var(--pine)"><span class="eyebrow">会員は無料</span><h2 style="margin-top:6px">人材スカウト</h2><p>会員の病院・介護事業所は、登録した有資格者・働きたい方を職種・地域・働き方でさがし、スカウトを送れます。求人票も無料で出せます。紹介料・成功報酬はかかりません。</p><div class="btns" style="flex-wrap:wrap"><a class="btn btn-p" href="../jinzai/kigyo.html">会員企業のログイン</a><a class="btn btn-o" href="../jinzai/index.html">しくみを見る</a></div></div></div><div class="block"><div class="card" style="border:2px solid var(--pine)"><span class="eyebrow">照会は無料</span><h2 style="margin-top:6px">空き即時照会板</h2><p>退院が近い方の受け入れ先を、大阪府内の会員の介護施設・事業所へ一度に照会できます。施設はボタンで返事をし、結果は1つの画面にまとまります。会員になると、照会を受け取る側にもなれます。</p><div class="btns" style="flex-wrap:wrap"><a class="btn btn-p" href="../aki/index.html">照会する</a></div></div></div>',
 }
 def build_roles():
     doors = "".join(f'''<a class="door" href="{r["id"]}.html">{emb(r["icon"], True)}<span class="no">入口 {i+1}</span><h3>{r["name"]}</h3><p>{r["lead"]}</p><span class="more">この立場で選ぶ</span></a>''' for i, r in enumerate(ROLES))
@@ -1398,11 +1398,12 @@ def build_404():
     open(pth, "w", encoding="utf-8").write(s)
 
 def build_sitemap():
-    urls = [SITE["base"] + (p[:-10] if p.endswith("index.html") else p) for p in PAGES if p != "404.html"]
+    urls = [SITE["base"] + (p[:-10] if p.endswith("index.html") else p) for p in PAGES if p not in ("404.html", "aki/kekka.html", "aki/kaito.html")]
     x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-19</lastmod></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(x)
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "jinzai_pages.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "aki_pages.py"), encoding="utf-8").read())
 
 if __name__ == "__main__":
     import json as _j
@@ -1416,7 +1417,7 @@ if __name__ == "__main__":
             pth = os.path.join(OUT, d)
             shutil.rmtree(pth) if os.path.isdir(pth) else os.remove(pth)
     build_top(); build_about(); build_roles(); build_support(); build_status(); build_member(); build_kiyaku(); build_tokushoho(); build_apply(); build_flow(); build_faq()
-    build_kyoryoku(); build_soudan(); build_company(); build_legal(); build_contact(); build_jinzai(); build_404(); build_sitemap()
+    build_kyoryoku(); build_soudan(); build_company(); build_legal(); build_contact(); build_jinzai(); build_aki(); build_404(); build_sitemap()
     # 自動メールの送信口（Apps Script → ここ → Xサーバーから info@119cm.net で送る）。元は medical-src/api_mail.php
     os.makedirs(OUT + "/api", exist_ok=True)
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "api_mail.php"), OUT + "/api/mail.php")
