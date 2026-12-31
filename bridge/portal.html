@@ -244,6 +244,42 @@ function draw(){tabs();const v=$("#view");
   const f={pmem:pMem,papps:pApps,pcase:pCase,ptool:pTool,pstaff:pStaff,pcon:pCon,audit:admAudit,pbill:pBill,prev:pRev,pset:admPset,bill:admBill,apps:admApps,cases:U.role==="admin"?admCases:memCases,cands:admCands,sent:admSent,mail:memMail,contract:memContract,profile:memProfile,new:memNew}[tab];f(v);}
 
 
+
+/* ===== 相性スコア（目安）：自社の紹介・相談内容と、候補企業の業種・事業内容の重なり ===== */
+const bigr=s=>{s=String(s||"").toLowerCase().replace(/[\s・、。，,．.／/（）()「」【】:：\-]+/g,"");const b=new Set();for(let i=0;i<s.length-1;i++)b.add(s.slice(i,i+2));return b};
+function myText(){const o=org(U.org)||{};return [o.appeal,o.want,o.biz,o.ind,...myCases().map(c=>c.title+" "+(c.want||""))].join(" ")}
+function fitScore(mine,x){const M=bigr(mine),B=bigr((x.ind||"").replace(/^リユース：/,"")+" "+(x.biz||""));let hit=0;B.forEach(w=>{if(M.has(w))hit++});
+  let s=20+Math.round((B.size?hit/B.size:0)*60);if(x.mail)s+=8;
+  const r=x.role||"";if(/卸|販売|売/.test(mine)&&/仕入れ/.test(r))s+=10;else if(/仕入/.test(mine)&&/卸|販売|売り/.test(r))s+=10;return Math.min(99,s)}
+/* ===== 成約の兆し：返事の中の「注文・発注・請求書・契約」などの言葉 ===== */
+const DEAL_RE=/purchase order|\bP\.?O\.? ?(no|number|#)|order confirmation|we (will|would like to|want to) (place an )?order|proforma|pro-forma|invoice|deposit|contract (is )?signed|発注|注文書|注文します|注文したい|請求書|内金|手付|契約書|订单|采购|下单|合同|발주|주문|계약|đơn hàng|hợp đồng|pedido|orden de compra|bon de commande|commande|bestellung|sipariş|pesanan|ใบสั่งซื้อ|أمر شراء|فاتورة/i;
+function dealSig(c){if(c.st>=5||c.closed)return null;for(const m of S.msgs.filter(x=>x.cs===c.id&&x.from!==c.from)){if(c.dealNo&&c.dealNo.includes(String(m.id)))continue;const t=[m.body,...Object.values(m.tr||{})].join(" \n ");const mm=t.match(DEAL_RE);if(mm)return {m,w:mm[0]}}return null}
+/* ===== 相手の国の平日の朝9時（日本時間で）を求める ===== */
+const TZ={"アメリカ":"America/New_York","カナダ":"America/Toronto","イギリス":"Europe/London","ドイツ":"Europe/Berlin","オランダ":"Europe/Amsterdam","スイス":"Europe/Zurich","デンマーク":"Europe/Copenhagen","ノルウェー":"Europe/Oslo","スウェーデン":"Europe/Stockholm","フィンランド":"Europe/Helsinki","フランス":"Europe/Paris","イタリア":"Europe/Rome","スペイン":"Europe/Madrid","ポーランド":"Europe/Warsaw","トルコ":"Europe/Istanbul","オーストラリア":"Australia/Sydney","ニュージーランド":"Pacific/Auckland","シンガポール":"Asia/Singapore","香港":"Asia/Hong_Kong","台湾":"Asia/Taipei","中国":"Asia/Shanghai","韓国":"Asia/Seoul","マレーシア":"Asia/Kuala_Lumpur","タイ":"Asia/Bangkok","ベトナム":"Asia/Ho_Chi_Minh","インドネシア":"Asia/Jakarta","フィリピン":"Asia/Manila","インド":"Asia/Kolkata","スリランカ":"Asia/Colombo","モンゴル":"Asia/Ulaanbaatar","UAE":"Asia/Dubai","アラブ首長国連邦":"Asia/Dubai","サウジアラビア":"Asia/Riyadh","カタール":"Asia/Qatar","ブラジル":"America/Sao_Paulo","ペルー":"America/Lima","メキシコ":"America/Mexico_City","日本":"Asia/Tokyo"};
+const TZW={"UAE":[6],"アラブ首長国連邦":[6],"サウジアラビア":[5,6],"カタール":[5,6]};/* 休みの曜日（0=日曜）。ほかの国は土日 */
+function localMorning(country){const z=TZ[country];if(!z)return null;const off=[0,6];const hol=TZW[country]||off;
+  const parts=d=>{const f=new Intl.DateTimeFormat("en-US",{timeZone:z,hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",weekday:"short"}).formatToParts(d);const g=k=>f.find(x=>x.type===k).value;return{h:+g("hour")%24,wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"))}};
+  let t=new Date(Math.ceil(Date.now()/900000)*900000);for(let i=0;i<4*24*9;i++){const q=parts(t);if(q.h===9&&!hol.includes(q.wd)&&t.getMinutes()===0)return t;t=new Date(t.getTime()+900000)}return null}
+const jst=d=>d.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit"});
+/* ===== 商談前のまとめ（AI） ===== */
+function briefPrompt(c){const A=org(c.from),B=c.to?org(c.to):{};const ms=S.msgs.filter(m=>m.cs===c.id).slice(-8).map(m=>`【${org(m.from).name||""}】${m.tr?.ja||m.body}`).join("\n").slice(0,5000);
+  return `あなたは国際取引に詳しい商談の助手です。次の商談の前に、日本の会員が読む「商談前のまとめ」を日本語で作ってください。英語の言葉はなるべく使わず、使うときは日本語の説明を付けてください。
+分からないことは推測で書かず「分からない（確かめる）」と書いてください。
+書く項目：
+1. 相手の会社の要点（3行まで）
+2. ここまでのやり取りの要点と、相手が気にしていること
+3. 当日に確かめる質問5つ（価格・最小注文数・支払い方法・納期・アフターサービスなど）
+4. 相手の国（${B.country||"不明"}）との取引で気を付けること3つ（商習慣・支払い・輸出入の手続き）。最後に「細かい条件は公的な窓口で確かめてください」と添える
+5. こちらが伝えるべき強み3つ
+相談の題名：${c.title}
+何で提携したいか：${c.want||""}
+こちら：${A.name||""}（${A.country||""}）紹介：${(A.appeal||"").slice(0,600)}
+相手：${B.name||""}（${B.country||""}）事業：${(B.biz||B.ind||"").slice(0,400)}
+やり取り：
+${ms}`}
+function briefBox(c){return `<h3 style="margin-top:16px">商談前のまとめ</h3><p class="note">面談やオンライン商談の前に、相手の要点・聞くべき質問・その国との取引で気を付けることを1枚にまとめます。</p><div class="row"><button class="btn o" id="brf">商談前のまとめを作る</button></div><div id="brfOut">${c.brief?`<div class="box" style="white-space:pre-wrap">${esc(c.brief)}</div>`:""}</div>`}
+function bindBrief(c){const b=$("#brf");if(!b)return;b.onclick=()=>aiBtn(b,briefPrompt(c),t=>{c.brief=String(t).slice(0,6000);c.log.push({at:now(),t:"商談前のまとめを作成"});save();$("#brfOut").innerHTML=`<div class="box" style="white-space:pre-wrap">${esc(c.brief)}</div>`})}
+
 /* ===== サーバー連携（本番のメール送受信） ===== */
 const AK=()=>{try{return localStorage.getItem("gb_admin_key")||""}catch(e){return ""}};
 async function srv(action,data){const r=await fetch("api/mail.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:AK(),action,...(data||{})})});const j=await r.json().catch(()=>({error:"サーバーにつながりませんでした"}));if(!r.ok||j.error)throw new Error(j.error||"サーバーの誤り");return j}
@@ -253,7 +289,7 @@ async function syncMail(quiet){if(!AK()||syncing)return;syncing=true;
   try{const j=await srv("status");let ch=0;
     Object.entries(j.cases||{}).forEach(([id,x])=>{const c=S.cases.find(y=>y.id===id);if(!c)return;
       const ns=x.sends.map((t,i)=>({at:t.slice(5).replace("-","/"),k:i?"追いかけ"+i:"初回",auto:i>0}));
-      if(ns.length>(c.sends||[]).length){for(let i=(c.sends||[]).length;i<ns.length;i++)c.log.push({at:ns[i].at,t:`追いかけメール${i}回目を自動で送信`});c.sends=ns;ch=1}
+      if(ns.length>(c.sends||[]).length){for(let i=(c.sends||[]).length;i<ns.length;i++)c.log.push({at:ns[i].at,t:i?`追いかけメール${i}回目を自動で送信`:"予約していた初回メールを送信"});c.sends=ns;ch=1}
       (x.replies||[]).forEach(r=>{const key=id+r.at+r.body.slice(0,40);if(S.msgs.some(m=>m.key===key))return;
         S.msgs.push({id:Date.now()+Math.random(),key,cs:id,from:c.to,at:r.at,lang:org(c.to).lang||"en",body:r.body,tr:{}});if(c.st<2)c.st=2;c.log.push({at:r.at,t:`${org(c.to).name} からの返事を自動で取り込み、会員ページに反映`});ch=1});
       if(x.optout&&c.to&&!org(c.to).optout){org(c.to).optout=true;c.log.push({at:now(),t:"返事に配信停止の希望があったため、今後の連絡を止めました"});ch=1}});
@@ -303,15 +339,16 @@ function memCases(v){
   if(!c)return;const mine=c.from===U.org,d=$("#det");let act="";
   if(c.closed)act=`<div class="warn">${esc(c.closed)}。別の相手先で、もう一度相談できます。</div>`;
   else if(mine&&c.st===0)act=`<div class="okbox">ご依頼をお預かりしました。株式会社グローブが内容を確認し、相手先へ「提携したい企業がいます」とご連絡します。初回の連絡は無料です。</div>`;
-  else if(mine&&c.st===1){const n=(c.sends||[]).length;act=`<div class="okbox">相手先へご連絡済みです（${n}回目／最大4回）。返事がない場合は、3日後・7日後・14日後に追いかけのメールを送ります。返事が届いたら、ここに表示します。</div>`}
+  else if(mine&&c.st===1){const n=(c.sends||[]).length;act=!n?`<div class="okbox">相手先の国の朝に届くよう、初回のご連絡を予約しました（日本時間 ${esc(c.queued||"")}）。</div>`:`<div class="okbox">相手先へご連絡済みです（${n}回目／最大4回）。返事がない場合は、3日後・7日後・14日後に追いかけのメールを送ります。返事が届いたら、ここに表示します。</div>`}
   if(c.prop)act+=`<details style="margin-top:12px"><summary class="note" style="cursor:pointer">お預かりした提案の内容</summary><div class="box">${esc(mine?c.prop.orig:(c.prop.tr||c.prop.orig))}</div>${mine&&c.prop.tr?`<div class="box"><span class="pill or">${esc(LN[c.prop.tl]||"")}訳</span>\n${esc(c.prop.tr)}</div>`:""}</details>`;
   if(c.st>=2&&!c.closed)act+=`<h3 style="margin-top:16px">相手先とのやり取り</h3><div id="thr">${thread(c,U.org)}</div>${c.st<5?replyBox(c,U.org):""}`;
   if(c.st>=2&&!c.closed)act+=`<div class="box" style="font-size:13px;margin-top:12px"><b>安全な取引のために</b><br>取引と支払いは会員同士の責任で行っていただきます。初めての相手への前払いは、信用状（L/C）、第三者が代金を預かるエスクロー、少量の試し注文などで損を防いでください。相手の会社名の横に「実在確認済み」の印があるかもご確認ください。</div>`;
+  if(c.st>=2&&c.st<5&&!c.closed)act+=briefBox(c);
   if(c.st>=4&&S.contracts.some(k=>k.cs===c.id))act+=`<div class="row" style="margin-top:10px"><button class="btn o" id="goK">契約書を見る</button></div>`;
   if(c.st===5)act+=`<div class="okbox" style="margin-top:12px">提携が成立しました。おめでとうございます。ご契約に沿って、提携成立協力金のご請求書をお送りします。</div>`;
   d.innerHTML=`<div class="card"><h2>${esc(c.title)}</h2>${flow(c.st)}<p><b style="color:var(--head)">何で提携したいか：</b>${esc(c.want)}</p>${act}<div class="log">${c.log.map(l=>`<div>${esc(l.at)}　${esc(l.t)}</div>`).join("")}</div></div>`;
   if(c.st>=2&&!c.closed){bindThread(d,c,U.org);save();if(c.st<5)bindReply(c,U.org)}
-  $("#goK")&&($("#goK").onclick=()=>{tab="contract";sel=null;draw()});
+  $("#goK")&&($("#goK").onclick=()=>{tab="contract";sel=null;draw()});bindBrief(c);
 }
 /* ===== 会員：メール（やり取りのある相談だけ） ===== */
 function memMail(v){
@@ -352,18 +389,19 @@ function memProfile(v){const o=org(U.org);const my=(S.charges||[]).filter(x=>x.o
   ${my.length?`<h3 style="margin-top:16px">ご利用の記録</h3><table class="stack"><tbody>${my.map(x=>`<tr><td data-l="日時">${esc(x.at)}</td><td data-l="内容">${esc(x.kind)}<br><span class="note">${esc(x.note)}</span></td><td data-l="金額">${esc(x.amt)}</td></tr>`).join("")}</tbody></table>`:""}</div>`;
   $("#ps").onclick=()=>{o.name=$("#pn").value.trim()||o.name;o.country=$("#pc").value.trim();o.email=$("#pe").value.trim();o.lang=$("#pl").value;o.appeal=$("#pa").value.trim();const sh=$("#psh");if(sh)o.shareWithPartner=sh.checked;save();$("#pok").textContent="保存しました"};
   v.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{o.plan=b.dataset.pl;charge(U.org,"プラン変更",PLANS[o.plan].n+"に変更");save();draw()});
-  v.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{o.country=b.dataset.tc;save();draw()});}
+  v.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>{o.country=b.dataset.tc;save();draw()});  if((o.country||"")==="日本")v.insertAdjacentHTML("beforeend",`<div class="card" style="max-width:760px;margin-top:18px"><h2>海外バイヤーへの紹介（無料）</h2><p>ジェトロ（日本貿易振興機構）が運営する「Japan Street」は、ジェトロが招待した海外バイヤーだけが見る商品カタログです。7,500人以上の海外バイヤーが日本の商品を探しています。参加料・登録料は無料です。</p><p>会員の方には、株式会社グローブが登録のお手伝い（商品説明の英語化と入力の手順のご案内）をいたします。ご希望の方は「提携の相談」から、題名「Japan Streetの登録を手伝ってほしい」でお知らせください。</p><p class="note">登録の手続きと商談の取り次ぎは、ジェトロが行います。取引を保証するものではありません。詳しくは <a href="https://www.jetro.go.jp/services/japan_street/" target="_blank" rel="noopener">ジェトロのJapan Streetのページ</a> をご覧ください。</p></div>`);
+}
 /* 会員に見せる候補企業（社名の一部・事業内容・創業からの年数・連絡先の有無だけ） */
 const maskName=n=>{n=String(n||"").trim();if(!n)return"＊＊＊";let suf="";const m=n.match(/(?:,?\s+)(Pty\.? Ltd\.?|Co\.?,? ?Ltd\.?|Ltd\.?|Limited|LLC|Inc\.?|Corp\.?|Corporation|GmbH|AG|SA|FZ-?LLC|FZE|DMCC|PLC|LLP)\s*$/);if(m){suf=m[1];n=n.slice(0,n.length-m[0].length).trim()}const pm=n.match(/^(株式会社|有限会社|合同会社|The\s+)/);const pre=pm?pm[1]:"";if(pre)n=n.slice(pre.length);return pre+[...n].slice(0,2).join("")+"＊＊＊"+(suf?" "+suf:"")};
 function candList(){if(MODE==="server")return CANDS;const y=new Date().getFullYear();return Object.entries(S.orgs).filter(([k,o])=>!o.member&&!o.optout&&!o.hide).map(([k,o])=>{const g=glance(o),f=parseInt(String(o.founded||"").slice(0,4));return{k,name:maskName(o.name),country:o.country||"",role:g.role==="未判定"?"":g.role,ind:g.ind||"",biz:g.one||"",age:f>1800?y-f:null,mail:/@/.test(o.email||"")}})}
-let CF={c:"",i:""};
+let CF={c:"",i:"",s:"fit"};
 function memNew(v){const me=org(U.org);
-  const cands=Object.entries(S.orgs).filter(([k,o])=>k!==U.org&&o.member);const CL=candList();const CLF=CL.filter(x=>(!CF.c||x.country===CF.c)&&(!CF.i||x.ind===CF.i));
+  const cands=Object.entries(S.orgs).filter(([k,o])=>k!==U.org&&o.member);const MT=myText();const CL=candList().map(x=>({...x,fit:fitScore(MT,x)}));const CLF=CL.filter(x=>(!CF.c||x.country===CF.c)&&(!CF.i||x.ind===CF.i)).sort((a,b)=>CF.s==='fit'?b.fit-a.fit:0);
   v.innerHTML=`${CL.length?`<div class="card" style="max-width:1100px;margin-bottom:18px"><h2>どんな会社と組めるか（候補企業 ${CL.length}社）</h2><p class="note">グローブが見つけた、提携の相手になりうる会社です。社名は一部だけ表示します。「この会社に相談する」を押すと、下の相談の相手先に入ります。</p>
   <div class="f2"><div><label for="cfc">国で絞る</label><select id="cfc"><option value="">すべて</option>${[...new Set(CL.map(x=>x.country))].filter(Boolean).sort().map(c=>`<option ${CF.c===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div><div><label for="cfi">業種で絞る</label><select id="cfi"><option value="">すべて</option>${[...new Set(CL.map(x=>x.ind))].filter(Boolean).sort().map(c=>`<option ${CF.i===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div></div>
-  <p class="note">${CLF.length}社</p><div style="max-height:420px;overflow:auto"><table class="stack"><thead><tr><th>社名（一部）</th><th>国</th><th>業種・取引の型</th><th>事業内容</th><th>創業から</th><th>連絡先</th><th></th></tr></thead><tbody>${CLF.map(x=>`<tr><td data-l="社名">${esc(x.name)}</td><td data-l="国">${esc(x.country)}</td><td data-l="業種">${esc(x.ind||"")}${x.role?`<br><span class="note">${esc(x.role)}</span>`:""}</td><td data-l="事業内容">${esc(x.biz||"")}</td><td data-l="創業から">${x.age!=null?x.age+"年":"不明"}</td><td data-l="連絡先">${x.mail?pill("あり",1):pill("なし",0)}</td><td><button class="btn o s" data-cpick="${esc(x.k)}">この会社に相談する</button></td></tr>`).join("")}</tbody></table></div></div>`:""}<div class="card" style="max-width:820px"><h2>新しく提携の相談をする</h2>
+  <div class="row" style="margin-top:8px"><label for="cfs" style="margin:0">並べ方</label><select id="cfs" style="max-width:260px"><option value="fit" ${CF.s==="fit"?"selected":""}>自社との相性が高い順</option><option value="" ${CF.s?"":"selected"}>登録の順</option></select></div><p class="note">${CLF.length}社。「相性」は、自社ページの紹介文とこれまでの相談の内容を、候補企業の業種・事業内容と照らした目安です（100点満点）。紹介文を詳しく書くほど正確になります。</p><div style="max-height:420px;overflow:auto"><table class="stack"><thead><tr><th>相性</th><th>社名（一部）</th><th>国</th><th>業種・取引の型</th><th>事業内容</th><th>創業から</th><th>連絡先</th><th></th></tr></thead><tbody>${CLF.map(x=>`<tr><td data-l="相性"><b style="color:${x.fit>=70?"var(--ok,#3fbf7f)":x.fit>=45?"var(--or)":"var(--sub)"}">${x.fit}</b></td><td data-l="社名">${esc(x.name)}</td><td data-l="国">${esc(x.country)}</td><td data-l="業種">${esc(x.ind||"")}${x.role?`<br><span class="note">${esc(x.role)}</span>`:""}</td><td data-l="事業内容">${esc(x.biz||"")}</td><td data-l="創業から">${x.age!=null?x.age+"年":"不明"}</td><td data-l="連絡先">${x.mail?pill("あり",1):pill("なし",0)}</td><td><button class="btn o s" data-cpick="${esc(x.k)}">この会社に相談する</button></td></tr>`).join("")}</tbody></table></div></div>`:""}<div class="card" style="max-width:820px"><h2>新しく提携の相談をする</h2>
   <ol class="note" style="margin:0 0 12px 18px;padding:0"><li>アピールポイントと、何で提携したいかを書く</li><li>「メールを作る」を押すと、AIが文面を整えます</li><li>「翻訳する」で相手の言葉にします</li><li>「依頼する」で株式会社グローブがお預かりし、相手先へ連絡します（初回の連絡は無料）</li></ol>
-  <label for="ntp">相談の題名</label><select id="ntp"><option value="">よくある題名から選ぶ（選ぶと下の欄に入ります）</option><option>中古ブランド品の卸先を探したい</option><option>中古時計の卸先を探したい</option><option>買取品（リユース品）をまとめて海外へ卸したい</option><option>海外から商品を仕入れたい</option><option>日本の商品を海外で販売したい</option><option>海外の販売代理店を探したい</option><option>日本での販売代理店を探したい</option><option>日本進出のパートナーを探したい</option><option>越境ECの提携先を探したい</option><option>共同で商品を開発したい</option><option>物流・倉庫の提携先を探したい</option><option>国内の別の地域の会社と組みたい</option><option value="__">自分で書く</option></select><input id="nt" style="margin-top:8px" placeholder="選んだ題名を直したり、自分で書いたりできます（例：日本酒の東南アジアでの販売）">
+  <label for="ntp">相談の題名</label><select id="ntp"><option value="">よくある題名から選ぶ（選ぶと下の欄に入ります）</option><option>中古ブランド品の卸先を探したい</option><option>中古時計の卸先を探したい</option><option>買取品（リユース品）をまとめて海外へ卸したい</option><option>海外から商品を仕入れたい</option><option>日本の商品を海外で販売したい</option><option>海外の販売代理店を探したい</option><option>日本での販売代理店を探したい</option><option>日本進出のパートナーを探したい</option><option>越境ECの提携先を探したい</option><option>共同で商品を開発したい</option><option>物流・倉庫の提携先を探したい</option><option>国内の別の地域の会社と組みたい</option><option>Japan Streetの登録を手伝ってほしい</option><option value="__">自分で書く</option></select><input id="nt" style="margin-top:8px" placeholder="選んだ題名を直したり、自分で書いたりできます（例：日本酒の東南アジアでの販売）">
   <label for="nto">相手先</label><select id="nto"><option value="">グローブに探してもらう（相手は未定）</option>${cands.length?`<optgroup label="会員の会社">${cands.map(([k,o])=>`<option value="${k}">${esc(o.name)}（${esc(o.country)}）</option>`).join("")}</optgroup>`:""}${CL.length?`<optgroup label="候補企業（社名は一部だけ表示）">${CL.map(x=>`<option value="${esc(x.k)}">${esc(x.name)}（${esc(x.country)}${x.ind?"・"+esc(x.ind):""}）</option>`).join("")}</optgroup>`:""}</select><p class="note" style="margin-top:4px">候補企業は、グローブが見つけた会社です（まだ会員ではありません）。グローブが先方に打診して了承を得てから、社名と連絡先が分かります。</p>
   <label for="na">自社のアピールポイント</label><textarea id="na" rows="3">${esc(me.appeal||"")}</textarea>
   <label for="nw">何で提携したいか</label><textarea id="nw" rows="3" placeholder="例：貴社の店舗で弊社の商品を販売していただきたい"></textarea>
@@ -394,7 +432,7 @@ Conditions / notes: ${$("#nx").value||"none"}`};
   $("#ntr").onclick=e=>trn(e.target,false);
   $("#ntr2").onclick=e=>trn(e.target,true);
   v.querySelectorAll("[data-cpick]").forEach(b=>b.onclick=()=>{$("#nto").value=b.dataset.cpick;$("#nto").scrollIntoView({block:"center"});$("#nto").focus()});
-  const cfc=$("#cfc"),cfi=$("#cfi");if(cfc)cfc.onchange=()=>{CF.c=cfc.value;draw()};if(cfi)cfi.onchange=()=>{CF.i=cfi.value;draw()};
+  const cfc=$("#cfc"),cfi=$("#cfi"),cfs=$("#cfs");if(cfs)cfs.onchange=()=>{CF.s=cfs.value;draw()};if(cfc)cfc.onchange=()=>{CF.c=cfc.value;draw()};if(cfi)cfi.onchange=()=>{CF.i=cfi.value;draw()};
   $("#ntp").onchange=e=>{const v=e.target.value;if(v&&v!=="__")$("#nt").value=v;else if(v==="__"){$("#nt").value="";}$("#nt").focus()};
   $("#ns").onclick=async e=>{const t=$("#nt").value.trim(),w=$("#nw").value.trim(),b=$("#nb").value.trim();if(!t||!w||!b){alertBox("題名・提携したいこと・文面が必要です");return}
     if(!$("#nbt").value.trim()&&$("#ntl").value!==me.lang){alertBox("「翻訳する」を押してから依頼してください");return}
@@ -456,7 +494,7 @@ function admApps(v){
 }
 function admCases(v){
   if(!sel&&S.cases[0])sel=S.cases[0].id;const c=S.cases.find(x=>x.id===sel);
-  v.innerHTML=`<div class="grid2"><div class="list">${S.cases.map(x=>`<button data-c="${x.id}" aria-current="${x.id===sel}"><b>${esc(x.title)}</b><span class="note">${esc(org(x.from).name)} → ${x.to?esc(org(x.to).name):"相手未定"}</span><br><span class="pill or">${x.closed||ST[x.st]}</span>${x.st===1?` <span class="pill">${(x.sends||[]).length}回送信</span>`:""}</button>`).join("")}</div><div id="det"></div></div>`;
+  v.innerHTML=`<div class="grid2"><div class="list">${S.cases.map(x=>`<button data-c="${x.id}" aria-current="${x.id===sel}"><b>${esc(x.title)}</b><span class="note">${esc(org(x.from).name)} → ${x.to?esc(org(x.to).name):"相手未定"}</span><br><span class="pill or">${x.closed||ST[x.st]}</span>${x.st===1?(x.queued&&!(x.sends||[]).length?` <span class="pill">予約中 ${esc(x.queued)}</span>`:` <span class="pill">${(x.sends||[]).length}回送信</span>`):""}${dealSig(x)?` <span class="pill ok">成約の兆し</span>`:""}</button>`).join("")}</div><div id="det"></div></div>`;
   v.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel=b.dataset.c;draw()});
   if(!c)return;const A=org(c.from),B=c.to?org(c.to):null,d=$("#det");
   const lg=t=>{c.log.push({at:now(),t});save()};
@@ -469,9 +507,9 @@ function admCases(v){
     ${ok?"":`<div class="warn">「営業メールお断り」の表示があるか、アドレスの公表が確認できていません。</div>`}
     <label for="dj">日本語の下書き</label><textarea id="dj" rows="9">${esc(`${B.name} ご担当者様\n\n突然のご連絡失礼いたします。株式会社グローブが運営する企業交流サイト「GLOVE Business Bridge」の事務局です。\n\n${A.country}の${A.name}様が、貴社との業務提携を希望されています。\n\n【ご提案の概要】\n${c.want}\n\n先方からのご提案文（貴社の言葉に翻訳済み）を下に添えます。お話をお聞きいただけるようでしたら、このメールにご返信ください。ご関心がない場合もご返信いただければ、今後のご連絡は控えます。\n\n${SITE}#${CC[B.country]||""}\n\n株式会社グローブ　GLOVE Business Bridge事務局\ninfo@glove-japan.com`)}</textarea>
     <div class="row" style="margin-top:10px"><button class="btn o" id="dtr" ${B.lang==="ja"?"disabled":""}>${LN[B.lang]}に翻訳する</button></div><div id="dout"></div>
-    <div class="row" style="margin-top:10px"><button class="btn" id="dsend" ${ok&&rk!=="ng"?"":"disabled"}>${AK()?"送信する（追いかけは自動）":"送信したことにする（見本）"}</button></div>`;
+    ${(()=>{const t=localMorning(B.country);return t?`<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:10px"><input type="checkbox" id="dq" checked style="width:18px;min-height:18px;height:18px;margin-top:3px;accent-color:var(--or)">相手の国（${esc(B.country)}）の平日の朝9時に届くように予約する（日本時間 ${esc(jst(t))}）。相手の始業の時刻に合わせて届けます。休みの曜日は避けますが、祝日は見ていません。</label>`:""})()}<div class="row" style="margin-top:10px"><button class="btn" id="dsend" ${ok&&rk!=="ng"?"":"disabled"}>${AK()?"送信する（追いかけは自動）":"送信したことにする（見本）"}</button></div>`;
   } else if(c.st===1){const n=(c.sends||[]).length,first=c.sends?.[0]?.at||"";
-    body=prop+`<div class="okbox">相手先へ送信済み：${n}回（初回 ${esc(first)}）。返事がなければ、初回から${FU.join("日後・")}日後に追いかけメールを送ります（最大3回）。</div>
+    body=prop+(c.queued&&!n?`<div class="okbox">初回メールは予約中です（日本時間 ${esc(c.queued)}に送ります）。送ったあとは、ここに送信済みと表示します。</div>`:"")+`<div class="okbox" ${c.queued&&!n?"hidden":""}>相手先へ送信済み：${n}回（初回 ${esc(first)}）。返事がなければ、初回から${FU.join("日後・")}日後に追いかけメールを送ります（最大3回）。</div>
     <table style="margin-top:10px"><tr><th>回</th><th>予定</th><th>状態</th></tr>${["初回",...FU.map((d,i)=>`追いかけ${i+1}回目（${d}日後）`)].map((l,i)=>`<tr><td>${l}</td><td>${i===0?"":esc(FU[i-1]+"日後")}</td><td>${c.sends?.[i]?'<span class="pill ok">送信済み '+esc(c.sends[i].at)+"</span>":'<span class="note">未送信</span>'}</td></tr>`).join("")}</table>
     ${c.live?`<div class="note" style="margin-top:10px">追いかけと返事の取り込みは、サーバーが1時間ごとに自動で行います（最終確認 ${esc(S.lastSync||"未実行")}）。</div><div class="row" style="margin-top:8px"><button class="btn o" id="sync">いますぐ返事を確認</button>${n>=4?'<button class="btn o" id="nore">返事なしで終える</button>':""}</div>`:`<div class="row" style="margin-top:12px">${n<4?`<button class="btn o" id="fu">追いかけメールを送る（${n}回目）</button>`:`<button class="btn o" id="nore">返事なしで終える</button>`}</div>`}
     <h3 style="margin-top:16px">返事を預かる</h3><label for="rv">相手先から届いた返事（届いたまま貼り付け）</label><textarea id="rv" rows="5"></textarea><div class="row"><label for="rl" style="margin:0">返事の言葉</label><select id="rl" style="max-width:200px">${Object.entries(LN).map(([k,l])=>`<option value="${k}" ${k===B.lang?"selected":""}>${l}</option>`).join("")}</select></div>
@@ -479,6 +517,8 @@ function admCases(v){
   } else if(c.st<=3){const ms=S.msgs.filter(m=>m.cs===c.id);
     body=prop+`<h3>やり取り（${ms.length}通）</h3>${ms.map(m=>`<div class="msg ${m.from===c.from?"me":""}"><div class="h"><b>${esc(org(m.from).name)}</b><span>${esc(m.at)}</span><span class="pill">${LN[m.lang]}</span>${m.relay?`<span class="pill ok">${esc(m.relay)}</span>`:""}</div><div class="b">${esc(m.body)}</div>${Object.entries(m.tr||{}).map(([l,t])=>`<div class="t"><span class="pill or">${LN[l]}訳</span>\n${esc(t)}</div>`).join("")}</div>`).join("")}
     ${B.member?"":`<h3 style="margin-top:16px">相手先からの新しい返事を預かる</h3><textarea id="rv" rows="4"></textarea><div class="row"><select id="rl" style="max-width:200px">${Object.entries(LN).map(([k,l])=>`<option value="${k}" ${k===B.lang?"selected":""}>${l}</option>`).join("")}</select><button class="btn" id="rk">預かって会員ページに反映する</button></div>`}
+    ${(()=>{const g=dealSig(c);return g?`<div class="warn" style="margin-top:14px"><b>成約の兆しがあります</b><br>${esc(org(g.m.from).name)}（${esc(g.m.at)}）の返事に「${esc(g.w)}」という言葉があります。注文や契約が決まっていないか、相談元の会員に確かめてください。提携成立協力金の取りこぼしを防ぐためのお知らせです。</div><div class="row" style="margin-top:8px"><button class="btn" id="dealOk">成約として扱う（協力金の請求へ）</button><button class="btn o" id="dealNo" data-m="${esc(String(g.m.id))}">成約ではない（このお知らせを消す）</button></div>`:""})()}
+    ${briefBox(c)}
     <h3 style="margin-top:16px">条件がまとまったら</h3><label for="kt">契約書の題名</label><input id="kt" value="業務提携基本契約書"><label for="kb">契約書の本文</label><textarea id="kb" rows="5">第1条（目的）\n第2条（条件）\n第3条（期間）</textarea><button class="btn" id="kmk" style="margin-top:10px">契約書を両社に送る</button>`;
   } else if(c.st===4){const k=S.contracts.find(x=>x.cs===c.id);
     body=`<p>契約書の署名待ちです。</p><table><tr><th>当事者</th><th>署名</th></tr>${[c.from,c.to].map(x=>`<tr><td>${esc(org(x).name)}</td><td>${k?.sign[x]?esc(k.sign[x].name):'<span class="note">未署名</span>'}</td></tr>`).join("")}</table>`;
@@ -490,8 +530,9 @@ function admCases(v){
   on("#setTo",()=>{c.to=$("#pick").value;lg(`相手先を ${org(c.to).name} に決定`);draw()});
   on("#dtr",e=>trBtn(e.target,$("#dj").value,B.lang,t=>{$("#dout").innerHTML=`<label for="dtx">${LN[B.lang]}訳（この文と、会員の提案文を送ります）</label><textarea id="dtx" rows="9">${esc(t)}</textarea>`}));
   on("#dsend",async e=>{const tx=$("#dtx")?.value||(B.lang==="ja"?$("#dj").value:"");if(!tx){alertBox("先に翻訳してください");return}
-    if(AK()){e.target.disabled=true;try{await srv("send",{case:c.id,to:B.email,subject:B.lang==="ja"?"業務提携のご相談":B.lang==="zh"?"业务合作咨询":B.lang==="ko"?"업무 제휴 문의":"Business partnership inquiry",body:tx+(c.prop?"\n\n----------\n"+(c.prop.tl===B.lang&&c.prop.tr?c.prop.tr:c.prop.orig):"")+FOOT(B.lang),followups:[1,2,3].map(()=>FUI[B.lang]||FUI.en)});c.live=true}catch(x){alertBox(x.message);e.target.disabled=false;return}}
+    const qt=$("#dq")?.checked?localMorning(B.country):null;if(AK()){e.target.disabled=true;try{await srv("send",{case:c.id,at:qt?Math.floor(qt.getTime()/1000):0,to:B.email,subject:B.lang==="ja"?"業務提携のご相談":B.lang==="zh"?"业务合作咨询":B.lang==="ko"?"업무 제휴 문의":"Business partnership inquiry",body:tx+(c.prop?"\n\n----------\n"+(c.prop.tl===B.lang&&c.prop.tr?c.prop.tr:c.prop.orig):"")+FOOT(B.lang),followups:[1,2,3].map(()=>FUI[B.lang]||FUI.en)});c.live=true}catch(x){alertBox(x.message);e.target.disabled=false;return}}
     S.sent=S.sent||[];S.sent.unshift({at:now(),to:B.name,email:B.email,lang:LN[B.lang],basis:B.member?"会員（同意済み）":"アドレス公表・拒否表示なし",src:B.src||"",subj:"業務提携のご相談"});
+    if(qt&&c.live){c.sends=[];c.queued=jst(qt);c.st=1;lg(`${B.name} への初回の連絡を予約（日本時間 ${jst(qt)}・相手の国の朝9時。${LN[B.lang]}・無料）`);draw();return}
     c.sends=[{at:now(),k:"初回"}];c.st=1;lg(`${B.name} へ初回の連絡（${LN[B.lang]}・無料）${c.live?"。返事がなければ自動で追いかけます":""}`);draw()});
   on("#fu",()=>{const n=c.sends.length;c.sends.push({at:now(),k:"追いかけ"+n});S.sent=S.sent||[];S.sent.unshift({at:now(),to:B.name,email:B.email,lang:LN[B.lang],basis:`追いかけ${n}回目`,src:B.src||"",subj:"業務提携のご相談（再送）"});lg(`追いかけメール${n}回目を送信`);draw()});
   on("#sync",()=>syncMail(false));
@@ -499,6 +540,9 @@ function admCases(v){
   on("#rk",()=>{const t=$("#rv").value.trim();if(!t)return;if(c.live)srv("stop",{case:c.id}).catch(()=>{});S.msgs.push({id:Date.now(),cs:c.id,from:c.to,at:now(),lang:$("#rl").value,body:t,tr:{}});if(c.st<2)c.st=2;lg(`${B.name} からの返事を預かり、会員ページに反映`);draw()});
   on("#rStop",()=>{B.optout=true;c.closed="相手先から今後の連絡をお断りされました";lg("連絡お断り。台帳に記録");draw()});
   on("#kmk",()=>{S.contracts.push({id:"K"+Date.now()%10000,cs:c.id,title:$("#kt").value,body:$("#kb").value,sign:{[c.from]:null,[c.to]:null}});c.st=4;lg("契約書を両社へ送付");draw()});
+  on("#dealOk",()=>{c.st=5;lg("返事の内容から成約と判断（運営が確認）。提携成立協力金の請求へ");draw()});
+  on("#dealNo",e=>{c.dealNo=[...(c.dealNo||[]),e.target.dataset.m];lg("成約の兆しを確認：成約ではなかった");draw()});
+  bindBrief(c);
   on("#ivb",()=>{const a=$("#iv").value.trim();if(!a){alertBox("請求額を入れてください");return}S.charges=S.charges||[];S.charges.unshift({at:now(),org:c.from,cs:c.id,kind:FEE.success,note:c.title,amt:a,paid:false});lg(`提携成立協力金を請求（${a}）`);draw()});
 }
 function admBill(v){const L=S.charges||[];

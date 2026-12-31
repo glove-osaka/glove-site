@@ -35,10 +35,18 @@ $res=lockrun(function()use($c,$days){
     } else $did[]='受信箱にログインできませんでした';
     $cmd('QUIT'); fclose($fp);
   } else $did[]='受信箱につながりませんでした';
+  // --- 0) 予約していた初回メール（相手の国の朝に届くように） ---
+  $lim=(int)($c['daily_limit']??20); $today=0; foreach($d['cases'] as $x) foreach($x['sends'] as $t) if(strpos($t,date('Y-m-d'))===0) $today++;
+  foreach($d['cases'] as $id=>&$cs){
+    if(empty($cs['queued'])||!empty($cs['sends'])||$cs['stopped']||$cs['optout']) continue;
+    if(time()<(int)$cs['queued']) continue;
+    if($today>=$lim){ $did[]="$id 本日の送信上限のため予約分を次回へ"; continue; }
+    if(send_mail($cs['to'],$cs['subject'],$cs['body'],$id)){ $cs['sends'][]=date('Y-m-d H:i'); $today++; $did[]="$id 予約していた初回を送信"; } else $did[]="$id 予約分を送れませんでした（次回もう一度）";
+  } unset($cs);
   // --- 1) 追いかけ ---
   foreach($d['cases'] as $id=>&$cs){
     if($cs['stopped']||$cs['optout']||!empty($cs['replies'])) continue;
-    $k=count($cs['sends']); if($k>count($days)) continue;
+    $k=count($cs['sends']); if($k===0||$k>count($days)) continue;
     $first=strtotime($cs['sends'][0]); if(time()<$first+$days[$k-1]*86400) continue;
     $intro=$cs['followups'][$k-1]??'We are following up on our previous email below.';
     $body=$intro."\n\n----------\n".$cs['body'];
