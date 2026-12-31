@@ -64,8 +64,8 @@ NK.COATS=COATS;
 /* ── 毛（薄い層を重ねる） ── */
 let shells=15;const MAXS=15;
 let baseN=15,curN=15;NK.setShells=n=>{baseN=n;applyN(n)};
-/* 画面で小さく見えるときは、毛の層を減らす */
-NK.furLOD=ppu=>{const k=ppu>250?1:ppu>150?.8:.6,n=Math.max(5,Math.round(baseN*k));if(n!==curN)applyN(n)};
+/* 画面で小さく見えるときは、毛の層を減らす。行ったり来たりしないよう、境目に幅をもたせる */
+let lv=1;NK.furLOD=ppu=>{if(lv===1&&ppu<235)lv=.8;else if(lv===.8&&ppu>270)lv=1;else if(lv===.8&&ppu<135)lv=.6;else if(lv===.6&&ppu>165)lv=.8;const k=lv,n=Math.max(5,Math.round(baseN*k));if(n!==curN)applyN(n)};
 const applyN=n=>{curN=n;shells=n;NK.furGeos.forEach(g=>{g.instanceCount=n;const a=g.attributes.aS;for(let k=0;k<MAXS;k++)a.setX(k,Math.max(0,1-k/(n-1)));a.needsUpdate=true})};NK.furGeos=[];
 /* 毛の専用の描き方。光の計算は頂点で一度だけ行い、重なった層は外側から描いて無駄を省く
    flow: 0=体(下へ寝る) 1=顔(鼻から後ろへ) 2=尻尾・耳(立てぎみ)  uTick: 一本の毛の中の濃淡 */
@@ -145,7 +145,7 @@ const eyeTex=(a,b)=>NK.texDir((x,y,z)=>{const d=Math.hypot(x,y);const A=hex(a),B
 const REST={hy:0,hp:0,hr:0,alx:0,alz:.12,arx:0,arz:.12,lx:0,lz:0,hop:0,sq:1,lid:0,tilt:0,mouth:0,pup:.36,el:0,er:0,elf:0,tc:.9,ts:.25,ex:0,ey:0,tw:0,smile:0};
 
 NK.Cat=class{
-  constructor(coat,role){this.role=role;this.P={...REST};this.C={...REST};this.rate=14;this.act='';this.acc=Math.random()*.08;this.t=Math.random()*9;this.blink=1+Math.random()*3;this.bl=0;this.tw=2;this.look=null;this.speed=0;this.taps=0;
+  constructor(coat,role){this.role=role;this.P={...REST};this.C={...REST};this.D={...REST};this.rate=14;this.act='';this.acc=Math.random()*.08;this.t=Math.random()*9;this.blink=1+Math.random()*3;this.bl=0;this.tw=2;this.look=null;this.speed=0;this.taps=0;
     const r=this.root=new T.Group(),tl=this.tiltG=new T.Group(),sq=this.sqG=new T.Group();r.add(tl);tl.add(sq);
     this.tailPivot=new T.Vector3(0,.3,-.26);
     /* 毛 */
@@ -196,16 +196,21 @@ NK.Cat=class{
       for(let k=0;k<R;k++){const j=i*R+k,bx=b[j*3],bz=b[j*3+2],ca=Math.cos(k/9*PI*2),sa=S(k/9*PI*2);p.setXYZ(j,x+u[0]*bx+v[0]*bz,y+v[1]*bz,z+v[2]*bz);n.setXYZ(j,ca,v[1]*sa,v[2]*sa)}}
     p.needsUpdate=n.needsUpdate=true}
   pose(o,rate){if(o===null)this.P={...REST};else Object.assign(this.P,o);if(rate)this.rate=rate;return this}
-  snap(){Object.assign(this.C,this.P);return this}
+  snap(){Object.assign(this.C,this.P);Object.assign(this.D,this.P);return this}
   face(k){const F={normal:{lid:0,tilt:0,pup:.36,el:0,er:0,elf:0,mouth:0,smile:0},happy:{lid:1,tilt:0,mouth:0,smile:1,el:0,er:0,elf:0},shock:{lid:-.1,pup:1,mouth:.8,elf:.15,tilt:0,smile:0},angry:{lid:.35,tilt:.45,pup:.35,elf:.7,mouth:.3,smile:0},flat:{lid:.5,tilt:0,pup:.4,elf:.25,mouth:0,smile:0},sad:{lid:.3,tilt:-.45,pup:.8,elf:.8,mouth:0,smile:0},sleep:{lid:1,tilt:0,mouth:0,smile:0},wide:{lid:-.1,pup:.95,mouth:0,elf:0,tilt:0,smile:0},hunt:{lid:0,pup:1,elf:.1,mouth:0,tilt:.1,smile:0}};this.P={...this.P,...F[k]};return this}
-  at(x,z,yaw=0,y=0){this.root.position.set(x,y,z);this.root.rotation.y=yaw;this.act='';this.moving=0;this.tiltG.rotation.set(0,0,0);this.tiltG.position.set(0,0,0);return this}
+  at(x,z,yaw=0,y=0){this.root.position.set(x,y,z);this.root.rotation.y=yaw;this.act='';this.moving=0;this.mv=0;this.saki=null;this.hopId=(this.hopId||0)+1;this.turnId=(this.turnId||0)+1;this.tn=0;this.kick=0;this.tiltG.rotation.set(0,0,0);this.tiltG.position.set(0,0,0);return this}
   /* 歩く・走る */
-  go(x,z,sp=2.2,yaw){const r=this.root,id=this.moveId=(this.moveId||0)+1;return NK.until(dt=>{if(this.moveId!==id)return true;const dx=x-r.position.x,dz=z-r.position.z,d=Math.hypot(dx,dz);if(d<.05){this.moving=0;if(yaw!==undefined)this.turn(yaw);return true}const s=Math.min(d,sp*dt),a=Math.atan2(dx,dz);let da=a-r.rotation.y;da=Math.atan2(S(da),Math.cos(da));r.rotation.y+=da*Math.min(1,dt*10);r.position.x+=dx/d*s;r.position.z+=dz/d*s;this.moving=sp;return false})}
-  turn(a,d=.35){const r=this.root,b=r.rotation.y;let da=a-b;da=Math.atan2(S(da),Math.cos(da));return NK.tween(d,k=>r.rotation.y=b+da*k)}
-  hopUp(h=.5,d=.4){return NK.tween(d,(k,t)=>{this.tiltG.position.y=h*4*t*(1-t);this.kick=t<1?1-Math.abs(t-.5):0},'lin')}
+  /* なめらかに歩き出し、なめらかに止まる。ほかの猫は、よけて通る */
+  go(x,z,sp=2.2,yaw){const r=this.root,id=this.moveId=(this.moveId||0)+1,g=NK.aki(this,x,z);this.turnId=(this.turnId||0)+1;this.tn=0;this.saki=g;this.yoko={};this.muki=null;let v=0,av=0,tm=0,best=9,st=0;const lim=Math.hypot(g.x-r.position.x,g.z-r.position.z)/sp*2.2+1.6;
+    return NK.until(dt=>{if(this.moveId!==id)return true;const dx=g.x-r.position.x,dz=g.z-r.position.z,d=Math.hypot(dx,dz);tm+=dt;/* 相手がいて、それ以上進めない時は、そこで止まる */if(d<best-.006){best=d;st=0}else st+=dt;if(st>.7&&d>.45){for(const q in this.yoko)this.yoko[q]*=-1;st=0;best=d}if(d<.02||tm>lim||(d<.45&&st>.12)){this.moving=0;this.saki=null;if(yaw!==undefined)this.turn(yaw);return true}
+      const w=Math.min(sp,Math.sqrt(sp*7*d)+.12);v+=clamp(w-v,-sp*12*dt,sp*6*dt);const u=NK.yokeru(this,dx/d,dz/d,d,dt),s=Math.min(d,v*dt);
+      if(!this.tn){if(Math.hypot(u[0],u[1])>.15){let da=Math.atan2(u[0],u[1])-r.rotation.y;da=Math.atan2(S(da),Math.cos(da));const wv=clamp(da*9,-8,8);av+=clamp(wv-av,-55*dt,55*dt);r.rotation.y+=Math.abs(av*dt)>Math.abs(da)&&av*da>0?da:av*dt}}
+      r.position.x+=u[0]*s;r.position.z+=u[1]*s;this.moving=Math.max(.4,v);return false})}
+  turn(a,d=.35){const r=this.root,b=r.rotation.y,id=this.turnId=(this.turnId||0)+1;let da=a-b;da=Math.atan2(S(da),Math.cos(da));d=Math.max(d,Math.abs(da)*.2);this.tn=1;return NK.tween(d,(k,t)=>{if(this.turnId!==id)return;r.rotation.y=b+da*k;if(t>=1)this.tn=0})}
+  hopUp(h=.5,d=.4){const id=this.hopId=(this.hopId||0)+1,y0=this.tiltG.position.y;d=Math.max(d,.58*Math.sqrt(Math.max(0,h)));return NK.tween(d,(k,t)=>{if(this.hopId!==id)return;this.tiltG.position.y=y0*(1-t)+h*4*t*(1-t);this.kick=t<1?S(t*PI):0},'lin')}
   headPos(o=.75){const v=new T.Vector3(0,o,0);this.head.updateWorldMatrix(true,false);return v.applyMatrix4(this.head.matrixWorld)}
   update(dt){this.t+=dt;if(!this.root.visible)return;const h=Math.min(dt,.05);
-    const P=this.P,C=this.C,t=this.t,k=1-Math.exp(-this.rate*h);for(const q in P)C[q]+=(P[q]-C[q])*k;
+    const P=this.P,C=this.C,t=this.t,D=this.D,k=1-Math.exp(-this.rate*1.7*h);/* 二段でならして、動き出しの急な変化をなくす */for(const q in P){D[q]+=(P[q]-(D[q]??0))*k;C[q]+=(D[q]-C[q])*k}
     this.blink-=h;if(this.blink<0){this.bl=1;this.blink=NK.rnd(1.6,5)}const bl=this.bl;this.bl=Math.max(0,this.bl-h*7);
     this.tw-=h;if(this.tw<0){this.tw=NK.rnd(1.5,4.5);this.twS=NK.rnd()<.5?0:1;this.twV=.7}this.twV=(this.twV||0)*Math.exp(-8*h);
     let hy=C.hy,hp=C.hp,hr=C.hr,alx=C.alx,alz=C.alz,arx=C.arx,arz=C.arz,lid=C.lid,sq=1+S(t*2.4)*.012,lx=C.lx,mouth=C.mouth,ex=C.ex,ey=C.ey;
@@ -221,8 +226,8 @@ NK.Cat=class{
     if(A==='drink'){alx=arx=-1.5+S(t*1.4)*.25;alz=arz=-.4;lid=Math.max(lid,.6+.3*S(t*1.4))}
     if(A==='dance'){hr=S(t*5)*.18;alx=-1.2+S(t*5)*.8;arx=-1.2-S(t*5)*.8;sq+=Math.abs(S(t*5))*.04}
     if(A==='tap'){arx=-.2;hp+=.05}
-    const mv=this.moving||0,wk=t*(6+mv*2.6),wa=mv?Math.min(1,.45+mv*.16):0;
-    if(mv){alx+=S(wk)*.7*wa;arx-=S(wk)*.7*wa;lx+=mv>3?.26:.06}
+    this.mv=(this.mv||0)+((this.moving||0)-(this.mv||0))*(1-Math.exp(-11*h));if(this.mv<.01)this.mv=0;const mv=this.mv;this.wp=(this.wp||0)+h*(6+mv*2.6);const wk=this.wp,wa=Math.min(1,.45+mv*.16)*smooth(0,1.1,mv);
+    if(mv){alx+=S(wk)*.7*wa;arx-=S(wk)*.7*wa;lx+=.06*smooth(0,1,mv)+.16*smooth(1.6,6,mv)}
     const kc=this.kick||0;
     this.feet.forEach((f,i)=>{const ph=wk+(i?PI:0);f.position.z=.07+S(ph)*.17*wa;f.position.y=.11+Math.max(0,Math.cos(ph))*.12*wa;f.rotation.x=kc*.9+(A==='sit'?-1.1:0)});
     const bob=Math.abs(S(wk))*.05*wa;this.sqG.position.y=bob+C.hop+(A==='sit'?-.12:0);this.sqG.scale.set(1/Math.sqrt(C.sq*sq),C.sq*sq,1/Math.sqrt(C.sq*sq));this.sqG.rotation.set(lx,0,C.lz+S(wk)*.04*wa);
@@ -234,6 +239,25 @@ NK.Cat=class{
     this.whisk.forEach((w,i)=>w.rotation.z=S(t*3+i)*.05+(i?1:-1)*mo*.15);
     this.bendTail()}
 };
+/* ── ぶつからない工夫 ── need：二匹の間に必要なすき間。aki：行き先がふさがっていたら、となりへずらす。yokeru：歩く向きを、相手のわきへ曲げる。hanasu：ならべる時に、重ならない場所へ少しずつずらす */
+const need=NK.need=(a,b)=>((a.sc||.9)+(b.sc||.9))*.5*NK.SUKIMA,onaji=(a,b)=>Math.abs(a.root.position.y-b.root.position.y)<.75*Math.max(a.sc||.9,b.sc||.9);NK.SUKIMA=1.12;
+const hoka=k=>Object.values(NK.cats).filter(o=>o!==k&&o.on&&!o.nuke&&(o.fold||0)<.9&&onaji(k,o));
+NK.aki=(k,x,z)=>{const g={x,z};if(Math.abs(x)>3||k.nuke)return g;const L=hoka(k);for(let i=0;i<30;i++){let ok=1;for(const o of L){const p=o.saki||o.root.position;if(Math.abs(p.x)>3.1)continue;let ex=g.x-p.x,ez=g.z-p.z,q=Math.hypot(ex,ez);const n=need(k,o);if(q<n-.004){ok=0;if(q<.02){ex=k.root.position.x<p.x?-1:1;ez=.2;q=Math.hypot(ex,ez)}g.x+=ex/q*(n-q+.01);g.z+=ez/q*(n-q+.01)}}g.x=clamp(g.x,-2.8,2.8);g.z=clamp(g.z,.9,4.15);if(ok)break}return g};
+NK.yokeru=(k,ux,uz,d,dt)=>{if(k.nuke)return[ux,uz];const p=k.root.position,no=Object.values(NK.cats);let vx=ux,vz=uz;const near=[];for(const o of hoka(k)){const e=o.root.position,ex=e.x-p.x,ez=e.z-p.z,q=Math.hypot(ex,ez)||.01,n=need(k,o)*1.05,nx=ex/q,nz=ez/q,id=o.role||o.coat;if(q>n*1.6){delete k.yoko[id];continue}const ap=ux*nx+uz*nz;if(ap<=0&&q>=n)continue;
+    let sd=k.yoko[id];if(sd===undefined){const c=nx*uz-nz*ux;/* 進む向きが、相手のどちら側へそれているか */if(Math.abs(c)>.25)sd=c>0?1:-1;else{let mae=o.saki?no.indexOf(k)<no.indexOf(o):true;if(e.z+n>4.2)mae=false;if(e.z-n<.9)mae=true;sd=(nx>0)===mae?1:-1}k.yoko[id]=sd}
+    const w=smooth(n*1.45,n*1.02,q),a=Math.max(0,ap)*w,tx=-nz*sd,tz=nx*sd;vx+=(tx-nx)*a;vz+=(tz-nz)*a;near.push([nx,nz,q,n])}
+  if(p.z>4.15&&vz>0)vz=0;if(p.z<.85&&vz<0)vz=0;
+  /* 向きの変化をならす */const m=k.muki||(k.muki={x:ux,z:uz}),f=1-Math.exp(-12*(dt||.033));m.x+=(vx-m.x)*f;m.z+=(vz-m.z)*f;let x=m.x,z=m.z;if(d<.35){const g=d/.35;x=mix(ux,x,g);z=mix(uz,z,g)}
+  for(const[nx,nz,q,n]of near)if(q<n){const a=x*nx+z*nz,g=(n-q)/n*2.5;if(a>-g){x-=nx*(a+g);z-=nz*(a+g)}}
+  const l=Math.hypot(x,z);return l>1?[x/l,z/l]:[x,z]};
+/* 見はり番：おじぎや引っぱるしぐさで頭どうしが近づいたら、当たる前に少しずつ離れる */
+NK.hanareru=dt=>{if(!dt)return;const L=Object.values(NK.cats).filter(k=>k.on&&!k.nuke&&k.blob.visible&&(k.fold||0)<.3&&k.root.position.y<.9&&!k.tomare);for(const k of L)k.atama=k.headPos(0);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],p=a.root.position,q=b.root.position;if(Math.abs(p.y-q.y)>.3)continue;const s=(a.sc||.9)+(b.sc||.9),g=s*.55-a.atama.distanceTo(b.atama);if(g<=0)continue;let dx=p.x-q.x,dz=p.z-q.z,r=Math.hypot(dx,dz);if(r<.05){dx=.05;r=.05}const m=Math.min(g*8*dt,2.4*dt),wa=a.saki&&!b.saki?.85:b.saki&&!a.saki?.15:.5;p.x+=dx/r*m*wa;p.z+=dz/r*m*wa*.7;q.x-=dx/r*m*(1-wa);q.z-=dz/r*m*(1-wa)*.7}};
+/* 後ろの列をのせる、低い舞台 */
+NK.dan=(col='#a8683a',nuno='#c8372f',z=1.55,h=.5,w=6.0,d=.86)=>{const T=THREE,g=new T.Group(),m=c=>new T.MeshStandardMaterial({color:c,roughness:.85}),a=new T.Mesh(NK.box(w,h,d),m(col)),b=new T.Mesh(NK.box(w+.06,.07,d+.06),m(nuno));a.position.y=h/2;b.position.y=h-.03;for(const o of[a,b]){o.castShadow=o.receiveShadow=true;o.userData.keep=1;g.add(o)}g.position.set(0,0,z);g.userData.tata=1;NK.B.G.add(g);NK.tween(.45,k=>g.scale.y=Math.max(.01,k)).then(()=>g.ty=1);return g};
+NK.hanasu=(L,F=[])=>{/* L=[{x,z,y,s}] を動かす。F=もう立っている猫（動かさない） */const A=L.concat(F),n0=L.length;for(let i=0;i<140;i++){let mv=0;for(let a=0;a<n0;a++)for(let b=a+1;b<A.length;b++){const p=A[a],q=A[b];if(Math.abs(p.y-q.y)>.75*Math.max(p.s,q.s))continue;let dx=p.x-q.x,dz=p.z-q.z;const s=(p.s+q.s)/2,n=s*NK.SUKIMA+.01,r=Math.hypot(dx,dz)||.01;const wb=b<n0?.5:0,wa=1-wb;
+      if(r<n){if(Math.abs(dx)<.03)dx=a%2?.03:-.03;const m=(n-r),ux=dx/r,uz=dz/r;p.x+=ux*m*wa;p.z+=uz*m*wa*.6;q.x-=ux*m*wb;q.z-=uz*m*wb*.6;mv=1;continue}
+      /* 後ろの猫の顔が、前の猫にかくれないようにする */const dv=Math.abs(dz)*.30,h=Math.hypot(dx,dv),hn=s*.90;if(h<hn&&L.length<9){const g=Math.sqrt(Math.max(0,hn*hn-dv*dv))-Math.abs(dx),sg=dx<0?-1:1,m=Math.min(.03,g);if(g>.01){p.x+=sg*m*wa;q.x-=sg*m*wb;mv=1}}}
+    for(let a=0;a<n0;a++){const p=A[a];if(p.f)continue;p.x=clamp(p.x,-2.72,2.72);p.z=clamp(p.z,.95,4.0)}if(!mv)break}return L};
 /* ── 衣装（普段着と正月） ── */
 const kimono=(cat,a,b,obi,pat)=>{const[c,g]=NK.cv(256,256);g.drawImage(NK.draw.weave(a,b,256,4),0,0);if(pat){for(let i=0;i<26;i++){const x=NK.rnd(256),y=NK.rnd(256),r=NK.rnd(9,17);g.fillStyle=pat[i%pat.length];for(let k=0;k<5;k++){g.beginPath();g.arc(x+Math.cos(k*1.257)*r*.6,y+S(k*1.257)*r*.6,r*.48,0,7);g.fill()}g.fillStyle='#ffe9a8';g.beginPath();g.arc(x,y,r*.28,0,7);g.fill()}}
   const m=std({map:NK.tex(c,2,1.2),side:2}),o=cat.ny=new T.Group();o.scale.set(.985,1,1.02);cat.sqG.add(o);M(gBody(.05,0,PI*2,.42,PI*.78),m,o,0,.6,0);const ob=M(new T.CylinderGeometry(.45,.475,.2,28,1,true),std({map:NK.tex(NK.draw.weave(obi,'#fff1c0'),6,1),side:2}),o,0,.55,0);ob.scale.z=.87;M(NK.box(.2,.2,.1),std({color:obi}),o,0,.58,-.42);
@@ -297,6 +321,7 @@ const KI={
   boshi(c,w){/* 学者の帽子 */const m=std({color:w.a,roughness:.8});const h=c.hat;const b=M(new T.CylinderGeometry(.20,.25,.24,20),m,h,0,.50,-.03,-.06);M(new T.TorusGeometry(.25,.022,6,26),std({color:w.b}),h,0,.395,-.025,PI/2-.06);M(NK.box(.12,.28,.03),m,h,0,.60,-.24,.35)},
   mon(c,w){/* 背と胸の、丸い紋 */const[k,g]=NK.cv(128,128);g.fillStyle='#fff6e0';g.beginPath();g.arc(64,64,60,0,7);g.fill();g.fillStyle=w.a;g.font='700 76px "NK Kiwi"';g.textAlign='center';g.textBaseline='middle';g.fillText(w.ji,64,68);const p=M(new T.PlaneGeometry(.17,.17),new T.MeshStandardMaterial({map:NK.tex(k),transparent:true}),c.out,.235,.79,.405,-.12,.55)}
 };
+NK.KI=KI;NK.KH={surf,wrap,kire,tube,M,std,yarn,cloth,hex,n3,m3};
 NK.wear=(c,list)=>{c.thigh.forEach(t=>t.visible=false);for(const[k,w]of list)KI[k](c,w||{});c.out.visible=c.hat.visible=true;c.furBody.uniforms.uLen.value=.02;for(const g of[c.out,c.hat]){g.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=false}});NK.fuse(g,[c.hago])}};
 NK.makeCats=()=>{const cats=NK.cats={};for(const[r,co]of[['boss','kurokiji'],['chatora','chatora'],['kuro','kuro'],['shiro','shiro'],['mike','mike'],['hachi','hachi'],['sabi','sabi'],['siam','siam'],['saba','sabatora'],['hai','hai'],['chashiro','shirocha'],['koge','koge']]){const c=new NK.Cat(co,r);c.ny=new T.Group();c.nySl=[];cats[r]=c}
   /* すす汚れ */

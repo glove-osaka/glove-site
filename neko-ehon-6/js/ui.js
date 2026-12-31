@@ -14,11 +14,13 @@ U.set=(t,k='')=>{const p=$('narr');p.className=k;p.textContent=t;$('txt').hidden
 /* 仕掛けの案内 */
 U.guide=t=>{U.hush();U.set(t,'guide')};
 /* せりふ：猫の頭について動く */
-U.bubble=(cat,name,t,o={})=>{const b=$('bub');$('bubN').textContent=name;$('bubT').textContent=t;b.className='on '+(o.k||'');{const e=$('bubT'),mw=Math.min(370,innerWidth-20);e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>14&&(b.offsetWidth>mw||e.scrollWidth>e.clientWidth+1||b.offsetHeight>innerHeight*.24)){f-=.5;e.style.fontSize=f+'px'}}bub={cat,o};U.place()};
+U.bubble=(cat,name,t,o={})=>{const b=$('bub');$('bubN').textContent=name;$('bubT').textContent=t;b.className='on '+(o.k||'');{const e=$('bubT'),mw=Math.min(370,innerWidth-20);e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>14&&(b.offsetWidth>mw||e.scrollWidth>e.clientWidth+1||b.offsetHeight>innerHeight*.24)){f-=.5;e.style.fontSize=f+'px'}}bub={cat,o};U.place(1)};
 U.say=async(cat,name,t,o={})=>{if($('txt').hidden)U.set('');U.bubble(cat,name,t,o);$('txt').classList.add('quiet');await wait();U.hush()};
 U.hush=()=>{$('bub').className='';bub=null;$('txt').classList.remove('quiet')};
-U.place=()=>{if(bub){const b=$('bub'),p=NK.project(bub.cat.headPos(bub.o.up??.80)),w=b.offsetWidth,h=b.offsetHeight,x=NK.clamp(p.x-w/2,10,innerWidth-w-10),y=NK.clamp(p.y-h-12,62,innerHeight-NK.pad.bottom-h-6);b.style.transform=`translate(${x}px,${y}px)`;b.style.setProperty('--t',NK.clamp(p.x-x,26,w-26)+'px')}
-  if(hint){const p=NK.project(hint.pos()),r=$('ring');r.style.transform=`translate(${p.x}px,${p.y}px)`}};
+U.place=f=>{if(bub){const b=$('bub'),p=U.nare(bub,NK.project(bub.cat.headPos(bub.o.up??.80)),f,16),w=b.offsetWidth,h=b.offsetHeight,x=NK.clamp(p.x-w/2,10,innerWidth-w-10),y=NK.clamp(p.y-h-12,62,innerHeight-NK.pad.bottom-h-6);b.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;b.style.setProperty('--t',Math.round(NK.clamp(p.x-x,26,w-26))+'px')}
+  if(hint){const p=U.nare(hint,NK.project(hint.pos()),0,5),r=$('ring');r.style.transform=`translate(${Math.round(p.x)}px,${Math.round(p.y)}px)`}};
+/* 小さな揺れには付いていかず、大きく動いた時だけ、なめらかに追う */
+U.nare=(o,p,f,m)=>{const q=o.q;if(!q||f){o.q={x:p.x,y:p.y,on:0,t:NK.time};return o.q}const dt=Math.min(.1,Math.max(0,NK.time-q.t));q.t=NK.time;const d=Math.hypot(p.x-q.x,p.y-q.y);if(d>m)q.on=1;if(q.on){const k=1-Math.exp(-10*dt);q.x+=(p.x-q.x)*k;q.y+=(p.y-q.y)*k;if(d<1.2)q.on=0}return q};
 U.hint=(pos,k='tap')=>{hint=pos?{pos}:null;$('ring').className=pos?'on '+k:''};
 /* ── 触る ── */
 let picks=[],down=null;U.drag=null;U.act=null;U.busy=()=>picks.length||U.drag;

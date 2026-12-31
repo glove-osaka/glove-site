@@ -12,6 +12,10 @@ const rnd=NK.rnd=(a=1,b)=>{seed=(seed*16807)%2147483647;const r=seed/2147483647;
 const clamp=NK.clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
 const mix=NK.mix=(a,b,t)=>a+(b-a)*t;
 const smooth=NK.smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+/* 点数の文字どうしが重ならないように、上へずらす */
+{let P=[];NK.pokasane=(p,e)=>{const n=performance.now();P=P.filter(q=>n-q.n<850);let x=p.x,y=p.y,b=1,i=0;while(b&&i++<6){b=0;for(const q of P)if(Math.abs(q.x-x)<105&&Math.abs(q.y-y)<34){y=q.y-36;b=1}}P.push({x,y,n});return{x,y:Math.max(70,y)}}}
+/* 流れる景色は、端で急に消えたり出たりせず、小さくなって入れかわる */
+NK.hashi=(g,lx=3.0,w=.35,y0,y1)=>{if(!g.s9)g.s9=g.scale.clone();let k=1-smooth(lx,lx+w,Math.abs(g.position.x));if(y1!==undefined)k*=smooth(y0,y0+.35,g.position.y)*(1-smooth(y1-.45,y1,g.position.y));g.scale.copy(g.s9).multiplyScalar(Math.max(.001,k));g.visible=k>.01};
 NK.ease={lin:t=>t,io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out:t=>1-Math.pow(1-t,3),in:t=>t*t,back:t=>1+2.7*Math.pow(t-1,3)+1.7*Math.pow(t-1,2),
   bounce:t=>{const n=7.5625,d=2.75;return t<1/d?n*t*t:t<2/d?n*(t-=1.5/d)*t+.75:t<2.5/d?n*(t-=2.25/d)*t+.9375:n*(t-=2.625/d)*t+.984375}};
 
@@ -55,7 +59,7 @@ NK.updateCam=dt=>{
   const cam=NK.camera,W=innerWidth,H=innerHeight,P=NK.pad,t=Math.tan(cam.fov*Math.PI/360),use=Math.max(120,H-P.top-P.bottom);
   const d=Math.max(C.h*H/use/(2*t),C.w/(2*t*W/H));C.d=d;
   NK.furLOD&&NK.furLOD(H*NK.dpr()/(2*t*d));
-  C.shake*=Math.exp(-3.2*dt);const sh=NK.calm?0:C.shake,q=NK.time*47,ox=Math.sin(q)*sh*.1,oy=Math.sin(q*1.3+1)*sh*.1;
+  C.shake=0;/* 画面は揺らさない（見づらくなるため） */const ox=0,oy=0;
   tmp.set(Math.sin(C.yaw)*Math.cos(C.pitch),Math.sin(C.pitch),Math.cos(C.yaw)*Math.cos(C.pitch)).multiplyScalar(d);
   cam.position.set(C.x+tmp.x+ox,C.y+tmp.y+oy,C.z+tmp.z);cam.lookAt(C.x+ox*.5,C.y+oy*.5,C.z);
   cam.setViewOffset(W,H,0,(P.bottom-P.top)/2,W,H);cam.updateMatrixWorld();

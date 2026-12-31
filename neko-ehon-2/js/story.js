@@ -23,10 +23,10 @@ X.P.push(
   await read('あしたは おしょうがつ。\nでも、おうちに おもちが ありません。');sfx('guu');b.face('sad');await wait(.4);b.face('normal');
   await say('boss','かさを、いつつ あんだ。\nまちで うれたら、おもちが かえる。');b.go(-1.35,2.3,1.6,.35);
   const K=[[-2.1,.02,3.9],[-.9,.02,4.25],[.35,.02,3.75],[1.35,.02,4.3],[2.35,.02,3.8]].map(([x,y,z],i)=>{const k=NK.kasa();add(k,x,y,z);k.scale.setScalar(.01);wait(.3+i*.12).then(()=>{sfx('pop');tween(.4,q=>k.scale.setScalar(.72*q+.01),'back')});return k});shot({x:0,y:1.2,z:2.8,w:5.8,h:4.3,pitch:.36},1);await wait(1.1);
-  let L=K.slice(),n=0;const px=.2,pz=3.25;while(L.length){guide('かさを さわって、\nつみかさねてね。\n（あと {n}つ）',{n:L.length});const i=await U.pick(L.map(k=>({pos:()=>k.position.clone().add(V(0,.1,0)),r:66}))),k=L[i];L.splice(i,1);await fly(k,px,.02+n*.085,pz,.9,.5,0);sfx('ting',n*2);n++;burst(px,.3+n*.08,pz,5)}
+  let L=K.slice(),n=0;const px=-.25,pz=3.45;while(L.length){guide('かさを さわって、\nつみかさねてね。\n（あと {n}つ）',{n:L.length});const i=await U.pick(L.map(k=>({pos:()=>k.position.clone().add(V(0,.1,0)),r:66}))),k=L[i];L.splice(i,1);await fly(k,px,.02+n*.085,pz,.9,.5,0);sfx('ting',n*2);n++;burst(px,.3+n*.08,pz,5)}
   await say('boss','……あいたた。\nこの あしでは、やまみちは むりや。',{f:'sad'});b.pose({lx:.18});
-  put('shiro',2.0,2.5,-.5);await stand(['shiro']);hop('shiro',.45);await say('shiro','わたしに まかせて！\nうさぎの あしは、せかいいち！',{f:'happy'});
-  put('mike',1.0,3.3,-.1);await stand(['mike']);await say('mike','わたくしも まいります。\nかめは、みちを おぼえて おりますので。');
+  put('shiro',2.25,2.4,-.5);await stand(['shiro']);hop('shiro',.45);await say('shiro','わたしに まかせて！\nうさぎの あしは、せかいいち！',{f:'happy'});
+  put('mike',1.12,3.4,-.1);await stand(['mike']);await say('mike','わたくしも まいります。\nかめは、みちを おぼえて おりますので。');
   await say('shiro','あら、かめさん？\nじゃあ、まちまで きょうそうよ！',{f:'happy',q:1});await say('boss','どっちでも ええ。\nきいつけて いくんやで。',{f:'happy'});
   K.forEach(k=>k.visible=false);motsu(c.shiro,3);motsu(c.mike,2);sfx('paper');await read('うさぎは みっつ、かめは ふたつ。\nかさを もって しゅっぱつです。');
 }},
@@ -68,15 +68,15 @@ X.P.push(
   await open('kinoshita',[['shiro',1.0,2.15,-.25]]);const s=c.shiro,k=c.mike;s.pose({lx:.35,hp:.45,alx:-1.7,arx:-1.7,alz:-.35,arz:-.35}).face('sad');put('mike',-3.7,2.95,1.4);k.fold=0;await k.go(-1.35,2.95,1.1,.9);k.look=s.root;
   await read('おおきな きの したで、\nうさぎが まるく なって いました。');sfx('sob');await say('mike','（いまなら、わたくしが\nさきに つけますね……。）',{m:0,k:'omou'});
   const a=await U.choice(t('かめさん、どうする？'),[t('こえを かける'),t('そっと とおりすぎる')]);M.tome=a===0;save();k.look=null;
-  if(a===1){await k.go(2.55,3.45,1.2);sfx('heart',2);k.face('sad');await read('むねが、もやもや しました。\nかめは、くるりと もどりました。');await k.go(.0,2.9,1.6,.8)}else await k.go(-.15,2.75,1.4,.8);k.look=s.root;
+  if(a===1){await k.go(2.55,3.45,1.2);sfx('heart',2);k.face('sad');await read('むねが、もやもや しました。\nかめは、くるりと もどりました。');await k.go(-.30,2.9,1.6,.8)}else await k.go(-.35,2.75,1.4,.8);k.look=s.root;
   await say('mike','うさぎさん、\nどう しました？',{f:'normal',q:1});s.pose({lx:0,hp:.1}).face('sad');s.look=k.root;await say('shiro','かさを……ぜんぶ、\nとばされちゃったの。',{f:'sad'});
   await say('mike','わたくしも、ながされました。\nいっしょに さがしましょう。',{f:'happy'});await say('shiro','……きょうそうは、いいの？',{f:'wide',q:1});await say('mike','ひとりで かっても、\nうれしく ありませんから。',{f:'happy'});s.pose(null).face('happy');hop('shiro');sfx('find');burst(.5,1.6,2.9,16);await wait(.6);
 }},
 {n:'ろくじぞう',async f(){
   ishi(true,1);const JX=JZ.map((n,i)=>[n,(i-2.5)*.97,1.95,0,.06,.70]);await open('jizo',JX);ishi(true,1);JZ.forEach(n=>{const k=c[n];k.muffler.visible=false;k.pose({ts:0,alx:-1.25,arx:-1.25,alz:-.42,arz:-.42}).face('sleep').snap();k.update(.05);k.tomare=true});
-  put('shiro',-3.7,3.6,1.4);put('mike',-4.4,3.9,1.4);for(const n of['shiro','mike'])c[n].fold=0;
+  put('shiro',-3.7,3.6,1.4);put('mike',-5.3,3.8,1.4);for(const n of['shiro','mike'])c[n].fold=0;
   const wm=new T.MeshStandardMaterial({color:'#fbfdff',roughness:1}),YK=JZ.map((n,i)=>{const g=new T.Group();for(const[x,y,z,r]of[[0,1.28,.12,.40],[-.24,1.02,.30,.27],[.24,1.0,.30,.28],[0,.70,.34,.36],[-.20,.38,.32,.30],[.22,.36,.32,.30]]){const o=new T.Mesh(new T.SphereGeometry(r,14,10),wm);o.position.set(x,y,z);o.castShadow=true;g.add(o)}add(g,JX[i][1],0,2.0);g.nokori=1;return g});
-  c.shiro.go(-1.5,3.55,2,.6);c.mike.go(1.3,3.75,2.6,-.4);await read('もりの はずれに、ゆきを かぶった\nおじぞうさまが ろくにん。');
+  c.shiro.go(-1.5,3.35,2,.6);c.mike.go(1.3,3.95,2.8,-.4);await read('もりの はずれに、ゆきを かぶった\nおじぞうさまが ろくにん。');
   let got=0;const msg=()=>guide('ゆびで なでて、ゆきを\nはらって あげてね。\n（あと {n}にん）',{n:6-got});msg();c.shiro.on=c.mike.on=false;U.hint(()=>{const g=YK.find(g=>g.nokori>0)||YK[0];return g.position.clone().add(V(0,.8,.5))},'drag');const nade=(x,y,d)=>{YK.forEach((g,i)=>{if(g.nokori<=0)return;const p=NK.project(V(g.position.x,.75,2.3));if(Math.abs(p.x-x)<innerWidth*.085&&Math.abs(p.y-y)<innerHeight*.13){g.nokori-=d;U.hint(null);if(Math.random()<.5)sfx('snowstep');g.children.forEach((o,j)=>o.scale.setScalar(clamp(g.nokori*1.5-j*.08,.001,1)));if(g.nokori<=0){got++;g.visible=false;sfx('ting',got*2-1);burst(g.position.x,1.2,2.4,12,['#fff','#dcecff']);if(got<6)msg()}}})};U.drag=(x,y,m,dx,dy)=>{if(m===1)nade(x,y,Math.hypot(dx,dy)/110)};U.act=()=>{const g=YK.find(g=>g.nokori>0);if(g){const p=NK.project(V(g.position.x,.75,2.3));nade(p.x,p.y,1)}};
   await until(()=>got>=6);U.drag=U.act=null;U.hint(null);await wait(.5);
   for(const[n,x,z,y]of[['shiro',-1.75,3.65,.75],['mike',1.75,3.65,-.75]]){put(n,x,z,y+PI*.55*Math.sign(x)*-1,0,.82)}await stand(['shiro','mike']);c.shiro.look=c.koge.headPos(0);
@@ -107,14 +107,14 @@ X.P.push(
   await say('koge','マフラー、\nあったかかった です。',{f:'happy'});await say('saba','おれいを しに きたのに、\nこっちまで ぽかぽかだぜ！',{f:'happy'});
 }},
 {n:'はつひので',async f(){
-  ishi(false,1);await open('hinode',[...JZ.map((n,i)=>[n,(i-2.5)*1.0,1.35,0,.66,.72]),...['mike','shiro','boss','kuro'].map((n,i)=>[n,[-1.5,-.5,.5,1.5][i]*1.05,2.95,0,0,.78])]);const al=[...FR,...JZ];JZ.forEach(n=>c[n].face('happy'));
-  for(const[n,x,xx]of[['hachi',-3.9,-2.55],['chatora',3.9,2.55]]){const k=put(n,x,3.1,x<0?1.3:-1.3,0,.78);k.fold=0;k.face('sad');k.go(xx,2.95,1.6,x<0?.8:-.8)}await read('はつひのでの あさ。\nきたかぜと おひさまも、\nそらから おりて きました。');
-  ['hachi','chatora'].forEach(n=>c[n].pose({lx:.62,hp:.4}).face('sleep'));sfx('meow',1.4,.5);sfx('meow',.92,.5);U.bubble(c.hachi,t('ハチワレ'),t('ごめんなさい！！'),{k:'big'});await wait(2);U.hush();['hachi','chatora'].forEach(n=>c[n].pose({lx:0,hp:0}).face('normal'));
+  ishi(false,1);await open('hinode',[...JZ.map((n,i)=>[n,(i-2.5)*.84,1.35,0,.70,.68]),...['mike','shiro','boss','kuro'].map((n,i)=>[n,[-1.20,-.40,.40,1.20][i],2.95,0,0,.72])]);const al=[...FR,...JZ];JZ.forEach(n=>c[n].face('happy'));
+  const ar=[];for(const[n,x,xx]of[['hachi',-3.9,-2.12],['chatora',3.9,2.12]]){const k=put(n,x,3.1,x<0?1.3:-1.3,0,.72);k.fold=0;k.face('sad');ar.push(k.go(xx*1.03,2.95,1.9,0))}await read('はつひのでの あさ。\nきたかぜと おひさまも、\nそらから おりて きました。');
+  await Promise.all(ar);await wait(.7);['hachi','chatora'].forEach(n=>c[n].pose({lx:.62,hp:.4}).face('sleep'));sfx('meow',1.4,.5);sfx('meow',.92,.5);U.bubble(c.hachi,t('ハチワレ'),t('ごめんなさい！！'),{k:'big'});await wait(2);U.hush();['hachi','chatora'].forEach(n=>c[n].pose({lx:0,hp:0}).face('normal'));
   await say('shiro','いっしょに たべましょう。\nわけあうと、もっと おいしいの。',{f:'happy'});for(const n of['hachi','chatora']){c[n].face('happy');c[n].turn(0,.4);hop(n)}
   await say('chashiro','ところで、きょうそうは\nどっちの かち〜？',{q:1});c.mike.look=c.shiro.root;c.shiro.look=c.mike.root;await wait(.5);await say('mike','みんなで いっしょに、\nゴールです！',{f:'happy',k:'big'});al.forEach((n,i)=>wait(i*.05).then(()=>hop(n,.25)));sfx('chime');
   const mk=(r)=>{const o=new T.Mesh(new T.SphereGeometry(r,20,14),new T.MeshStandardMaterial({color:'#fffdf6',roughness:.55}));o.scale.y=.62;o.castShadow=true;return o},f=add(mk(.42),0,.30,4.2),z=B.zaru();add(z,0,.02,4.2);z.scale.set(1.0,.6,1);lookAll(al,V(0,.4,4.2));
   guide('おもちを さわって、\nみんなに わけて あげてね。');await U.pick([{pos:()=>V(0,.38,4.25),r:100}]);sfx('snap');burst(0,.5,4.3,16);f.visible=false;for(let i=0;i<12;i++){const n=al[i],q=add(mk(.12),0,.4,4.2),h=c[n].headPos(-.15);fly(q,h.x,h.y,h.z+.42,.8,.75).then(()=>{sfx('ting',i%11);B.G.remove(q);c[n].look=null;c[n].act='eat';wait(1.1).then(()=>{c[n].act='';c[n].face('happy')});burst(h.x,h.y,h.z+.4,5)});await wait(.22)}await wait(1.1);
-  const last=add(mk(.26),0,.45,4.2);last.add(NK.glow('#ffe9a0',1.4,.5));sfx('chime');al.forEach(n=>c[n].look=NK.camera.position);guide('さいごの ひとつは、{na}の ぶん！\nさわって、たべてね。',{na:na()});await U.pick([{pos:()=>last.position.clone(),r:110}]);const p=NK.camera.position;await tween(.8,q=>{last.position.set(0,mix(.45,p.y-.25,q),mix(4.2,p.z-1.6,q))},'in');last.visible=false;sfx('munch');burst(0,1.6,4.6,26);await wait(.9);
+  const last=add(mk(.26),0,.45,4.2);last.add(NK.glow('#ffe9a0',1.4,.5));sfx('chime');al.forEach(n=>c[n].look=NK.camera.position);guide('さいごの ひとつは、{na}の ぶん！\nさわって、たべてね。',{na:na()});await U.pick([{pos:()=>last.position.clone(),r:110}]);const p=NK.camera.position;await tween(1.4,q=>{last.position.set(0,mix(.45,p.y-.25,q),mix(4.2,p.z-1.6,q))});last.visible=false;sfx('munch');burst(0,1.6,4.6,26);await wait(.9);
   al.forEach((n,i)=>wait(i*.06).then(()=>{hop(n,.25);c[n].act='dance'}));await read('もらう うれしさと、\nあげる うれしさ。\nどちらも、ぽかぽか あたたかい。');al.forEach(n=>c[n].act='');await say('sabi','めでたし、めでたし。',{f:'happy'});
 }},
 {n:'きょうの たからもの',async f(){

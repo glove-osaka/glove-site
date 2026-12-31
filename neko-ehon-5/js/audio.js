@@ -25,6 +25,7 @@ const TUNE={
   hatsu:{b:.38,k:261.6,M:'9 . 9 12 9 . 7 4 7 . 9 . 4 . . . 7 9 12 14 12 . 9 7 9 7 4 2 0 . . .',C:['0 4 7','9 12 16','5 9 12','0 4 7','5 9 12','7 11 14','2 7 11','0 4 7']},
   matsuri:{b:.27,k:293.7,M:'0 2 4 7 9 . 7 9 12 . 9 7 4 7 2 . 0 2 4 7 9 12 14 12 9 7 4 2 0 . 0 . 9 . 9 12 9 7 4 . 7 . 7 9 7 4 2 . 0 2 4 7 9 12 14 12 9 7 4 2 0 . . .',C:['0 4 7','0 4 7','5 9 12','7 11 14','0 4 7','9 12 16','2 5 9','0 4 7','9 12 16','9 12 16','7 11 14','7 11 14','0 4 7','9 12 16','2 5 9','0 4 7'],d:1}
 };
+/* 曲を足す */A.kyoku=(k,o)=>{o.m=o.M.split(' ');o.c=o.C.map(x=>x.split(' ').map(Number));TUNE[k]=o};
 let cur=null,nx=0,st=0;for(const k in TUNE){TUNE[k].m=TUNE[k].M.split(' ');TUNE[k].c=TUNE[k].C.map(x=>x.split(' ').map(Number))}
 const pluck=(f,at,v,d,soft)=>{for(const[m,g]of soft?[[1,1],[2,.16]]:[[1,1],[2,.34],[4.02,.13],[6.9,.05]]){const o=ac.createOscillator(),n=ac.createGain();o.type=soft?'triangle':'sine';o.frequency.value=f*m;n.gain.setValueAtTime(0,at);n.gain.linearRampToValueAtTime(v*g,at+(soft?.03:.004));n.gain.exponentialRampToValueAtTime(.0004,at+d/Math.sqrt(m));o.connect(n);n.connect(musG);if(!soft)n.connect(echo);o.start(at);o.stop(at+d+.05)}};
 A.music=n=>{A.now=n;if(cur===n)return;cur=n;st=0;nx=0};A.stop=()=>{cur=null;A.now=null};

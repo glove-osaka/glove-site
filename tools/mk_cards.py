@@ -132,6 +132,15 @@ CARDS = [
  dict(id='ehon8', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-8/', make='../neko-ehon-8/#make', img='ehon8', name='ねこの動くえほん 第8話『ちいさな ねこと、ねむれない りゅう』', kind='itsudemo', tag='思いやり・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='いちばん小さなねこが、眠れない竜に「どうしたの？」とたずねるお話。一寸法師、眠れる森の美女、ライオンとねずみが、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
       facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon9', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-9/', make='../neko-ehon-9/#make', img='ehon9', name='ねこの動くえほん 第9話『しろねこの、ひみつの はたおり』', kind='itsudemo', tag='思いやり・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='雪の町で、みんなのためにこっそり織った贈り物のお話。鶴の恩返し、こびとの靴屋、幸福な王子が、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon10', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-10/', make='../neko-ehon-10/#make', img='ehon10', name='ねこの動くえほん 第10話『はだかの おうさまと、いっぽんの わら』', kind='itsudemo', tag='しあわせ・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='一本のわらから王様になったねこが、幸せの青い鳥に出会うお話。わらしべ長者、はだかの王様、青い鳥が、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon11', ln=('ロング', '約7分・13の言葉で読める'), href='../neko-ehon-11/', make='../neko-ehon-11/#make', img='ehon11', name='ねこの動くえほん 第11話『こおりの こころと、おひさまの たね』', kind='itsudemo', tag='仲直り・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='「ごめんね」と「いいよ」が、氷の心をとかすお話。さるかに合戦、赤ずきん、雪の女王が、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
  dict(id='uranai', ln=('ロング', '生まれた日の猫占い'), href='../neko-uranai/', make='../neko-uranai/#make', img='uranai', name='占猫術（せんびょうじゅつ）', kind='itsudemo', tag='生まれた日の猫占い', s=None, e=None, bp='占う', bs='送る',
       desc='24匹の中に1匹だけ、あなたを待っている猫がいます。生まれた日で分かる、猫の占い。一年、十二か月、今日の運勢と、助言つき。',
       facts=['生まれた日の猫占い', '今日の運勢と助言', 'ミニゲーム付き']),
@@ -296,7 +305,7 @@ JS = '''<script>
 </script>'''
 
 SERIES = [('all', 'シリーズ：すべて'), ('neko6', '6匹の猫'), ('kuma', '猫と子グマ'), ('ribbon', 'リボンの子猫'), ('tobira', '扉の猫'), ('hitsuji', '羊の年賀状'), ('shogatsu', '猫のお正月'), ('party', '動物たちのパーティー'), ('ehon', 'ねこの動くえほん'), ('hoka', 'そのほか')]
-SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon', 'ehon6': 'ehon', 'ehon7': 'ehon', 'ehon8': 'ehon', 'uranai': 'neko6', 'juni1': 'neko6', 'juni2': 'neko6', 'juni3': 'neko6', 'juni4': 'neko6', 'juni5': 'neko6',
+SERIES_OF = {'thanks': 'neko6', 'tegami': 'neko6', 'naisho': 'neko6', 'mamemaki': 'neko6', 'choco': 'neko6', 'hina': 'neko6', 'haha': 'neko6', 'uragawa': 'neko6', 'bijutsukan': 'neko6', 'hashi': 'neko6', 'mirai': 'neko6', 'eki': 'neko6', 'tantei': 'neko6', 'ehon1': 'ehon', 'ehon2': 'ehon', 'ehon3': 'ehon', 'ehon4': 'ehon', 'ehon5': 'ehon', 'ehon6': 'ehon', 'ehon7': 'ehon', 'ehon8': 'ehon', 'ehon9': 'ehon', 'ehon10': 'ehon', 'ehon11': 'ehon', 'uranai': 'neko6', 'juni1': 'neko6', 'juni2': 'neko6', 'juni3': 'neko6', 'juni4': 'neko6', 'juni5': 'neko6',
              'redthread': 'kuma', 'candle': 'kuma', 'itodenwa': 'kuma', 'kinen': 'kuma', 'okurimono': 'kuma', 'nidomiru': 'kuma', 'mikan': 'kuma',
              'tobira': 'tobira', 'ashiato': 'tobira', 'ushiro': 'ribbon', 'hanbun': 'ribbon', 'michi': 'ribbon', 'senaka': 'ribbon', 'renshu': 'ribbon', 'otoshimono': 'ribbon',
              'hagaki': 'hitsuji', 'tobidasu': 'hitsuji', 'yukidama': 'hitsuji', 'h2027': 'hitsuji', 'toshikoshi': 'hitsuji', 'kumori': 'hitsuji', 'toshi26': 'hitsuji', 'hoshinenga': 'hitsuji', 'oyasumi': 'ribbon', 'hatsuhi': 'hitsuji',

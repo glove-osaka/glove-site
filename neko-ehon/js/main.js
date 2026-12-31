@@ -25,11 +25,12 @@ const dai=(g,w,h)=>{const s=NK.t('金のさかなと、\nちいさなうそ');g.
   NK.hyoushi=()=>{const[c3,q]=NK.cv(w,h);q.drawImage(c,0,0);dai(q,w,h);B.setCover(c3)};NK.hyoushi()}
 bar(86);await raf();
 const step=dt=>{NK.tick(dt);A.update(dt);for(const k in NK.cats)NK.cats[k].update(dt);X.after();B.update(dt);NK.updateCam(dt);U.place()};
-let fr=0;NK.renderer.shadowMap.autoUpdate=false;const draw=()=>{if(test||fr++%(NK.quality?2:4)===0)NK.renderer.shadowMap.needsUpdate=true;NK.renderer.render(NK.scene,NK.camera)};
+let fr=0;NK.renderer.shadowMap.autoUpdate=false;const draw=()=>{/* 影は毎回描き直す（間を抜くと、影だけ遅れてブレて見える） */NK.renderer.shadowMap.needsUpdate=true;NK.renderer.render(NK.scene,NK.camera)};
 /* 端末が重いときは、毛の層・影・細かさを自動で控えめにする */
 if(matchMedia('(pointer:coarse)').matches||(navigator.hardwareConcurrency||8)<=4){NK.quality=1;NK.setShells(11);NK.resize()}
-let sm=17,last=0,acc=0,n=0,cool=0,warm=0;const adapt=ms=>{if(warm++<6)return;acc+=Math.min(ms,250);n++;if(n<36&&!(acc>1500&&n>5))return;const a=acc/n;acc=n=0;if(cool>0){cool--;return}if(a>22&&NK.quality>0){NK.quality--;cool=1;NK.setShells(NK.quality?11:7);NK.resize()}};
-const loop=t=>{if(NK.dead)return;requestAnimationFrame(loop);const ms=t-last;last=t;if(document.hidden||ms<=0||!$('form').hidden)return;sm+=(Math.min(50,ms)-sm)*.2;const dt=Math.abs(ms-sm)<9?sm/1000:Math.min(.05,ms/1000);step(dt);draw();adapt(ms)};
+let sm=17,nk=0,last=0,acc=0,n=0,cool=0,warm=0;const adapt=ms=>{if(warm++<6)return;acc+=Math.min(ms,250);n++;if(n<36&&!(acc>1500&&n>5))return;const a=acc/n;acc=n=0;if(cool>0){cool--;return}if(a>22&&NK.quality>0){NK.quality--;cool=1;kae=1}};
+/* 画質の切りかえは、次の絵を描く直前にまとめて行う（白い一瞬やちらつきを出さない） */let kae=0;const kaeru=()=>{kae=0;NK.setShells(NK.quality?11:7);const s=NK.quality?1024:512,m=B.key.shadow;if(m.mapSize.x!==s){m.mapSize.set(s,s);if(m.map){m.map.dispose();m.map=null}}NK.resize()};
+const loop=t=>{if(NK.dead)return;requestAnimationFrame(loop);const ms=t-last;last=t;if(document.hidden||ms<=0||!$('form').hidden)return;/* 時間の進みをならす。余りは少しずつ返し、動きを飛ばさない */const m=Math.min(60,ms);sm+=(m-sm)*.12;nk=Math.max(-40,Math.min(40,nk+m-sm));const h=Math.max(4,Math.min(50,sm+nk*.08));nk-=nk*.08;if(kae)kaeru();step(h/1000);draw();adapt(ms)};
 /* ── ボタン ── */
 let fromMenu=0;const on=(i,f)=>$(i).onclick=()=>{A.unlock();f()};on('hajime',()=>X.go(0));on('tsuzuki',()=>X.go(X.shiori()));on('mk0',()=>NK.card.openForm());
 for(const[k,n]of NK.LANGS){const b=document.createElement('button');b.type='button';b.lang=k;b.textContent=n;b.onclick=async()=>{A.unlock();await NK.setLang(k);kotoba();U.show('gengo',false);if(document.body.classList.contains('yomu')&&!fromMenu)X.go(X.i);else if(!document.body.classList.contains('yomu'))X.cover()};$('geL').append(b)}
