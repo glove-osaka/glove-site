@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>わたしを守る、三つの光　守り神と守り本尊を調べる</title>
+<meta name="description" content="生まれた都道府県、生まれ年の干支、7つの質問から、自分を守ってくれる神様と仏様を、6匹の猫と調べる無料の作品。神様の姿をした猫が現れ、梵字と真言、お参りの作法、毎日のおみくじ、友だちとの重なりまで。登録なし。">
+<link rel="canonical" href="https://iejimai123.jp/neko-mamori/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/neko-mamori/">
+<meta property="og:title" content="わたしを守る、三つの光">
+<meta property="og:description" content="あなたを守る神様、仏様は、だれ？　神様の姿をした猫が教えてくれます（6匹の猫　自分を知るシリーズ）">
+<meta property="og:image" content="https://iejimai123.jp/neko-mamori/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="生まれた都道府県、生まれ年、7つの質問から、土地の神様、干支のお守り本尊、心に縁のある神様の三つを猫が調べてくれる作品。お守りの絵、神様の姿をした猫、梵字と真言、お参りの作法、友だちとの重なり、今日のおみくじ、図鑑が付く。立体の猫が動く、日本語の作品。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1420">
+<link rel="stylesheet" href="css/machi.css"><link rel="stylesheet" href="css/tori.css"></head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="わたしを守る、三つの光。画面を押すと進みます。"></canvas>
+<header id="title" hidden><p>6匹の猫　自分を知るシリーズ</p><h1>わたしを守る、<br>三つの光</h1></header>
+<div id="cap" role="status" aria-live="polite"></div><div id="bub" role="status" aria-live="polite"><b></b></div>
+<div id="ring" aria-hidden="true"><i></i><i></i></div><div id="fade" class="on" aria-hidden="true"></div>
+<section id="era2" class="fuda" hidden aria-label="生まれた年と所"><h2>生まれた年と、所を 教えて</h2><label for="yy">生まれた年</label><select id="yy"></select><label for="ll">生まれた都道府県</label><select id="ll"></select><button id="e1" type="button" class="pri" disabled>光を さがしに行く</button><button id="e2" type="button" class="ko" hidden>前の結果を 見る</button><p class="cc">ここで選んだ物と 質問の答えは、このスマホの中だけに残ります。</p></section>
+<section id="toi" class="fuda" hidden aria-label="質問"><div id="mc" aria-hidden="true"></div><div class="ph"><button id="bk" type="button" aria-label="ひとつ前の質問へ">もどる</button><div class="pb"><i id="pi"></i></div><span id="pn"></span></div><p id="tm"></p><h2 id="tq"></h2><div id="ta"></div></section>
+<section id="hikari" class="men" hidden role="dialog" aria-label="分かった守り"><div id="hkw"></div></section>
+<section id="uke" class="men" hidden role="dialog" aria-label="届いた守り"><div id="ukw"></div></section><div id="mitsu" hidden aria-hidden="true"></div>
+<nav id="ht" role="tablist" aria-label="結果の見出し" hidden></nav><article id="hon" hidden aria-label="結果"><div id="hw"></div></article>
+<section id="oku" class="men" hidden role="dialog" aria-label="友だちに送る"><div><h3>友だちに 送る</h3><p>相手が 自分の守りを調べると、ふたりの光の 重なりが 出ます。</p>
+<div id="ow" role="radiogroup" aria-label="送り方"><button id="ow0" type="button" role="radio">ひとりに送る</button><button id="ow1" type="button" role="radio">みんなに送る</button></div>
+<label for="on">あなたのお名前<em>なくても送れます</em></label><input id="on" maxlength="16" autocomplete="off" placeholder="なければ「わたし」">
+<div id="ot"></div><label for="om">送る文章<em>このままでも、直しても送れます</em></label><textarea id="om" rows="5" maxlength="300"></textarea>
+<a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><div class="ni"><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button></div><p id="st" role="status"></p>
+<p class="cc">リンクに入るのは、お名前と 三つの守りです（土地の守りから、生まれた都道府県が 分かります）。生まれた年と 質問の答えは 入りません。「LINEで送る」を押すと、短いリンクを作るために、家じまい123のサーバーに中身を預けます。リンクを知っている人は、中身を見られます。</p><p class="cc" id="koko">いまは確認用の画面です。サイトに置くまで、送ったリンクは開けません。</p><button id="ox" type="button" class="ko">とじる</button></div></section>
+<section id="geemu" hidden aria-label="おみくじ結び"><div id="gd"></div><div id="gk" aria-hidden="true"></div><p id="gm" role="status"></p><div id="gf" class="fuda"><h2>おみくじ結び</h2><p>白い おみくじが、ひらひら 舞い落ちます。地面に着く前に おすと、枝に 結べます。</p><button id="gh2" type="button" class="pri">はじめる</button></div></section>
+<section id="susumu" class="fuda" hidden aria-label="さいごの遊び"><h2>お守りが できました</h2><p>おみくじを 結んでから、結果を 見ませんか。30秒ほどの 遊びです。</p><button id="su1" type="button" class="pri">おみくじを 結ぶ</button><button id="su0" type="button" class="ko">先に 結果を見る</button></section>
+<section id="gazo" class="men" hidden role="dialog" aria-label="見せる画像"><div><h3>見せる画像</h3><img id="gi" alt="結果の画像"><p id="gs" role="status"></p><button id="gh" type="button" class="pri" hidden>画像を 送る・保存する</button><button id="gx" type="button" class="ko">とじる</button></div></section>
+<button id="snd" type="button" aria-label="音を消す">♪</button>
+<div id="load"><p>6匹の猫　自分を知るシリーズ</p><b>わたしを守る、<br>三つの光</b><span id="ls">あなたを守るのは、だれ？</span><div class="lb"><i id="lp"></i></div><button id="hajime" type="button" hidden>はじめる</button></div>
+<script src="vendor/three.min.js"></script><script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/sugata.js"></script><script src="js/isho.js"></script><script src="js/stage.js"></script><script src="js/data.js"></script><script src="js/shirushi.js"></script><script src="js/shigusa.js"></script><script src="js/ui.js"></script><script src="js/story.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
+</body></html>
