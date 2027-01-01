@@ -1,0 +1,434 @@
+{
+"lang": "pt",
+"label": "Português",
+"title": "Cartões animados e livros ilustrados de gatos, grátis | iejimai123",
+"desc": "Cartões animados, jogos de mistério, horóscopo e livros ilustrados que se movem, com gatos. Grátis e sem cadastro. Envie por LINE ou e-mail.",
+"crumb": "Cartões grátis",
+"h1": "Cartões animados grátis estrelados por gatos",
+"lead": "Cartões animados, jogos de mistério, horóscopo e livros ilustrados que se movem ao toque. Grátis para todos, sem cadastro.",
+"pts": [
+"Grátis",
+"Sem cadastro",
+"Envie por LINE ou e-mail"
+],
+"note": "A maioria das obras está em japonês. As obras marcadas com “Disponível em português” podem ser lidas em português.",
+"badge_yes": "Disponível em português",
+"badge_no": "Só em japonês",
+"open": "Abrir",
+"send": "Criar e enviar",
+"share": "Recomendar",
+"copy": "Copiar link",
+"close": "Fechar",
+"mid": {
+"message": [
+"Cartões de mensagem",
+"Agradecimentos, Ano-Novo, aniversários e celebrações."
+],
+"nazo": [
+"Jogos de mistério",
+"Quem recebe resolve um enigma para chegar à sua mensagem."
+],
+"jibun": [
+"Horóscopo e autoconhecimento",
+"Conheça-se pela data de nascimento, pelo sobrenome ou pela vida passada."
+],
+"ehon": [
+"Livros ilustrados",
+"Livros pop-up que se movem ao toque. Em 13 idiomas."
+],
+"manabu": [
+"Aprender brincando",
+"Histórias de história com 3 perguntas e um jogo em cada capítulo."
+],
+"shinwa": [
+"Mitos (Japão e mundo)",
+"Histórias dos deuses, encenadas por gatos."
+]
+},
+"cards": {
+"kumori": [
+"Obrigado na janela embaçada",
+"Limpe a janela embaçada e um pônei aparece com seu agradecimento de fim de ano."
+],
+"toshi26": [
+"Saudação da véspera de Ano-Novo",
+"Toque o sino do templo uma vez e envie uma saudação de Ano-Novo."
+],
+"hoshinenga": [
+"Cartão de Ano-Novo da estrelinha",
+"Um pônei passa pelas quatro estações e entrega o ano à ovelha."
+],
+"toshikoshi": [
+"Saudação da virada do ano",
+"Um cavalo branco galopa pelas estações; depois do Ano-Novo vira saudação."
+],
+"sora": [
+"A última entrega do céu",
+"A gata Eru voa para entregar a última carta do ano."
+],
+"nenmatsu": [
+"O gato que leva a luz",
+"Acenda a lanterna e um gato caminha pelas estações para agradecer."
+],
+"tobira": [
+"A partir de um cartão, 2027",
+"Toque no cartão, o gato se move e o Monte Fuji aparece atrás da porta."
+],
+"koneko": [
+"Um gatinho saiu do cartão de Ano-Novo",
+"Um gatinho pula de um cartão inacabado e o completa com patinhas."
+],
+"nenga": [
+"Nuvens de ovelha e um gatinho",
+"Um gatinho monta num cordeiro e escreve votos no céu de Ano-Novo."
+],
+"hagaki": [
+"O postal que vira nome",
+"A ovelha quebra o postal e os pedaços formam o nome de quem recebe."
+],
+"tobidasu": [
+"Uma cidade salta do cartão",
+"Desate o laço e uma cidade nevada surge em 3D."
+],
+"h2027": [
+"Postal de Ano-Novo das 2027 ovelhas",
+"Puxe o mochi e 2027 ovelhas fogem — um cartão engraçado."
+],
+"hatsuhi": [
+"O segredo do primeiro nascer do sol",
+"O primeiro sol do ano nasce… mas algo está estranho."
+],
+"omochi": [
+"Mochi voador e o nascer do sol",
+"Abane o mochi e ele cresce sem parar. Cartão de Ano-Novo de gato e urso."
+],
+"mochinenga": [
+"O mochi que inchou demais",
+"Gatos, ursos e cães batem mochi num santuário numa noite de neve."
+],
+"yukidama": [
+"Cartão de Ano-Novo na bola de neve",
+"Sacuda a bola de neve e visite a vila do sonho da ovelha."
+],
+"kaiun": [
+"Boa sorte 2027",
+"Abra a porta, faça o sol nascer e tire um papel da sorte."
+],
+"mamemaki": [
+"O demônio chorão e os 6 gatos",
+"Na noite de Setsubun, a grande sombra do demônio era um demoninho."
+],
+"hina": [
+"A boneca Hina solitária",
+"Cartão do Hina Matsuri (Dia das Meninas). Basta tocar três vezes."
+],
+"choco": [
+"De quem é este chocolate?",
+"Um gato preto tímido entrega um obrigado. Para o Dia dos Namorados e mais."
+],
+"haha": [
+"A fábrica parada e a peça secreta",
+"Cartão de Dia das Mães. Basta tocar três vezes."
+],
+"redthread": [
+"Um fio vermelho",
+"Puxe o fio vermelho que une um gato e um urso; ele escreve “obrigado”."
+],
+"ushiro": [
+"O gato de costas",
+"Cutuque de leve o gatinho emburrado e uma carta chega."
+],
+"hanbun": [
+"Metade de um desenho",
+"Pinte a metade em branco e um segundo gatinho aparece com uma carta."
+],
+"michi": [
+"O gato que errou o caminho",
+"Ajude o gatinho a achar o caminho; o mapa mostra por que ele se perdeu."
+],
+"senaka": [
+"As costas que ficam pequenas",
+"Chame o gatinho que vai embora; ele volta à sua porta."
+],
+"otoshimono": [
+"Achados e perdidos dos gatos",
+"Um gatinho devolve seu “riso”, sua “soneca” e seu “descanso”."
+],
+"oyasumi": [
+"Boa noite, cidade",
+"Apague as luzes da cidade uma a uma com um gatinho. Cartão de fim de ano."
+],
+"renshu": [
+"O gato que ensaia",
+"Espie um gatinho ensaiando suas palavras nos bastidores."
+],
+"ashiato": [
+"Obrigado em pegadas",
+"Pegadas de gato levam seu agradecimento; “obrigado” brilha no céu."
+],
+"itodenwa": [
+"O telefone de fio vermelho",
+"Você disse “eu te amo”, mas chegou sushi. Para alguém distante."
+],
+"mikan": [
+"A última tangerina",
+"Um gato e um urso disputam a última tangerina no kotatsu."
+],
+"mirai": [
+"Uma carta do futuro",
+"Uma carta carimbada daqui a 10 anos. Resolva o mistério com seis gatos."
+],
+"ehon1": [
+"O peixe dourado e a mentirinha",
+"Livro ilustrado animado, episódio 1. A coragem de pedir desculpas."
+],
+"ehon2": [
+"O caminho nevado e os cinco chapéus",
+"Episódio 2. O calor de compartilhar."
+],
+"ehon3": [
+"O pé de feijão da ilha dos demônios",
+"Episódio 3. Um demônio chorão faz amizade com doze gatos."
+],
+"ehon4": [
+"Os seis músicos",
+"Episódio 4. Tocamos juntos porque cada um tem um ponto fraco."
+],
+"ehon5": [
+"A sementinha que espera a primavera",
+"Episódio 5. O broto mais lento vira a maior árvore florida."
+],
+"ehon6": [
+"A gata da lua e o barco das estrelas",
+"Episódio 6. Levar para casa uma gatinha da lua num barco de estrelas."
+],
+"ehon7": [
+"Esquecido no fundo do mar",
+"Episódio 7. Uma promessa esquecida na diversão."
+],
+"ehon8": [
+"O gatinho e o dragão sem sono",
+"Episódio 8. O menor gato pergunta ao dragão: “O que foi?”"
+],
+"ehon9": [
+"A tecelagem secreta do gato branco",
+"Episódio 9. Um presente tecido em segredo para todos numa cidade nevada."
+],
+"ehon10": [
+"O rei nu e um fio de palha",
+"Episódio 10. De um fio de palha a rei, e o pássaro azul da felicidade."
+],
+"ehon11": [
+"O coração congelado e a semente do sol",
+"Episódio 11. “Desculpe” e “Tudo bem” derretem um coração congelado."
+],
+"ehon12": [
+"O relógio parado e o reino às avessas",
+"Episódio 12. Um gato que sempre diz “depois” vai consertar o tempo."
+],
+"ehon13": [
+"O Gato de Botas na terra dos gigantes",
+"Episódio 13. Uma viagem para achar a pessoa mais incrível do mundo."
+],
+"ehon14": [
+"A pirâmide e o cesto dourado",
+"Episódio 14. Um gato que transforma tudo em ouro descobre a verdadeira riqueza."
+],
+"myoji": [
+"O livro de sobrenomes dos gatos",
+"Digite um sobrenome japonês para saber sua origem."
+],
+"ehon15": [
+"O trem das estrelas e o gato de outra cor",
+"Episódio 15. Um gato preto descobre o valor da própria cor."
+],
+"ehon16": [
+"O circo que não ri",
+"Episódio 16. Até os sorrisos verdadeiros voltarem ao circo."
+],
+"ehon17": [
+"O mar tempestuoso e o mapa do tesouro",
+"Episódio 17. Um gato medroso vira capitão rumo à ilha do tesouro."
+],
+"ehon18": [
+"O zodíaco sem gato",
+"Episódio 18. Uma história de Ano-Novo dos gatos que ficaram fora do zodíaco."
+],
+"ehon19": [
+"A capa invisível e o Tengu risonho",
+"Episódio 19. Um gato faz travessuras e aprende a pedir desculpas."
+],
+"ehon20": [
+"A luva grande na floresta nevada",
+"Episódio 20. Todos são bem-vindos na luva grande."
+],
+"ehon21": [
+"O capuz que escuta na selva",
+"Episódio 21. Um capuz que ouve a voz dos animais."
+],
+"ehon22": [
+"A espada na pedra",
+"Episódio 22. Os gatos da cidade tentam tirar a espada que ninguém consegue."
+],
+"ehon23": [
+"A loja de brinquedos da meia-noite",
+"Episódio 23. Brinquedos velhos e novos se encontram à meia-noite."
+],
+"ehon24": [
+"Os olhos do dragão e o pincel mágico",
+"Episódio 24. Um gato que adora desenhar acha um pincel misterioso."
+],
+"ehon25": [
+"O gato que moveu a montanha",
+"Episódio 25. Um gato branco leva a montanha pedra por pedra."
+],
+"ehon26": [
+"O hotel assombrado na neblina",
+"Episódio 26. Seis gatos se hospedam num hotel antigo numa colina de neblina."
+],
+"ehon27": [
+"A caixa estranha no fundo do mar",
+"Episódio 27. Procurando no fundo do mar um anzol perdido."
+],
+"ehon28": [
+"O restaurante esquisito da floresta",
+"Episódio 28. Um restaurante na floresta com pedidos muito esquisitos."
+],
+"ehon29": [
+"A volta ao mundo de balão",
+"Episódio 29. O capitão dá a volta ao mundo em 80 dias."
+],
+"ehon30": [
+"As histórias sumidas e os 24 gatos",
+"Episódio 30. As letras sumiram de todos os livros do mundo!"
+],
+"himiko": [
+"A história de Himiko",
+"Livro de história encenado por 24 gatos: a rainha Himiko do Japão antigo."
+],
+"shikotei": [
+"A história do Primeiro Imperador",
+"O primeiro imperador da China (Qin Shi Huang)."
+],
+"hangul": [
+"A história do Hangul",
+"O rei que criou o Hangul, o alfabeto coreano que todos podem ler."
+],
+"london": [
+"O Grande Incêndio de Londres",
+"O grande incêndio que queimou Londres em 1666."
+],
+"torisetsu": [
+"Seu manual de instruções, escrito por um gato",
+"Responda às perguntas e um gato escreve o seu manual."
+],
+"taishi": [
+"A história do Príncipe Shotoku",
+"O Príncipe Shotoku, a constituição de 17 artigos e o templo Horyuji."
+],
+"taika": [
+"A Reforma Taika",
+"A Reforma Taika de 645 no Japão."
+],
+"mamori": [
+"Três luzes que me protegem",
+"Descubra os deuses e budas que protegem você."
+],
+"daibutsu": [
+"O Grande Buda de Nara",
+"Como muita gente construiu o Grande Buda de Nara (743–752)."
+],
+"murasaki": [
+"A história de Murasaki Shikibu",
+"A autora de O Conto de Genji e a corte Heian (por volta de 1008)."
+],
+"genji": [
+"O Conto de Genji",
+"O clássico de mil anos, encenado por 24 gatos. 30 capítulos."
+],
+"kojiki1": [
+"O nascimento das ilhas (Kojiki, episódio 1)",
+"Do livro mais antigo do Japão: os deuses mexem o mar e nascem as ilhas."
+],
+"umaredoshi": [
+"A cidade dos gatos do ano em que você nasceu",
+"Pegue o trem dos gatos até a cidade do ano em que você nasceu."
+],
+"zense": [
+"O que você esqueceu na vida passada",
+"Um gato conta sua profissão na vida passada e o que você deixou para trás."
+],
+"uranai": [
+"Senbyojutsu: horóscopo dos gatos",
+"Um de 24 gatos espera por você. Uma previsão pela data de nascimento."
+],
+"juni1": [
+"Doze gatos e a pousada do gato-fantasma",
+"Doze gatos numa pousada antiga numa noite de neve. Quem é o gato-fantasma?"
+],
+"tantei": [
+"Os seis gatos detetives: o pargo sumido",
+"Um grande pargo sumiu. O culpado é um dos seis gatos."
+],
+"eki": [
+"A estação que abre um só dia",
+"Uma estação onde as palavras não ditas vêm pegar o trem."
+],
+"hashi": [
+"Três gatos de dia, três de noite",
+"Um cartão feito a dois: você faz metade da ponte, a outra pessoa o resto."
+],
+"bijutsukan": [
+"O museu noturno e os 6 gatos que não podem se mexer",
+"Ilumine o museu escuro com a lanterna. Alguém finge ser estátua."
+],
+"uragawa": [
+"Preparando atrás do cartão",
+"Vire o canto da tela e ajude os gatos a juntar as letras."
+],
+"thanks": [
+"O cartão de agradecimento dos gatos",
+"Faça funcionar a fábrica dos gatos para entregar uma carta de agradecimento."
+],
+"tegami": [
+"A carta que nunca chegou",
+"Seis gatos entregam uma carta antiga de endereço ilegível numa noite de neve."
+],
+"nidomiru": [
+"Olhe duas vezes",
+"Na primeira, uma travessura. Na segunda…"
+],
+"okurimono": [
+"Um presente grande demais",
+"Para aniversários, nascimentos, inaugurações e casa nova. Caixa após caixa, e flores."
+],
+"kinen": [
+"A foto comemorativa cheia de erros",
+"Para casamentos e formaturas. Toda foto dá errado."
+],
+"naisho": [
+"O segredo dos seis gatos",
+"Seis gatos preparam algo em segredo… sua festa de aniversário."
+],
+"candle": [
+"A vela que não apaga",
+"Sopra, sopra, e ela não apaga. Um cartão de aniversário."
+],
+"bwaltz": [
+"O baile da caixinha de música",
+"Dê corda e entre no baile de gatos, ursos e cães. Cartão de aniversário."
+],
+"birthday": [
+"A festa de aniversário secreta",
+"Apague as velas e gatos, ursos e cães se reúnem."
+],
+"xmas": [
+"O cartão de Natal dos gatos",
+"Toque na estrela e o Natal dos gatos começa."
+],
+"kuma": [
+"O cartão de Natal dos ursinhos",
+"As luzes de Natal se acendem na cidade dos ursinhos."
+]
+}
+}

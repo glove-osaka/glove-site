@@ -769,4 +769,5 @@ def sync_share():
     open(sp, 'w', encoding='utf8').write(t2)
 
 if __name__ == '__main__':
-    build_all(); sync_share(); print('cards: hub + %d series + %d mid + 1 redirect' % (len(SER), len(MID)))
+    build_all(); sync_share()
+    import mk_cards_i18n; print('外国語の一覧', mk_cards_i18n.have(), '切り替え', mk_cards_i18n.run(), 'ページ'); print('cards: hub + %d series + %d mid + 1 redirect' % (len(SER), len(MID)))

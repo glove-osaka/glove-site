@@ -1,0 +1,434 @@
+{
+"lang": "vi",
+"label": "Tiếng Việt",
+"title": "Thiệp động và truyện tranh mèo miễn phí | iejimai123",
+"desc": "Thiệp động, trò chơi giải đố, bói toán và truyện tranh chuyển động có mèo, miễn phí. Không cần đăng ký. Gửi qua LINE hoặc email.",
+"crumb": "Thiệp miễn phí",
+"h1": "Thiệp động miễn phí với những chú mèo",
+"lead": "Thiệp động, trò chơi giải đố, bói toán và truyện tranh chạm vào là chuyển động. Miễn phí cho mọi người, không cần đăng ký.",
+"pts": [
+"Miễn phí",
+"Không cần đăng ký",
+"Gửi qua LINE hoặc email"
+],
+"note": "Phần lớn tác phẩm bằng tiếng Nhật. Tác phẩm có nhãn “Đọc được bằng tiếng Việt” có thể đọc bằng tiếng Việt.",
+"badge_yes": "Đọc được bằng tiếng Việt",
+"badge_no": "Chỉ tiếng Nhật",
+"open": "Xem",
+"send": "Tạo và gửi",
+"share": "Giới thiệu",
+"copy": "Sao chép liên kết",
+"close": "Đóng",
+"mid": {
+"message": [
+"Thiệp lời nhắn",
+"Cảm ơn, chúc Tết, sinh nhật và chúc mừng."
+],
+"nazo": [
+"Giải đố",
+"Người nhận giải câu đố để đến được lời nhắn của bạn."
+],
+"jibun": [
+"Bói toán & khám phá bản thân",
+"Hiểu bản thân qua ngày sinh, họ hoặc kiếp trước."
+],
+"ehon": [
+"Truyện tranh",
+"Sách nổi chạm vào là chuyển động. Đọc được bằng 13 ngôn ngữ."
+],
+"manabu": [
+"Vừa chơi vừa học",
+"Chuyện lịch sử, mỗi chương có 3 câu đố và một trò chơi."
+],
+"shinwa": [
+"Thần thoại (Nhật Bản & thế giới)",
+"Chuyện các vị thần do những chú mèo diễn."
+]
+},
+"cards": {
+"kumori": [
+"Lời cảm ơn trên ô cửa mờ sương",
+"Lau ô cửa mờ sương, chú ngựa nhỏ mang lời cảm ơn cuối năm đến."
+],
+"toshi26": [
+"Lời chào đêm giao thừa",
+"Gõ chuông chùa một lần và gửi lời chào giao thừa."
+],
+"hoshinenga": [
+"Thiệp Tết ngôi sao nhỏ",
+"Chú ngựa nhỏ đi qua bốn mùa và trao năm mới cho chú cừu."
+],
+"toshikoshi": [
+"Lời chào qua năm mới",
+"Bạch mã phi qua bốn mùa; sau Tết thiệp thành lời chúc năm mới."
+],
+"sora": [
+"Chuyến giao thư cuối cùng từ bầu trời",
+"Mèo Eru bay đi giao lá thư cuối cùng của năm."
+],
+"nenmatsu": [
+"Chú mèo mang ánh đèn",
+"Thắp đèn lồng, chú mèo đi qua bốn mùa để nói lời cảm ơn."
+],
+"tobira": [
+"Từ một tấm thiệp 2027",
+"Chạm vào thiệp, mèo chuyển động và núi Phú Sĩ hiện ra sau cánh cửa."
+],
+"koneko": [
+"Mèo con nhảy ra từ thiệp Tết",
+"Mèo con nhảy ra từ tấm thiệp chưa viết xong và hoàn thành nó."
+],
+"nenga": [
+"Mây cừu và mèo con",
+"Mèo con cưỡi cừu non bay qua bầu trời ngày đầu năm."
+],
+"hagaki": [
+"Tấm bưu thiếp hóa thành tên",
+"Chú cừu húc vỡ bưu thiếp, các mảnh ghép thành tên người nhận."
+],
+"tobidasu": [
+"Thiệp Tết thị trấn bật ra",
+"Cởi nút dây, thị trấn tuyết hiện lên dạng 3D."
+],
+"h2027": [
+"Bưu thiếp Tết 2027 chú cừu",
+"Kéo bánh dày, 2027 chú cừu bỏ trốn — thiệp Tết vui nhộn."
+],
+"hatsuhi": [
+"Bí mật của bình minh đầu năm",
+"Mặt trời đầu năm mọc lên… nhưng có gì đó lạ lạ."
+],
+"omochi": [
+"Bánh dày bay và bình minh",
+"Quạt bánh dày, nó phồng lên mãi. Thiệp Tết của mèo và gấu."
+],
+"mochinenga": [
+"Chiếc bánh dày phồng quá to",
+"Mèo, gấu và chó giã bánh dày ở đền trong đêm tuyết."
+],
+"yukidama": [
+"Thiệp Tết trong quả cầu tuyết",
+"Lắc quả cầu tuyết để đến ngôi làng trong giấc mơ của chú cừu."
+],
+"kaiun": [
+"Khai vận 2027",
+"Mở cửa, đón bình minh và rút quẻ may mắn."
+],
+"mamemaki": [
+"Con quỷ mít ướt và 6 chú mèo",
+"Đêm Setsubun, bóng quỷ lớn hóa ra là một con quỷ nhỏ."
+],
+"hina": [
+"Búp bê Hina cô đơn",
+"Thiệp lễ Hina Matsuri (ngày bé gái). Chỉ cần chạm ba lần."
+],
+"choco": [
+"Sô-cô-la này của ai?",
+"Chú mèo đen nhút nhát gửi lời cảm ơn. Cho ngày Valentine và hơn thế."
+],
+"haha": [
+"Nhà máy dừng lại và bộ phận bí mật",
+"Thiệp Ngày của Mẹ. Chỉ cần chạm ba lần."
+],
+"redthread": [
+"Một sợi chỉ đỏ",
+"Kéo sợi chỉ đỏ nối mèo và gấu, nó viết chữ “cảm ơn”."
+],
+"ushiro": [
+"Chú mèo quay lưng",
+"Khẽ chọc chú mèo con đang dỗi, một lá thư sẽ đến."
+],
+"hanbun": [
+"Bức tranh một nửa",
+"Tô nửa trống, mèo con thứ hai xuất hiện cùng lá thư."
+],
+"michi": [
+"Chú mèo đi lạc đường",
+"Chỉ đường cho mèo con; tấm bản đồ cho biết vì sao nó lạc."
+],
+"senaka": [
+"Tấm lưng nhỏ dần",
+"Gọi chú mèo con đang đi xa; nó sẽ quay về cửa nhà bạn."
+],
+"otoshimono": [
+"Tiệm đồ thất lạc của mèo",
+"Mèo con trả lại cho bạn “tiếng cười”, “giấc ngủ trưa” và “nghỉ ngơi”."
+],
+"oyasumi": [
+"Chúc ngủ ngon, thị trấn",
+"Cùng mèo con tắt từng ngọn đèn của thị trấn. Thiệp cuối năm."
+],
+"renshu": [
+"Chú mèo tập luyện",
+"Nhìn trộm mèo con tập lời chúc sau cánh gà."
+],
+"ashiato": [
+"Lời cảm ơn bằng dấu chân",
+"Dấu chân mèo gửi lời cảm ơn; chữ “cảm ơn” sáng trên trời đêm."
+],
+"itodenwa": [
+"Điện thoại sợi chỉ đỏ",
+"Nói “thích lắm” mà thứ đến lại là sushi. Cho người ở xa."
+],
+"mikan": [
+"Quả quýt cuối cùng",
+"Mèo và gấu giành quả quýt cuối cùng bên bàn sưởi."
+],
+"mirai": [
+"Lá thư đến từ tương lai",
+"Lá thư đóng dấu 10 năm sau. Cùng 6 chú mèo giải bí ẩn."
+],
+"ehon1": [
+"Cá vàng và lời nói dối nhỏ",
+"Truyện tranh động tập 1. Dũng khí để nói “xin lỗi”."
+],
+"ehon2": [
+"Con đường tuyết và năm chiếc nón",
+"Tập 2. Sự ấm áp của việc chia sẻ."
+],
+"ehon3": [
+"Cây đậu trên đảo quỷ",
+"Tập 3. Con quỷ đang khóc kết bạn với 12 chú mèo."
+],
+"ehon4": [
+"Ban nhạc sáu chú mèo",
+"Tập 4. Chính vì ai cũng có điểm yếu nên mới cùng chơi nhạc."
+],
+"ehon5": [
+"Hạt giống nhỏ chờ mùa xuân",
+"Tập 5. Mầm chậm nhất trở thành cây hoa lớn nhất."
+],
+"ehon6": [
+"Mèo mặt trăng và con thuyền sao",
+"Tập 6. Đưa chú mèo từ mặt trăng về nhà bằng thuyền sao."
+],
+"ehon7": [
+"Món đồ bỏ quên dưới đáy biển",
+"Tập 7. Lời hứa bị quên vì quá vui."
+],
+"ehon8": [
+"Chú mèo nhỏ và con rồng mất ngủ",
+"Tập 8. Chú mèo nhỏ nhất hỏi rồng: “Bạn sao vậy?”"
+],
+"ehon9": [
+"Khung cửi bí mật của mèo trắng",
+"Tập 9. Món quà dệt lén cho mọi người ở thị trấn tuyết."
+],
+"ehon10": [
+"Vua cởi truồng và một cọng rơm",
+"Tập 10. Từ một cọng rơm thành vua, và chú chim xanh hạnh phúc."
+],
+"ehon11": [
+"Trái tim băng giá và hạt giống mặt trời",
+"Tập 11. “Xin lỗi” và “Không sao” làm tan trái tim băng giá."
+],
+"ehon12": [
+"Chiếc đồng hồ dừng và xứ sở lộn ngược",
+"Tập 12. Chú mèo hay nói “để sau” đi làm đồng hồ chạy lại."
+],
+"ehon13": [
+"Mèo đi hia ở xứ khổng lồ",
+"Tập 13. Hành trình tìm người giỏi nhất thế giới."
+],
+"ehon14": [
+"Kim tự tháp và chiếc hộp vàng",
+"Tập 14. Chú mèo chạm đâu hóa vàng đó hiểu ra sự giàu có thật sự."
+],
+"myoji": [
+"Sổ họ của mèo",
+"Nhập một họ tiếng Nhật để biết nguồn gốc của nó."
+],
+"ehon15": [
+"Chuyến tàu sao và chú mèo khác màu",
+"Tập 15. Mèo đen nhận ra giá trị màu lông của mình."
+],
+"ehon16": [
+"Rạp xiếc không cười",
+"Tập 16. Cho đến khi nụ cười thật trở lại rạp xiếc."
+],
+"ehon17": [
+"Biển bão và tấm bản đồ kho báu",
+"Tập 17. Chú mèo nhát gan làm thuyền trưởng đi tìm đảo báu."
+],
+"ehon18": [
+"Mười hai con giáp không có mèo",
+"Tập 18. Chuyện Tết của những chú mèo không được vào 12 con giáp."
+],
+"ehon19": [
+"Áo tơi tàng hình và Tengu hay cười",
+"Tập 19. Chú mèo nghịch ngợm học cách nói “xin lỗi”."
+],
+"ehon20": [
+"Chiếc găng tay lớn trong rừng tuyết",
+"Tập 20. Ai cũng được chào đón vào chiếc găng tay lớn."
+],
+"ehon21": [
+"Chiếc mũ nghe tiếng trong rừng rậm",
+"Tập 21. Chiếc mũ nghe được tiếng của muông thú."
+],
+"ehon22": [
+"Thanh kiếm trong đá",
+"Tập 22. Mèo trong thị trấn thử rút thanh kiếm không ai rút được."
+],
+"ehon23": [
+"Tiệm đồ chơi lúc nửa đêm",
+"Tập 23. Đồ chơi cũ và đồ chơi mới gặp nhau lúc nửa đêm."
+],
+"ehon24": [
+"Mắt rồng và cây bút thần",
+"Tập 24. Chú mèo thích vẽ nhặt được cây bút kỳ lạ."
+],
+"ehon25": [
+"Chú mèo dời núi",
+"Tập 25. Mèo trắng chuyển từng hòn đá trên núi đi."
+],
+"ehon26": [
+"Khách sạn ma trong sương",
+"Tập 26. Sáu chú mèo nghỉ tại khách sạn cũ trên đồi sương."
+],
+"ehon27": [
+"Chiếc hộp kỳ lạ dưới biển sâu",
+"Tập 27. Tìm chiếc lưỡi câu bị mất dưới biển sâu."
+],
+"ehon28": [
+"Nhà hàng kỳ quặc trong rừng",
+"Tập 28. Nhà hàng trong rừng với những yêu cầu kỳ quặc."
+],
+"ehon29": [
+"Vòng quanh thế giới bằng khinh khí cầu",
+"Tập 29. Thuyền trưởng đi vòng quanh thế giới trong 80 ngày."
+],
+"ehon30": [
+"Những câu chuyện biến mất và 24 chú mèo",
+"Tập 30. Chữ trong mọi cuốn sách trên thế giới đã biến mất!"
+],
+"himiko": [
+"Chuyện về Himiko",
+"Truyện lịch sử do 24 chú mèo diễn: nữ hoàng Himiko của Nhật Bản cổ đại."
+],
+"shikotei": [
+"Chuyện về Tần Thủy Hoàng",
+"Vị hoàng đế đầu tiên của Trung Quốc."
+],
+"hangul": [
+"Chuyện về chữ Hangul",
+"Vị vua tạo ra chữ Hangul mà ai cũng đọc được."
+],
+"london": [
+"Đại hỏa hoạn London",
+"Trận hỏa hoạn lớn thiêu rụi London năm 1666."
+],
+"torisetsu": [
+"Hướng dẫn sử dụng bạn, do mèo viết",
+"Trả lời câu hỏi, mèo sẽ viết sách hướng dẫn sử dụng về bạn."
+],
+"taishi": [
+"Chuyện về Thái tử Shotoku",
+"Thái tử Shotoku, Hiến pháp 17 điều và chùa Horyuji."
+],
+"taika": [
+"Cải cách Taika",
+"Cuộc cải cách Taika năm 645 ở Nhật Bản."
+],
+"mamori": [
+"Ba ánh sáng bảo vệ tôi",
+"Tìm các vị thần và Phật đang bảo vệ bạn."
+],
+"daibutsu": [
+"Đại Phật Nara",
+"Nhiều người cùng xây tượng Đại Phật Nara (743–752)."
+],
+"murasaki": [
+"Chuyện về Murasaki Shikibu",
+"Tác giả Truyện Genji và cung đình thời Heian (khoảng năm 1008)."
+],
+"genji": [
+"Truyện Genji",
+"Tác phẩm kinh điển nghìn năm do 24 chú mèo diễn. 30 chương."
+],
+"kojiki1": [
+"Chuyện sinh ra đất nước (Kojiki tập 1)",
+"Từ cuốn sách cổ nhất Nhật Bản: các vị thần khuấy biển và đảo ra đời."
+],
+"umaredoshi": [
+"Thị trấn mèo năm bạn sinh ra",
+"Đi tàu mèo về thị trấn của năm bạn sinh ra."
+],
+"zense": [
+"Món đồ bỏ quên ở kiếp trước",
+"Mèo cho bạn biết nghề của bạn ở kiếp trước và thứ bạn để lại."
+],
+"uranai": [
+"Senbyojutsu: bói mèo",
+"Một trong 24 chú mèo đang chờ bạn. Bói theo ngày sinh."
+],
+"juni1": [
+"Mười hai chú mèo và quán trọ mèo yêu",
+"12 chú mèo trong quán trọ cũ đêm tuyết. Ai là mèo yêu?"
+],
+"tantei": [
+"Đội thám tử 6 chú mèo: Con cá tráp biến mất",
+"Con cá tráp lớn biến mất. Thủ phạm là một trong 6 chú mèo."
+],
+"eki": [
+"Nhà ga chỉ mở một ngày",
+"Nơi những lời chưa nói đến để lên tàu."
+],
+"hashi": [
+"Ba chú mèo ban ngày, ba chú ban đêm",
+"Thiệp hai người cùng làm: bạn xây nửa cây cầu, người kia xây nửa còn lại."
+],
+"bijutsukan": [
+"Bảo tàng đêm và 6 chú mèo không được cử động",
+"Soi đèn pin trong bảo tàng tối. Có ai đó giả làm tượng."
+],
+"uragawa": [
+"Đang chuẩn bị ở mặt sau tấm thiệp",
+"Lật góc màn hình và giúp các chú mèo gom chữ."
+],
+"thanks": [
+"Thiệp cảm ơn của mèo",
+"Vận hành nhà máy mèo để gửi thư cảm ơn."
+],
+"tegami": [
+"Lá thư không đến nơi",
+"Sáu chú mèo đưa lá thư cũ không đọc được địa chỉ trong đêm tuyết."
+],
+"nidomiru": [
+"Hãy xem hai lần",
+"Lần đầu là trò đùa. Lần thứ hai…"
+],
+"okurimono": [
+"Món quà quá lớn",
+"Mừng sinh nhật, em bé chào đời, khai trương, nhà mới. Hộp trong hộp, cuối cùng là hoa."
+],
+"kinen": [
+"Bức ảnh kỷ niệm toàn lỗi",
+"Mừng đám cưới, tốt nghiệp. Lần chụp nào cũng hỏng."
+],
+"naisho": [
+"Bí mật của 6 chú mèo",
+"Sáu chú mèo đang lén chuẩn bị… tiệc sinh nhật của bạn."
+],
+"candle": [
+"Ngọn nến không tắt",
+"Thổi mãi mà không tắt. Thiệp sinh nhật."
+],
+"bwaltz": [
+"Vũ hội hộp nhạc",
+"Lên dây cót và tham gia vũ hội của mèo, gấu và chó. Thiệp sinh nhật."
+],
+"birthday": [
+"Tiệc sinh nhật bí mật",
+"Thổi tắt nến, mèo, gấu và chó cùng tụ họp."
+],
+"xmas": [
+"Thiệp Giáng sinh của mèo",
+"Chạm vào ngôi sao, Giáng sinh của các chú mèo bắt đầu."
+],
+"kuma": [
+"Thiệp Giáng sinh của gấu con",
+"Đèn Giáng sinh bừng sáng ở thị trấn gấu con."
+]
+}
+}
