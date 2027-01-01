@@ -79,5 +79,6 @@ html[data-y=k] #oshie p,html[data-y=k] #oshie li,html:lang(zh) #oshie p,html:lan
 #shoend{text-align:center}#sN{margin:0;font:500 17px/1.5 "NK Kiwi",sans-serif;color:var(--ai)}#maku{position:fixed;inset:0;background:#0a0606;opacity:0;pointer-events:none;z-index:6}
 .mkd{display:grid;grid-template-columns:1fr auto;gap:7px}#mkL .mkg{background:#fff;border:2px solid var(--shu);color:var(--shu);padding:4px 12px;font-size:15px;text-align:center}#mkL .mk1{word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
 #shoend h2,#mokuji h2{word-break:keep-all;text-wrap:balance}#oL li{margin:8px 0}#oCall{font-size:15px}
-
-/* 家じまい123：指の動きを、引く向きに合わせる */#ring.drag.up svg{animation-name:hiku-up}#ring.drag.down svg{animation-name:hiku-down}#ring.drag.left svg{animation-name:hiku-left}@keyframes hiku-up{0%{transform:translate(4px,22px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(4px,-46px);opacity:0}}@keyframes hiku-down{0%{transform:translate(4px,-22px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(4px,46px);opacity:0}}@keyframes hiku-left{0%{transform:translate(22px,4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(-46px,4px);opacity:0}}
+#ring.drag.left svg{animation-name:hiku-left}@keyframes hiku-left{0%{transform:translate(46px,4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(-46px,4px);opacity:0}}
+#ring.drag.up svg{animation-name:hiku-up}@keyframes hiku-up{0%{transform:translate(6px,46px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(6px,-46px);opacity:0}}
+#ring.drag.down svg{animation-name:hiku-down}@keyframes hiku-down{0%{transform:translate(6px,-46px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(6px,46px);opacity:0}}
