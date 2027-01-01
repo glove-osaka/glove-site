@@ -171,6 +171,15 @@ CARDS = [
  dict(id='ehon20', ln=('ロング', '13の言葉で読める'), href='../neko-ehon-20/', make='../neko-ehon-20/#make', img='ehon20', name='ねこの動くえほん 第20話『ゆきの もりの、おおきな てぶくろ』', kind='itsudemo', tag='冬・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='雪の森に落ちた大きな手ぶくろへ、みんなが「どうぞ」と集まるお話。てぶくろ、火の鳥、ラプンツェルが、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
       facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon21', ln=('ロング', '13の言葉で読める'), href='../neko-ehon-21/', make='../neko-ehon-21/#make', img='ehon21', name='ねこの動くえほん 第21話『ジャングルの ききみみずきん』', kind='itsudemo', tag='なかなおり・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='動物の声が聞こえるずきんで、ジャングルのけんかのわけを聞いて回るお話。ききみみずきん、ジャングル・ブック、クモのアナンシが、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon22', ln=('ロング', '13の言葉で読める'), href='../neko-ehon-22/', make='../neko-ehon-22/#make', img='ehon22', name='ねこの動くえほん 第22話『いしに ささった つるぎ』', kind='itsudemo', tag='ゆうき・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='だれにも抜けない剣に、お城の町のねこたちがいどむお話。アーサー王の剣、金太郎、アラジンと魔法のランプが、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
+ dict(id='ehon23', ln=('ロング', '13の言葉で読める'), href='../neko-ehon-23/', make='../neko-ehon-23/#make', img='ehon23', name='ねこの動くえほん 第23話『よなかの おもちゃやさん』', kind='itsudemo', tag='クリスマス・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='真夜中のおもちゃ屋で、古いおもちゃと新しいおもちゃが出会うお話。くるみ割り人形、すずの兵隊、ざしきわらしが、ひとつになった飛び出す絵本です。ひらがなと漢字入りを選べ、13の言葉で読めます。',
+      facts=['さわると動く', 'ひらがな・漢字入り', 'ミニゲーム付き']),
  dict(id='himiko', ln=('ロング', '全10章・ゲーム10本'), href='../neko-himiko/', make='../neko-himiko/#make', img='himiko', name='ひみこ ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、さわって読む歴史絵本。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全10章・ゲーム10本）。ひらがなだけ・漢字入りを選べます。',
       facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
@@ -179,6 +188,9 @@ CARDS = [
       facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
  dict(id='hangul', ln=('ロング', '全10章・ゲーム10本'), href='../neko-hangul/', make='../neko-hangul/#make', img='hangul', name='ハングル ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、誰でも読める文字「ハングル」を作った王様の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全10章・ゲーム10本）。ひらがなだけ・漢字入りを選べます。',
+      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
+ dict(id='london', ln=('ロング', '全6章・ゲーム6本'), href='../neko-london/', make='../neko-london/#make', img='london', name='ロンドン大火 ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='劇団猫まみれの24匹の猫が演じる、1666年にロンドンの町を焼いた大きな火事の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全6章・ゲーム6本）。ひらがなだけ・漢字入りを選べます。',
       facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
  dict(id='zense', ln=('ミドル', ''), href='../neko-zense/', make='../neko-zense/#make', img='zense', name='前世の、忘れもの', kind='itsudemo', tag='前世の仕事・いつでも', s=None, e=None, bp='調べる', bs='送る',
       desc='生年月日と3つの質問に答えると、猫が前世の仕事と忘れものを届けてくれます。昔の日本に本当にあった24の仕事が登場。家族や友だちとの「ふたりの前世」も調べられます。',
@@ -354,10 +366,10 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('nazo', '謎解き', '受け取った人が、謎を解いて言葉にたどり着く。', '🔍', '#E7EAF6', '#2E3A7A', '受け取った人が謎を解きながら進むカードです。じっくり遊べるものが多いので、時間のある時にどうぞ。'),
     ('jibun', '占い・自分探し', '生まれた日や苗字、前世から、自分を知る。', '🔮', '#F2E6F4', '#6A2C78', '生まれた日や苗字、前世から、自分のことが分かるカードです。ひとりで楽しめて、家族や友だちとくらべることもできます。'),
     ('ehon', '絵本', 'さわると動く、飛び出す絵本。13の言葉で読める。', '📖', '#FFF1DE', '#8A4B00', 'さわると動く、飛び出す絵本です。昔話や童話をもとにしたお話で、ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
-    ('manabu', '楽しく勉強', '遊んでいる気分のまま、勉強ができる。クイズとゲーム付き。', '✏', '#E5F3E8', '#1F6234', '遊んでいる気分のまま、楽しく勉強ができる作品です。お話のあとの3問のクイズと楽しいゲームで、覚えたことを確かめられます。今は社会（歴史）の『ひみこ ものがたり』『しこうてい ものがたり』『ハングル ものがたり』があります。'),
+    ('manabu', '楽しく勉強', '遊んでいる気分のまま、勉強ができる。クイズとゲーム付き。', '✏', '#E5F3E8', '#1F6234', '遊んでいる気分のまま、楽しく勉強ができる作品です。お話のあとの3問のクイズと楽しいゲームで、覚えたことを確かめられます。今は社会（歴史）の『ひみこ ものがたり』『しこうてい ものがたり』『ハングル ものがたり』『ロンドン大火 ものがたり』があります。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense'] + ['ehon%d' % n for n in range(1, 21)] + ['himiko', 'shikotei', 'hangul'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense'] + ['ehon%d' % n for n in range(1, 24)] + ['himiko', 'shikotei', 'hangul', 'london'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -368,7 +380,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense']}, **{'ehon%d' % n: 'ehon' for n in range(1, 21)}, himiko='manabu', shikotei='manabu', hangul='manabu')
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense']}, **{'ehon%d' % n: 'ehon' for n in range(1, 24)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu')
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}

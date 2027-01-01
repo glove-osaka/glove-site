@@ -1,0 +1,26 @@
+/* ゲーム『れっしゃ つなぎ』：ゆびの ほうへ きかんしゃを はしらせ、かしゃを つないで えきへ とどける */
+'use strict';
+{
+const T=THREE,{clamp,rnd,mix}=NK,S=Math.sin,Co=Math.cos,PI=Math.PI,XX=1.62,Z0=1.35,Z1=4.35,GP=.50;let hx,hz,an,tg,PT,L,IT,EK,kn,bu,t1,ho;
+const keep=o=>{o.traverse(q=>q.userData.keep=1);return o};
+const waku=()=>{/* おちて いる かしゃの 場所：きかんしゃと 駅から はなす */for(let k=0;k<30;k++){const x=rnd(-XX+.1,XX-.1),z=rnd(Z0+.1,Z1-.1);if(Math.hypot(x-hx,z-hz)<.9||Math.hypot(x-EK.position.x,z-EK.position.z)<.85||IT.some(q=>Math.hypot(x-q.position.x,z-q.position.z)<.7))continue;return[x,z]}return[rnd(-1,1),rnd(2,3.6)]};
+const oku=()=>{const g=NK.B.kasha(kn++),[x,z]=waku();g.position.set(x,0,z);g.rotation.y=rnd(6);g.k=0;g.scale.setScalar(.01);NK.B.G.add(g);IT.push(g)};
+const eki=()=>{const g=new T.Group(),me=NK.me;me(new T.CylinderGeometry(.46,.50,.07,30),'#f0c95a',g,0,.035,0);me(new T.CylinderGeometry(.38,.38,.08,30),'#fff6e0',g,0,.045,0);for(const e of[-1,1])me(new T.CylinderGeometry(.03,.03,.62,10),'#8a5a34',g,e*.36,.35,-.24);const r=me(new T.ConeGeometry(.56,.26,4),'#e0463a',g,0,.76,-.24);r.rotation.y=PI/4;r.scale.z=.62;NK.FD.tama(.06,'#f0c95a',1,g).position.set(0,.92,-.24);return keep(g)};
+const at=d=>{/* 通った道を、後ろへ d だけ もどった 場所 */let a=PT[0],s=0;for(let i=1;i<PT.length;i++){const b=PT[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(s+l>=d){const u=(d-s)/(l||1);return[mix(a[0],b[0],u),mix(a[1],b[1],u),Math.atan2(-(a[1]-b[1]),a[0]-b[0])]}s+=l;a=b}return[a[0],a[1],0]};
+NK.gameS=()=>({hx,hz,L,IT,EK,to:(x,z)=>{tg=[x,z]}});
+const HC2=['#ffe27a','#fff','#ffb0d0'];
+NK.game=()=>NK.GM({sp:'senroG',shot:{x:0,y:.35,z:2.9,w:4.3,h:4.6,pitch:.86,yaw:0},time:50,music:'resha',guide:'ゆびの ほうへ、きかんしゃが はしるよ。\nかしゃを つないで、あかい やねの\nえきへ とどけよう！',
+ dan:[[0,'みならい しゃしょう','たくさん つないでから えきへ！'],[30,'おもちゃの うんてんし','あんぜん うんてん！'],[70,'めいきかんし','ながい れっしゃだ！'],[120,'とっきゅう しゃしょう','ていこくどおり！'],[180,'でんせつの てつどうおう','おみせじゅうが はくしゅ！']],
+ init(g){kn=0;bu=0;t1=0;ho=0;hx=-1.0;hz=3.4;an=0;tg=[1.0,3.4];PT=[];for(let i=0;i<60;i++)PT.push([hx-i*.06,hz]);IT=[];L=[];EK=eki();EK.position.set(.95,0,1.75);NK.B.G.add(EK);const k=this.K=keep(NK.B.kikan());NK.B.G.add(k);for(let i=0;i<4;i++)oku();const c=g.put('chatora',hx,hz,PI/2,.34,.30);c.nuke=1;c.blob.visible=false;c.face('happy');this.step(0,g)},
+ drag(x,y,m,g){if(m<2){const r=NK.project(new T.Vector3(0,.2,Z0)),q=NK.project(new T.Vector3(0,.2,Z1)),z=clamp((y-r.y)/(q.y-r.y),0,1);/* 奥ほど せまく見えるので、その 奥行きで 横を はかる */const zz=mix(Z0,Z1,z),a=NK.project(new T.Vector3(-1,.2,zz)).x,b=NK.project(new T.Vector3(1,.2,zz)).x;tg=[clamp((x-a)/(b-a)*2-1,-XX,XX),zz]}},
+ key(k,g){const d={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,-.5],ArrowDown:[0,.5]}[k];if(!d)return false;tg=[clamp(hx+d[0]*2,-XX,XX),clamp(hz+d[1]*2,Z0,Z1)];return true},
+ step(dt,g){dt=Math.min(dt,.05);t1+=dt;const c=NK.cats.chatora,dx=tg[0]-hx,dz=tg[1]-hz,ds=Math.hypot(dx,dz);/* 指に ついたら、ゆるく まわりつづける */const want=ds>.22?Math.atan2(-dz,dx):an+1.2;let da=((want-an+PI)%(2*PI)+2*PI)%(2*PI)-PI;an+=clamp(da,-3.6*dt,3.6*dt);const sp=1.25+Math.min(.45,t1*.01);let nx=hx+Co(an)*sp*dt,nz=hz-S(an)*sp*dt;if(nx<-XX-.05||nx>XX+.05||nz<Z0-.1||nz>Z1+.05){nx=clamp(nx,-XX-.05,XX+.05);nz=clamp(nz,Z0-.1,Z1+.05)}hx=nx;hz=nz;if(Math.hypot(PT[0][0]-hx,PT[0][1]-hz)>.03){PT.unshift([hx,hz]);if(PT.length>900)PT.length=900}
+  const K=this.K;K.position.set(hx,0,hz);K.rotation.y=an;const e=an;c.root.position.set(hx-Co(e)*.20,.50,hz+S(e)*.20);c.root.rotation.y=e+PI/2;
+  L.forEach((q,i)=>{q.d+=((i+1)*GP+.04-q.d)*Math.min(1,dt*7);const[x,z,a]=at(q.d);if(q.o===undefined)q.o=[q.position.x-x,q.position.z-z,1];q.o[2]=Math.max(0,q.o[2]-dt*3.2);const w=q.o[2]*q.o[2]*(3-2*q.o[2]);q.position.set(x+q.o[0]*w,0,z+q.o[1]*w);let r=((a-q.rotation.y+PI)%(2*PI)+2*PI)%(2*PI)-PI;q.rotation.y+=r*Math.min(1,dt*(q.o[2]>0?6:14))});
+  for(const q of IT){q.k=Math.min(1,q.k+dt*3);q.scale.setScalar(Math.max(.01,q.k));q.position.y=.04*Math.abs(S(NK.time*3+q.position.x*2))}
+  IT=IT.filter(q=>{if(q.k>.6&&Math.hypot(q.position.x-hx,q.position.z-hz)<.42){q.position.y=0;q.d=Math.max(.3,(L.length)*GP+.2);L.push(q);const v=g.yoshi(1);g.pop(hx,.7,hz,'+'+v,v>2?'big':'');NK.audio.sfx('koto',L.length);NK.H.burst(hx,.4,hz,7,HC2,1);return false}return true});while(IT.length<4)oku();
+  bu=Math.max(0,bu-dt);if(!bu)for(let i=4;i<L.length;i++)if(Math.hypot(L[i].position.x-hx,L[i].position.z-hz)<.26){/* 自分の れっしゃに ごっつん：うしろの 二両が はずれる */bu=1.4;g.ren=0;NK.audio.sfx('boing');NK.cam.shake=.008;L.splice(Math.max(0,L.length-2)).forEach(q=>this.kesu(q));break}
+  if(L.length&&Math.hypot(EK.position.x-hx,EK.position.z-hz)<.55&&!ho){ho=1;const n=L.length,v=n*2+(n>=4?n*2:0);g.ten+=v;g.pop(EK.position.x,1.1,EK.position.z,'+'+v,'big');NK.audio.sfx('chime');NK.audio.sfx('whistle');NK.H.burst(EK.position.x,.7,EK.position.z,14+n*4,HC2,2);L.splice(0).forEach((q,i)=>NK.wait(i*.05).then(()=>this.kesu(q)));NK.wait(.7).then(()=>{const p=EK.position,A=[[.95,1.75],[-.95,1.75],[-.95,3.6],[.95,3.6]].filter(a=>Math.hypot(a[0]-hx,a[1]-hz)>1.5&&!IT.some(q=>Math.hypot(a[0]-q.position.x,a[1]-q.position.z)<.7));const n=A.length?A[Math.floor(rnd(A.length))]:[p.x,p.z];NK.tween(.25,v=>EK.scale.setScalar(Math.max(.01,1-v))).then(()=>{p.x=n[0];p.z=n[1];NK.tween(.3,v=>EK.scale.setScalar(Math.max(.01,v)),'back').then(()=>{ho=0})})})}},
+ kesu(q){NK.tween(.35,v=>{q.scale.setScalar(Math.max(.01,1-v));q.position.y=.5*v}).then(()=>NK.B.G.remove(q))},
+ end(){}});
+}
