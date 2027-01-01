@@ -579,6 +579,7 @@ def build_hub():
     h = hero('大切な人に、気持ちを届けるカード', '猫やクマが動くカード、謎解き、占い、動く絵本、楽しく勉強できる作品。どなたでも無料で、名前とメッセージを入れて送れます。「種類」か「シリーズ」から選んでください。', [('無料で使えるカード', None)], 1)
     body = ('<section class="sec cd-sec" id="cards"><div class="wrap">'
             '<div class="hb-sec"><div class="sec-h"><h2>種類で選ぶ</h2><p>何を送りたいか、何をして遊びたいかで選べます。</p></div>' + mid_tiles('') + '</div>'
+            '<div class="hb-sec"><div class="sec-h"><h2>特集から選ぶ</h2></div><nav class="n6j">' + ''.join('<a class="jump" href="%s/">%s</a>' % (t['k'], E(t['name'])) for t in TOKU) + '</nav></div>'
             '<div class="hb-sec"><div class="sec-h"><h2>シリーズで選ぶ</h2><p>出てくる動物や、絵の感じで選べます。</p></div>' + ser_tiles('') + '</div></div></section>')
     seas = [c for c in CARDS if c['s']]
     now = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>今の季節のおすすめ</h2><p>今の時期に送りやすいカードです。</p></div><ul class="fcl" id="hb-now">'
@@ -629,11 +630,78 @@ def build_redirect(old, new):
          '<script>location.replace("../%s/"+location.hash)</script></head><body><p><a href="../%s/">新しいページへ移動しました</a></p></body></html>') % (new, new, new, new)
     os.makedirs('cards/' + old, exist_ok=True); open('cards/%s/index.html' % old, 'w', encoding='utf-8').write(s)
 
+
+# ── 特集ページ（検索で探す人向けの入口） ──
+import re as _re
+TOKU = [
+ dict(k='nengajo', name='無料で送れる、動く年賀状', img='kaiun',
+  title='無料で送れる動く年賀状・寒中見舞い（LINEで送れる）｜家じまい123',
+  desc='登録なし・無料で使える、猫や羊が動く年賀状と新年のごあいさつカードの一覧です。名前とひと言を入れて、LINEやメールで送れます。年賀状を出しそびれた相手や、寒中見舞いにも。',
+  lead='登録なし・無料。名前とひと言を入れて、LINEで送るだけ。出しそびれた相手への新年のあいさつや、寒中見舞いにも使えます。',
+  body=['紙の年賀状を出さなくなった方でも、新年のごあいさつは届けたいものです。ここにある動くカードは、スマホだけで作れて、LINEやメールでそのまま送れます。',
+        '宛名を入れずに「みんなに送る」を選べば、同じカードを何人にでも送れます。受け取った人は、開くだけで猫や羊が動き出します。',
+        '1月7日を過ぎたら寒中見舞い（立春の前日まで）として送るのが一般的です。カードのひと言を「寒中お見舞い申し上げます」に変えて使ってください。'],
+  pick=lambda c: c['kind'] == 'nenmatsu' or '年賀' in c['name'],
+  faq=[('本当に無料ですか？', 'はい。登録もログインも要らず、何通送っても無料です。'),
+       ('相手の名前を入れないと送れませんか？', '入れなくても送れます。「みんなに送る」を選ぶと、誰に送っても失礼のない文になります。'),
+       ('1月7日を過ぎても使えますか？', 'はい。寒中見舞いとして、ひと言を書き換えて使えます。')]),
+ dict(k='shindan', name='無料の性格診断・猫占い', img='torisetsu',
+  title='無料の性格診断・猫占い（生年月日・苗字・前世・守り神）｜家じまい123',
+  desc='登録なし・無料で遊べる、猫の性格診断と占いの一覧です。あなたは何猫？　生まれた日の猫占い、苗字のふしぎ、前世の仕事、守ってくれる神様と仏様まで。結果は友だちと比べられます。',
+  lead='あなたは何猫？　生年月日・苗字・いまの気持ちから、6匹の猫が調べてくれます。登録なし・無料。結果は友だちや家族と比べられます。',
+  body=['ここにある診断と占いは、どれも登録なし・無料で、スマホだけで遊べます。質問に答えるだけで、数分で結果が出ます。',
+        '結果は「わたし、サビケンだった」「イズモ・フドウ・テンジン」のように短い言葉で言い合えるのが特長です。友だちや家族にリンクを送ると、相性や重なりも分かります。',
+        '占いや診断は楽しみのためのものです。大事なことを決める時は、結果だけで決めないようにしてください。'],
+  pick=lambda c: mid_of(c['id']) == 'jibun',
+  faq=[('何歳から遊べますか？', '文字が読めれば遊べます。漢字が難しい時は、おうちの方と一緒にどうぞ。'),
+       ('どれくらい時間がかかりますか？', 'どれも数分から10分ほどです。かんたんな方を選べば、もっと短く終わるものもあります。'),
+       ('友だちと比べるには？', '結果の画面の「送る」ボタンからLINEで送ると、相手も遊んだ時に、ふたりの相性や重なりが出ます。')]),
+ dict(k='rekishi', name='子どもと楽しむ、猫の歴史絵本', img='himiko',
+  title='無料で読める子ども向け歴史絵本（クイズ・ゲーム付き）｜家じまい123',
+  desc='卑弥呼、聖徳太子、大化の改新、奈良の大仏、始皇帝、ハングル、ロンドン大火。24匹の猫が演じる、さわって読む歴史絵本です。各章の最後に3問のクイズとゲーム付き。登録なし・無料。',
+  lead='24匹の猫の劇団「猫まみれ」が演じる、さわって読む歴史絵本です。どの章も最後に3問のクイズと楽しいゲーム。遊んでいる気分のまま、歴史の勉強ができます。',
+  body=['ひらがなだけ・漢字入りを選べるので、小学校低学年から大人まで楽しめます。章ごとに区切られているので、1日1章ずつ読むこともできます。',
+        'クイズは、その章で出てきた人物やできごとから出ます。まちがえても、正しい答えと「ほんとうの歴史」の説明が出るので、復習になります。',
+        'おうちでの学習、学童や放課後の時間、おじいちゃん・おばあちゃんとの会話のきっかけにも。登録なし・無料で、何度でも読めます。'],
+  pick=lambda c: mid_of(c['id']) == 'manabu',
+  faq=[('何年生向けですか？', 'ひらがなだけにすれば小学校低学年から読めます。漢字入りにすると、高学年から大人向けの文になります。'),
+       ('授業や学童で使ってもいいですか？', 'はい、無料でお使いいただけます。画面を大きく映して、みんなでクイズに答えるのもおすすめです。'),
+       ('どの順番で読めばいいですか？', '時代の順なら、卑弥呼 → 聖徳太子 → 大化の改新 → 奈良の大仏です。始皇帝・ハングル・ロンドン大火は外国の歴史です。')]),
+ dict(k='gyoji', name='節分・バレンタイン・ひな祭り・母の日のカード', img='mamemaki',
+  title='節分・バレンタイン・ひな祭り・母の日に送れる無料カード｜家じまい123',
+  desc='節分の豆まき、バレンタイン、ひな祭り、母の日に送れる、6匹の猫が動く無料のカードです。名前とひと言を入れて、LINEやメールで送れます。登録なし。',
+  lead='季節の行事に合わせて、6匹の猫が動くカードを送れます。節分の豆まき、バレンタイン、ひな祭り、母の日。登録なし・無料。',
+  body=['行事の日は、ふだん連絡しない相手にも声をかけやすい日です。カードなら、照れくさいひと言も気軽に送れます。',
+        '節分は2月3日ごろ、バレンタインは2月14日、ひな祭りは3月3日、母の日は5月の第2日曜日です。少し前に送っておくと、当日の話題になります。',
+        '名前を入れずに「みんなに送る」を選べば、家族や友だちのグループにもそのまま送れます。'],
+  pick=lambda c: c['id'] in ('mamemaki', 'choco', 'hina', 'haha'),
+  faq=[('行事の日を過ぎても送れますか？', 'はい。カードはいつでも使えます。'),
+       ('グループLINEに送れますか？', 'はい。「みんなに送る」を選ぶと、グループに送っても自然な文になります。')]),
+]
+
+def build_toku(t):
+    L = [c for c in CARDS if t['pick'](c)]
+    url = U + t['k'] + '/'
+    s = shell('cards/%s/' % t['k'], t['title'], t['desc'], 'https://iejimai123.jp/cards/img/%s.jpg' % BY[t['img']]['img'], t['name'], 2)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t['faq']]}
+    il = {"@context": "https://schema.org", "@type": "ItemList", "name": t['name'], "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": c['name'], "url": 'https://iejimai123.jp/' + c['href'].replace('../', '')} for i, c in enumerate(L)]}
+    s = s.replace('</head>', '<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>\n</head>' % (json.dumps(faq_ld, ensure_ascii=False), json.dumps(il, ensure_ascii=False)), 1)
+    h = hero(t['name'], t['lead'], [('無料で使えるカード', '../'), (t['name'], None)], 2)
+    body = ('<section class="sec cd-sec" id="cards"><div class="wrap"><div class="cd-intro" style="max-width:820px;margin:0 0 26px">' + ''.join('<p>%s</p>' % E(x) for x in t['body']) + '</div>'
+            '<h2 class="ct-h3">%s<small>%d作</small></h2><ul class="fcl">' % (E(t['name']), len(L)) + ''.join(li2(c, '../') for c in L) + '</ul>'
+            '<p class="sel-h" style="margin-top:30px">ほかの特集</p><nav class="n6j">' + ''.join('<a class="jump" href="../%s/">%s</a>' % (o['k'], E(o['name'])) for o in TOKU if o['k'] != t['k']) + '</nav>'
+            + nav2(None, '../') + '</div></section>')
+    faq = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>よくある質問</h2></div><div class="faq-list">'
+           + ''.join('<details class="blk"><summary><h3 style="font-size:1.05rem;margin:0;display:inline">%s</h3></summary><div class="blk-b"><p>%s</p></div></details>' % (E(q), E(a)) for q, a in t['faq']) + '</div></div></section>')
+    main = '<main id="main">' + h + CSS + SUBCSS + SUBCSS2 + body + faq + share_block(url, t['name'] + '（無料）') + bridge('../../') + PAGEJS + '</main>'
+    write('cards/%s/index.html' % t['k'], s, main)
+
 def build_all():
     build_hub()
     for k, *_ in SER: build_series(k)
     for k, *_ in MID: build_mid(k)
     build_redirect('asobu', 'nazo')
+    for t in TOKU: build_toku(t)
 
 if __name__ == '__main__':
     build_all(); print('cards: hub + %d series + %d mid + 1 redirect' % (len(SER), len(MID)))
