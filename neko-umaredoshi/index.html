@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>生まれた年の、猫の町　生まれた年の暮らしと出来事を見る</title>
+<meta name="description" content="生まれた年を選ぶと、猫の電車でその年の町へ。1926年から2026年まで、はやった物、流行語、歌、映画、値段、大きな出来事を、6匹の猫が案内する無料の作品。親や友だちの年と、光の道でつなげます。ゲームつき。登録なし。">
+<link rel="canonical" href="https://iejimai123.jp/neko-umaredoshi/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/neko-umaredoshi/">
+<meta property="og:title" content="生まれた年の、猫の町">
+<meta property="og:description" content="あなたが生まれた年は、どんな町でしたか？　猫の電車で、会いに行けます（6匹の猫シリーズ）">
+<meta property="og:image" content="https://iejimai123.jp/neko-umaredoshi/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="生まれた年を選ぶと、猫の電車でその年の町へ行く作品。1926年から2026年まで、町角と都心の景色、はやった物、流行語、値段、生まれた人の数、大きな出来事を、6匹の猫が見せる。親や友だちの年と光の道でつなぐ場面、LINEで送る画面、古い順に並べるゲーム付き。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0a0c18">
+<link rel="stylesheet" href="css/machi.css"><link rel="stylesheet" href="css/card.css"></head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="生まれた年の、猫の町。画面を押すと進みます。"></canvas>
+<header id="title" hidden><p>6匹の猫シリーズ</p><h1>生まれた年の、<br>猫の町</h1></header>
+<div id="nen" hidden role="status" aria-live="polite"><b></b><span></span></div>
+<div id="akari" hidden aria-hidden="true"></div>
+<div id="cap" role="status" aria-live="polite"></div>
+<div id="bub" role="status" aria-live="polite"><b></b></div>
+<div id="ring" aria-hidden="true"><i></i><i></i></div>
+<div id="fade" class="on" aria-hidden="true"></div>
+<section id="era" hidden aria-label="年をえらぶ"><h2>生まれた年は？</h2><div class="yr"><button id="ym" type="button" aria-label="1年 前へ">◀</button><p><b id="yg"></b><span id="ys"></span></p><button id="yp" type="button" aria-label="1年 あとへ">▶</button></div><input id="yr" type="range" min="1926" max="2026" step="1" value="1958" aria-label="生まれた年"><div class="ds" id="yd"></div><button id="ygo" type="button" class="pri">この年まで、おねがいします</button></section>
+<section id="fuda" hidden role="status"></section>
+<section id="machi" hidden aria-label="その年の町"><div class="tb"><button id="bm" type="button" aria-pressed="true">名所</button><button id="bk" type="button" aria-pressed="false">町角</button><button id="bt" type="button" aria-pressed="false">都心</button></div><div id="tabs" role="tablist"></div><div id="naka"></div><div class="yr2"><button id="zm" type="button">◀ 前の年</button><button id="zy" type="button">ほかの年へ</button><button id="zp" type="button">次の年 ▶</button><button id="hiro" type="button" aria-label="札を ひろげる" aria-expanded="false">▲</button></div></section>
+<nav id="modoru" hidden aria-label="出来事の場所"><button id="mz" type="button" aria-label="ひとつ前の 出来事">◀</button><button id="mm" type="button" class="pri">町に もどる</button><button id="mt" type="button" aria-label="つぎの 出来事">▶</button></nav>
+<button id="tobasu" type="button" hidden>早く着く ▶▶</button>
+<section id="omoi" hidden role="dialog" aria-label="思い出帳"><div><h3>思い出帳</h3><p id="omn"></p><div id="omg"></div><button id="omx" type="button" class="pri">とじる</button></div></section>
+<button id="gm" type="button" hidden>あそぶ・送る</button><p id="sst" role="status"></p>
+<section id="oo" hidden role="dialog" aria-label="はやった物"><div><img id="ooi" alt=""><h3 id="oon"></h3><p id="ooy"></p><p id="ood"></p><button id="oox" type="button" class="pri">とじる</button></div></section>
+<section id="nara" hidden aria-label="ゲーム どっちが先？"><div class="nh"><p><span id="nt"></span><b id="ns"></b></p><h2 id="nq"></h2></div><div id="nf"></div><div class="nb"><button id="nr" type="button">えらび直す</button><button id="nx" type="button" class="pri" hidden>つぎへ</button><button id="ne" type="button">やめる</button></div></section>
+<section id="owari" hidden aria-label="ゲームの結果"><div><p>あなたは……</p><h2 id="od"></h2><p class="oh"><b id="ot"></b>点</p><p id="ob"></p><button id="ok" type="button" class="pri mi2">結果を 共有する</button><button id="om" type="button" class="pri">もう一度</button><button id="oa" type="button">町に もどる</button></div></section>
+<section id="letter" hidden aria-label="手紙"><div id="pbox" tabindex="0"><div id="paper"></div></div><button id="lgo" type="button" class="pri">つづきを見る</button></section>
+<section id="menu" hidden role="dialog" aria-label="あそぶ・送る"><div><h3>つぎは、何をする？</h3><button id="m1" type="button" class="pri">ふたつの年を つなぐ<small>親や友だちの年と、光の道で</small></button><button id="m7" type="button" class="pri mi3">この年から、いまへ<small>変わっていく 日本の景色を見る</small></button><div class="hiro2"><p>この作品を、だれかにも</p><button id="m2" type="button" class="pri mi2">文章をつけて 送る<small>LINE・メール</small></button><button id="m6" type="button" class="pri mi4 shk">この作品を 紹介する<small>いろいろな所へ</small></button></div><button id="m3" type="button">ゲーム『どっちが先？』</button><button id="m4" type="button">思い出帳</button><button id="m5" type="button" hidden>とどいた手紙を もう一度</button><button id="mx" type="button">この町を 歩く</button></div></section>
+<section id="futari" hidden role="dialog" aria-label="ふたつの年を つなぐ"><div><h3>だれの年と つなぐ？</h3><p id="fu1"></p><label for="fun">お名前<em>なくても大丈夫</em></label><input id="fun" maxlength="12" autocomplete="off" placeholder="例：お母さん"><label for="fur">生まれた年</label><div class="yr"><button id="fum" type="button" aria-label="1年 前へ">◀</button><p><b id="fug"></b><span id="fus"></span></p><button id="fup" type="button" aria-label="1年 あとへ">▶</button></div><input id="fur" type="range" min="1926" max="2026" step="1"><button id="fug2" type="button" class="pri">光の道を つなぐ</button><button id="fux" type="button">やめる</button><p class="cc">入れた内容は、このスマホの中だけで使います。</p></div></section>
+<div id="nira" hidden aria-hidden="true"><p><b></b><span></span></p><p><b></b><span></span></p></div>
+<section id="kura" hidden role="dialog" aria-label="ふたつの年を くらべる"><div><h3 id="kut"></h3><p id="kus"></p><div id="kub"></div><button id="ku1" type="button" class="pri mi2">だれかに、すすめる</button><button id="ku2" type="button">ほかの年と つなぐ</button><button id="ku3" type="button">町に もどる</button></div></section>
+<form id="form" hidden novalidate>
+  <div class="fw">
+    <div class="fh"><h2>だれかに、すすめる</h2><button id="fx" type="button" aria-label="閉じる">閉じる</button></div>
+    <p class="fi">相手の方も、自分の生まれた年へ行けます。<br>町に着いたあと、猫があなたの文章を届けます。</p>
+    <h3 class="fn" id="tl"><i>1</i>どんな気持ちで送りますか</h3><div id="wd" role="radiogroup" aria-label="送り方"><button id="wd1" type="button" role="radio">ひとりに送る</button><button id="wd2" type="button" role="radio">みんなに送る</button></div><p id="minna" hidden>同じおさそいを、何人にも送れます。<br>どなたが読んでも失礼のない、ていねいな文章です。</p><div id="types" role="radiogroup" aria-labelledby="tl"></div>
+    <h3 class="fn"><i>2</i>お名前<em id="namaeE">なくても送れます</em></h3>
+    <div class="nm" id="aite"><div><label for="fr">相手のお名前</label><input id="fr" maxlength="20" autocomplete="off" placeholder="なければ「あなた」"></div><div class="yb"><label for="fh">呼び方</label><select id="fh"><option value="0">さん</option><option value="1">様</option><option value="2">ちゃん</option><option value="3">くん</option><option value="4">そのまま</option></select></div></div>
+    <label for="fs">あなたのお名前</label><input id="fs" maxlength="20" autocomplete="off" placeholder="なければ「ないしょ」"><p id="fse" role="status"></p>
+    <h3 class="fn"><i>3</i>最後に出る文章</h3>
+    <div id="md" role="radiogroup" aria-label="文章の作り方"><button id="md1" type="button" role="radio">おまかせの文章</button><button id="md2" type="button" role="radio">自分で書く</button></div>
+    <p id="tei">定型文です。このまま送れます。直しても送れます。</p><div id="bbox"><div class="bk"><p id="bh"></p><p id="bbt"></p></div><div class="tm"><button id="bka" type="button" class="sub">ほかの文章にする</button><button id="bnao" type="button" class="sub">文章を直して送る</button></div></div>
+    <div id="jbox" hidden><label for="fm">自由に書いてください<em id="cnt"></em></label><textarea id="fm" rows="10" maxlength="300"></textarea></div>
+    <label for="fa">ひとこと書きたす<em>なくても送れます</em><em id="cna"></em></label><textarea id="fa" rows="3" maxlength="300" placeholder="例：今度の休みに、会いに行くね。"></textarea>
+    <label id="nekoB" class="ck"><input type="checkbox" id="neko1"><span>わたしの生まれ年も 送る<small>相手の画面で、ふたりの町が 光の道でつながります。生まれ年は、リンクを知っている人に見られます</small></span></label><div id="nyb" hidden><label for="ny">わたしの生まれ年</label><select id="ny"></select></div>
+    <div class="send"><h3 class="fn"><i>4</i>送る</h3><p id="matome"></p>
+    <p id="koko">いまは確認用の画面です。サイトに置くまで、このリンクは開けません。</p>
+    <div class="sb"><a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bmi" type="button" disabled>送る内容を 確認する</button></div>
+    <p id="st" role="status" aria-live="polite"></p>
+    <input id="url" readonly aria-label="カードのリンク">
+    <div class="tm"><button id="btry" type="button" class="sub" disabled>相手の画面を見る</button><button id="bshare" type="button" class="sub">ほかの方法で送る</button></div>
+    <p class="note">お名前と文章は、リンクの中に入ります。「LINEで送る」を押すと、短いリンクを作るために、家じまい123のサーバーに中身を預けます。<b>リンクを知っている人は、だれでも内容を見られます。</b>住所や電話番号などは書かないでください。</p><button id="bsho" type="button" class="shk sub">この作品を 紹介する</button></div>
+  </div>
+  <div class="ft9"><button id="bmi2" type="button" disabled>内容を確認</button><a id="bmail2">メール</a><a id="bline2" class="line" target="_blank" rel="noopener">LINEで送る</a></div>
+</form>
+<button id="snd" type="button" aria-label="音を消す">♪</button>
+<div id="load"><p>6匹の猫シリーズ</p><b>生まれた年の、<br>猫の町</b><span>その年へ、電車で会いに行く</span><p id="at" hidden></p><div class="lb"><i id="lp"></i></div><button id="hajime" type="button" hidden>のる</button></div>
+<script src="vendor/three.min.js"></script><script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/nen.js"></script><script src="js/mei.js"></script><script src="js/sho.js"></script><script src="js/sei.js"></script><script src="js/shina.js"></script><script src="js/deki.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/stage.js"></script><script src="js/basho.js"></script><script src="js/mono.js"></script><script src="js/ui.js"></script><script src="js/story.js"></script><script src="js/kyoyu.js"></script><script src="js/michi.js"></script><script src="js/card.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
+</body></html>
