@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>猫が書く、あなたの取扱説明書（ねこトリ）</title>
+<meta name="description" content="質問に答えると、6匹の猫が「あなたの取扱説明書」を書いてくれる無料の性格診断。24種の猫と24の職業の576通り。略して「わたし、サビケンだった」と言い合えます。性格、強み、恋愛、相性、天敵まで。登録なし。">
+<link rel="canonical" href="https://iejimai123.jp/neko-torisetsu/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/neko-torisetsu/">
+<meta property="og:title" content="ねこトリ　あなたは、何猫？">
+<meta property="og:description" content="猫が書く、あなたの取扱説明書。24種の猫と24の職業から、あなたを調べます（6匹の猫　自分を知るシリーズ）">
+<meta property="og:image" content="https://iejimai123.jp/neko-torisetsu/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="質問に答えると、6匹の猫が「あなたの取扱説明書」を書いてくれる自己診断。旅をしながら答え、24種の猫、24の職業、0〜100のレベルで結果が出て、性格、仕事、恋愛、相性、天敵も分かる。友だちが言葉を選ぶと保証書ができる。立体の猫が動く、日本語の作品。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1420">
+<link rel="stylesheet" href="css/machi.css"><link rel="stylesheet" href="css/tori.css"></head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="猫が書く、あなたの取扱説明書。画面を押すと進みます。"></canvas>
+<header id="title" hidden><p>6匹の猫　自分を知るシリーズ</p><h1>あなたの<br>取扱説明書</h1></header>
+<div id="cap" role="status" aria-live="polite"></div><div id="bub" role="status" aria-live="polite"><b></b></div>
+<div id="ring" aria-hidden="true"><i></i><i></i></div><div id="fade" class="on" aria-hidden="true"></div>
+<section id="era2" class="fuda" hidden aria-label="旅を選ぶ"><h2>どちらの旅に 出る？</h2><button id="e1" type="button" class="pri">本格の旅<small>7つの地をめぐる・10分ほど</small></button><button id="e0" type="button" class="pri ao">かんたんな旅<small>20問・4分ほど</small></button><button id="e2" type="button" class="ko" hidden>前の結果を 見る</button><p class="cc">とちゅうで休んでも、続きから始められます。答えと、遊びの中での選び方から結果を出します。記録は、このスマホの中だけに残ります。</p></section>
+<section id="toi" class="fuda" hidden aria-label="質問"><div id="mc" aria-hidden="true"></div><div class="ph"><button id="bk" type="button" aria-label="ひとつ前の質問へ">もどる</button><div class="pb"><i id="pi"></i></div><span id="pn"></span></div><p id="tm"></p><h2 id="tq"></h2><div id="ta"></div></section><div id="mushi" hidden></div>
+<section id="erabu" class="men" hidden role="dialog" aria-label="言葉を選ぶ"><div><h3 id="wt"></h3><p id="ws"></p><div id="wl"></div><div id="wm" hidden><label for="wg">あなたのお名前<em>なくても大丈夫</em></label><input id="wg" maxlength="16" autocomplete="off"><label for="wh">ひとこと<em>60文字まで</em></label><textarea id="wh" rows="2" maxlength="60" placeholder="例：いつも笑わせてくれて、ありがとう"></textarea></div><button id="wo" type="button" class="pri" disabled>あと5つ</button></div></section>
+<nav id="ht" role="tablist" aria-label="結果の見出し" hidden></nav><article id="hon" hidden aria-label="取扱説明書"><div id="hw"></div></article>
+<section id="oku" class="men" hidden role="dialog" aria-label="保証書を頼む"><div><h3>相性リンクを 送る</h3><p>相手は、あなたに合う言葉を5つ選び、保証人になれます。続けて調べると、ふたりの相性も出ます。</p>
+<div id="ow" role="radiogroup" aria-label="送り方"><button id="ow0" type="button" role="radio">ひとりに送る</button><button id="ow1" type="button" role="radio">みんなに送る</button></div>
+<label for="on">あなたのお名前<em>なくても送れます</em></label><input id="on" maxlength="16" autocomplete="off" placeholder="なければ「わたし」">
+<div id="ot"></div><label for="om">送る文章<em>このままでも、直しても送れます</em></label><textarea id="om" rows="5" maxlength="300"></textarea>
+<a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a><div class="ni"><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button></div><p id="st" role="status"></p>
+<p class="cc">リンクに入るのは、お名前、猫と職業、あなたが選んだ5つの言葉だけです。質問の答えは 入りません。「LINEで送る」を押すと、短いリンクを作るために、家じまい123のサーバーに中身を預けます。リンクを知っている人は、中身を見られます。住所や電話番号は 書かないでください。</p><p class="cc" id="koko">いまは確認用の画面です。サイトに置くまで、送ったリンクは開けません。</p><button id="ox" type="button" class="ko">とじる</button></div></section>
+<section id="geemu" hidden aria-label="星の川の 魚とり"><div id="gd"><div id="gl"><button type="button" aria-label="左の道へ"></button><button type="button" aria-label="まん中の道へ"></button><button type="button" aria-label="右の道へ"></button></div><div id="gj" aria-hidden="true"></div></div><div id="gk" aria-hidden="true">0匹</div><p id="gm" role="status"></p><p id="gs2" role="status"></p><div id="gf" class="fuda"><h2>星の川の 魚とり</h2><p>左・まん中・右を押すと、あなたの猫が動きます。流れて来る物を、好きなように選んでください。</p><p>トゲに当たると、魚が減ります。</p><button id="gh2" type="button" class="pri">はじめる</button></div></section>
+<section id="susumu" class="fuda" hidden aria-label="お祝いのゲーム"><h2>お祝いに、ひと遊び！</h2><p>1分ほどの「魚とり」です。最後まで遊ぶと、レベルが上がります。</p><button id="su1" type="button" class="pri">ゲームで 遊ぶ</button><button id="su0" type="button" class="ko">先に 結果を見る</button></section>
+<section id="gazo" class="men" hidden role="dialog" aria-label="見せる画像"><div><h3>見せる画像</h3><img id="gi" alt="結果の画像"><p id="gs" role="status"></p><button id="gh" type="button" class="pri" hidden>画像を 送る・保存する</button><button id="gx" type="button" class="ko">とじる</button></div></section>
+<button id="snd" type="button" aria-label="音を消す">♪</button>
+<div id="load"><p>6匹の猫　自分を知るシリーズ</p><b>猫が書く、<br>あなたの<br>取扱説明書</b><em class="ai">略して「ねこトリ」</em><span id="ls">あなたは何猫？ 職業は？ レベルは？</span><div class="lb"><i id="lp"></i></div><button id="hajime" type="button" hidden>はじめる</button></div>
+<script src="vendor/three.min.js"></script><script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/isho.js"></script><script src="js/stage.js"></script><script src="js/data.js"></script><script src="js/neko.js"></script><script src="js/bun.js"></script><script src="js/calc.js"></script><script src="js/shigusa.js"></script><script src="js/ui.js"></script><script src="js/story.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
+</body></html>

@@ -192,6 +192,9 @@ CARDS = [
  dict(id='london', ln=('ロング', '全6章・ゲーム6本'), href='../neko-london/', make='../neko-london/#make', img='london', name='ロンドン大火 ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、1666年にロンドンの町を焼いた大きな火事の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全6章・ゲーム6本）。ひらがなだけ・漢字入りを選べます。',
       facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
+ dict(id='torisetsu', ln=('ロング', 'かんたん 約4分／本格 約10分'), href='../neko-torisetsu/', make=None, img='torisetsu', name='猫が書く、あなたの取扱説明書（ねこトリ）', kind='itsudemo', tag='性格診断・いつでも', s=None, e=None, bp='調べてみる',
+      desc='質問に答えると、猫があなたの取扱説明書を書いてくれます。あなたは何猫で、どんな職業？　24種の猫と24の職業、あわせて576通り。性格、強み、恋愛、相性、天敵までわかります。',
+      facts=['登録なし・無料', '友だちとの相性', 'ミニゲームつき', '曲あり']),
  dict(id='zense', ln=('ミドル', ''), href='../neko-zense/', make='../neko-zense/#make', img='zense', name='前世の、忘れもの', kind='itsudemo', tag='前世の仕事・いつでも', s=None, e=None, bp='調べる', bs='送る',
       desc='生年月日と3つの質問に答えると、猫が前世の仕事と忘れものを届けてくれます。昔の日本に本当にあった24の仕事が登場。家族や友だちとの「ふたりの前世」も調べられます。',
       facts=['生年月日と3つの質問', 'ふたりの前世も分かる', '名前を入れて送れる']),
@@ -269,7 +272,7 @@ def card_li(c, pre=''):
     if c['make']:
         btn = '<a class="p" href="%s" data-card="%s">%s</a><a class="s" href="%s" data-card="%s">%s</a>' % (c['href'], c['id'], c.get('bp', '見る'), c['make'], c['id'], c.get('bs', '作って送る'))
     else:
-        btn = '<a class="p" href="%s" data-card="%s">見る・カードを作る</a>' % (c['href'], c['id'])
+        btn = '<a class="p" href="%s" data-card="%s">%s</a>' % (c['href'], c['id'], c.get('bp', '見る・カードを作る'))
     season = (' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else '') + ' data-sr="%s"' % SERIES_OF.get(c['id'], 'hoka')
     facts = ''.join('<li>%s</li>' % E(f) for f in c['facts'])
     if c.get('chap'):
@@ -369,7 +372,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('manabu', '楽しく勉強', '遊んでいる気分のまま、勉強ができる。クイズとゲーム付き。', '✏', '#E5F3E8', '#1F6234', '遊んでいる気分のまま、楽しく勉強ができる作品です。お話のあとの3問のクイズと楽しいゲームで、覚えたことを確かめられます。今は社会（歴史）の『ひみこ ものがたり』『しこうてい ものがたり』『ハングル ものがたり』『ロンドン大火 ものがたり』があります。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense'] + ['ehon%d' % n for n in range(1, 24)] + ['himiko', 'shikotei', 'hangul', 'london'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu'] + ['ehon%d' % n for n in range(1, 24)] + ['himiko', 'shikotei', 'hangul', 'london'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -380,7 +383,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense']}, **{'ehon%d' % n: 'ehon' for n in range(1, 24)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu')
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu']}, **{'ehon%d' % n: 'ehon' for n in range(1, 24)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu')
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
