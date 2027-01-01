@@ -239,4 +239,4 @@ html,body{background:#0d0907}#title{top:max(7vh,66px)}#title h1{font-size:clamp(
 @media(orientation:portrait) and (max-height:700px){#cap.up{top:calc(98px + env(safe-area-inset-top));padding:8px 20px}#hb{top:calc(56px + env(safe-area-inset-top))}}
 
 /* 家じまい123で追加：狭い画面で「おばあちゃんへ」の「へ」だけが次の行に落ちないように */
-@media (max-width:400px){#types button{font-size:min(14px,3.7vw)}}
+@media (max-width:400px){#types button:nth-child(6){font-size:min(14px,3.6vw)}}
