@@ -20,7 +20,9 @@
     var d = og('description');
     if (MSG.indexOf(dir) >= 0 || !d) return '普段は言えない「ありがとう」や「ごめんね」を、動くカードで届けられます。\n『' + title() + '』';
     if (d.length > 110) d = d.slice(0, 109) + '…';
-    return d + '\n『' + title() + '』';
+    var ti = title(), core = ti.replace(/^.*『(.+)』.*$/, '$1');
+    if (d.indexOf(core) >= 0) return d; // 紹介の一文に題名が入っている時は、題名を重ねない
+    return d + '\n' + (/『/.test(ti) ? ti : '『' + ti + '』');
   }
   function track(n) { try { if (window.gtag) gtag('event', 'card_share', { card: dir, network: n }); } catch (e) { } }
   var css = D.createElement('style');
