@@ -109,7 +109,7 @@
     var btns = opts.map(function (o) {
       var b = D.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.m = o[0];
       b.style.cssText = 'flex:1 1 140px;min-height:52px;padding:8px 10px;border-radius:12px;border:2px solid rgba(127,127,127,.45);background:rgba(127,127,127,.10);color:inherit;font:inherit;font-weight:700;cursor:pointer;text-align:center';
-      b.innerHTML = o[1] + '<br><small style="font-weight:400;font-size:12px;opacity:.85">' + o[2] + '</small>';
+      b.innerHTML = o[1] + '<small style="display:block;margin:2px 0 0;font-weight:400;font-size:12px;line-height:1.5;opacity:.85;color:inherit">' + o[2] + '</small>';
       b.addEventListener('click', function () { set(o[0], false); });
       sw.appendChild(b); return b;
     });

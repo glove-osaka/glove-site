@@ -1,0 +1,8 @@
+/* 家じまい123：全作品共通の文字の整え（作品ごとの指定があれば、そちらが優先されます）
+   ・行の頭に「、。ー」や小さい「ッ」などが来ないようにする
+   ・見出しやボタンで、最後の行が1〜2文字だけにならないようにする */
+html{line-break:strict}
+:where(h1,h2,h3,h4,button,label,summary,small,legend,figcaption,.note){text-wrap:balance}
+:where(p,li,dd,blockquote){text-wrap:pretty}
+/* 「閉じる」などの短いボタンは折り返さない */
+:where(#fx,.close,.x-btn){white-space:nowrap}
