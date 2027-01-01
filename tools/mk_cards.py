@@ -754,5 +754,19 @@ def build_all():
     build_redirect('asobu', 'nazo')
     for t in TOKU: build_toku(t)
 
+def sync_share():
+    """assets/share.js の「メッセージカードの一覧」と「作品名」を、この一覧から自動で書きかえる（紹介の文を作品に合わせるため）"""
+    import json as _j
+    sp = os.path.join(ROOT, 'assets', 'share.js') if 'ROOT' in globals() else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'share.js')
+    t = open(sp, encoding='utf8').read()
+    dn = lambda c: c['href'].replace('../', '').split('/')[0]
+    msg = sorted({dn(c) for c in CARDS if mid_of(c['id']) == 'message'})
+    name = {dn(c): c['name'] for c in CARDS}
+    line = '  var MSG = ' + _j.dumps(msg, ensure_ascii=False) + ', NAME = ' + _j.dumps(name, ensure_ascii=False) + '; /* mk_cards.py が自動で書く */'
+    import re as _r
+    t2 = _r.sub(r'^  var MSG = .*$', lambda _: line, t, count=1, flags=_r.M)
+    assert t2 != t or line in t, 'share.js に MSG の行がない'
+    open(sp, 'w', encoding='utf8').write(t2)
+
 if __name__ == '__main__':
-    build_all(); print('cards: hub + %d series + %d mid + 1 redirect' % (len(SER), len(MID)))
+    build_all(); sync_share(); print('cards: hub + %d series + %d mid + 1 redirect' % (len(SER), len(MID)))
