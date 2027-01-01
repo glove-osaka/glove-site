@@ -213,7 +213,7 @@ CARDS = [
  dict(id='london', ln=('ロング', '全6章・ゲーム6本'), href='../neko-london/', make='../neko-london/#make', img='london', name='ロンドン大火 ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、1666年にロンドンの町を焼いた大きな火事の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全6章・ゲーム6本）。ひらがなだけ・漢字入りを選べます。',
       facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
- dict(id='torisetsu', ln=('ロング', 'かんたん 約4分／本格 約10分'), href='../neko-torisetsu/', make=None, img='torisetsu', name='猫が書く、あなたの取扱説明書（ねこトリ）', kind='itsudemo', tag='性格診断・いつでも', s=None, e=None, bp='調べてみる',
+ dict(id='torisetsu', ln=('ロング', 'かんたん 約4分／本格 約10分'), href='../neko-torisetsu/', make=None, img='torisetsu', name='猫が書く、あなたの取扱説明書（ねこトリ）', kind='itsudemo', tag='性格診断・いつでも', s=None, e=None, bp='調べてみる', bs='LINEで送る', send='猫があなたの取扱説明書を書いてくれる、無料の性格診断「ねこトリ」。あなたは何猫？　やってみて！',
       desc='質問に答えると、猫があなたの取扱説明書を書いてくれます。あなたは何猫で、どんな職業？　24種の猫と24の職業、あわせて576通り。性格、強み、恋愛、相性、天敵までわかります。',
       facts=['登録なし・無料', '友だちとの相性', 'ミニゲームつき', '曲あり']),
  dict(id='taishi', ln=('ロング', '全10章・ゲーム10本'), href='../neko-taishi/', make='../neko-taishi/#make', img='taishi', name='しょうとくたいし ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
@@ -222,7 +222,7 @@ CARDS = [
  dict(id='taika', ln=('ロング', '全6章・ゲーム6本'), href='../neko-taika/', make='../neko-taika/#make', img='taika', name='たいかの かいしん', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、中大兄皇子と中臣鎌足の大化の改新（645年）の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全6章・ゲーム6本）。ひらがなだけ・漢字入りを選べます。',
       facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
- dict(id='mamori', ln=('ミドル', '約4分'), href='../neko-mamori/', make=None, img='mamori', name='わたしを守る、三つの光', kind='itsudemo', tag='守り神・いつでも', s=None, e=None, bp='調べてみる',
+ dict(id='mamori', ln=('ミドル', '約4分'), href='../neko-mamori/', make=None, img='mamori', name='わたしを守る、三つの光', kind='itsudemo', tag='守り神・いつでも', s=None, e=None, bp='調べてみる', bs='LINEで送る', send='生まれた土地と干支から、自分を守ってくれる神様と仏様がわかる「わたしを守る、三つの光」。無料です。やってみて！',
       desc='あなたを守る神様、仏様は、だれ？　生まれた土地、生まれ年の干支、いまの心から、三つの守りを調べます。神様の姿をした猫が現れて、お守りをくれます。お参りの作法と、毎日のおみくじつき。',
       facts=['登録なし・無料', '友だちとの重なり', 'ミニゲームつき', '曲あり']),
  dict(id='daibutsu', ln=('ロング', '全6章・ゲーム6本'), href='../neko-daibutsu/', make='../neko-daibutsu/#make', img='daibutsu', name='ならの だいぶつ', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
@@ -310,6 +310,11 @@ def card_li(c, pre=''):
     c = dict(c, href=pre + c['href'], make=(pre + c['make']) if c['make'] else c['make'])
     if c['make']:
         btn = '<a class="p" href="%s" data-card="%s">%s</a><a class="s" href="%s" data-card="%s">%s</a>' % (c['href'], c['id'], c.get('bp', '見る'), c['make'], c['id'], c.get('bs', '作って送る'))
+    elif c.get('send'):
+        import urllib.parse as _up
+        _u = 'https://iejimai123.jp/' + c['href'].replace('../', '')
+        _line = 'https://line.me/R/share?text=' + _up.quote(c['send'] + '\n' + _u)
+        btn = '<a class="p" href="%s" data-card="%s">%s</a><a class="s" href="%s" data-card="%s" target="_blank" rel="noopener">%s</a>' % (c['href'], c['id'], c.get('bp', '見る'), E(_line), c['id'], c.get('bs', 'LINEで送る'))
     else:
         btn = '<a class="p" href="%s" data-card="%s">%s</a>' % (c['href'], c['id'], c.get('bp', '見る・カードを作る'))
     season = (' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else '') + ' data-sr="%s"' % SERIES_OF.get(c['id'], 'hoka')
