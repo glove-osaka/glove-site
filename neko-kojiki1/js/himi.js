@@ -21,7 +21,7 @@ HM.kigae=(n,key='yayoi',L)=>{const c=H.c[n],P=[c.out,c.hat,...c.arms];c.fk=c.fk|
 /* 章の登録 */
 const on9=[];HM.onset=f=>on9.push(f);const st0=X.setup;X.setup=()=>{st0();on9.forEach(f=>f())};
 NK.SHO=o=>{q(o.t);q(o.G.n);HM.SH[o.no]=o;o.i0=X.P.length;o.P.forEach((p,k)=>{p.sho=o.no;p.k=k;p.m=o.P.length+1;p.n=q(p.n);X.P.push(p)});X.P.push({n:q('クイズと まとめ§クイズとまとめ'),sho:o.no,k:o.P.length,m:o.P.length+1,f:async()=>{await quiz(o.Q);await matome(o)}})};
-let ima=0;X.nom=i=>{const p=X.P[i];return p.sho?t(q('第{n}章§第{n}章'),{n:p.sho})+` ${p.k+1}／${p.m}`:t(q(p.n))};
+let ima=0;X.nom=i=>{const p=X.P[i];return p.sho?t(q('第{n}章§第{n}章'),{n:p.sho})+(NK.lang==='ja'?' ':NK.lang==='zh'||NK.lang==='ko'?' ':' · ')+`${p.k+1}${NK.lang==='ja'?'／':'/'}${p.m}`:t(q(p.n))};
 X.mae=p=>{NK.KO.kieru();const s=p.sho;ima=s;nm(NMK);const o=HM.SH[s];for(const n in H.c)HM.kigae(n);if(!o){nm(ZA)}else{o.nm&&nm(o.nm);Object.assign(NK.EP.music,o.music);o.kigae&&o.kigae(p.k)}0};HM.ima=()=>ima;
 /* 問題。まちがえても、やりなおせる */
 const toi=async(s,L,ok,koto)=>{for(;;){const i=await H.U.choice(t(q(s)),L.map(x=>t(q(x))));if(i===ok){sfx('chime');burst(0,1.6,3.4,30,HC);hop('hai',.35);await say('hai',koto,{f:'happy'});return}sfx('slip');await say('hai','おしい！\nもういちど、\nかんがえて みよう。§おしい！\nもう一度、\n考えてみよう。',{f:'normal'})}};

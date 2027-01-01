@@ -22,7 +22,7 @@ const dasu=k=>{tokui=k||'';const d=E('div'),L=[];d.append(E('h2','',t('ひとに
 const qr=()=>{const Q=NK.QR,n=Q.length,s=6,c=E('canvas','susQ');c.width=c.height=(n+8)*s;c.setAttribute('role','img');c.setAttribute('aria-label',U);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#1a1010';Q.forEach((r,y)=>[...r].forEach((v,x)=>{if(v==='1')g.fillRect((x+4)*s,(y+4)*s,s,s)}));return c};
 NK.susume=dasu;
 const btn=(id,s,f)=>{const b=E('button','btn',q(s).trim?q(s):s,{type:'button',id});b.setAttribute('data-i','');b.onclick=f;return b},S9='ひとに すすめる§人にすすめる';
-$('mk0').after(btn('sus1',S9,()=>dasu()));$('s4').before(btn('sus3',S9,()=>dasu()));$('m2').after(btn('sus4',S9,()=>dasu()));
+const S2=NK.CONFIG.SUSUME===2;if(!S2){$('mk0').after(btn('sus1',S9,()=>dasu()));$('s4').before(btn('sus3',S9,()=>dasu()))}$('m2').after(btn('sus4',S2?'この えほんを おすすめ する§この絵本をお勧めする':S9,()=>dasu()));
 const as=NK.HM.asobu;NK.HM.asobu=(n,...a)=>{gn=n;return as(n,...a)};
-$('gowa').before(btn('sus5','この けっかを ともだちに おしえる§この結果を友だちに教える',()=>{const o=NK.HM.SH[gn];dasu('ゲーム「'+NK.t(NK.kj(o.G.n))+'」で '+$('gtok').textContent+'点！　称号は「'+$('gdan').textContent+'」でした。')}));
+$('gowa').before(btn('sus5',S2?'けっかを きょうゆう する§結果を共有する':'この けっかを ともだちに おしえる§この結果を友だちに教える',()=>{const o=NK.HM.SH[gn];dasu('ゲーム「'+NK.t(NK.kj(o.G.n))+'」で '+$('gtok').textContent+'点！　称号は「'+$('gdan').textContent+'」でした。')}));
 }

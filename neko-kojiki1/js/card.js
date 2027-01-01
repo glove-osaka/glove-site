@@ -16,10 +16,10 @@ C.data=norm({});C.made=false;C.sig='';
 const yobi=(r,h)=>NK.lang!=='ja'?r:/(様|さま|さん|ちゃん|くん|君|先生|殿|たん|ママ|パパ|組)$/.test(r)?r:r+YB[h];C.honor=s=>yobi(s,C.data.h);
 C.minna=()=>C.made&&!!C.data.w;
 C.read=()=>{const m=location.hash.match(/^#2([\w-]{3,4000})$/);if(m)try{C.data=unpack(m[1]);C.made=true;let h=5381;for(const c of m[1])h=(h*33^c.charCodeAt(0))>>>0;C.sig=h.toString(36)}catch(e){C.data=norm({})}};
-const bun=d=>{const nm=d.r?yobi(d.r,d.h).replace(/\s/g,''):t('あなた');return(d.v===2?d.m:t(d.w&&AT[d.t].p||AT[d.t].m)).replace(/\{r\}/g,()=>nm)};
+const bun=d=>{const nm=d.r?(NK.lang==='ja'?yobi(d.r,d.h).replace(/\s/g,''):d.r):t('あなた');return(d.v===2?d.m:t(d.w&&AT[d.t].p||AT[d.t].m)).replace(/\{r\}/g,()=>nm)};
 const ate=d=>t('{na}へ',{na:d.r?yobi(d.r,d.h):d.w?t('みなさま'):t('あなた')}),yori=d=>t('{na}より',{na:d.s||t('ないしょ')});
 /* 物語のあとに出る手紙 */
-C.letter=()=>new Promise(r=>{const d=C.data;$('ltT').textContent=ate(d);let b=bun(d);if(NK.lang==='ja'&&!d.v)b=b.replace(/^[^\n]*へ\n\n/,'');$('ltB').textContent=b;$('ltF').textContent=yori(d);NK.audio.sfx('paper');$('letter').scrollTop=0;$('letter').hidden=false;$('ltOK').onclick=()=>{NK.audio.sfx('tick',5);$('letter').hidden=true;r()}});
+C.letter=()=>new Promise(r=>{const d=C.data;$('ltT').textContent=ate(d);let b=bun(d);if(!d.v&&(NK.lang==='ja'||AT[d.t].m.startsWith('{r}へ')))b=b.replace(NK.lang==='ja'?/^[^\n]*へ\n\n/:/^[^\n]*\n\n/,'');$('ltB').textContent=b;$('ltF').textContent=yori(d);NK.audio.sfx('paper');$('letter').scrollTop=0;$('letter').hidden=false;$('ltOK').onclick=()=>{NK.audio.sfx('tick',5);$('letter').hidden=true;r()}});
 /* ── 作る画面 ── */
 let D={t:0,v:0,h:0,w:0},auto='';
 const form=()=>norm({...D,v:$('fm').value.trim()===bun(norm({...D,v:0,r:$('fr').value})).trim()?0:2,r:D.w?'':$('fr').value,s:$('fs').value,m:$('fm').value}),link=d=>NK.CONFIG.PAGE_URL+'#2'+pack(d);

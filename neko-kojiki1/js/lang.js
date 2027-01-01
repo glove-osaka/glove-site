@@ -7,7 +7,7 @@ NK.t=(s,v)=>{let r=s;if(D){if(D[s]!==undefined)r=D[s];else NK.miss.add(s)}return
 NK.font=()=>NK.lang==='ja'?'"NK Kiwi","NK Klee",sans-serif':'"Hiragino Maru Gothic ProN","SF Pro Rounded",ui-rounded,system-ui,"Noto Sans","Noto Sans CJK SC",sans-serif';
 /* 日本語の読み方：''=こども（ひらがな）　'k'=おとな（漢字入り。lang/jk.js） */
 const load=k=>k==='ja'||NK.DIC[k]?Promise.resolve():new Promise(r=>{const s=document.createElement('script');s.src='lang/'+k+'.js';s.onload=()=>r();s.onerror=()=>r();document.head.append(s)});
-NK.setLang=async k=>{const q=k==='ja'&&NK.yomi==='k'?'jk':k;if(k!=='ja'&&!NK.DIC[k])k='ja';NK.lang=k;D=null;if(q==='jk')D=NK.JK;try{localStorage.setItem('eh-lang',k)}catch(e){}};
+NK.setLang=async k=>{if(k!=='ja')await load(k);if(k!=='ja'&&!NK.DIC[k])k='ja';const q=k==='ja'&&NK.yomi==='k'?'jk':k;NK.lang=k;D=q==='jk'?NK.JK:k==='ja'?null:NK.DIC[k];try{localStorage.setItem('eh-lang',k)}catch(e){}};
 NK.setYomi=(y,oboe)=>{NK.yomi=y;if(oboe)try{localStorage.setItem('eh-yomi',y||'h')}catch(e){}return NK.lang==='ja'?NK.setLang('ja'):Promise.resolve()};
 /* 使っている端末の言葉に合わせる。選んだことがあれば、そちらを優先 */
 NK.initLang=()=>{let y='';try{y=localStorage.getItem('eh-yomi')||''}catch(e){}NK.yomiSet=!!y;NK.yomi=y==='k'?'k':'';let k='';try{k=localStorage.getItem('eh-lang')||''}catch(e){}if(!NK.LANGS.some(l=>l[0]===k)){k='en';for(const x of navigator.languages||[navigator.language||'ja']){const l=x.toLowerCase(),q=/^zh/.test(l)?(/hant|tw|hk|mo/.test(l)?'tw':'zh'):l.slice(0,2);if(NK.LANGS.some(a=>a[0]===q)){k=q;break}}}return NK.setLang(k)};
