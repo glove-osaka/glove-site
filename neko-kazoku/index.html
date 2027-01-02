@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>家族の中の、わたしの席　自分の役目ときずなを調べる</title>
+<meta name="description" content="家族の中で、自分はどんな役目の人？　13の質問に答えると、猫たちの食卓に、あなたの席が現れる無料の作品。えんの下猫、灯台猫など6つの役目と、もう届いている事が分かります。家族にも3つだけ聞けます。登録なし。">
+<link rel="canonical" href="https://iejimai123.jp/neko-kazoku/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iejimai123.jp/neko-kazoku/">
+<meta property="og:title" content="家族の中の、わたしの席">
+<meta property="og:description" content="猫たちの食卓に、席がひとつ空いています。だれの席でしょう？（6匹の猫　自分を知るシリーズ）">
+<meta property="og:image" content="https://iejimai123.jp/neko-kazoku/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="13の質問から、家族の中での自分の役目ときずなを、6匹の猫と調べる作品。いっしょに暮らす家族、離れた家族、亡くなった家族、ペット、家族のように思う人から選べる。家族にも3つの質問を送り、自分の見方と重ねられる。朝ごはんを配るミニゲームつき。">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#2a1a12">
+<link rel="stylesheet" href="css/machi.css"><link rel="stylesheet" href="css/tori.css"><link rel="stylesheet" href="css/kazoku.css"></head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="家族の中の、わたしの席。画面を押すと進みます。"></canvas>
+<header id="title" hidden><p>6匹の猫　自分を知るシリーズ</p><h1>家族の中の、<br>わたしの席</h1></header>
+<div id="cap" role="status" aria-live="polite"></div><div id="bub" role="status" aria-live="polite"><b></b></div>
+<div id="ring" aria-hidden="true"><i></i><i></i></div><div id="fade" class="on" aria-hidden="true"></div>
+<section id="dare" class="fuda" hidden aria-label="思い浮かべる家族"><h2>だれの事を 思い浮かべますか？</h2><div id="dw"></div><div id="dz" hidden><button id="dzb" type="button">前の結果を 見る</button></div><p class="cc">答えは、このスマホの中だけに 残ります。</p><button id="dtz" type="button" class="tsu">家の事で、いま つらい時は</button></section>
+<section id="toi" class="fuda" hidden aria-label="質問"><div class="ph"><button id="bk" type="button" aria-label="ひとつ前の質問へ">もどる</button><div class="pb"><i id="pi"></i></div><span id="pn"></span></div><p id="tm"></p><h2 id="tq"></h2><div id="ta"></div><button id="tz" type="button" class="tsu">いまは つらい</button></section>
+<section id="susumu" class="fuda" hidden aria-label="つぎに する事"></section>
+<section id="uke" class="men" hidden role="dialog" aria-label="届いた返事"><div id="ukw"></div></section>
+<section id="tsurai" class="men" hidden role="dialog" aria-label="話を聞いてくれる所"><div id="tuw"></div></section>
+<nav id="ht" role="tablist" aria-label="結果の見出し" hidden></nav><article id="hon" hidden aria-label="結果"><div id="hw"></div></article>
+<section id="oku" class="men" hidden role="dialog" aria-label="送る"><div id="okw"><h3>家族や 友だちに 送る</h3>
+<div id="ow" role="radiogroup" aria-label="送り方"><button id="ow0" type="button" role="radio">家族に 聞く</button><button id="ow1" type="button" role="radio">みんなに すすめる</button></div><p id="osetsu"></p>
+<label for="on">あなたのお名前<em>なくても送れます</em></label><input id="on" maxlength="16" autocomplete="off" placeholder="例：お母さん、ゆみ"><p id="onm" role="status"></p>
+<div id="ot"></div><label for="om">送る文章<em>このままでも、直しても送れます</em></label><textarea id="om" rows="5" maxlength="300"></textarea>
+<div id="omi" class="mihon2" hidden></div>
+<p id="koko" class="koko">いまは確認用の画面です。サイトに置くまで、送ったリンクは開けません。</p>
+<div class="ni"><a id="bmail">メールで送る</a><button id="bcopy" type="button">リンクをコピー</button><button id="bmi" type="button">送る内容を 確認する</button><button id="btry" type="button">相手の画面を見る</button></div><p id="st" role="status"></p><input id="url" readonly aria-label="送るリンク">
+<p class="cc">リンクに入るのは、お名前と、あなたの役目の名前です。質問の答えは 入りません。<b>リンクを知っている人は、だれでも 中身を見られます。</b>住所や電話番号は 書かないでください。</p><button id="bsho" type="button" class="ko">この作品を 紹介する</button><button id="ox" type="button" class="ko">とじる</button><a id="bline" class="line" target="_blank" rel="noopener">LINEで送る</a></div></section>
+<section id="kaku" class="men" hidden role="dialog" aria-label="返事を送る"><div id="kkw"><h3 id="kt"></h3><p>猫が、つぎの言葉を 届けます。</p><ul id="ka"></ul>
+<label for="kf">あなたは だれ？<em>なくても送れます</em></label><input id="kf" maxlength="16" autocomplete="off" placeholder="例：お父さん、たろう">
+<label for="kh">ひと言<em>なくても送れます</em><em id="knn"></em></label><textarea id="kh" rows="3" maxlength="120" placeholder="例：いつも ありがとう。"></textarea>
+<div id="kmi" class="mihon2" hidden></div>
+<p id="koko2" class="koko">いまは確認用の画面です。サイトに置くまで、送ったリンクは開けません。</p>
+<div class="ni"><a id="kmail">メールで返す</a><button id="kcopy" type="button">リンクをコピー</button><button id="kkaku" type="button" class="hiro">送る内容を 確認する</button></div><p id="kst" role="status"></p>
+<p class="cc">3つの答えと、お名前、ひと言は、リンクの中に 入ります。サーバーには 預けません。<b>リンクを知っている人は、だれでも 中身を見られます。</b></p><button id="kjibun" type="button" class="ko">わたしの席も 調べてみる</button><a id="kline" class="line" target="_blank" rel="noopener">LINEで返す</a></div></section>
+<section id="geemu" hidden aria-label="朝ごはんを 配る"><div id="gd"></div><div id="gk" aria-hidden="true"></div><div id="gtw" aria-hidden="true"><i id="gt"></i></div><p id="gm" role="status"></p><div id="gb" hidden></div><div id="gf" class="fuda"><h2>朝ごはんを 配る</h2><p>猫の上に、ほしい物が 出ます。下の お盆から、同じ物を おしてください。</p><button id="gh2" type="button" class="pri">はじめる</button></div></section>
+<section id="gazo" class="men" hidden role="dialog" aria-label="見せる画像"><div><h3>見せる画像</h3><img id="gi" alt="結果の画像"><p id="gs" role="status"></p><button id="gh" type="button" class="pri" hidden>画像を 送る・保存する</button><button id="gx" type="button" class="ko">とじる</button></div></section>
+<button id="snd" type="button" aria-label="音を消す">♪</button>
+<div id="load"><p>6匹の猫　自分を知るシリーズ</p><b>家族の中の、<br>わたしの席</b><span id="ls">席がひとつ、空いています</span><div class="lb"><i id="lp"></i></div><button id="hajime" type="button" hidden>はじめる</button></div>
+<script src="vendor/three.min.js"></script><script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/isho.js"></script><script src="js/stage.js"></script><script src="js/data.js"></script><script src="js/shigusa.js"></script><script src="js/ui.js"></script><script src="js/kyoyu.js"></script><script src="js/story.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
+</body></html>
