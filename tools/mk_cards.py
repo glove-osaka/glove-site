@@ -575,7 +575,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('gakuen', '私立六猫学園', '先生は6匹の猫。いっしょに調べる、遊びながら学べる学校。', '🏫', '#E8EEF8', '#2A4C86', '先生は、6匹の猫。知らない事ばかりなので、いっしょに調べます。小学校から大学までの勉強を、遊びながら学べる学校です。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'n-jibun', 'kazoku', 'n-ashiato', 'n-genki', 'n-kasa', 'n-tobira', 'n-hoshi', 'n-udemae', 'n-kagami'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'rika-sora', 'takara', 'sansu-kami', 'kokugo-hatoga', 'eigo-1', 'uchu-1', 'bunka-hai', 'kenko-akubi', 'kojiki', 'shintoki', 'enuma', 'edda', 'sangoku'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'n-jibun', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki', 'n-kasa', 'n-tobira', 'n-hoshi', 'n-udemae', 'n-kagami'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'rika-sora', 'takara', 'sansu-kami', 'kokugo-hatoga', 'eigo-1', 'uchu-1', 'bunka-hai', 'kenko-akubi', 'kojiki', 'shintoki', 'enuma', 'edda', 'sangoku'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -586,7 +586,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'n-jibun', 'kazoku', 'n-ashiato', 'n-genki', 'n-kasa', 'n-tobira', 'n-hoshi', 'n-udemae', 'n-kagami']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', sangoku='shinwa', genpei='manabu', genko='manabu', sensei='gakuen', **{'rika-sora': 'gakuen'}, takara='gakuen', **{'sansu-kami': 'gakuen', 'kokugo-hatoga': 'gakuen', 'eigo-1': 'gakuen', 'uchu-1': 'gakuen', 'bunka-hai': 'gakuen', 'kenko-akubi': 'gakuen'})
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['n-jibun', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki', 'n-kasa', 'n-tobira', 'n-hoshi', 'n-udemae', 'n-kagami']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', sangoku='shinwa', genpei='manabu', genko='manabu', sensei='gakuen', **{'rika-sora': 'gakuen'}, takara='gakuen', **{'sansu-kami': 'gakuen', 'kokugo-hatoga': 'gakuen', 'eigo-1': 'gakuen', 'uchu-1': 'gakuen', 'bunka-hai': 'gakuen', 'kenko-akubi': 'gakuen'})
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
