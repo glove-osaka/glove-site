@@ -24,23 +24,14 @@
 "Tarjetas de mensaje",
 "Agradecimientos, Año Nuevo, cumpleaños y celebraciones."
 ],
-"nazo": [
-"Juegos de misterio",
-"Quien la recibe resuelve un acertijo para llegar a tu mensaje."
-],
+"nazo": ["Gatos detectives (Misterios)", "Reúne pistas con los gatos y resuelve el misterio. Al final te espera un mensaje."],
 "jibun": [
 "Horóscopo y autoconocimiento",
 "Conócete por tu cumpleaños, tu apellido o tu vida pasada."
 ],
-"ehon": [
-"Libros ilustrados",
-"Libros desplegables que se mueven al tocarlos. En 13 idiomas."
-],
-"manabu": ["Teatro histórico de los gatos", "Historias reales y grandes clásicos interpretados por 24 gatos. Libros desplegables que se mueven al tocar."],
-"shinwa": [
-"Mitos (Japón y el mundo)",
-"Historias de los dioses, interpretadas por gatos."
-],
+"ehon": ["Cuentos animados de gatos", "Historias de unos 7 minutos basadas en cuentos populares y clásicos. Libros desplegables que se mueven al tocar, en 13 idiomas."],
+"manabu": ["Teatro histórico de los gatos", "Historias reales y grandes clásicos interpretados por 24 gatos. Una obra desplegable que se mueve al tocar."],
+"shinwa": ["Teatro mitológico de los gatos", "Mitos de los dioses de Japón y del mundo, interpretados por 24 gatos. Una obra desplegable que se mueve al tocar."],
 "gakuen": ["Escuela de los Seis Gatos", "Una escuela donde seis gatos maestros investigan contigo."]
 },
 "cards": {

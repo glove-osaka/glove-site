@@ -24,23 +24,14 @@
 "Thiệp lời nhắn",
 "Cảm ơn, chúc Tết, sinh nhật và chúc mừng."
 ],
-"nazo": [
-"Giải đố",
-"Người nhận giải câu đố để đến được lời nhắn của bạn."
-],
+"nazo": ["Mèo thám tử (Giải đố)", "Cùng các chú mèo thu thập manh mối và giải đố. Cuối cùng, một lời nhắn dành cho bạn đang chờ."],
 "jibun": [
 "Bói toán & khám phá bản thân",
 "Hiểu bản thân qua ngày sinh, họ hoặc kiếp trước."
 ],
-"ehon": [
-"Truyện tranh",
-"Sách nổi chạm vào là chuyển động. Đọc được bằng 13 ngôn ngữ."
-],
-"manabu": ["Nhà hát lịch sử của mèo", "Chuyện có thật và tác phẩm kinh điển do 24 chú mèo diễn. Sách tranh nổi chạm là chuyển động."],
-"shinwa": [
-"Thần thoại (Nhật Bản & thế giới)",
-"Chuyện các vị thần do những chú mèo diễn."
-],
+"ehon": ["Sách tranh mèo chuyển động", "Mỗi chuyện khoảng 7 phút, dựa trên truyện cổ và tác phẩm kinh điển. Sách tranh nổi chạm là chuyển động, đọc được bằng 13 thứ tiếng."],
+"manabu": ["Nhà hát lịch sử của mèo", "Chuyện có thật và tác phẩm kinh điển do 24 chú mèo diễn. Vở diễn nổi chạm là chuyển động."],
+"shinwa": ["Nhà hát thần thoại của mèo", "Vở diễn về các vị thần Nhật Bản và thế giới do 24 chú mèo diễn. Vở diễn nổi chạm là chuyển động."],
 "gakuen": ["Trường Sáu Chú Mèo", "Ngôi trường sáu thầy cô mèo cùng bạn tìm hiểu, vừa chơi vừa học."]
 },
 "cards": {

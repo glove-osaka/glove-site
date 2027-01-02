@@ -23,23 +23,14 @@
 "Message cards",
 "Thank-you notes, New Year cards, birthdays and celebrations."
 ],
-"nazo": [
-"Mystery games",
-"The person who receives it solves a puzzle to reach your message."
-],
+"nazo": ["Cat Detectives (Mysteries)", "Gather clues with the cats and solve the mystery. A message for you waits at the end."],
 "jibun": [
 "Fortune & self-discovery",
 "Learn about yourself from your birthday, family name or past life."
 ],
-"ehon": [
-"Picture books",
-"Touch-to-play pop-up books. Readable in 13 languages."
-],
-"manabu": ["Cat History Theater", "True stories and great classics, performed by 24 cats. Touch-to-play pop-up books."],
-"shinwa": [
-"Myths (Japan & the world)",
-"Stories of the gods, acted out by cats."
-],
+"ehon": ["Moving Cat Picture Books", "About 7 minutes per story, based on folk tales and classics. Touch-to-play pop-up books in 13 languages."],
+"manabu": ["Cat History Theater", "True stories and great classics, performed by 24 cats. A pop-up play that moves when you touch it."],
+"shinwa": ["Cat Myth Theater", "Myths of the gods of Japan and the world, performed by 24 cats. A pop-up play that moves when you touch it."],
 "gakuen": ["Six Cats School", "A school where six cat teachers look things up with you."]
 },
 "cards": {
