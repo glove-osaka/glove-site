@@ -1,7 +1,7 @@
 /* 第3章 */
 'use strict';
 {
-const T=THREE,{wait,tween,until,shot,mix,rnd,clamp}=NK,PI=Math.PI,S=Math.sin,Co=Math.cos,H=NK.H,HM=NK.HM,{X,B,enter,read,guide,lookAll,hop,add,burst,splash,fly,osu,V,sfx,hiku,harau,hitotsu,put}=H,keepW=o=>{o.userData.keep=1;return o},{say,HC}=HM,q=NK.kj,t=NK.t,me=NK.me,mt=NK.mt,U=NK.ui;const MU8={"hajime": "orgel", "itsuku": "umi7", "kurama": "yoru7", "gojo": "yoru7", "fujik": "asuka7", "fujikyo": "yoru7", "gake": "umi7", "gakeue": "asuka7", "yashima": "umi7", "umibe": "umi7", "yashimay": "umi7", "dan": "umi7", "danyo": "yoru7", "kama": "asuka7", "yakata9": "miya7", "yakatayo9": "yoru7", "seki": "asuka7", "hira": "asuka7", "fuyuyo8": "yoru7", "hirayuki": "yoru7", "tanbo7": "asuka7", "minato": "umi7", "umi": "umi7", "are": "yoru7", "takama": "miya7", "ukihashi": "umi7", "onogoro": "asuka7", "shimano": "asuka7", "umi9": "umi7", "umi9b": "umi7", "midori": "asuka7", "hinoyama": "yoru7", "yomi": "yoru7", "oshie": "orgel", "shin8": "miya7", "shinyo8": "yoru7", "niwa8": "asuka7", "aki8": "asuka7", "niwayo8": "yoru7", "kyo8": "asuka7", "yuki8": "yoru7", "emaki8": "miya7", "suma8": "yoru7", "mizuumi": "umi7", "sumah8": "umi7", "naniwa": "umi7", "otsu": "umi7", "yugao8": "yoru7", "yama8": "asuka7", "areya8": "yoru7", "natsu8": "asuka7", "fuyu8": "yoru7", "uji8": "umi7", "ujiyo8": "yoru7", "yume8": "orgel", "tera8": "yoru7", "genba": "asuka7", "miya": "miya7", "matsuri8": "asuka7"};let c;HM.onset(()=>{c=H.c});
+const T=THREE,{wait,tween,until,shot,mix,rnd,clamp}=NK,PI=Math.PI,S=Math.sin,Co=Math.cos,H=NK.H,HM=NK.HM,{X,B,enter,read,guide,lookAll,hop,add,burst,splash,fly,osu,V,sfx,hiku,harau,hitotsu,put}=H,keepW=o=>{o.userData.keep=1;return o},{say,HC}=HM,q=NK.kj,t=NK.t,me=NK.me,mt=NK.mt,U=NK.ui;const MU8={"hajime": "orgel", "itsuku": "umi7", "kurama": "yoru7", "gojo": "yoru7", "fujik": "asuka7", "fujikyo": "yoru7", "gake": "umi7", "gakeue": "asuka7", "yashima": "umi7", "umibe": "umi7", "yashimay": "umi7", "dan": "umi7", "danyo": "yoru7", "kama": "asuka7", "yakata9": "miya7", "yakatayo9": "yoru7", "seki": "asuka7", "hira": "asuka7", "fuyuyo8": "yoru7", "hirayuki": "yoru7", "tanbo7": "asuka7", "minato": "umi7", "umi": "umi7", "are": "yoru7", "takama": "miya7", "ukihashi": "umi7", "onogoro": "asuka7", "shimano": "asuka7", "umi9": "umi7", "umi9b": "umi7", "midori": "asuka7", "hinoyama": "yoru7", "yomi": "yoru7", "oshie": "orgel", "shin8": "miya7", "shinyo8": "yoru7", "niwa8": "asuka7", "aki8": "asuka7", "niwayo8": "yoru7", "kyo8": "asuka7", "yuki8": "yoru7", "emaki8": "miya7", "suma8": "yoru7", "mizuumi": "umi7", "sumah8": "umi7", "naniwa": "umi7", "otsu": "umi7", "yugao8": "yoru7", "yama8": "asuka7", "areya8": "yoru7", "natsu8": "asuka7", "fuyu8": "yoru7", "uji8": "umi7", "ujiyo8": "yoru7", "yume8": "orgel", "tera8": "yoru7", "genba": "asuka7", "miya": "miya7", "futatsu": "asuka7", "todai": "miya7", "matsuri8": "asuka7"};let c;HM.onset(()=>{c=H.c});
 const pos=o=>()=>o.position.clone(),deru=(o,x,y,z,s=1,d=0)=>{add(o,x,y,z);o.scale.setScalar(.01);wait(d).then(()=>tween(.35,v=>o.scale.setScalar(s*v+.01),'back'));o.s0=s;return o},kesu=o=>tween(.2,v=>o.scale.setScalar(Math.max(.01,(o.s0||1)*(1-v)))).then(()=>{o.visible=false}),mina=(L,f='happy',h=.25)=>L.forEach((n,i)=>wait(i*.07).then(()=>{c[n].face(f);h&&hop(n,h)})),ojigi=(L,v=.32,d=.4)=>tween(d,k=>L.forEach(n=>c[n].tiltG.rotation.x=v*k)),naoru=(L,v=.32,d=.4)=>tween(d,k=>L.forEach(n=>c[n].tiltG.rotation.x=v*(1-k)));
 const ks=(L,msg,f,r=64,dy=.35)=>hitotsu(L.map((o,i)=>({o,i,pos:()=>o.position.clone().add(V(0,dy,0))})),msg,f,{r}),nara=(L,g=1.05,z=4.2,s=1,x0=0)=>L.map((o,i)=>deru(o,x0+(i-(L.length-1)/2)*g,.03,z,s,i*.1)),mado=async(o,x,y,z,s=1)=>{add(o,x,y,z);o.scale.setScalar(.01);sfx('paper');await tween(.4,v=>o.scale.setScalar(s*v+.01),'back');o.s0=s;return o};
 const ji=(L,w,h,o={})=>B.kami(w,h,(g,a,b)=>{g.fillStyle=o.col||'#3a1a14';g.textAlign='center';g.textBaseline='middle';if(NK.lang!=='ja'){NK.kaku9(g,L.join(' '),a/2,b/2,a*.88,b*.84,a*.24);return}const n=L.length;L.forEach((s,i)=>{let f=a*(o.f||60)/190;f=Math.min(f,b*.80/n);g.font=`500 ${f}px ${NK.font()}`;const y=b*(n>1?(i+.5)/n*.86+.07:.53);g.lineWidth=f*.05;g.strokeStyle=g.fillStyle;g.lineJoin='round';g.fillText(s,a/2,y,a*.90);g.measureText(s).width<a*.9&&g.strokeText(s,a/2,y)})},{px:384}),chizu=()=>shot({x:0,y:.55,z:2.75,w:6.0,h:4.4,pitch:.72,yaw:0},1),nadasu=async R=>{R.na.forEach((p,i)=>wait(i*.12).then(()=>{sfx('pop');tween(.3,v=>p.dasu(v),'back')}));await wait(.6)};
@@ -13,66 +13,58 @@ const ten8=(P,msg,f)=>hitotsu(P.map((p,i)=>({i,p,pos:typeof p==='function'?p:()=
 const fl8=(n=26,C=['#f8b8cc','#fff','#fcd0dc'],sp=.5)=>{const A=[...Array(n)].map((_,i)=>{const o=new T.Group();me(new T.SphereGeometry(.045,8,6),new T.MeshBasicMaterial({color:C[i%C.length]}),o).scale.set(1,.3,.8);add(o,rnd(-2.6,2.6),rnd(.2,3.9),rnd()<.5?rnd(1.5,2.3):rnd(3.9,4.35));o.y=o.position.y;o.x=o.position.x;o.p=rnd(7);return o});B.fx.push((dt,tt)=>A.forEach(o=>{o.y-=dt*sp;if(o.y<.05){o.y=3.9;o.visible=false}else o.visible=true;o.position.set(o.x+.22*S(tt*1.2+o.p),o.y,o.position.z);o.rotation.z=S(tt*2+o.p)}));return A};
 const ame8=(n=44,c='#dcecf8')=>{const A=[...Array(n)].map(()=>{const o=me(new T.CylinderGeometry(.008,.008,.30,5),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.6}),new T.Group()).parent;add(o,rnd(-3,3),rnd(.2,4.4),rnd()<.5?rnd(1.2,2.3):rnd(3.9,4.4));o.y=o.position.y;o.v=rnd(4,6);return o});B.fx.push(dt=>A.forEach(o=>{o.y-=dt*o.v;if(o.y<.1){o.y=4.4;o.visible=false}else o.visible=true;o.position.y=o.y}));return A};
 const maki8=async(s,w=1.9,msg='ゆびを みぎへ うごかして、\nまきものを ひらこう！§指を右へ動かして、\n巻物を開こう！')=>{const g=B.maki(1.0,(p,a,b)=>{p.fillStyle='#2a1a14';p.textAlign='center';p.textBaseline='middle';if(NK.lang!=='ja'){NK.kaku9(p,t(q(s)),a/2,b/2+4,a*.9,b*.94,150);return}p.font='500 150px "NK Kiwi"';p.fillText(t(q(s)),a/2,b/2+6,a*.9)},w,.62);g.hiraku(.03);await mado(g,0,.06,4.15);guide(msg);await hiku(()=>V(0,.5,4.2),'right',v=>g.hiraku(.03+.97*v),{len:.45,sp:.6,sfx:'paper',n:4});sfx('chime');burst(0,.9,4.3,30,HC);return g};
-const fude8=async(L9,msg,o={})=>{const W=700,H9=420,k=HM.kaku(W,H9,(p,w,h)=>{p.fillStyle=o.bg||'#fff8ea';p.fillRect(0,0,w,h)}),p=k.image.getContext('2d'),g=B.kami(1.75,1.05,()=>{});g.m.material.map=k;await mado(g,o.x||0,.06,4.1);const[c2,p2]=NK.cv(W,H9);p2.drawImage(k.image,0,0);p2.fillStyle=o.c||'#1f1612';p2.textAlign='center';p2.textBaseline='middle';const n=L9.length,gp=W/(n+.6),fs=Math.min(84,(H9-30)/Math.max(...L9.map(s=>s.length))*.95,gp*.86);p2.font=`500 ${fs}px "NK Kiwi"`;if(NK.lang!=='ja'&&NK.lang!=='zh'){const tt=L9.slice(1).join(' ');p2.textAlign='left';const r=NK.gyo(p2,tt,W*.84,H9*.5,66);p2.font=`500 ${r.f}px ${NK.font()}`;p2.fillText(L9[0]+',',W*.08,H9*.20);r.L.forEach((l,i)=>p2.fillText(l,W*.08,H9*.44+i*r.f*1.25))}else L9.forEach((s,i)=>[...s].forEach((a,j)=>p2.fillText(a,W-gp*(i+.8),24+fs*.55+j*fs*1.04)));guide(msg||'ゆびを ひだりへ うごかして、\nふでで かこう。§指を左へ動かして、\n筆で書こう。');await hiku(()=>V(o.x||0,.7,4.2),'left',v=>{const x=Math.round(W*(1-v));if(x<W)p.drawImage(c2,x,0,W-x,H9,x,0,W-x,H9);k.needsUpdate=true},{len:.5,sp:.42,sfx:'curl',n:7});sfx('chime');burst(o.x||0,1,4.2,26,HC);return g};
+const fude8=async(L0,msg,o={})=>{const L9=L0.map(s=>NK.lang==='ja'?q(s):s.split('§').pop()),W=700,H9=420,k=HM.kaku(W,H9,(p,w,h)=>{p.fillStyle=o.bg||'#fff8ea';p.fillRect(0,0,w,h)}),p=k.image.getContext('2d'),g=B.kami(1.75,1.05,()=>{});g.m.material.map=k;await mado(g,o.x||0,.06,4.1);const[c2,p2]=NK.cv(W,H9);p2.drawImage(k.image,0,0);p2.fillStyle=o.c||'#1f1612';p2.textAlign='center';p2.textBaseline='middle';const n=L9.length,gp=W/(n+.6),fs=Math.min(84,(H9-30)/Math.max(...L9.map(s=>s.length))*.95,gp*.86);p2.font=`500 ${fs}px "NK Kiwi"`;if(NK.lang!=='ja'){const fz=fs*.62,g2=Math.min(gp*.62,W*.40/n);p2.font=`500 ${Math.min(fz,g2*.95)}px "NK Kiwi"`;const f3=Math.min(fz,g2*.95);L9.forEach((s,i)=>[...s].forEach((a,j)=>p2.fillText(a,W-34-g2*(i+.5),40+f3*.55+j*f3*1.06)));const tt=NK.FUDE9[L9[0]][['en','zh','ko','es','fr','pt'].indexOf(NK.lang)],xw=W-34-g2*n-60;p2.textAlign='center';const r=NK.gyo(p2,tt,xw,H9*.84,58,600);r.L.forEach((l,i)=>p2.fillText(l,36+xw/2,H9/2+(i-(r.L.length-1)/2)*r.f*1.25,xw+20))}else L9.forEach((s,i)=>[...s].forEach((a,j)=>p2.fillText(a,W-gp*(i+.8),24+fs*.55+j*fs*1.04)));guide(msg||'ゆびを ひだりへ うごかして、\nふでで かこう。§指を左へ動かして、\n筆で書こう。');await hiku(()=>V(o.x||0,.7,4.2),'left',v=>{const x=Math.round(W*(1-v));if(x<W)p.drawImage(c2,x,0,W-x,H9,x,0,W-x,H9);k.needsUpdate=true},{len:.5,sp:.42,sfx:'curl',n:7});sfx('chime');burst(o.x||0,1,4.2,26,HC);return g};
 const tsuki=async(x,y0,y1,r=.40,msg='ゆびを うえへ うごかして、\nつきを のぼらせよう。§指を上へ動かして、\n月を昇らせよう。')=>{const m=B.tsuki8(r);add(m,x,y0,.60);m.scale.setScalar(1);guide(msg);await hiku(()=>V(x,(y0+y1)/2,1.2),'up',v=>m.position.y=mix(y0,y1,v),{len:.42,sp:.4,sfx:'ting',n:6});sfx('chime');burst(x,y1,1.0,26,HC);return m};
 const iku=async(o,a,b,z,msg,d='right',f=()=>{})=>{o.position.set(a,o.position.y,z);guide(msg);let x=a;await hiku(()=>V((a+b)/2,.6,z+.1),d,v=>{const n=mix(a,b,v);o.susumu&&o.susumu(n-x);x=n;o.position.x=x;f(v,x)},{len:.52,sp:.32,sfx:'koto',n:7});sfx('chime')};
 const face=(f,...L)=>L.forEach(n=>c[n].face(f)),kieru=async n=>{await tween(.2,v=>c[n].fold=v);c[n].on=false;c[n].root.visible=false},arawareru=async(n,x,z,ry,sc)=>{put(n,x,z,ry,0,sc);await H.stand([n]);c[n].fold=1;await tween(.28,v=>c[n].fold=1-v,'back')};
 /* 源平の 小さな 道具 */
+const sz=(o,k)=>{const g=new T.Group();o.scale.setScalar(k);g.add(o);return g};
 const kusuri9=o=>tween(.7,(v,u)=>o.rotation.z=.07*S(u*PI*4)*(1-u),'lin'),yaki9=()=>{const g=new T.Group(),m=new T.MeshStandardMaterial({color:'#7ac0b0',roughness:.15,metalness:.05});me(new T.LatheGeometry([[0,0],[.12,0],[.20,.14],[.22,.28],[.14,.42],[.07,.48],[.07,.56],[.12,.62]].map(p=>new T.Vector2(...p)),30),m,g);return HM.keep(g)},oto9=c0=>{const g=new T.Group(),m=new T.MeshBasicMaterial({color:c0,toneMapped:false});me(new T.SphereGeometry(.13,18,12),m,g,0,.13,0).scale.set(1.25,.9,.7);me(NK.box(.035,.44,.035),m,g,.14,.36,0);me(NK.box(.15,.05,.035),m,g,.20,.56,0,0,0,-.4);return HM.keep(g)};
 const TABI9=[['asu',{a:'#c8b088',b:'#b49c74',obi:'#5a4030',eri:'#f4ecd8'}],['zukin7',{a:'#e8dcc0'}]];
 /* 声だけの 出演 */
 const koe8=(n,x,z)=>{put(n,x,z,0,0,.8);c[n].root.visible=false;c[n].on=false;c[n].blob&&(c[n].blob.visible=false)};
 /* 家系図：絵の人を さわって 名前を知る */
 const keizu=async(A,Ln,msg)=>{const W=1040,H9=760,g=B.kami(3.5,2.56,(p,w,h)=>{p.scale(w/W,h/H9);p.fillStyle='#fbf3dc';p.fillRect(0,0,W,H9);p.strokeStyle='#c8862a';p.lineWidth=5;p.strokeRect(22,22,W-44,H9-44);p.strokeStyle='#8a5a8a';p.lineWidth=6;Ln.forEach(([i,j,k])=>{const a=A[i],b=A[j];p.setLineDash(k?[14,10]:[]);p.beginPath();p.moveTo(a[2],a[3]);if(Math.abs(a[3]-b[3])<8)p.lineTo(b[2],b[3]);else{const y=(a[3]+b[3])/2;p.lineTo(a[2],y);p.lineTo(b[2],y);p.lineTo(b[2],b[3])}p.stroke()});p.setLineDash([]);A.forEach(([n,cc,x,y])=>{p.save();p.translate(x,y);p.fillStyle=cc[0];for(const e of[-1,1]){p.beginPath();p.moveTo(e*48,-18);p.lineTo(e*44,-72);p.lineTo(e*8,-46);p.fill()}p.beginPath();p.ellipse(0,0,56,49,0,0,7);p.fill();if(cc[1]){p.fillStyle=cc[1];p.beginPath();p.ellipse(0,18,26,28,0,0,7);p.fill()}p.strokeStyle='rgba(60,40,30,.35)';p.lineWidth=3;p.beginPath();p.ellipse(0,0,56,49,0,0,7);p.stroke();p.fillStyle=cc[0]==='#2a2228'||cc[0]==='#4a3a34'?'#ffe070':'#2a2026';for(const e of[-1,1]){p.beginPath();p.arc(e*21,-4,7.5,0,7);p.fill()}p.fillStyle='#e08090';p.beginPath();p.arc(0,10,5,0,7);p.fill();const s=t(q(n)),fs=Math.min(40,230/s.length*1.15);p.font=`500 ${fs}px "NK Kiwi"`;p.textAlign='center';p.textBaseline='middle';const w2=p.measureText(s).width+22;p.fillStyle='#fffaf0';p.strokeStyle='#8a5a8a';p.lineWidth=3;p.beginPath();p.roundRect(-w2/2,54,w2,50,14);p.fill();p.stroke();p.fillStyle='#3a1a34';p.fillText(s,0,81);p.restore()})},{px:1040});await mado(g,0,.55,3.95);await shot({x:0,y:1.72,z:3.95,w:3.75,h:3.2,pitch:.05,yaw:0},.7);const at=a=>V((a[2]/W-.5)*3.5,.55+(1-a[3]/H9)*2.56,4.0);await hitotsu(A.map((a,i)=>({a,i,pos:()=>at(a)})).filter(o=>o.a[4]),msg,async p=>{sfx('ting',p.i*2);const v=at(p.a);burst(v.x,v.y,4.1,12,HC);await read(p.a[4])},{r:40,d:.3});await kesu(g);await shot({x:0,y:1.05,z:2.6,w:4.6,h:3.5,pitch:.2,yaw:0},.6)};
-NK.SHO({no:3,t:'うしわかまると べんけい§牛若丸と弁慶',nm:{boss:'牛若丸（うしわかまる）§牛若丸',sabi:'天狗（てんぐ）§天狗',ginge:'お坊さん（おぼうさん）§お坊さん'},kigae:k=>{HM.kigae('boss','ushi',HM.USHI);HM.kigae('sabi','tengu',[['asu',{a:'#4a6a4a',b:'#3c5a3e',obi:'#e8dcc0',eri:'#e8dcc0',tare:'#e8c05a'}],['tengu',{}]])},music:MU8,Q:[['だい1もん。\nうしわかまるが そだった やまは？§第1問。\n牛若丸が育った山は？',['くらまやま§鞍馬山','ふじさん§富士山','たかおさん§高尾山'],0,'せいかい！ きょうとの きたに ある やま。\nおてらが あるよ。§正解！京都の北にある山。\nお寺があるよ。'],['だい2もん。\nべんけいが あつめて いた\nものは？§第2問。\n弁慶が集めていた\nものは？',['どんぐり','かたな§刀','おさら§お皿'],1,'せいかい！ せんぼん あつめようと して、\nあと いっぽんだったんだ。§正解！千本集めようとして、\nあと一本だったんだ。'],['だい3もん。\nうしわかまるの、おとなに なった\nときの なまえは？§第3問。\n牛若丸の、大人になった\n時の名前は？',['みなもとの よりとも§源頼朝','たいらの きよもり§平清盛','みなもとの よしつね§源義経'],2,'せいかい！ このあと、あにの よりともを\nたすけに いくよ。§正解！このあと、兄の頼朝を\n助けに行くよ。']],R:{d:['うしわかまると むさしぼう べんけい§牛若丸と武蔵坊弁慶'],w:'『ぎけいき』ほかの いいつたえ§『義経記』ほかの言いつたえ',i:'みなもとの よしつねは、こどもの ころ「うしわかまる」と よばれ、きょうとの くらまでらに あずけられた。のちに てらを でて、とうほくの ひらいずみへ いったと いわれる。§源義経は、子どものころ「牛若丸」とよばれ、京都の鞍馬寺にあずけられた。のちに寺を出て、東北の平泉へ行ったといわれる。',s:'べんけいとの であいや、てんぐの はなしは、のちの じだいに かかれた『ぎけいき』などの いいつたえです。§弁慶との出会いや、天狗の話は、後の時代に書かれた『義経記』などの言いつたえです。',L:['よしつねの こどもじだいは、たしかな きろくが すくなく、わからない ことが おおい。§義経の子ども時代は、たしかな記録が少なく、分からないことが多い。','ごじょうの はしの はなしは、むかしから うたや おしばいで したしまれて きた。『ぎけいき』では、であいの ばしょが すこし ちがう。§五条の橋の話は、昔から歌やお芝居で親しまれてきた。『義経記』では、出会いの場所が少しちがう。','べんけいの なは、れきしの ほん『あづまかがみ』にも でて くる。§弁慶の名は、歴史の本『吾妻鏡』にも出てくる。','「べんけいの なきどころ」は、すねの こと。つよい べんけいでも、うつと なくほど いたい。§「弁慶の泣きどころ」は、すねのこと。強い弁慶でも、打つと泣くほどいたい。']},G:{n:'このは はらい§木の葉はらい'},P:[
-{n:'くらまの おてら§鞍馬のお寺',async f(){
-await enter('kurama',[['ginge',-1.3,3.0,.4,0,.84],['boss',1.1,2.9,-.4,0,.66]]);
-await read('きょうとの きた、くらまやま。\nうしわかまるは、おてらに\nあずけられて いました。§京都の北、鞍馬山。\n牛若丸は、お寺に\nあずけられていました。');
-await say('ginge','よい おぼうさんに\nなるのですよ。§よいお坊さんに\nなるのですよ。',{f:'normal'});
-await say('boss','ねえ、ぼくの おとうさんは、\nげんじの たいしょうだったって、\nほんとう？§ねえ、ぼくのお父さんは、\n源氏の大将だったって、\n本当？',{f:'normal'});
-await say('ginge','そ、それは……。\nもう おやすみなさい！§そ、それは……。\nもうおやすみなさい！',{f:'wide'});
-await kieru('ginge');
-await say('boss','ぼくも、つよく なりたい！§ぼくも、強くなりたい！',{f:'angry',k:'big'});
-guide('ゆびを ひだりへ うごかして、\nそっと おてらを\nぬけだそう。§指を左へ動かして、\nそっとお寺を\nぬけ出そう。');await hiku(()=>V(.2,.5,3.8),'left',v=>{c.boss.root.position.x=mix(1.1,-1.3,v);c.boss.root.position.y=.05*Math.abs(S(v*16))},{len:.45,sp:.34,sfx:"tick",n:8});
+NK.SHO({no:3,t:'たいらの きよもりと うみの みち§平清盛と海の道',nm:{abi:'石はこび（いしはこび）§石はこび',ushi:'宋の 商人（そうの しょうにん）§宋の商人',usumike:'時子（ときこ）§時子',koge:'平氏の 人（へいしの ひと）§平氏の人',kijishiro:'源氏の 武士（げんじの ぶし）§源氏の武士',sabi:'お役人（おやくにん）§お役人'},kigae:k=>{},music:MU8,Q:[['だい1もん。\nきよもりが なった、いちばん\nうえの やくめは？§第1問。\n清盛がなった、いちばん\n上の役目は？',['だいじょうだいじん§太政大臣','かんぱく§関白','そんちょう§村長'],0,'せいかい！ ぶしで なったのは、\nきよもりが はじめてだよ。§正解！武士でなったのは、\n清盛がはじめてだよ。'],['だい2もん。\nきよもりが たいせつに した、\nうみの じんじゃは？§第2問。\n清盛が大切にした、\n海の神社は？',['いせじんぐう§伊勢神宮','いつくしまじんじゃ§厳島神社','にっこうとうしょうぐう§日光東照宮'],1,'せいかい！ ひろしまけんに ある、\nせかいいさんだよ。§正解！広島県にある、\n世界遺産だよ。'],['だい3もん。\nきよもりは、どこの くにと\nぼうえきを した？§第3問。\n清盛は、どこの国と\n貿易をした？',['アメリカ','インド','そう§宋'],2,'せいかい！\nいまの ちゅうごくに あった くに。\nおかねや やきものが きたよ。§正解！\n今の中国にあった国。\nお金や焼きものが来たよ。']],R:{d:['へいしの せいじと にっそうぼうえき§平氏の政治と日宋貿易'],w:'『へいけものがたり』ほか§『平家物語』ほか',i:'たいらの きよもりは 1167ねん、ぶしで はじめて だいじょうだいじんに なった。いまの こうべの みなと「おおわだのとまり」を なおし、そうと ぼうえきして へいしを ゆたかに した。§平清盛は1167年、武士ではじめて太政大臣になった。今の神戸の港「大輪田泊」を直し、宋と貿易して平氏を豊かにした。',s:'せりふは、わかりやすく つくりかえて います。§せりふは、分かりやすく作り変えています。',L:['きよもりは むすめを てんのうの きさきに した。その こが、のちの あんとくてんのう。§清盛はむすめを天皇のきさきにした。その子が、のちの安徳天皇。','そうの おかね「そうせん」は、にほんの かいものにも つかわれた。§宋のお金「宋銭」は、日本の買い物にも使われた。','へいしは 1164ねん、うつくしい まきもの「へいけのうきょう」を いつくしまじんじゃに おさめた。いまは こくほう。§平氏は1164年、美しい巻物「平家納経」を厳島神社におさめた。今は国宝。','「へいしで ない ものは ひとでは ない」は、きよもりの つまの おとうと、たいらの ときただの ことばだと『へいけものがたり』に ある。§「平氏でない者は人ではない」は、清盛の妻の弟、平時忠の言葉だと『平家物語』にある。']},G:{n:'みなとの いしつみ§港の石つみ'},P:[
+{n:'ぶしで はじめて§武士ではじめて',async f(){
+await enter('shin8',[['sabi',-1.5,3.0,.4,0,.84],['hyou',0.9,3.0,-.4,0,.84]]);
+await read('1167ねん。きよもりは\n「だいじょうだいじん」と いう\nやくめに つきました。§1167年。清盛は\n「太政大臣」という\n役目につきました。');
+await say('sabi','いちばん うえの\nおやくめで ございます！§いちばん上の\nお役目でございます！',{f:'wide',k:'big'});
+await tap8(V(.9,.9,3.5),3,'きよもりを さわって、\nくらいを あげよう！\n（あと {n}かい）§清盛をさわって、\n位を上げよう！\n（あと{n}回）',[],async i=>{sfx('chime');c.hyou.hopUp(.16+.06*i);burst(.9,1.7,3.4,16+8*i,HC)});
+await say('hyou','ぶしが なったのは、\nわしが はじめてじゃ！§武士がなったのは、\nわしがはじめてじゃ！',{f:'happy',k:'big'});
+await read('むすめを てんのうの きさきに\nして、まごは のちに\nてんのうに なります。§むすめを天皇のきさきに\nして、孫はのちに\n天皇になります。');
 }},
-{n:'てんぐの けいこ§天狗のけいこ',async f(){
-await enter('kurama',[['boss',-1.2,2.9,.4,0,.66],['sabi',1.3,3.0,-.4,0,.84]]);
-await say('sabi','はっはっは！ わしは\nくらまの てんぐじゃ。\nけいこを つけて やろう。§はっはっは！わしは\n鞍馬の天狗じゃ。\nけいこをつけてやろう。',{f:'happy',k:'big'});
-fl8(20,['#8ab84a','#c8b040','#6a9a4a'],.9);
-guide('ゆびを みぎへ はらって、\nこのはを はらおう！§指を右へはらって、\n木の葉をはらおう！');await H.harau(()=>V(0,.9,3.9),'right',3,async i=>{sfx('whoosh');c.boss.hopUp(.16);burst(-.3+i*.3,1.1,3.9,18,['#8ab84a','#e0d060'])});
-await say('sabi','では、たかく とべ！§では、高くとべ！',{f:'happy'});
-shot({x:0,y:1.35,z:2.9,w:4.8,h:4.2,pitch:.08,yaw:0},.6);
-guide('ゆびを うえへ うごかして、\nたかく とぼう！§指を上へ動かして、\n高くとぼう！');await hiku(()=>V(-.3,1.0,3.9),'up',v=>{c.boss.root.position.y=1.05*S(v*PI*.5)},{len:.48,sp:.40,sfx:"sparkle",n:4});
-await tween(.45,v=>c.boss.root.position.y=1.05*(1-v*v),'lin');sfx('tick');c.boss.face('happy');
-await say('sabi','みごとじゃ！\nとりの ように みが かるい！§みごとじゃ！\n鳥のように身が軽い！',{f:'wide',k:'big'});
-await read('てんぐに ならったと いう\nはなしは、いいつたえです。§天狗に習ったという\n話は、言いつたえです。');
+{n:'うみの じんじゃ§海の神社',async f(){
+await enter('itsuku',[['hyou',-1.35,3.0,.4,0,.84],['usumike',1.35,3.0,-.4,0,.84]]);
+await say('usumike','まあ……！ うみの うえに\nあかい とりいが\nたって いますわ。§まあ……！海の上に\n赤い鳥居が\n立っていますわ。',{f:'happy'});
+const m9=me(NK.box(5.6,.02,1.95),new T.MeshStandardMaterial({color:'#4aa4cc',transparent:true,opacity:.62,roughness:.25}),new T.Group()).parent;add(m9,0,.0,1.25);
+guide('ゆびを うえへ うごかして、\nしおを みちさせよう。§指を上へ動かして、\n潮を満ちさせよう。');await hiku(()=>V(0,.5,2.6),'up',v=>{m9.position.y=.34*v},{len:.42,sp:.36,sfx:"ting",n:6});
+sfx('chime');burst(0,1.6,1.6,30,['#a8e0f8','#fff']);
+await read('しおが みちると、うみに\nうかんで いる ように\nみえます。§潮が満ちると、海に\nうかんでいるように\n見えます。');
+await say('hyou','うみの かみさまは、\nへいしの まもりがみじゃ。§海の神さまは、\n平氏の守り神じゃ。',{f:'happy'});
+await read('ひろしまけんの いつくしまじんじゃ。\nいまは せかいいさんです。§広島県の厳島神社。\n今は世界遺産です。');
 }},
-{n:'ごじょうの はし§五条の橋',async f(){
-await enter('gojo',[['chatora',1.2,2.9,-.4,0,.96]]);
-await read('そのころ みやこに、とても\nつよい おぼうさんが いました。\nむさしぼう べんけいです。§そのころ都に、とても\n強いお坊さんがいました。\n武蔵坊弁慶です。');
-await say('chatora','かたなを せんぼん あつめるぞ！\nこれまでに 999ほん。\nあと いっぽんじゃ！§刀を千本集めるぞ！\nこれまでに999本。\nあと一本じゃ！',{f:'angry',k:'big'});
-const F9=[-1.3,-.65,0].map((x,i)=>deru(oto9(['#ffd870','#a8e0f8','#f8b0c8'][i]),x,.3+.2*(i%2),4.0,1,i*.15));await wait(.5);
-await ten8([...F9],'ふえの おとが きこえるよ。\nおとを さわって みよう。\n（あと {n}つ）§笛の音が聞こえるよ。\n音をさわってみよう。\n（あと{n}つ）',async(p,i)=>{sfx('koto',[4,7,12][p.i]);burst(p.p.position.x,.9,4.1,14,HC);await kesu(p.p)});
-await arawareru('boss',-1.35,2.9,.4,.66);
-await say('chatora','む？ こどもか。\nよい かたなを もって\nおるな！§む？子どもか。\nよい刀を持って\nおるな！',{f:'wide'});
+{n:'みなとを つくろう§港を作ろう',async f(){
+await enter('minato',[['hyou',-1.5,3.0,.4,0,.84],['abi',1.5,3.0,-.4,0,.84]]);
+await say('hyou','がいこくの おおきな ふねが\nいれる、よい みなとが\nほしいのう。§外国の大きな船が\n入れる、よい港が\nほしいのう。',{f:'normal'});
+await say('abi','なみが つよくて、ふねが\nとまれないのです。§波が強くて、船が\nとまれないのです。',{f:'sad'});
+const i9=B.ishiY(1.5);add(i9,0,.02,3.9);i9.scale.setScalar(.01);
+await tap8(V(0,.4,4.0),3,'うみを さわって、いしを\nつみあげよう！\n（あと {n}かい）§海をさわって、石を\nつみ上げよう！\n（あと{n}回）',[],async i=>{sfx('don');const a=.01+1.5*i/3,b=1.5*(i+1)/3;tween(.35,v=>i9.scale.setScalar(mix(a,b,v)),'back');burst(0,.5,4.1,16,['#a8d8f0','#fff'])});
+await say('abi','できた！ いしの しまが、\nなみを とめて くれます！§できた！石の島が、\n波を止めてくれます！',{f:'happy',k:'big'});
+await read('いまの こうべに あった みなと、\n「おおわだのとまり」です。§今の神戸にあった港、\n「大輪田泊」です。');
 }},
-{n:'ひらり、ひらり',async f(){
-await enter('gojo',[['chatora',1.35,2.9,-.4,0,.96],['boss',-1.32,2.9,.4,0,.66]]);
-await say('chatora','その かたなを、\nおいて いけ〜！§その刀を、\nおいていけ〜！',{f:'angry',k:'big'});
-guide('ゆびを うえへ うごかして、\nらんかんへ とび\nのろう！§指を上へ動かして、\nらんかんへとび\nのろう！');await hiku(()=>V(-1.1,.9,3.6),'up',v=>{c.boss.root.position.set(-1.32,.53*v+.55*S(v*PI),mix(2.9,1.56,v))},{len:.45,sp:.42,sfx:"sparkle",n:4});
-await say('chatora','なにっ！？\nきえた！？§なにっ！？\n消えた！？',{f:'shock',k:'big'});
-await say('boss','こっちだよ〜！',{f:'happy'});
-await tap8(()=>c.boss.root.position.clone().add(V(0,.5,0)),3,'うしわかまるを さわって、\nひらりと とぼう！\n（あと {n}かい）§牛若丸をさわって、\nひらりととぼう！\n（あと{n}回）',[],async i=>{sfx('whoosh');const X9=[-1.32,-.44,.44,-.44],a=X9[i],b=X9[i+1];await tween(.45,v=>c.boss.root.position.set(mix(a,b,v),.53+.6*S(v*PI),1.56),'lin');sfx('tick');c.chatora.root.rotation.y=-.5-.2*i});
-await say('chatora','はあ、はあ……。\nちっとも\nつかまらない……。',{f:'sad'});
-await say('boss','ほら、おしまい！',{f:'happy',k:'big'});
+{n:'たからものが いっぱい§宝物がいっぱい',async f(){
+await enter('naniwa',[['ushi',-1.5,3.0,.4,0,.84],['hyou',1.5,3.0,-.4,0,.84]]);
+await say('ushi','そうの くにから、\nよい しなを はこんで\nきましたよ！§宋の国から、\nよい品を運んで\nきましたよ！',{f:'happy',k:'big'});
+await mono8([B.zeni(1.5,6),yaki9(),B.nuno7(1.1)],'しなものを さわって、\nみせて もらおう。\n（あと {n}つ）§品物をさわって、\n見せてもらおう。\n（あと{n}つ）',[async()=>{await say('ushi','そうの おかね。にほんでも\nかいものに つかわれて\nいます。§宋のお金。日本でも\n買い物に使われて\nいます。',{f:'normal'});},async()=>{await say('ushi','あおく かがやく\nやきものです。§青くかがやく\n焼きものです。',{f:'normal'});},async()=>{await say('ushi','やわらかい きぬの ぬの。\nおきょうの ほんも ありますよ。§やわらかい絹の布。\nお経の本もありますよ。',{f:'normal'});}]);
+await say('hyou','こちらからは、きんや かたなを\nおくろう。うみの みちで、\nくにが ゆたかに なるぞ！§こちらからは、金や刀を\n送ろう。海の道で、\n国が豊かになるぞ！',{f:'happy'});
 }},
-{n:'いつも いっしょ§いつもいっしょ',async f(){
-await enter('gojo',[['boss',-1,2.9,.4,0,.66],['chatora',1,2.9,-.4,0,.96]]);
-await say('chatora','まいりました……！\nあなたの けらいに\nして ください！§まいりました……！\nあなたの家来に\nしてください！',{f:'sad'});
-guide('ながく おさえて、ふたりの\nこころを つなごう。§長くおさえて、二人の\n心をつなごう。');await osu(()=>V(0,.6,3.8),1.5,v=>{if(!B.ref.w9){B.ref.w9=NK.glow('#ffe0a0',2.2,0);add(B.ref.w9,0,.8,3.3)}B.ref.w9.material.opacity=.7*v},0);
-B.ref.w9=0;sfx('chime');burst(0,1.2,3.6,44,HC);mina(['boss','chatora']);
-await say('boss','よろしくね、べんけい！§よろしくね、弁慶！',{f:'happy',k:'big'});
-await read('ふたりは、ずっと いっしょ。\nはしの はなしは、むかしからの\nいいつたえです。§二人は、ずっといっしょ。\n橋の話は、昔からの\n言いつたえです。');
-await read('やがて うしわかまるは おとなに\nなり、「みなもとの よしつね」と\nなのりました。§やがて牛若丸は大人に\nなり、「源義経」と\n名のりました。');
+{n:'ふくらむ ふまん§ふくらむ不満',async f(){
+await enter('kyo8',[['koge',-1.35,3.0,.4,0,.84],['kijishiro',1.45,3.0,-.4,0,.84]]);
+await read('たかい やくめも、ひろい とちも、\nへいしの いちぞくが\nひとりじめです。§高い役目も、広い土地も、\n平氏の一族が\nひとりじめです。');
+await say('koge','へいしで ない ものは、\nひとでは ない！§平氏でない者は、\n人ではない！',{f:'happy',k:'big'});
+await fuda8(['きぞく§貴族','ぶし§武士','おてら§お寺'],'ふだを さわって、みんなの\nこえを きこう。\n（あと {n}まい）§札をさわって、みんなの\n声を聞こう。\n（あと{n}枚）',[async()=>{await read('「わたしたちの やくめが、\nなくなって しまった」§「わたしたちの役目が、\nなくなってしまった」');},async()=>{await read('「おなじ ぶしなのに、\nへいしばかりが とくを する」§「同じ武士なのに、\n平氏ばかりが得をする」');},async()=>{await read('「おてらの いうことも、\nきいて くれない」§「お寺の言うことも、\n聞いてくれない」');}],{col:'#3a3470'});
+await say('kijishiro','このままで、\nよいのだろうか……。',{f:'angry'});
+await read('へいしへの ふまんは、すこしずつ\nふくらんで いきました。§平氏への不満は、少しずつ\nふくらんでいきました。');
 }}]});
 }
