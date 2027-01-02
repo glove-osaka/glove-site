@@ -294,6 +294,9 @@ CARDS = [
  dict(id='genpei', ln=('ロング', '全31章・ゲーム31本'), href='../neko-genpei/', make='../neko-genpei/#make', img='genpei-20270102', name='げんぺい ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='牛若丸と弁慶、扇の的、壇ノ浦、そして鎌倉幕府。源氏と平氏の物語を、24匹の猫が演じる、さわって読む動く絵本。全31章、ゲーム31本つき',
       facts=['劇団猫まみれ', '各章3問クイズ＋ゲーム', '7つの言葉で読める']),
+ dict(id='genko', ln=('ロング', '全35章・ゲーム12本'), href='../neko-genko/', make='../neko-genko/#make', img='genko', name='げんこう ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='草原の国から届いた、一通の手紙。海の向こうと日本、両方の目線で見る「元寇」の物語を、24匹の猫が演じる、さわって読む動く絵本。全35章、ゲーム12本つき',
+      facts=['劇団猫まみれ', '両方の目線で見る元寇', '7つの言葉で読める']),
  dict(id='kojiki2', ln=('ロング', '全7章・ゲーム7本'), href='../neko-kojiki2/', make='../neko-kojiki2/#make', img='kojiki2', name='よみのくに ものがたり（古事記 第2話）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='日本でいちばん古い本『古事記』の、神さまの物語。亡くなった妻に会うため、イザナギは黄泉の国へ向かいます。「のぞかないで」の約束、山ぶどうとたけのこ、桃の神さまが出てきます。24匹の猫が演じる、さわって読む動く絵本。古事記シリーズ第2話、全7章、ゲーム7本つき',
       facts=['劇団猫まみれ', '古事記シリーズ第2話', '6つの言葉で読める']),
@@ -525,12 +528,12 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('nazo', '猫探偵（謎解き）', '猫たちと手がかりを集めて、謎を解く。最後に、あなたへの言葉が待っています。', '🔍', '#E7EAF6', '#2E3A7A', '6匹の猫たちと手がかりを集めて、謎解きをしながら進むカードです。最後に、あなたへの言葉が待っています。じっくり遊べるものが多いので、時間のある時にどうぞ。'),
     ('jibun', '猫のお告げ（占い・自分探し）', '生まれた日、苗字、前世、性格。猫たちが、あなたのことを、そっと言い当てます。', '🔮', '#F2E6F4', '#6A2C78', '生まれた日や苗字、前世、性格から、猫たちがあなたのことをそっと言い当てる、占い・自分探しのカードです。ひとりで楽しめて、家族や友だちとくらべることもできます。'),
     ('ehon', '動く猫絵本', '昔話や名作をもとにした、1話約7分のお話。さわると動く、飛び出す絵本。13の言葉で読める。', '📖', '#FFF1DE', '#8A4B00', '昔話や名作をもとにした、1話約7分のお話です。さわると動く、飛び出す絵本で、ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
-    ('manabu', '歴史猫劇場', '24匹の猫が演じる、本当にあった話と名作のお芝居。さわって動く、飛び出すお芝居です。', '🎭', '#E5F3E8', '#1F6234', '24匹の猫の劇団「猫まみれ」が演じる、本当にあった話と名作のお芝居です。さわって動く、飛び出すお芝居（歴史の絵本）で、どの章も最後に3問のクイズと楽しいゲームが付いています。今は、日本の歴史の『ひみこ ものがたり』『しょうとくたいし ものがたり』『たいかの かいしん』『ならの だいぶつ』『むらさきしきぶ ものがたり』『げんぺい ものがたり』、外国の歴史の『しこうてい ものがたり』『ハングル ものがたり』『ロンドン大火 ものがたり』、名作の『げんじものがたり』があります。'),
+    ('manabu', '歴史猫劇場', '24匹の猫が演じる、本当にあった話と名作のお芝居。さわって動く、飛び出すお芝居です。', '🎭', '#E5F3E8', '#1F6234', '24匹の猫の劇団「猫まみれ」が演じる、本当にあった話と名作のお芝居です。さわって動く、飛び出すお芝居（歴史の絵本）で、章の終わりに、クイズや楽しいゲームが付いています。今は、日本の歴史の『ひみこ ものがたり』『しょうとくたいし ものがたり』『たいかの かいしん』『ならの だいぶつ』『むらさきしきぶ ものがたり』『げんぺい ものがたり』『げんこう ものがたり』、外国の歴史の『しこうてい ものがたり』『ハングル ものがたり』『ロンドン大火 ものがたり』、名作の『げんじものがたり』があります。'),
     ('shinwa', '神話猫劇場', '24匹の猫が演じる、日本と世界の神さまのお芝居。さわって動く、飛び出すお芝居です。', '⛩', '#F6EEDC', '#6B4A12', '24匹の猫の劇団「猫まみれ」が演じる、日本と世界の神話のお芝居です。さわって動く、飛び出すお芝居で、日本でいちばん古い本『古事記』のシリーズと、ギリシャ・バビロニア・北欧の「海外の神様の話シリーズ」を、順に載せています。'),
     ('gakuen', '私立六猫学園', '先生は6匹の猫。いっしょに調べる、遊びながら学べる学校。', '🏫', '#E8EEF8', '#2A4C86', '先生は、6匹の猫。知らない事ばかりなので、いっしょに調べます。小学校から大学までの勉強を、遊びながら学べる学校です。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'sensei', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -541,7 +544,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', sensei='gakuen')
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', genko='manabu', sensei='gakuen')
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
