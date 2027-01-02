@@ -718,26 +718,67 @@ def ser_tiles(pre):
         out.append('<li%s><a href="%s%s/"><picture><source srcset="%simg/%s.webp" type="image/webp"><img src="%simg/%s.jpg" alt="" width="720" height="378" loading="lazy"></picture><span class="tx">%s<b>%s</b><span>%s</span><em>%d作を見る →</em></span></a></li>' % (' class="big"' if k == 'neko6' else '', pre, k, pre, BY[img]['img'], pre, BY[img]['img'], tg, E(n), E(sh), len(in_series(k))))
     return '<ul class="ser-tiles">' + ''.join(out) + '</ul>'
 
+KIMOCHI_NAME = '大切な人に、気持ちを届けるカード'
+def mid_tiles6(pre):
+    """6匹の猫シリーズのページ用：6匹の猫の作品だけを数え、種類のページの「6匹の猫」の所へ"""
+    out = []
+    for k, n, sh, ic, bg, fg, _ in MID:
+        m = [c for c in in_mid(k) if SERIES_OF[c['id']] == 'neko6']
+        if not m: continue
+        out.append('<li><a href="%s%s/#neko6" style="background:%s;color:%s"><span class="ic" aria-hidden="true">%s</span><b>%s</b><span>%s</span><em>%d作を見る →</em></a></li>' % (pre, k, bg, fg, ic, E(n), E(sh), len(m)))
+    return '<ul class="mid-tiles">' + ''.join(out) + '</ul>'
+
+def xlink(href, img, name, txt):
+    """おたがいのページへの案内（1か所だけ）"""
+    return ('<div class="hb-sec"><a class="x-pg" href="%s"><picture><source srcset="%s.webp" type="image/webp"><img src="%s.jpg" alt="" width="720" height="378" loading="lazy"></picture>'
+            '<span><b>%s</b><span>%s</span><em>ページを見る →</em></span></a></div>') % (href, img, img, E(name), E(txt))
+XCSS = '<style>.x-pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border-radius:18px;overflow:hidden;background:#1D2B26;color:#fff;text-decoration:none}.x-pg img{display:block;width:100%;height:100%;object-fit:cover}.x-pg>span{padding:16px 18px;display:flex;flex-direction:column;gap:6px}.x-pg b{font-size:1.2rem}.x-pg em{font-style:normal;font-weight:700;color:#F3D37A}@media(max-width:640px){.x-pg{grid-template-columns:1fr}}</style>'
+
 def build_hub():
-    s = shell('cards/', T, D, 'https://iejimai123.jp/thanks-cat/og.jpg', '', 1)
+    # 2027-01-02 MAの決定：/cards/ は「6匹の猫シリーズ」の専用ページ。ほかのシリーズは /cards/kimochi/（大切な人に、気持ちを届けるカード）
+    T6 = '6匹の猫シリーズ｜動くカード・謎解き・占い・動く絵本・劇団猫まみれ・私立六猫学園｜家じまい123'
+    D6 = '6匹の猫が出てくる、無料の動くカード・謎解き・占い・動く絵本・歴史や神話の絵本・私立六猫学園。登録なしで、名前とメッセージを入れてLINEやメールで送れます。'
+    s = shell('cards/', T6, D6, 'https://iejimai123.jp/thanks-cat/og.jpg', '', 1)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     s = s.replace('</head>', '<script type="application/ld+json" id="ld-faq">%s</script>\n</head>' % json.dumps(faq_ld, ensure_ascii=False), 1)
-    h = hero('大切な人に、気持ちを届けるカード', '猫やクマが動くカード、謎解き、占い、動く絵本、楽しく勉強できる作品。どなたでも無料で、名前とメッセージを入れて送れます。「種類」か「シリーズ」から選んでください。', [('無料で使えるカード', None)], 1)
+    L6 = in_series('neko6')
+    h = hero('6匹の猫シリーズ', '6匹の猫が出てくる、動くカード、謎解き、占い、動く絵本、劇団猫まみれの絵本、私立六猫学園。どなたでも無料で遊べて、LINEやメールで送れます。', [('6匹の猫シリーズ', None)], 1)
     body = ('<section class="sec cd-sec" id="cards"><div class="wrap">'
-            '<div class="hb-sec"><div class="sec-h"><h2>種類で選ぶ</h2><p>何を送りたいか、何をして遊びたいかで選べます。</p></div>' + mid_tiles('') + '</div>'
-            '<div class="hb-sec"><div class="sec-h"><h2>特集から選ぶ</h2></div><nav class="n6j">' + ''.join('<a class="jump" href="%s/">%s</a>' % (t['k'], E(t['name'])) for t in TOKU) + '</nav></div>'
-            '<div class="hb-sec"><div class="sec-h"><h2>シリーズで選ぶ</h2><p>出てくる動物や、絵の感じで選べます。</p></div>' + ser_tiles('') + '</div></div></section>')
-    seas = [c for c in CARDS if c['s']]
+            '<div class="hb-sec"><div class="sec-h"><h2>種類で選ぶ</h2><p>何を送りたいか、何をして遊びたいかで選べます。</p></div>' + mid_tiles6('') + '</div>'
+            '<div class="hb-sec"><div class="sec-h"><h2>特集から選ぶ</h2></div><nav class="n6j">' + ''.join('<a class="jump" href="%s/">%s</a>' % (t['k'], E(t['name'])) for t in TOKU) + '<a class="jump" href="neko6/">6匹の猫の作品をすべて見る（%d作）</a></nav></div>' % len(L6)
+            + xlink('kimochi/', 'img/' + BY['redthread']['img'], KIMOCHI_NAME, '猫と子グマ、からくり人形、かわいい動物など、ほかのシリーズのカードはこちら。年賀状やお礼、お祝いに。') + '</div></section>')
+    seas = [c for c in L6 if c['s']]
     now = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>今の季節のおすすめ</h2><p>今の時期に送りやすいカードです。</p></div><ul class="fcl" id="hb-now">'
            + ''.join(li2(c, '').replace('<li class="fc"', '<li class="fc" data-ever="1"', 1) for c in seas) + '</ul></div></section>')
-    main = '<main id="main">' + h + CSS + SUBCSS + SUBCSS2 + body + now + steps_faq('') + share_block(U, '大切な人に気持ちを届ける無料カード') + bridge('../') + PAGEJS + '</main>'
+    main = '<main id="main">' + h + CSS + SUBCSS + SUBCSS2 + XCSS + body + now + steps_faq('') + share_block(U, '6匹の猫シリーズ（無料の動くカードと絵本）') + bridge('../') + PAGEJS + '</main>'
     write('cards/index.html', s, main)
+
+def build_kimochi():
+    k = 'kimochi'; url = U + k + '/'
+    title = '大切な人に「ありがとう」を届ける無料カード｜動く年賀状・お礼・お祝い・猫とクマ｜家じまい123'
+    s = shell('cards/%s/' % k, title, D, 'https://iejimai123.jp/cards/img/%s.jpg' % BY['redthread']['img'], KIMOCHI_NAME, 2)
+    h = hero(KIMOCHI_NAME, '猫とクマが動くカード、からくり人形、かわいい動物、おもしろ動物。お礼、年賀状、誕生日、お祝いに。どなたでも無料で、名前とメッセージを入れて送れます。', [('6匹の猫シリーズ', '../'), (KIMOCHI_NAME, None)], 2)
+    out = []
+    for k2, n, sh, img, _ in SER:
+        if k2 == 'neko6': continue
+        out.append('<li><a href="../%s/"><picture><source srcset="../img/%s.webp" type="image/webp"><img src="../img/%s.jpg" alt="" width="720" height="378" loading="lazy"></picture><span class="tx"><b>%s</b><span>%s</span><em>%d作を見る →</em></span></a></li>' % (k2, BY[img]['img'], BY[img]['img'], E(n), E(sh), len(in_series(k2))))
+    N6 = [c for c in in_series('neko6') if mid_of(c['id']) == 'message']
+    others = [c for c in CARDS if SERIES_OF[c['id']] != 'neko6']
+    seas = [c for c in others if c['s']]
+    body = ('<section class="sec cd-sec" id="cards"><div class="wrap">'
+            '<div class="hb-sec"><div class="sec-h"><h2>シリーズで選ぶ</h2><p>出てくる動物や、絵の感じで選べます。</p></div><ul class="ser-tiles">' + ''.join(out) + '</ul></div>'
+            '<div class="hb-sec"><div class="sec-h"><h2>6匹の猫のメッセージカード</h2><p>6匹の猫シリーズのカードも、ここから送れます。</p></div><ul class="fcl">' + ''.join(li2(c, '../') for c in N6) + '</ul></div>'
+            + xlink('../', '../img/' + BY['thanks']['img'], '6匹の猫シリーズ', '謎解き、占い、動く絵本、劇団猫まみれ、私立六猫学園など、6匹の猫の作品はこちら。').replace('srcset="../img', 'srcset="../img') + '</div></section>')
+    now = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>今の季節のおすすめ</h2><p>今の時期に送りやすいカードです。</p></div><ul class="fcl" id="hb-now">'
+           + ''.join(li2(c, '../').replace('<li class="fc"', '<li class="fc" data-ever="1"', 1) for c in seas) + '</ul></div></section>') if seas else ''
+    main = '<main id="main">' + h + CSS + SUBCSS + SUBCSS2 + XCSS + body + now + steps_faq('../') + share_block(url, KIMOCHI_NAME + '（無料）') + bridge('../../') + PAGEJS + '</main>'
+    write('cards/%s/index.html' % k, s, main)
 
 def page(k, name, long, img, sections, extra=''):
     url = U + k + '/'
     title = '%s｜無料で使えるカード｜家じまい123' % name
     s = shell('cards/%s/' % k, title, long, 'https://iejimai123.jp/cards/img/%s.jpg' % BY[img]['img'], name, 2)
-    h = hero(name, long, [('無料で使えるカード', '../'), (name, None)], 2)
+    h = hero(name, long, [(KIMOCHI_NAME, '../kimochi/') if k in SNAME and k != 'neko6' else ('6匹の猫シリーズ', '../'), (name, None)], 2)
     body = '<section class="sec cd-sec" id="cards"><div class="wrap">' + nav2(k, '../') + extra
     secs = [x for x in sections if x[3]]
     if len(secs) > 1:
@@ -872,6 +913,7 @@ def build_toku(t):
 
 def build_all():
     build_hub()
+    build_kimochi()
     for k, *_ in SER: build_series(k)
     for k, *_ in MID: build_mid(k)
     build_redirect('asobu', 'nazo')
