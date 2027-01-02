@@ -6,3 +6,8 @@ html{line-break:strict}
 :where(p,li,dd,blockquote){text-wrap:pretty}
 /* 「閉じる」などの短いボタンは折り返さない */
 :where(#fx,.close,.x-btn){white-space:nowrap}
+/* iPhone（Safari）では「keep-all」の文が空白の所でしか折り返さず、長い漢字の文が枠からはみ出すことがある。
+   はみ出しそうな時だけ、言葉の途中でも折り返す */
+:where(*){overflow-wrap:break-word}
+.ov>div{min-width:0}
+#oshie blockquote{overflow-wrap:anywhere}
