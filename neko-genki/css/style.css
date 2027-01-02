@@ -1,0 +1,2 @@
+.tk p{display:flex;align-items:center;gap:8px}.tk i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 3px var(--c)}.tk .v1{width:16px;height:16px;box-shadow:0 0 6px 1px var(--c)}.tk .v2{width:10px;height:10px;background:#c8c0b0;box-shadow:none}.tk span{margin-left:6px;font-size:17px}
+#gb.taiso button{min-height:96px;color:#5a3318}#gb.taiso svg{height:60px}@media(max-height:460px){#gb.taiso button{min-height:64px}#gb.taiso svg{height:38px}}
