@@ -246,7 +246,7 @@ CARDS = [
  dict(id='kojiki1', ln=('ロング', '全6章・ゲーム6本'), href='../neko-kojiki1/', make='../neko-kojiki1/#make', img='kojiki1', name='くにうみ ものがたり（古事記 第1話）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='日本でいちばん古い本『古事記』の、神さまの物語。矛で海をかきまぜると島ができ、日本の国が生まれます。24匹の猫が演じる、さわって読む動く絵本。古事記シリーズ第1話、全6章、ゲーム6本つき',
       facts=['劇団猫まみれ', '古事記シリーズ第1話', '6つの言葉で読める']),
- dict(id='kazoku', ln=('ミドル', '約5分'), href='../neko-kazoku/', img='kazoku', name='家族の中の、わたしの席', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='調べてみる',
+ dict(id='kazoku', ln=('ミドル', '約5分'), href='../neko-kazoku/', make=None, img='kazoku', name='家族の中の、わたしの席', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='調べてみる',
       desc='家族の中で、あなたはどんな役目の人？　13の質問に答えると、猫たちの食卓に、あなたの席が現れます。もう届いている事も見つかります。家族にも3つだけ聞いて、答えを重ねられます。離れた家族、亡くなった家族、ペットも選べます。',
       facts=['登録なし・無料', '家族にも聞ける', 'ミニゲームつき', '曲あり']),
  dict(id='umaredoshi', ln=('ミドル', '約4分'), href='../neko-umaredoshi/', make='../neko-umaredoshi/#make', img='umaredoshi-20270102', name='生まれた年の、猫の町', kind='itsudemo', tag='なつかしい・いつでも', s=None, e=None, bp='乗ってみる', bs='作って送る',
