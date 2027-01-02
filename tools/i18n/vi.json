@@ -442,7 +442,11 @@
 "sansu-kami": ["Tiết 1: Gấp giấy 42 lần có chạm tới Mặt Trăng?", "Gấp tờ giấy gói bằng chính ngón tay, gấp mãi gấp mãi. Vượt qua trường, qua núi Phú Sĩ, ra vũ trụ. Lần gấp cuối có gì xảy ra?"],
 "kokugo-hatoga": ["Tiết 1: 「は」 và 「が」 làm câu chuyện đổi khác", "Cá khô của cô Eru biến mất. Chỉ một chữ は hay が, thủ phạm đã khác."],
 "eigo-1": ["Tiết 1: Tưởng là tiếng Anh, hóa ra không phải", "“Tôi sống ở mansion.” Gửi qua điện thoại thế giới, hiện ra là lâu đài. Seal và viking cũng náo loạn."],
+"uchu-1": ["Tiết 1: Ngoài vũ trụ đi tiểu thế nào?", "Bắt đầu từ câu hỏi ngượng ngùng của Tora. Trà thành giọt tròn, nhà vệ sinh hút bằng không khí. Nước đi đâu?"],
+"bunka-hai": ["Tiết 1: Có nước lắc đầu để nói “vâng”", "Tora lắc đầu dù muốn ăn cá khô. Quán ăn Bulgaria, bí mật mèo vẫy tay, và người bạn bên kia màn hình."],
+"kenko-akubi": ["Tiết 1: Vì sao ngáp lại lây?", "Cái ngáp to của Tora lan khắp lớp. Sang chó? Từ rô-bốt? Có khi chỉ đọc thôi cũng ngáp."],
 "edda": ["Edda (Chuyện các vị thần Bắc Âu)", "Thần thoại Bắc Âu ghi trong cuốn sách khoảng 800 năm trước, do 24 chú mèo diễn. Sách tranh nổi chạm là chuyển động, có câu đố và trò chơi."],
+"sangoku": ["Tam quốc di sự: thần thoại và truyền thuyết Hàn Quốc", "Thần thoại, truyền thuyết Hàn Quốc trong cuốn sách khoảng 700 năm trước, do 24 chú mèo diễn. Sách bật hình có câu đố và trò chơi."],
 "kojiki": ["Kojiki: Chuyện các vị thần", "Cuốn sách cổ nhất Nhật Bản, Kojiki, do 24 chú mèo diễn trong sách bật hình chạm là chuyển động. 30 tập, 117 chương, 95 trò chơi."],
 "shintoki": [
 "Thần phả (Khởi nguồn các vị thần Hy Lạp)",
@@ -462,6 +466,11 @@
 ],
 "n-ashiato": ["Những dấu chân tôi để lại", "12 câu hỏi tìm ra hình dạng lòng tốt của bạn. Dấu chân trên tuyết hóa thành hoa. Có thể hỏi bạn bè 3 câu."],
 "n-genki": ["Sức sống của tôi ở đâu", "Đi cùng mèo suốt một ngày, trả lời 15 câu hỏi, cây sức sống của bạn sẽ sáng đèn. Không hỏi cân nặng, không chấm điểm, không chẩn đoán."],
+"n-kasa": ["Chiếc ô của tôi ngày mưa", "Không hỏi số tiền. Trả lời 15 câu hỏi, chiếc ô sẽ có màu theo những gì bạn đã chuẩn bị."],
+"n-tobira": ["Hai cánh cửa và tôi", "Chọn cửa đỏ hay cửa xanh 15 lần trong tòa nhà bí ẩn để thấy điều bạn thật sự trân trọng."],
+"n-hoshi": ["Bản đồ sao của những kết nối", "12 câu hỏi đặt những gương mặt hiện lên thành các vì sao, tạo nên chòm sao của riêng bạn."],
+"n-udemae": ["Sổ tay tài nghệ của tôi", "11 câu hỏi giúp bạn nhớ lại điều đôi tay biết và điều bạn đã kiên trì làm."],
+"n-kagami": ["Tôi mà gương không soi thấy", "Không ảnh, không chấm điểm. Chọn từ qua 10 câu hỏi, tấm gương mờ sẽ trong dần, hiện lên ấn tượng của bạn."],
 "kazoku": [
 "Chỗ ngồi của tôi trong gia đình",
 "13 câu hỏi cho biết vai trò của bạn trong gia đình. Có thể hỏi gia đình 3 câu."

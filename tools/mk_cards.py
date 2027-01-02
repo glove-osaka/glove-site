@@ -303,7 +303,7 @@ CARDS = [
  dict(id='shintoki', ln=('ロング', '全6幕36章・ゲームつき'), href='../neko-shintoki/', make='../neko-shintoki/#make', img='shintoki', name='しんとうき（ギリシャの神々の はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='2700年前の詩『神統記』を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第1作', '6つの言葉で読める']),
- dict(id='sensei', ln=('ロング', '全7章・ゲームつき'), href='../neko-sensei/', make='../neko-sensei/#make', img='sensei', name='つづきは、また明日。', kind='itsudemo', tag='開校のお話・いつでも', s=None, e=None, bp='読む', bs='送る', grp='gakuen', kamoku='理科',
+ dict(id='sensei', ln=('ロング', '全7章・ゲームつき'), href='../neko-sensei/', make='../neko-sensei/#make', img='sensei', name='つづきは、また明日。', kind='itsudemo', tag='開校のお話・いつでも', s=None, e=None, bp='読む', bs='送る', grp='gakuen', kamoku='開校のお話',
       desc='「空は、なんで青いの？」という手紙に、だれも答えられない6匹の猫。古い学校で、自分たちの学校を開きます。全7章と、手紙くばりのゲームつき。',
       facts=['私立六猫学園', '開校のお話', '7つの言葉で読める']),
  dict(id='rika-sora', ln=('ロング', ''), href='../neko-sora/', make='../neko-sora/#make', img='g-sora', name='1時間目『空は、なんで 青いの？』', kind='itsudemo', tag='理科・いつでも', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='理科',
@@ -321,12 +321,24 @@ CARDS = [
  dict(id='eigo-1', ln=('ロング', ''), href='../neko-eigo/', make='../neko-eigo/#make', img='g-eigo-1', name='1時間目『英語だと 思ったら、ちがった 言葉』', kind='itsudemo', tag='英語・いつでも', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='英語',
       desc='「マンションに住んでいます」。世界電話で送ったら、うつったのは お城だった。シールとバイキングも、大さわぎ。終わりに30秒のゲームと、中学、高校、大学の階があります。',
       facts=['私立六猫学園', '担当：くろ先生', '7つの言葉で読める']),
+ dict(id='uchu-1', ln=('ロング', ''), href='../neko-uchu/', make='../neko-uchu/#make', img='g-uchu-1', name='1時間目『宇宙で、おしっこは どうする？』', kind='itsudemo', tag='宇宙・科学・いつでも', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='宇宙・科学',
+      desc='とらの はずかしい質問から、授業が始まる。お茶は玉になり、トイレは空気で吸う。その水は、どこへ行く？終わりに30秒のゲームと、中学、高校、大学の階があります。',
+      facts=['私立六猫学園', '担当：える先生', '7つの言葉で読める']),
+ dict(id='bunka-hai', ln=('ロング', ''), href='../neko-hai/', make='../neko-hai/#make', img='g-bunka-hai', name='1時間目『「はい」で 首を 横に ふる 国がある』', kind='itsudemo', tag='世界の文化・いつでも', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='世界の文化',
+      desc='煮干しがほしいのに、首を横にふった とら。ブルガリアの食堂、招き猫のひみつ、そして画面の向こうの友だち。終わりに30秒のゲームと、中学、高校、大学の階があります。',
+      facts=['私立六猫学園', '担当：くろ先生', '7つの言葉で読める']),
+ dict(id='kenko-akubi', ln=('ロング', ''), href='../neko-akubi/', make='../neko-akubi/#make', img='g-kenko-akubi', name='1時間目『なぜ、あくびは うつる？』', kind='itsudemo', tag='医療・健康・いつでも', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='医療・健康',
+      desc='とらの大あくびが、教室じゅうに うつっていく。犬にも、ロボットからも？ 読むだけで、うつるかもしれません。終わりに30秒のゲームと、中学、高校、大学の階があります。',
+      facts=['私立六猫学園', '担当：とら先生', '7つの言葉で読める']),
  dict(id='enuma', ln=('ロング', '全5幕25章・ゲームつき'), href='../neko-enuma/', make='../neko-enuma/#make', img='enuma', name='エヌマ・エリシュ（バビロニアの せかいの はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='3000年ほど前から伝わる天地創造の詩を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第2作', '6つの言葉で読める']),
  dict(id='edda', ln=('ロング', '全5幕40章・ゲームつき'), href='../neko-edda/', make='../neko-edda/#make', img='edda', name='エッダ（ほくおうの かみがみの ものがたり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='800年ほど前の本に残る北欧の神々の物語を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第3作', '6つの言葉で読める']),
+ dict(id='sangoku', ln=('ロング', '全6幕57章・ゲームつき'), href='../neko-sangoku/', make='../neko-sangoku/#make', img='sangoku', name='三国遺事（さんごくいじ）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='700年あまり前の本に残る、韓国に伝わる神話と伝説を、24匹の猫が演じます。にんにくを食べたクマ、弓の名人、ロバの耳の王様。さわると動く、飛び出す絵本。クイズとゲームつき。',
+      facts=['劇団猫まみれ', '海外の神様の話シリーズ', '6つの言葉で読める']),
  dict(id='kazoku', ln=('ミドル', '約5分'), href='../neko-kazoku/', make=None, img='kazoku', name='家族の中の、わたしの席', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='調べてみる',
       desc='家族の中で、あなたはどんな役目の人？　13の質問に答えると、猫たちの食卓に、あなたの席が現れます。もう届いている事も見つかります。家族にも3つだけ聞いて、答えを重ねられます。離れた家族、亡くなった家族、ペットも選べます。',
       facts=['登録なし・無料', '家族にも聞ける', 'ミニゲームつき', '曲あり']),
@@ -336,6 +348,21 @@ CARDS = [
  dict(id='n-genki', ln=('ロング', '約6分'), href='../neko-genki/', make='../neko-genki/#make', img='n-genki', name='わたしの元気、どこにある', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='見る', bs='送る',
       desc='「元気？」と聞かれると、ちょっと困る日に。朝から夜までの1日を猫と歩き、15の質問に答えると、あなたの元気の木に灯りがともります。体重や回数は聞きません。点数も、病気の判定もありません。',
       facts=['登録なし・無料', '家族にも聞ける', 'ミニゲームつき', '曲あり']),
+ dict(id='n-kasa', ln=('ロング', '約6分'), href='../neko-kasa/', make='../neko-kasa/#make', img='n-kasa', name='雨の日の、わたしの傘', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='見る', bs='送る',
+      desc='将来の事が、なんとなく不安な人へ。金額は聞きません。15の質問に答えると、もうできている備えの分だけ、あなたの傘に色がつきます。最初にやる3つも分かります。家族や友だちに、3つだけ聞くこともできます。',
+      facts=['登録なし・無料', '家族にも聞ける', 'ミニゲームつき', '曲あり']),
+ dict(id='n-tobira', ln=('ロング', '約6分'), href='../neko-tobira/', make='../neko-tobira/#make', img='n-tobira', name='ふたつの扉と、わたし', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='見る', bs='送る',
+      desc='「自分らしさ」って、何だろう。ふしぎな館で、赤い扉と青い扉を15回えらぶと、あなたが本当に大切にしている物が見えてきます。正しい扉はありません。友だちから見たあなたも、3つの質問で聞けます。',
+      facts=['登録なし・無料', '友だちにも聞ける', 'ミニゲームつき', '曲あり']),
+ dict(id='n-hoshi', ln=('ロング', '約6分'), href='../neko-hoshi/', make='../neko-hoshi/#make', img='n-hoshi', name='夜空の、つながり星図', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='見る', bs='送る',
+      desc='友だちが多いとか、少ないとか、気にしなくて大丈夫。12の質問で、うかんだ顔を夜空の星に置いていくと、あなただけの星座ができます。人数は聞きません。会いたい人へ送る、ひと言も見つかります。',
+      facts=['登録なし・無料', '友だちにも聞ける', 'ミニゲームつき', '曲あり']),
+ dict(id='n-udemae', ln=('ロング', '約6分'), href='../neko-udemae/', make='../neko-udemae/#make', img='n-udemae', name='わたしの、腕前帳', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='見る', bs='送る',
+      desc='「自分には、とくに何もない」と思っていませんか。11の質問で、手がおぼえている事や、続けてきた事を思い出すと、世界に1冊だけの「腕前帳」ができます。学歴や年収は聞きません。そのまま使える、自分の紹介文も作れます。',
+      facts=['登録なし・無料', '友だちにも聞ける', 'ミニゲームつき', '曲あり']),
+ dict(id='n-kagami', ln=('ロング', '約6分'), href='../neko-kagami/', make='../neko-kagami/#make', img='n-kagami', name='鏡に うつらない、わたし', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='見る', bs='送る',
+      desc='写真も、点数も使いません。10の質問で言葉をえらぶと、くもった鏡が少しずつ晴れて、人に届いている「あなたの印象」がうつります。友だちに、第一印象を3つだけ聞くこともできます。',
+      facts=['登録なし・無料', '友だちにも聞ける', 'ミニゲームつき', '曲あり']),
  dict(id='umaredoshi', ln=('ミドル', '約4分'), href='../neko-umaredoshi/', make='../neko-umaredoshi/#make', img='umaredoshi-20270102', name='生まれた年の、猫の町', kind='itsudemo', tag='なつかしい・いつでも', s=None, e=None, bp='乗ってみる', bs='作って送る',
       desc='あなたが生まれた年は、どんな町でしたか？　猫の電車で、その年へ会いに行けます。なつかしい物や歌、その時にできた名所をめぐって、いまの町まで帰ってきます。家族や友だちの年とも、光の道でつながります。',
       facts=['登録なし・無料', 'なつかしい話', 'ミニゲームつき', '曲あり']),
@@ -545,7 +572,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('gakuen', '私立六猫学園', '先生は6匹の猫。いっしょに調べる、遊びながら学べる学校。', '🏫', '#E8EEF8', '#2A4C86', '先生は、6匹の猫。知らない事ばかりなので、いっしょに調べます。小学校から大学までの勉強を、遊びながら学べる学校です。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'rika-sora', 'takara', 'sansu-kami', 'kokugo-hatoga', 'eigo-1', 'kojiki', 'shintoki', 'enuma', 'edda'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki', 'n-kasa', 'n-tobira', 'n-hoshi', 'n-udemae', 'n-kagami'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'rika-sora', 'takara', 'sansu-kami', 'kokugo-hatoga', 'eigo-1', 'uchu-1', 'bunka-hai', 'kenko-akubi', 'kojiki', 'shintoki', 'enuma', 'edda', 'sangoku'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -556,7 +583,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', genko='manabu', sensei='gakuen', **{'rika-sora': 'gakuen'}, takara='gakuen', **{'sansu-kami': 'gakuen', 'kokugo-hatoga': 'gakuen', 'eigo-1': 'gakuen'})
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki', 'n-kasa', 'n-tobira', 'n-hoshi', 'n-udemae', 'n-kagami']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', sangoku='shinwa', genpei='manabu', genko='manabu', sensei='gakuen', **{'rika-sora': 'gakuen'}, takara='gakuen', **{'sansu-kami': 'gakuen', 'kokugo-hatoga': 'gakuen', 'eigo-1': 'gakuen', 'uchu-1': 'gakuen', 'bunka-hai': 'gakuen', 'kenko-akubi': 'gakuen'})
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
@@ -761,7 +788,7 @@ def nav2(cur, pre):
         '<a href="%s%s/"%s><img src="%simg/%s.jpg" alt="" width="56" height="30" loading="lazy"><span>%s<small>%d作</small></span></a>' % (pre, k, ' aria-current="page"' if k == cur else '', pre, BY[img]['img'], E(n), len(in_series(k))) for k, n, _, img, _ in SER) + '</nav>'
     return s
 
-KAMOKU = ['日本史', '世界史', '日本文学', '世界文学', '国語', '算数・数学', '理科', '社会', '英語', '宇宙・科学', '法律・経済', '医療・健康', '世界の文化', 'その他 専門知識']
+KAMOKU = ['開校のお話', '日本史', '世界史', '日本文学', '世界文学', '国語', '算数・数学', '理科', '社会', '英語', '宇宙・科学', '法律・経済', '医療・健康', '世界の文化', 'その他 専門知識']
 def grp_head(k, name, kana, desc, n, img, pre):
     pic = ('<picture><source srcset="%simg/%s.webp" type="image/webp"><img src="%simg/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture>' % (pre, img, pre, img)) if img else ''
     return '<div class="grp-h%s" id="g-%s">%s<div class="tx"><h3>%s<small>（%s）</small></h3><p>%s</p><span class="n">%d作</span></div></div>' % (' has-img' if img else '', k, pic, E(name), E(kana), E(desc), n)

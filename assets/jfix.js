@@ -16,3 +16,30 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+/* 家じまい123：スマホでほかの画面へ移って戻ると、音が止まったままになる事がある（iPhoneなどは、画面を触った時しか音を再開できない）。
+   戻った後の最初のタッチで、戻る前に鳴っていた音だけを再開する。音を消す設定にしていた時は、何もしない。 */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  var ctxs=[],els=[],was=[],wasEl=[];
+  function reg(c){if(c&&ctxs.indexOf(c)<0)ctxs.push(c)}
+  ['createGain','createBufferSource','createOscillator','createBiquadFilter','createMediaElementSource','decodeAudioData','createDynamicsCompressor'].forEach(function(m){
+    var f=AC.prototype[m];if(typeof f!=='function')return;
+    AC.prototype[m]=function(){reg(this);return f.apply(this,arguments)};
+  });
+  document.addEventListener('play',function(e){var a=e.target;if(a&&a.tagName&&/AUDIO|VIDEO/.test(a.tagName)&&els.indexOf(a)<0)els.push(a)},true);
+  var need=false;
+  window.addEventListener('visibilitychange',function(){
+    if(document.hidden){
+      was=ctxs.filter(function(c){return c.state==='running'});
+      wasEl=els.filter(function(a){return !a.paused&&!a.muted&&a.volume>0});
+    }else{need=was.length>0||wasEl.length>0}
+  },true);
+  function kick(){
+    if(!need)return;need=false;
+    setTimeout(function(){
+      was.forEach(function(c){if(c.state!=='running'&&c.state!=='closed'){try{c.resume()}catch(x){}}});
+      wasEl.forEach(function(a){if(a.paused){try{var p=a.play();p&&p.catch&&p.catch(function(){})}catch(x){}}});
+    },0);
+  }
+  ['pointerdown','touchend','click','keydown'].forEach(function(t){document.addEventListener(t,kick,true)});
+})();

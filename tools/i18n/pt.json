@@ -442,7 +442,11 @@
 "sansu-kami": ["Aula 1: Dobrar um papel 42 vezes chega à Lua?", "Dobre um papel de embrulho com o dedo, de novo e de novo. Acima da escola, do Fuji, até o espaço. O que acontece na última dobra?"],
 "kokugo-hatoga": ["Aula 1: は ou が muda a história", "As sardinhas secas da professora Eru sumiram. Uma só palavra, は ou が, muda o culpado."],
 "eigo-1": ["Aula 1: Parecia inglês, mas não era", "«Moro numa mansion.» Enviado pelo telefone mundial, apareceu um castelo. Seal e viking também causam confusão."],
+"uchu-1": ["Aula 1: Como se faz xixi no espaço?", "Começa com uma pergunta constrangedora de Tora. O chá vira bolinhas e o vaso usa ar. Para onde vai a água?"],
+"bunka-hai": ["Aula 1: Um país onde se balança a cabeça para dizer sim", "Tora balançou a cabeça mesmo querendo sardinhas. Um restaurante búlgaro, o segredo do gato da sorte e um amigo na tela."],
+"kenko-akubi": ["Aula 1: Por que o bocejo é contagioso?", "O grande bocejo de Tora se espalha pela sala. Para cães? De robôs? Você pode bocejar só de ler."],
 "edda": ["Edda: histórias dos deuses nórdicos", "Mitos nórdicos guardados num livro de cerca de 800 anos, encenados por 24 gatos. Livro pop-up com quizzes e jogos."],
+"sangoku": ["Samguk Yusa: mitos e lendas da Coreia", "Mitos e lendas coreanos de um livro de cerca de 700 anos, encenados por 24 gatos. Livro pop-up com testes e jogos."],
 "kojiki": ["Kojiki: histórias dos deuses", "O livro mais antigo do Japão, o Kojiki, encenado por 24 gatos num livro pop-up que se move ao tocar. 30 episódios, 117 capítulos e 95 jogos."],
 "shintoki": [
 "Teogonia: o nascimento dos deuses gregos",
@@ -462,6 +466,11 @@
 ],
 "n-ashiato": ["As pegadas que deixei", "12 perguntas revelam a forma da sua gentileza. Pegadas na neve viram flores. Pergunte 3 coisas aos amigos."],
 "n-genki": ["Onde está a minha energia?", "Passe um dia com os gatos e responda 15 perguntas. Sua árvore da energia se acende. Sem peso, sem notas, sem diagnóstico."],
+"n-kasa": ["Meu guarda-chuva num dia de chuva", "Sem perguntar valores. Responda 15 perguntas e seu guarda-chuva ganha cor conforme o que já está preparado."],
+"n-tobira": ["Duas portas e eu", "Escolha a porta vermelha ou azul 15 vezes numa mansão misteriosa e descubra o que você realmente valoriza."],
+"n-hoshi": ["Meu mapa de estrelas e laços", "12 perguntas colocam os rostos que surgem como estrelas, formando uma constelação só sua."],
+"n-udemae": ["Meu livro de habilidades", "11 perguntas ajudam a lembrar o que suas mãos sabem e o que você continuou fazendo."],
+"n-kagami": ["A eu que o espelho não mostra", "Sem fotos nem notas. Escolha palavras em 10 perguntas e o espelho clareia, mostrando sua impressão."],
 "kazoku": [
 "O meu lugar na família",
 "13 perguntas mostram o seu papel na família. Pergunte 3 coisas à família também."

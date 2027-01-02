@@ -442,7 +442,11 @@
 "sansu-kami": ["Clase 1: ¿Doblar un papel 42 veces llega a la Luna?", "Dobla un envoltorio con tu dedo, una y otra vez. Más alto que la escuela, que el Fuji, hasta el espacio. ¿Qué pasa en el último pliegue?"],
 "kokugo-hatoga": ["Clase 1: は o が cambia la historia", "Las sardinas secas de la profesora Eru han desaparecido. Una sola palabra, は o が, cambia al culpable."],
 "eigo-1": ["Clase 1: Parecía inglés, pero no", "«Vivo en una mansion». Enviado por el teléfono mundial, apareció un castillo. Seal y viking también arman lío."],
+"uchu-1": ["Clase 1: ¿Cómo se hace pis en el espacio?", "Empieza con una pregunta vergonzosa de Tora. El té forma bolas y el váter aspira con aire. ¿Adónde va el agua?"],
+"bunka-hai": ["Clase 1: Un país donde se niega con la cabeza para decir sí", "Tora negó con la cabeza aunque quería sardinas. Un comedor búlgaro, el secreto del gato de la suerte y un amigo en la pantalla."],
+"kenko-akubi": ["Clase 1: ¿Por qué se contagian los bostezos?", "El gran bostezo de Tora recorre la clase. ¿A los perros? ¿De un robot? Quizá bosteces solo con leerlo."],
 "edda": ["Edda: historias de los dioses nórdicos", "Mitos nórdicos conservados en un libro de hace unos 800 años, representados por 24 gatos. Libro desplegable con pruebas y juegos."],
+"sangoku": ["Samguk Yusa: mitos y leyendas de Corea", "Mitos y leyendas coreanos de un libro de hace unos 700 años, interpretados por 24 gatos. Libro desplegable con pruebas y juegos."],
 "kojiki": ["Kojiki: historias de los dioses", "El libro más antiguo de Japón, el Kojiki, interpretado por 24 gatos en un libro desplegable que se mueve al tocarlo. 30 episodios, 117 capítulos y 95 juegos."],
 "shintoki": [
 "Teogonía: el nacimiento de los dioses griegos",
@@ -462,6 +466,11 @@
 ],
 "n-ashiato": ["Las huellas que dejé", "12 preguntas revelan la forma de tu amabilidad. Las huellas en la nieve se vuelven flores. Pregunta 3 cosas a tus amigos."],
 "n-genki": ["¿Dónde está mi energía?", "Pasa un día con los gatos y responde 15 preguntas. Tu árbol de la energía se ilumina. Sin peso, sin puntos, sin diagnósticos."],
+"n-kasa": ["Mi paraguas en un día de lluvia", "No preguntamos cantidades. Responde 15 preguntas y tu paraguas se colorea según lo que ya tienes preparado."],
+"n-tobira": ["Dos puertas y yo", "Elige la puerta roja o azul 15 veces en una mansión misteriosa y descubre lo que de verdad valoras."],
+"n-hoshi": ["Mi mapa de estrellas y lazos", "12 preguntas colocan las caras que recuerdas como estrellas y forman una constelación solo tuya."],
+"n-udemae": ["Mi libro de habilidades", "11 preguntas te ayudan a recordar lo que tus manos saben y lo que has seguido haciendo."],
+"n-kagami": ["La yo que el espejo no muestra", "Sin fotos ni puntos. Elige palabras en 10 preguntas y el espejo se aclara para mostrar tu impresión."],
 "kazoku": [
 "Mi lugar en la familia",
 "13 preguntas revelan tu papel en la familia. Pregunta también 3 cosas a tu familia."
