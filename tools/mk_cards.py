@@ -243,7 +243,7 @@ CARDS = [
  dict(id='shintoki', ln=('ロング', '全6幕36章・ゲームつき'), href='../neko-shintoki/', make='../neko-shintoki/#make', img='shintoki', name='しんとうき（ギリシャの神々の はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='2700年前の詩『神統記』を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第1作', '6つの言葉で読める']),
- dict(id='sensei', ln=('ロング', '全7章・ゲームつき'), href='../neko-sensei/', make='../neko-sensei/#make', img='sensei', name='つづきは、また明日。', kind='itsudemo', tag='開校のお話・いつでも', s=None, e=None, bp='読む', bs='送る', grp='gakuen', kamoku='理科・科学',
+ dict(id='sensei', ln=('ロング', '全7章・ゲームつき'), href='../neko-sensei/', make='../neko-sensei/#make', img='sensei', name='つづきは、また明日。', kind='itsudemo', tag='開校のお話・いつでも', s=None, e=None, bp='読む', bs='送る', grp='gakuen', kamoku='理科',
       desc='「空は、なんで青いの？」という手紙に、だれも答えられない6匹の猫。古い学校で、自分たちの学校を開きます。全7章と、手紙くばりのゲームつき。',
       facts=['私立六猫学園', '開校のお話', '7つの言葉で読める']),
  dict(id='enuma', ln=('ロング', '全5幕25章・ゲームつき'), href='../neko-enuma/', make='../neko-enuma/#make', img='enuma', name='エヌマ・エリシュ（バビロニアの せかいの はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
@@ -333,21 +333,38 @@ FAQ = [('本当に無料ですか？', 'はい。どなたでも無料で、何�
 
 E = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
-# 一覧で「見る・送る・薦める」の3つを出す作品（薦める＝作品の #susume）
-SUSUME3 = {'shintoki', 'enuma', 'edda', 'himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei'}
+# 一覧のカードには、どの作品にも「見る・送る・薦める」の3つをそろえる（MAの決まり 2027-01-02）
+#  見る＝作品を開く／送る＝作品の作る画面（#make）。作る画面がない作品は、LINE・メール・リンクの小さな画面
+#  薦める＝作品に薦める画面（#susume）がある時はそこへ。ない時は、一覧の「薦める」画面（各SNS）を、その作品のアドレスで開く
+import glob as _glob
+def _dir(c): return c['href'].replace('../', '').split('/')[0]
+_SU = {}
+def has_susume(c):
+    d = _dir(c)
+    if d not in _SU:
+        t = ''
+        for f in _glob.glob(os.path.join(ROOT if 'ROOT' in globals() else '.', d, '**', '*.js'), recursive=True) + [os.path.join(ROOT if 'ROOT' in globals() else '.', d, 'index.html')]:
+            try: t += open(f, encoding='utf-8', errors='ignore').read()
+            except OSError: pass
+        _SU[d] = "'#susume'" in t or '"#susume"' in t
+    return _SU[d]
+IC_MI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>'
+IC_OK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>'
+IC_SU = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4h3l8 5V5L6 10z"/><path d="M17.5 9a4 4 0 0 1 0 6M20 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
 def card_li(c, pre=''):
     c = dict(c, href=pre + c['href'], make=(pre + c['make']) if c['make'] else c['make'])
-    if c['make'] and c['id'] in SUSUME3:
-        btn = '<a class="p" href="%s" data-card="%s">見る</a><a class="s" href="%s" data-card="%s">送る</a><a class="s k3" href="%s#susume" data-card="%s">薦める</a>' % (c['href'], c['id'], c['make'], c['id'], c['href'], c['id'])
-    elif c['make']:
-        btn = '<a class="p" href="%s" data-card="%s">%s</a><a class="s" href="%s" data-card="%s">%s</a>' % (c['href'], c['id'], c.get('bp', '見る'), c['make'], c['id'], c.get('bs', '作って送る'))
-    elif c.get('send'):
-        import urllib.parse as _up
-        _u = 'https://iejimai123.jp/' + c['href'].replace('../', '')
-        _line = 'https://line.me/R/share?text=' + _up.quote(c['send'] + '\n' + _u)
-        btn = '<a class="p" href="%s" data-card="%s">%s</a><a class="s" href="%s" data-card="%s" target="_blank" rel="noopener">%s</a>' % (c['href'], c['id'], c.get('bp', '見る'), E(_line), c['id'], c.get('bs', 'LINEで送る'))
+    d = _dir(c); U = 'https://iejimai123.jp/' + d + '/'
+    da = ' data-u="%s" data-t="%s" data-d="%s"' % (E(U), E(c['name']), E(c['desc']))
+    mi = '<a class="b3 mi" href="%s" data-card="%s" data-how="view">%s<span>見る</span></a>' % (c['href'], c['id'], IC_MI)
+    if c['make']:
+        ok = '<a class="b3 ok" href="%s" data-card="%s" data-how="make">%s<span>送る</span></a>' % (c['make'], c['id'], IC_OK)
     else:
-        btn = '<a class="p" href="%s" data-card="%s">%s</a>' % (c['href'], c['id'], c.get('bp', '見る・カードを作る'))
+        ok = '<button type="button" class="b3 ok" data-card="%s" data-how="send" data-send="1"%s%s>%s<span>送る</span></button>' % (c['id'], da, (' data-st="%s"' % E(c['send'])) if c.get('send') else '', IC_OK)
+    if has_susume(c):
+        su = '<a class="b3 su" href="%s#susume" data-card="%s" data-how="susume">%s<span>薦める</span></a>' % (c['href'], c['id'], IC_SU)
+    else:
+        su = '<button type="button" class="b3 su" data-card="%s" data-how="susume" data-susu="1"%s>%s<span>薦める</span></button>' % (c['id'], da, IC_SU)
+    btn = mi + ok + su
     season = (' data-s="%d-%d" data-e="%d-%d"' % (c['s'] + c['e']) if c['s'] else '') + ' data-sr="%s"' % SERIES_OF.get(c['id'], 'hoka')
     facts = ''.join('<li>%s</li>' % E(f) for f in c['facts'])
     if c.get('chap'):
@@ -382,7 +399,7 @@ CSS = '''<style>
 .fc-f li{font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
 .fc-btn{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .fc-btn a{flex:1 1 130px;text-align:center;padding:11px 12px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--pine);min-height:44px;display:flex;align-items:center;justify-content:center}
-.fc-btn:has(.k3) a{flex:1 1 0;min-width:0;padding:11px 6px}
+.fc-btn .b3{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:7px 4px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:.95rem;color:#fff;text-decoration:none;cursor:pointer;line-height:1.2}.fc-btn .b3 svg{width:22px;height:22px}.fc-btn .b3.mi{background:#C8412E}.fc-btn .b3.ok{background:#0F8F4E}.fc-btn .b3.su{background:#2A68C8}.fc-btn .b3:focus-visible{outline:3px solid #222;outline-offset:2px}
 .fc-btn a.p{background:var(--pine);color:var(--on-pine)}
 .fc-btn a.s{color:var(--pine)}
 .cd-sc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
@@ -426,7 +443,7 @@ JS = '''<script>
   if(cp)cp.addEventListener('click',function(){var u='https://iejimai123.jp/cards/';
     function ok(){cp.textContent='コピーしました';setTimeout(function(){cp.textContent='このページのリンクをコピー'},2000)}
     if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('このリンクをコピーしてください',u)});else prompt('このリンクをコピーしてください',u)});
-  document.querySelectorAll('a[data-card]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','card_open',{card:a.dataset.card,how:a.className==='s'?'make':'view'})}catch(e){}})});
+  document.querySelectorAll('a[data-card]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','card_open',{card:a.dataset.card,how:a.dataset.how||(a.className==='s'?'make':'view')})}catch(e){}})});
 })();
 </script>'''
 
@@ -447,6 +464,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('ehon', '絵本', 'さわると動く、飛び出す絵本。13の言葉で読める。', '📖', '#FFF1DE', '#8A4B00', 'さわると動く、飛び出す絵本です。昔話や童話をもとにしたお話で、ひらがなだけ・漢字入りを選べ、13の言葉で読めます。最後にミニゲームもあります。'),
     ('manabu', '楽しく勉強', '遊んでいる気分のまま、勉強ができる。クイズとゲーム付き。', '✏', '#E5F3E8', '#1F6234', '遊んでいる気分のまま、楽しく勉強ができる作品です。お話のあとの3問のクイズと楽しいゲームで、覚えたことを確かめられます。今は社会（歴史）の『ひみこ ものがたり』『しこうてい ものがたり』『ハングル ものがたり』『ロンドン大火 ものがたり』『しょうとくたいし ものがたり』『たいかの かいしん』『ならの だいぶつ』『むらさきしきぶ ものがたり』、国語（古典）の『げんじものがたり』があります。'),
     ('shinwa', '神話（日本・海外）', '日本と世界の神さまの物語。猫たちが演じる動く絵本。', '⛩', '#F6EEDC', '#6B4A12', '日本と海外の神話を、劇団猫まみれの猫たちが演じる動く絵本です。日本でいちばん古い本『古事記』のシリーズと、ギリシャ神話などの「海外の神様の話シリーズ」を、順に載せています。'),
+    ('gakuen', '私立六猫学園', '先生は6匹の猫。いっしょに調べる、遊びながら学べる学校。', '🏫', '#E8EEF8', '#2A4C86', '先生は、6匹の猫。知らない事ばかりなので、いっしょに調べます。小学校から大学までの勉強を、遊びながら学べる学校です。'),
 ]
 _S = {
     'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku'] + ['ehon%d' % n for n in range(1, 31)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'sensei', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
@@ -460,7 +478,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku']}, **{'ehon%d' % n: 'ehon' for n in range(1, 31)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', sensei='manabu')
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku']}, **{'ehon%d' % n: 'ehon' for n in range(1, 31)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', sensei='gakuen')
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
@@ -562,7 +580,50 @@ PAGEJS = '''<script>
   var cp=document.getElementById('cd-copy');
   if(cp)cp.addEventListener('click',function(){var u=location.href.split('#')[0];function ok(){cp.textContent='コピーしました';setTimeout(function(){cp.textContent='このページのリンクをコピー'},2000)}
     if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('このリンクをコピーしてください',u)});else prompt('このリンクをコピーしてください',u)});
-  document.querySelectorAll('a[data-card]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','card_open',{card:a.dataset.card,how:a.className==='s'?'make':'view'})}catch(e){}})});
+  document.querySelectorAll('a[data-card]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','card_open',{card:a.dataset.card,how:a.dataset.how||(a.className==='s'?'make':'view')})}catch(e){}})});
+  /* 一覧の「送る」「薦める」（作品に専用の画面がない時に使う小さな画面）。名前やメッセージは扱わない。計測には作品名とSNS名だけ */
+  (function(){
+    var D=document,q=encodeURIComponent;function gt(c,n,k){try{gtag('event','card_share',{card:c,network:n,kind:k})}catch(e){}}
+    var st=D.createElement('style');st.textContent='#l3{position:fixed;inset:0;z-index:2147483100;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}#l3.on{display:flex}#l3 .pn{width:min(100%,480px);max-height:92vh;overflow:auto;box-sizing:border-box;background:#fff;color:#222;border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 16px);font:15px/1.6 sans-serif}#l3 h2{margin:0 0 4px;font-size:17px}#l3 .pv{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#f5f5f2;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}#l3 .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#l3 .gr a,#l3 .gr button{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;border:0;font:700 14px/1.2 sans-serif;color:#fff;text-decoration:none;cursor:pointer;text-align:center;padding:4px}#l3 .ln{background:#06C755}#l3 .ml{background:#5b6470}#l3 .cp{background:#1f7a4d}#l3 .x{background:#000}#l3 .fb{background:#1877F2}#l3 .th{background:#101010}#l3 .ig{background:#C13584}#l3 .tt{background:#111}#l3 .wa{background:#25D366}#l3 .pi{background:#E60023}#l3 .rd{background:#FF4500}#l3 .tg{background:#229ED9}#l3 .bs{background:#1185FE}#l3 .wb{background:#E6162D}#l3 .wc{background:#07C160}#l3 .kk{background:#FEE500;color:#191919!important}#l3 .ot{background:#444}#l3 .more{display:block;width:100%;margin:10px 0 0;min-height:44px;border-radius:12px;border:1.5px solid #2A68C8;background:#fff;color:#2A68C8;font:700 14px sans-serif;cursor:pointer}#l3 .im{margin:12px 0 0;padding:12px;border-radius:12px;background:#f5f5f2;font-size:13px}#l3 .im img{display:block;width:100%;border-radius:8px;margin:0 0 8px}#l3 .im a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#2A68C8;color:#fff;font-weight:700;text-decoration:none;margin-right:6px}#l3 .ms{min-height:1.4em;margin:8px 0 0;font-size:13px;color:#1f6b45}#l3 .cl{display:block;width:100%;margin-top:12px;min-height:46px;border-radius:12px;border:1px solid #ccc;background:#f4f4f4;color:#222;font:700 15px sans-serif;cursor:pointer}';D.head.appendChild(st);
+    var sh=D.createElement('div');sh.id='l3';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');D.body.appendChild(sh);var back=null;
+    function close(){sh.classList.remove('on');sh.innerHTML='';if(back)try{back.focus({preventScroll:true})}catch(e){}}
+    sh.addEventListener('click',function(e){if(e.target===sh)close()});D.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('on'))close()});
+    function el(t,c,x){var n=D.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+    function link(c,txt,h,card,n,k){var a=el('a',c,txt);a.href=h;if(!/^mailto:/.test(h)){a.target='_blank';a.rel='noopener'}a.addEventListener('click',function(){gt(card,n,k)});return a}
+    function copy(s,ms){function ng(){ms.textContent='コピーできませんでした。上の文を長押しして選んでください。'}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(function(){ms.textContent='コピーしました。'},ng);else ng()}
+    function open(b,kind){
+      back=b;var card=b.dataset.card,U=b.dataset.u,T=b.dataset.t,Dd=b.dataset.d||'',pn=el('div','pn'),ms=el('p','ms');ms.setAttribute('role','status');
+      function u(src){return U+'?utm_source='+src+'&utm_medium=social&utm_campaign='+(kind==='send'?'list_send':'list_susume')}
+      var txt=kind==='send'?(b.dataset.st||('『'+T+'』を見つけたので、送ります。'))+'\\n':('『'+T+'』\\n'+(Dd.length>90?Dd.slice(0,89)+'…':Dd)+'\\n');
+      sh.setAttribute('aria-label',kind==='send'?'この作品を送る':'この作品を薦める');
+      pn.appendChild(el('h2','',kind==='send'?'この作品を送る':'この作品を薦める'));pn.appendChild(el('p','pv',txt+u('preview').split('?')[0]));
+      var g=el('div','gr');pn.appendChild(g);
+      if(kind==='send'){
+        g.appendChild(link('ln','LINEで送る','https://line.me/R/share?text='+q(txt+u('line')),card,'line','send'));
+        g.appendChild(link('ml','メールで送る','mailto:?subject='+q('『'+T+'』')+'&body='+q(txt+'\\n'+u('mail')),card,'mail','send'));
+        var c=el('button','cp','リンクをコピー');c.type='button';c.onclick=function(){gt(card,'copy','send');copy(txt+u('copy'),ms)};g.appendChild(c);
+      }else{
+        var og=U+'og.jpg',IMG={ig:'Instagram',tt:'TikTok',wc:'微信',kk:'KakaoTalk'};
+        var A={ln:['LINE',function(){return 'https://line.me/R/share?text='+q(txt+u('line'))}],x:['X',function(){return 'https://x.com/intent/post?text='+q(txt)+'&url='+q(u('x'))}],fb:['Facebook',function(){return 'https://www.facebook.com/sharer/sharer.php?u='+q(u('facebook'))}],th:['Threads',function(){return 'https://www.threads.net/intent/post?text='+q(txt+u('threads'))}],
+          wa:['WhatsApp',function(){return 'https://wa.me/?text='+q(txt+u('whatsapp'))}],pi:['Pinterest',function(){return 'https://www.pinterest.com/pin/create/button/?url='+q(u('pinterest'))+'&media='+q(og)+'&description='+q(txt)}],rd:['Reddit',function(){return 'https://www.reddit.com/submit?url='+q(u('reddit'))+'&title='+q(T)}],tg:['Telegram',function(){return 'https://t.me/share/url?url='+q(u('telegram'))+'&text='+q(txt)}],bs:['Bluesky',function(){return 'https://bsky.app/intent/compose?text='+q(txt+u('bluesky'))}],wb:['微博 Weibo',function(){return 'https://service.weibo.com/share/share.php?url='+q(u('weibo'))+'&title='+q(txt)+'&pic='+q(og)}]};
+        var box=el('div','im');box.hidden=true;
+        function img(k){box.innerHTML='';box.hidden=false;gt(card,k,'susume');var im=el('img');im.src=og;im.alt='';box.appendChild(im);
+          box.appendChild(el('p','',IMG[k]+'は、文だけでは投稿できません。絵を保存して、文をコピーしてから、'+IMG[k]+'で投稿してください。'));
+          var s=el('a','','絵を保存');s.href=og;s.setAttribute('download',card+'.jpg');s.target='_blank';s.rel='noopener';box.appendChild(s);
+          var cc=el('a','','文をコピー');cc.href='#';cc.onclick=function(e){e.preventDefault();copy(txt+u(k),ms)};box.appendChild(cc);
+          if(navigator.canShare){var sb=el('a','','そのまま共有');sb.href='#';sb.onclick=function(e){e.preventDefault();fetch(og).then(function(r){return r.blob()}).then(function(bl){var f=new File([bl],card+'.jpg',{type:'image/jpeg'});var d={files:[f],text:txt+u(k)};if(navigator.canShare(d))return navigator.share(d);return navigator.share({title:T,text:txt,url:u(k)})}).catch(function(){})};box.appendChild(sb)}}
+        function add(to,k){if(IMG[k]){var bb=el('button',k,IMG[k]);bb.type='button';bb.onclick=function(){img(k)};to.appendChild(bb)}else to.appendChild(link(k,A[k][0],A[k][1](),card,k,'susume'))}
+        ['ln','ig','x','fb','th'].forEach(function(k){add(g,k)});var cp=el('button','cp','文をコピー');cp.type='button';cp.onclick=function(){gt(card,'copy','susume');copy(txt+u('copy'),ms)};g.appendChild(cp);
+        var g2=el('div','gr');g2.hidden=true;g2.style.marginTop='8px';['tt','wa','pi','rd','tg','bs','wb','wc','kk'].forEach(function(k){add(g2,k)});
+        if(navigator.share){var ot=el('button','ot','そのほか');ot.type='button';ot.onclick=function(){gt(card,'native','susume');navigator.share({title:T,text:txt,url:u('share')}).catch(function(){})};g2.appendChild(ot)}
+        var mo=el('button','more','ほかのSNSも見る');mo.type='button';mo.onclick=function(){g2.hidden=false;mo.hidden=true};pn.appendChild(mo);pn.appendChild(g2);pn.appendChild(box);
+        pn.appendChild(el('p','',''));pn.lastChild.style.cssText='margin:8px 0 0;font-size:12px;color:#666';pn.lastChild.textContent='Facebookは文が入りません。「文をコピー」してから貼り付けてください。';
+      }
+      pn.appendChild(ms);var x=el('button','cl','閉じる');x.type='button';x.onclick=close;pn.appendChild(x);sh.innerHTML='';sh.appendChild(pn);sh.classList.add('on');x.focus({preventScroll:true});
+    }
+    D.addEventListener('click',function(e){var b=e.target.closest('button[data-send],button[data-susu]');if(!b)return;open(b,b.dataset.send?'send':'susume')});
+  })();
+
 })();
 </script>'''
 
@@ -620,7 +681,7 @@ def nav2(cur, pre):
         '<a href="%s%s/"%s><img src="%simg/%s.jpg" alt="" width="56" height="30" loading="lazy"><span>%s<small>%d作</small></span></a>' % (pre, k, ' aria-current="page"' if k == cur else '', pre, BY[img]['img'], E(n), len(in_series(k))) for k, n, _, img, _ in SER) + '</nav>'
     return s
 
-KAMOKU = ['算数・数学', '国語・文学', '社会・文化', '理科・科学', '英語・外来語', 'その他']
+KAMOKU = ['日本史', '世界史', '日本文学', '世界文学', '国語', '算数・数学', '理科', '社会', '英語', '宇宙・科学', '法律・経済', '医療・健康', '世界の文化', 'その他 専門知識']
 def grp_head(k, name, kana, desc, n, img, pre):
     pic = ('<picture><source srcset="%simg/%s.webp" type="image/webp"><img src="%simg/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture>' % (pre, img, pre, img)) if img else ''
     return '<div class="grp-h%s" id="g-%s">%s<div class="tx"><h3>%s<small>（%s）</small></h3><p>%s</p><span class="n">%d作</span></div></div>' % (' has-img' if img else '', k, pic, E(name), E(kana), E(desc), n)
@@ -636,7 +697,7 @@ def gakuen_block(G, pre):
     hk = pre + '../neko-sensei/#kibou'
     out += ('<li class="fc gk-mini" id="c-gakuen-kibou"><div class="fc-b"><div class="fc-top"><span class="fc-t">私立六猫学園</span></div><h3>授業の希望を 出す</h3>'
             '<p>知りたい事を、お手紙に書いてください。猫たちが調べて、授業にします。</p><div class="fc-btn"><a class="p" href="%s" data-card="sensei">お手紙を書く</a></div></div></li>' % hk)
-    out += ('<li class="fc gk-mini gk-off" id="c-gakuen-next" aria-disabled="true"><div class="fc-b"><div class="fc-top"><span class="fc-t">つぎの授業</span><span class="fc-len">準備中</span></div><h3>にほんの たからもの</h3>'
+    out += ('<li class="fc gk-mini gk-off" id="c-gakuen-next" aria-disabled="true"><div class="fc-b"><div class="fc-top"><span class="fc-t">つぎの授業・社会</span><span class="fc-len">準備中</span></div><h3>にほんの たからもの</h3>'
             '<p>つぎの授業は、ただいま準備中です。できあがったら、ここに出ます。</p><div class="fc-btn"><span class="p off">準備中</span></div></div></li>')
     return out + '</ul>'
 

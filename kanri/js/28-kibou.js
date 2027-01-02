@@ -3,7 +3,10 @@
 (function () {
   var $g = function (i) { return document.getElementById(i); };
   var tabs = $g('tabs'); if (!tabs) return;
-  var SENSEI = { shiro: 'しろ（算数・数学）', mike: 'ぶち（国語・文学）', hachi: 'イブ（社会・文化）', kijitora: 'える（理科・科学）', kuro: 'くろ（英語・外来語）', chatora: 'とら（その他）', '': 'だれでも' };
+  var KAMOKU = { '': 'おまかせ', nihonshi: '日本史', sekaishi: '世界史', nihonbun: '日本文学', sekaibun: '世界文学', kokugo: '国語', sansu: '算数・数学', rika: '理科', shakai: '社会', eigo: '英語', uchu: '宇宙・科学', horitsu: '法律・経済', iryo: '医療・健康', bunka: '世界の文化', sonota: 'その他 専門知識' };
+  /* 14科目の前に届いたお手紙は、先生の記号でたまっている */
+  var SENSEI = { shiro: 'しろ先生', mike: 'ぶち先生', hachi: 'イブ先生', kijitora: 'える先生', kuro: 'くろ先生', chatora: 'とら先生', '': 'おまかせ' };
+  function kamoku(r) { return r.kamoku != null ? (KAMOKU[r.kamoku] || String(r.kamoku)) : (SENSEI[r.sensei || ''] || String(r.sensei || '')); }
   var KOTOBA = { ja: '日本語（ひらがな）', k: '日本語（漢字）', en: '英語', zh: '中国語', ko: '韓国語', es: 'スペイン語', fr: 'フランス語' };
   var JOTAI = [['mi', '未'], ['suru', '授業にする'], ['natta', '授業になった'], ['miokuri', '見送り']];
   var JN = {}; JOTAI.forEach(function (x) { JN[x[0]] = x[1]; });
@@ -18,7 +21,7 @@
     '<div class="bar"><button class="btn" type="button" id="kbCopy">未をまとめてコピー</button> <button class="small-btn" type="button" id="kbReload">読み直す</button> <label>状態<select id="kbF"><option value="">すべて</option>' +
     JOTAI.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></label> <span id="kbCount"></span></div>' +
     '<p class="err" id="kbErr" role="alert"></p>' +
-    '<section class="card"><div class="tbl"><table class="list"><thead><tr><th>日時</th><th>先生</th><th>お手紙</th><th>ペンネーム</th><th>言葉</th><th>状態</th><th></th></tr></thead><tbody id="kbRows"><tr><td colspan="7">読み込み中…</td></tr></tbody></table></div></section>';
+    '<section class="card"><div class="tbl"><table class="list"><thead><tr><th>日時</th><th>科目</th><th>お手紙</th><th>ペンネーム</th><th>言葉</th><th>状態</th><th></th></tr></thead><tbody id="kbRows"><tr><td colspan="7">読み込み中…</td></tr></tbody></table></div></section>';
   document.querySelector('main').appendChild(v);
   function sess() { try { return sessionStorage.getItem('ij-admin-session') || window.__ijs || ''; } catch (e) { return window.__ijs || ''; } }
   function call(d) {
@@ -37,7 +40,7 @@
     if (!L.length) { var tr0 = document.createElement('tr'); var c0 = td(tr0, ROWS.length ? 'この状態のお手紙はありません。' : 'まだお手紙は届いていません。'); c0.colSpan = 7; body.appendChild(tr0); return; }
     L.forEach(function (r) {
       var tr = document.createElement('tr');
-      td(tr, hiduke(r.at)); td(tr, SENSEI[r.sensei || ''] || String(r.sensei || ''));
+      td(tr, hiduke(r.at)); td(tr, kamoku(r));
       var q = td(tr, String(r.q || '')); q.style.whiteSpace = 'pre-wrap'; q.style.overflowWrap = 'anywhere'; q.style.minWidth = '14em';
       td(tr, String(r.pen || '')); td(tr, KOTOBA[r.lang] || String(r.lang || ''));
       var c = document.createElement('td'), s = document.createElement('select'); s.setAttribute('aria-label', '状態');
@@ -59,7 +62,7 @@
     var L = ROWS.filter(function (r) { return (r.jotai || 'mi') === 'mi'; }).slice().reverse();
     if (!L.length) { toast('「未」のお手紙はありません'); return; }
     var t = '私立六猫学園に届いた、授業の希望のお手紙（未 ' + L.length + '通）\n\n' + L.map(function (r, i) {
-      return (i + 1) + '. ' + hiduke(r.at) + '／先生：' + (SENSEI[r.sensei || ''] || r.sensei) + '／言葉：' + (KOTOBA[r.lang] || r.lang) + (r.pen ? '／ペンネーム：' + r.pen : '') + '\n' + String(r.q || '');
+      return (i + 1) + '. ' + hiduke(r.at) + '／科目：' + kamoku(r) + '／言葉：' + (KOTOBA[r.lang] || r.lang) + (r.pen ? '／ペンネーム：' + r.pen : '') + '\n' + String(r.q || '');
     }).join('\n\n');
     var done = function () { toast(L.length + '通をコピーしました'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(fb); else fb();

@@ -17,7 +17,7 @@ function seiri(string $s): string { $s = preg_replace('/[\x{0000}-\x{0009}\x{000
 $q = seiri($d['q'] ?? ''); $n = seiri($d['n'] ?? ''); $s = $d['s'] ?? ''; $l = $d['l'] ?? 'ja';
 $len = mb_strlen($q, 'UTF-8');
 if ($len < 2 || $len > 200 || mb_strlen($n, 'UTF-8') > 10) kotae(400, ['ok'=>false]);
-if (!in_array($s, ['','shiro','mike','hachi','kijitora','kuro','chatora'], true) || !in_array($l, ['ja','k','en','zh','ko','es','fr'], true)) kotae(400, ['ok'=>false]);
+if (!in_array($s, ['','nihonshi','sekaishi','nihonbun','sekaibun','kokugo','sansu','rika','shakai','eigo','uchu','horitsu','iryo','bunka','sonota'], true) || !in_array($l, ['ja','k','en','zh','ko','es','fr'], true)) kotae(400, ['ok'=>false]);
 $m = preg_replace('/[-－ー―‐\s()（）]/u', '', mb_convert_kana($q.' '.$n, 'as', 'UTF-8'));
 if (preg_match('/[\w.+-]+@[\w-]+\.|https?:|www\.|\d{9,}/iu', (string)$m)) kotae(400, ['ok'=>false]);
 $dir = getenv('NEKO_KIBOU_DIR') ?: dirname(rtrim((string)$_SERVER['DOCUMENT_ROOT'], '/')).'/neko-kibou';
@@ -29,7 +29,7 @@ $c = json_decode((string)stream_get_contents($f), true);
 if (!is_array($c) || ($c['d'] ?? '') !== $hi) $c = ['d'=>$hi, 'k'=>bin2hex(random_bytes(16)), 'n'=>0, 'p'=>[]];
 $p = substr(hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), $c['k']), 0, 20);
 if ($c['n'] >= 300 || ($c['p'][$p] ?? 0) >= 5) kotae(429, ['ok'=>false]);
-$gyo = json_encode(['id'=>$t->format('ymdHis').bin2hex(random_bytes(2)), 'at'=>$t->format(DATE_ATOM), 'sensei'=>$s, 'q'=>$q, 'pen'=>$n, 'lang'=>$l, 'jotai'=>'mi'], JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE)."\n";
+$gyo = json_encode(['id'=>$t->format('ymdHis').bin2hex(random_bytes(2)), 'at'=>$t->format(DATE_ATOM), 'kamoku'=>$s, 'q'=>$q, 'pen'=>$n, 'lang'=>$l, 'jotai'=>'mi'], JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE)."\n";
 if (@file_put_contents($dir.'/tegami-'.$t->format('Y-m').'.jsonl', $gyo, FILE_APPEND|LOCK_EX) === false) kotae(500, ['ok'=>false]);
 $c['n']++; $c['p'][$p] = ($c['p'][$p] ?? 0) + 1; ftruncate($f, 0); rewind($f); fwrite($f, json_encode($c)); fflush($f); flock($f, LOCK_UN);
 kotae(200, ['ok'=>true]);
