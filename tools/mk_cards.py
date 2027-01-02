@@ -243,6 +243,9 @@ CARDS = [
  dict(id='shintoki', ln=('ロング', '全6幕36章・ゲームつき'), href='../neko-shintoki/', make='../neko-shintoki/#make', img='shintoki', name='しんとうき（ギリシャの神々の はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='2700年前の詩『神統記』を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第1作', '6つの言葉で読める']),
+ dict(id='sensei', ln=('ロング', '全7章・ゲームつき'), href='../neko-sensei/', make='../neko-sensei/#make', img='sensei', name='つづきは、また明日。', kind='itsudemo', tag='開校のお話・いつでも', s=None, e=None, bp='読む', bs='送る', grp='gakuen', kamoku='理科・科学',
+      desc='「空は、なんで青いの？」という手紙に、だれも答えられない6匹の猫。古い学校で、自分たちの学校を開きます。全7章と、手紙くばりのゲームつき。',
+      facts=['私立六猫学園', '開校のお話', '7つの言葉で読める']),
  dict(id='enuma', ln=('ロング', '全5幕25章・ゲームつき'), href='../neko-enuma/', make='../neko-enuma/#make', img='enuma', name='エヌマ・エリシュ（バビロニアの せかいの はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='3000年ほど前から伝わる天地創造の詩を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第2作', '6つの言葉で読める']),
@@ -438,7 +441,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('shinwa', '神話（日本・海外）', '日本と世界の神さまの物語。猫たちが演じる動く絵本。', '⛩', '#F6EEDC', '#6B4A12', '日本と海外の神話を、劇団猫まみれの猫たちが演じる動く絵本です。日本でいちばん古い本『古事記』のシリーズと、ギリシャ神話などの「海外の神様の話シリーズ」を、順に載せています。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku'] + ['ehon%d' % n for n in range(1, 31)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'kojiki1', 'kojiki2', 'shintoki', 'enuma'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku'] + ['ehon%d' % n for n in range(1, 31)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'sensei', 'kojiki1', 'kojiki2', 'shintoki', 'enuma'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -449,7 +452,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku']}, **{'ehon%d' % n: 'ehon' for n in range(1, 31)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', genpei='manabu')
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku']}, **{'ehon%d' % n: 'ehon' for n in range(1, 31)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', genpei='manabu', sensei='manabu')
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
@@ -565,6 +568,15 @@ def bridge(up):
             '<a href="{u}omoide/">思い出の品の台帳（無料）</a><a class="s" href="{u}tebiki/">家じまいの手引き書</a><a class="s" href="{u}tetsuzuki/">手続きのしおり</a><a class="s" href="{u}column/iejimai.html">家じまいとは</a></div></div></section>').format(u=up)
 
 SUBCSS2 = '''<style>
+.grp-h{display:block;background:#fff;border:1.5px solid #D9E6DD;border-radius:16px;padding:14px 18px;margin:18px 0 14px}
+.grp-h.has-img{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;padding:0;overflow:hidden}
+.grp-h.has-img img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:720/378}
+.grp-h.has-img .tx{padding:14px 18px}
+.grp-h h3{margin:0 0 6px;font-size:1.2rem;line-height:1.45}.grp-h h3 small{font-size:.8rem;font-weight:400;margin-left:4px}
+.grp-h p{margin:0 0 6px;line-height:1.8}.grp-h .n{font-weight:700;color:var(--pine)}
+@media (max-width:640px){.grp-h.has-img{grid-template-columns:1fr}}
+.gk-mini{align-self:start}.gk-off{opacity:.6}.gk-off .p.off{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#ddd;color:#555;font-weight:700;cursor:not-allowed}
+.gk-km-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.gk-km-nav a{padding:6px 14px;border-radius:99px;border:1.5px solid var(--pine);color:var(--pine);font-weight:700;text-decoration:none}
 .sel-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:1rem;color:var(--pine);font-weight:700}
 .sel-h small{color:var(--muted);font-weight:400;font-size:.85rem}
 .ct-nav2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 18px}
@@ -599,6 +611,26 @@ def nav2(cur, pre):
     s += '<p class="sel-h">シリーズで選ぶ<small>出てくる動物や絵の感じで探す</small></p><nav class="ct-nav2" aria-label="シリーズで選ぶ">' + ''.join(
         '<a href="%s%s/"%s><img src="%simg/%s.jpg" alt="" width="56" height="30" loading="lazy"><span>%s<small>%d作</small></span></a>' % (pre, k, ' aria-current="page"' if k == cur else '', pre, BY[img]['img'], E(n), len(in_series(k))) for k, n, _, img, _ in SER) + '</nav>'
     return s
+
+KAMOKU = ['算数・数学', '国語・文学', '社会・文化', '理科・科学', '英語・外来語', 'その他']
+def grp_head(k, name, kana, desc, n, img, pre):
+    pic = ('<picture><source srcset="%simg/%s.webp" type="image/webp"><img src="%simg/%s.jpg" alt="" width="720" height="378" loading="lazy" decoding="async"></picture>' % (pre, img, pre, img)) if img else ''
+    return '<div class="grp-h%s" id="g-%s">%s<div class="tx"><h3>%s<small>（%s）</small></h3><p>%s</p><span class="n">%d作</span></div></div>' % (' has-img' if img else '', k, pic, E(name), E(kana), E(desc), n)
+def gakuen_block(G, pre):
+    """私立六猫学園：科目ごとに分けて出す（作品がない科目は出さない）。そのあとに「授業の希望を出す」と「つぎの授業（準備中）」"""
+    out = grp_head('gakuen', '私立六猫学園', 'しりつ ろくねこがくえん', '先生は、6匹の猫。知らない事ばかりなので、いっしょに調べます。小学校から大学までの勉強を、遊びながら学べる学校です。', len(G), 'gakuen', pre)
+    have = [k for k in KAMOKU if any(c.get('kamoku') == k for c in G)]
+    if len(have) > 1:
+        out += '<p class="gk-km-nav">' + ''.join('<a href="#km-%d">%s</a>' % (KAMOKU.index(k), E(k)) for k in have) + '</p>'
+    out += '<ul class="fcl gk-l">'
+    for k in have:
+        out += ''.join(li2(c, pre).replace('<li class="fc"', '<li class="fc" data-kamoku="%s"' % E(k), 1) for c in G if c.get('kamoku') == k)
+    hk = pre + '../neko-sensei/#kibou'
+    out += ('<li class="fc gk-mini" id="c-gakuen-kibou"><div class="fc-b"><div class="fc-top"><span class="fc-t">私立六猫学園</span></div><h3>授業の希望を 出す</h3>'
+            '<p>知りたい事を、お手紙に書いてください。猫たちが調べて、授業にします。</p><div class="fc-btn"><a class="p" href="%s" data-card="sensei">お手紙を書く</a></div></div></li>' % hk)
+    out += ('<li class="fc gk-mini gk-off" id="c-gakuen-next" aria-disabled="true"><div class="fc-b"><div class="fc-top"><span class="fc-t">つぎの授業</span><span class="fc-len">準備中</span></div><h3>にほんの たからもの</h3>'
+            '<p>つぎの授業は、ただいま準備中です。できあがったら、ここに出ます。</p><div class="fc-btn"><span class="p off">準備中</span></div></div></li>')
+    return out + '</ul>'
 
 def li2(c, pre):
     sk, mk = SERIES_OF[c['id']], mid_of(c['id'])
@@ -642,7 +674,14 @@ def page(k, name, long, img, sections, extra=''):
     if len(secs) > 1:
         body += '<p class="sel-h" style="margin-top:8px">このページの中</p><nav class="n6j" aria-label="ページ内で移動">' + ''.join('<a class="jump" href="#%s">%s<small>%d作</small></a>' % (a, E(b), len(L)) for a, b, _, L in secs) + '</nav>'
     for a, b, tag, L in secs:
-        body += '<h2 class="ct-h3" id="%s">%s%s<small>%d作</small></h2><ul class="fcl">' % (a, tag, E(b), len(L)) + ''.join(li2(c, '../') for c in L) + '</ul>'
+        G = [c for c in L if c.get('grp') == 'gakuen']
+        if not G:
+            body += '<h2 class="ct-h3" id="%s">%s%s<small>%d作</small></h2><ul class="fcl">' % (a, tag, E(b), len(L)) + ''.join(li2(c, '../') for c in L) + '</ul>'
+            continue
+        R = [c for c in L if c not in G]
+        body += '<h2 class="ct-h3" id="%s">%s%s<small>%d作</small></h2>' % (a, tag, E(b), len(L))
+        if R: body += grp_head('gekidan', '劇団 猫まみれ', 'げきだん ねこまみれ', '24匹の猫の劇団が演じる、さわって読む絵本。どの章も、最後に3問のクイズと楽しいゲームが付いています。', len(R), None, '../') + '<ul class="fcl">' + ''.join(li2(c, '../') for c in R) + '</ul>'
+        body += gakuen_block(G, '../')
     body += '</div></section>'
     main = '<main id="main">' + h + CSS + SUBCSS + SUBCSS2 + body + steps_faq('../') + share_block(url, name + '（無料）') + bridge('../../') + PAGEJS + '</main>'
     if k == 'message': s = s.replace('<body', '<body data-reorder="1"', 1)
@@ -708,7 +747,7 @@ TOKU = [
   body=['ひらがなだけ・漢字入りを選べるので、小学校低学年から大人まで楽しめます。章ごとに区切られているので、1日1章ずつ読むこともできます。',
         'クイズは、その章で出てきた人物やできごとから出ます。まちがえても、正しい答えと「ほんとうの歴史」の説明が出るので、復習になります。',
         'おうちでの学習、学童や放課後の時間、おじいちゃん・おばあちゃんとの会話のきっかけにも。登録なし・無料で、何度でも読めます。'],
-  pick=lambda c: mid_of(c['id']) == 'manabu',
+  pick=lambda c: mid_of(c['id']) == 'manabu' and c.get('grp') != 'gakuen',
   faq=[('何年生向けですか？', 'ひらがなだけにすれば小学校低学年から読めます。漢字入りにすると、高学年から大人向けの文になります。'),
        ('授業や学童で使ってもいいですか？', 'はい、無料でお使いいただけます。画面を大きく映して、みんなでクイズに答えるのもおすすめです。'),
        ('どの順番で読めばいいですか？', '時代の順なら、卑弥呼 → 聖徳太子 → 大化の改新 → 奈良の大仏 → 紫式部（源氏物語）です。始皇帝・ハングル・ロンドン大火は外国の歴史です。')]),

@@ -12,7 +12,7 @@ def dirof(c): return c['href'].replace('../', '').split('/')[0]
 def readable(c, l):
     d = dirof(c)
     # その言葉の訳ファイル（lang/<言葉>.js）がある作品は「その言葉で読める」
-    return os.path.exists('%s/lang/%s.js' % (d, l))
+    return os.path.exists('%s/lang/%s.js' % (d, l)) or os.path.exists('%s/js/lang/%s.js' % (d, l))
 def langbar(cur, pre):
     L = ['ja'] + have()
     return '<nav class="i18-bar" aria-label="Language / 言語"><span aria-hidden="true">🌐</span>' + ''.join(
