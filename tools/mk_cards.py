@@ -312,6 +312,15 @@ CARDS = [
  dict(id='takara', ln=('ロング', ''), href='../neko-takara/', make='../neko-takara/#make', img='g-takara', name='1時間目『宝って、なに？』', kind='itsudemo', tag='にほんの たからもの・社会', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='社会',
       desc='えるの宝は、ただの石。みんなに笑われて、暗い蔵で本物の宝をさがします。金印は、どこから見つかった？　宝は、だれが決める？　終わったら、中学、高校、大学の階へ上がれます。',
       facts=['私立六猫学園', '担当：イブ先生（主役は える）', '7つの言葉で読める']),
+ dict(id='sansu-kami', ln=('ロング', ''), href='../neko-kami/', make='../neko-kami/#make', img='g-sansu-kami', name='1時間目『紙を 42回 折ると、月に 届く？』', kind='itsudemo', tag='算数・数学・いつでも', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='算数・数学',
+      desc='ただの包み紙を、自分の指で折って、折って、折って。学校をこえ、富士山をこえ、宇宙へ。さいごの1回で、何が起きる？終わりに30秒のゲームと、中学、高校、大学の階があります。',
+      facts=['私立六猫学園', '担当：しろ先生', '7つの言葉で読める']),
+ dict(id='kokugo-hatoga', ln=('ロング', ''), href='../neko-hatoga/', make='../neko-hatoga/#make', img='g-kokugo-hatoga', name='1時間目『「は」と「が」で、話が 変わる』', kind='itsudemo', tag='国語・いつでも', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='国語',
+      desc='える先生の煮干しが消えた。「とらは食べた」と「とらが食べた」。一文字で、犯人が変わる事件です。終わりに30秒のゲームと、中学、高校、大学の階があります。',
+      facts=['私立六猫学園', '担当：ぶち先生', '7つの言葉で読める']),
+ dict(id='eigo-1', ln=('ロング', ''), href='../neko-eigo/', make='../neko-eigo/#make', img='g-eigo-1', name='1時間目『英語だと 思ったら、ちがった 言葉』', kind='itsudemo', tag='英語・いつでも', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='英語',
+      desc='「マンションに住んでいます」。世界電話で送ったら、うつったのは お城だった。シールとバイキングも、大さわぎ。終わりに30秒のゲームと、中学、高校、大学の階があります。',
+      facts=['私立六猫学園', '担当：くろ先生', '7つの言葉で読める']),
  dict(id='enuma', ln=('ロング', '全5幕25章・ゲームつき'), href='../neko-enuma/', make='../neko-enuma/#make', img='enuma', name='エヌマ・エリシュ（バビロニアの せかいの はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='3000年ほど前から伝わる天地創造の詩を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第2作', '6つの言葉で読める']),
@@ -539,7 +548,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('gakuen', '私立六猫学園', '先生は6匹の猫。いっしょに調べる、遊びながら学べる学校。', '🏫', '#E8EEF8', '#2A4C86', '先生は、6匹の猫。知らない事ばかりなので、いっしょに調べます。小学校から大学までの勉強を、遊びながら学べる学校です。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'rika-sora', 'takara', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'rika-sora', 'takara', 'sansu-kami', 'kokugo-hatoga', 'eigo-1', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -550,7 +559,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', genko='manabu', sensei='gakuen', **{'rika-sora': 'gakuen'}, takara='gakuen')
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', genko='manabu', sensei='gakuen', **{'rika-sora': 'gakuen'}, takara='gakuen', **{'sansu-kami': 'gakuen', 'kokugo-hatoga': 'gakuen', 'eigo-1': 'gakuen'})
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
