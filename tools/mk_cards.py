@@ -705,7 +705,8 @@ def gakuen_block(G, pre):
 def li2(c, pre):
     sk, mk = SERIES_OF[c['id']], mid_of(c['id'])
     m = [x for x in MID if x[0] == mk][0]
-    chips = '<div class="fc-cls"><a href="%s%s/" style="background:%s;color:%s;border-color:transparent">%s %s</a><a href="%s%s/">%s</a></div>' % (pre, mk, m[4], m[5], m[3], E(m[1]), pre, sk, E(SNAME[sk]))
+    mh = 'kimochi' if (mk == 'message' and sk != 'neko6') else mk
+    chips = '<div class="fc-cls"><a href="%s%s/" style="background:%s;color:%s;border-color:transparent">%s %s</a><a href="%s%s/">%s</a></div>' % (pre, mh, m[4], m[5], m[3], E(m[1]), pre, sk, E(SNAME[sk]))
     li = card_li(c, '../' if pre else '')
     return li.replace('<div class="fc-b">', '<div class="fc-b">' + chips, 1)
 
@@ -728,7 +729,7 @@ def mid_tiles6(pre):
     for k, n, sh, ic, bg, fg, _ in MID:
         m = [c for c in in_mid(k) if SERIES_OF[c['id']] == 'neko6']
         if not m: continue
-        out.append('<li><a href="%s%s/#neko6" style="background:%s;color:%s"><span class="ic" aria-hidden="true">%s</span><b>%s%s</b><span>%s</span><em>%d作を見る →</em></a></li>' % (pre, k, bg, fg, ic, E(n), yomi(k), E(sh), len(m)))
+        out.append('<li><a href="%s%s/%s" style="background:%s;color:%s"><span class="ic" aria-hidden="true">%s</span><b>%s%s</b><span>%s</span><em>%d作を見る →</em></a></li>' % (pre, k, '' if k == 'message' else '#neko6', bg, fg, ic, E(n), yomi(k), E(sh), len(m)))
     return '<ul class="mid-tiles">' + ''.join(out) + '</ul>'
 
 def xlink(href, img, name, txt):
@@ -765,14 +766,14 @@ def build_kimochi():
     for k2, n, sh, img, _ in SER:
         if k2 == 'neko6': continue
         out.append('<li><a href="../%s/"><picture><source srcset="../img/%s.webp" type="image/webp"><img src="../img/%s.jpg" alt="" width="720" height="378" loading="lazy"></picture><span class="tx"><b>%s</b><span>%s</span><em>%d作を見る →</em></span></a></li>' % (k2, BY[img]['img'], BY[img]['img'], E(n), E(sh), len(in_series(k2))))
-    N6 = [c for c in in_series('neko6') if mid_of(c['id']) == 'message']
+    ML = [c for c in in_mid('message') if SERIES_OF[c['id']] != 'neko6'] + [c for c in in_mid('message') if SERIES_OF[c['id']] == 'neko6']
     others = [c for c in CARDS if SERIES_OF[c['id']] != 'neko6']
     seas = [c for c in others if c['s']]
     body = ('<section class="sec cd-sec" id="cards"><div class="wrap">'
             '<div class="hb-sec"><div class="sec-h"><h2>シリーズで選ぶ</h2><p>出てくる動物や、絵の感じで選べます。</p></div><ul class="ser-tiles">' + ''.join(out) + '</ul></div>'
-            '<div class="hb-sec"><div class="sec-h"><h2>6匹の猫のメッセージカード</h2><p>6匹の猫シリーズのカードも、ここから送れます。</p></div><ul class="fcl">' + ''.join(li2(c, '../') for c in N6) + '</ul></div>'
+            '<div class="hb-sec" id="msg"><div class="sec-h"><h2>メッセージカード</h2><p>お礼・年賀状・誕生日・お祝いに。6匹の猫シリーズのカードも、ここから送れます。</p></div>' + msg_filters(ML) + '<ul class="fcl">' + ''.join(li2(c, '../') for c in ML) + '</ul></div>'
             + xlink('../', '../img/' + BY['thanks']['img'], '6匹の猫シリーズ', '謎解き、占い、動く絵本、劇団猫まみれ、私立六猫学園など、6匹の猫の作品はこちら。').replace('srcset="../img', 'srcset="../img') + '</div></section>')
-    now = ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>今の季節のおすすめ</h2><p>今の時期に送りやすいカードです。</p></div><ul class="fcl" id="hb-now">'
+    now = '' and ('<section class="sec band cd-sec"><div class="wrap"><div class="sec-h"><h2>今の季節のおすすめ</h2><p>今の時期に送りやすいカードです。</p></div><ul class="fcl" id="hb-now">'
            + ''.join(li2(c, '../').replace('<li class="fc"', '<li class="fc" data-ever="1"', 1) for c in seas) + '</ul></div></section>') if seas else ''
     main = '<main id="main">' + h + CSS + SUBCSS + SUBCSS2 + XCSS + body + now + steps_faq('../') + share_block(url, KIMOCHI_NAME + '（無料）') + bridge('../../') + PAGEJS + '</main>'
     write('cards/%s/index.html' % k, s, main)
@@ -807,11 +808,23 @@ def build_series(k):
     secs = [(mk, mn, '<span class="sec-tag" style="background:%s;color:%s">%s</span>' % (bg, fg, ic), [c for c in L if mid_of(c['id']) == mk]) for mk, mn, _, ic, bg, fg, _ in MID]
     page(k, name + (' シリーズ' if not name.endswith('シリーズ') else ''), long, img, secs)
 
+def msg_filters(L):
+    sers = [(sk, sn) for sk, sn, *_ in SER if any(SERIES_OF[c['id']] == sk for c in L)]
+    return ('<p class="sel-h">しぼりこむ</p><div class="cd-fl" role="group" aria-label="行事で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (kk, 'true' if kk == 'all' else 'false', n) for kk, n in FILTERS) + '</div>'
+            + (('<div class="cd-fl" role="group" aria-label="シリーズで絞り込む"><button type="button" data-sr="all" aria-pressed="true">シリーズ：すべて</button>' + ''.join('<button type="button" data-sr="%s" aria-pressed="false">%s</button>' % (sk, E(sn)) for sk, sn in sers) + '</div>') if len(sers) > 1 else '')
+            + '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
+            '<p class="cd-lg"><span><b class="fc-len s">ショート</b> 1分未満</span><span><b class="fc-len m">ミドル</b> 1分〜1分半</span><span><b class="fc-len l">ロング</b> 1分半より長い</span></p><p class="cd-lg" id="cd-none" hidden>当てはまるカードがありません。しぼりこみを変えてください。</p>')
 def build_mid(k):
     _, name, sh, ic, bg, fg, long = [x for x in MID if x[0] == k][0]
     L = in_mid(k)
     img = L[0]['id']
     if k == 'message':
+        L = [c for c in L if SERIES_OF[c['id']] == 'neko6']  # 2027-01-02：6匹の猫のメッセージカードだけ。ほかのシリーズは「大切な人に〜」へ
+        extra = ('<p class="sel-h">ほかのシリーズ（猫と熊・からくり人形・かわいい動物など）のメッセージカードは、<a href="../kimochi/">' + E(KIMOCHI_NAME) + '</a>にあります。</p>' + msg_filters(L))
+        secs = [('all', 'すべてのメッセージカード', '', L)]
+        page(k, '6匹の猫のメッセージカード', long, 'thanks', secs, extra)
+        return
+    if False:
         extra = ('<p class="sel-h">しぼりこむ</p><div class="cd-fl" role="group" aria-label="行事で絞り込む">' + ''.join('<button type="button" data-k="%s" aria-pressed="%s">%s</button>' % (kk, 'true' if kk == 'all' else 'false', n) for kk, n in FILTERS) + '</div>'
                  '<div class="cd-fl" role="group" aria-label="シリーズで絞り込む"><button type="button" data-sr="all" aria-pressed="true">シリーズ：すべて</button>' + ''.join('<button type="button" data-sr="%s" aria-pressed="false">%s</button>' % (sk, E(sn)) for sk, sn, *_ in SER if any(SERIES_OF[c['id']] == sk for c in L)) + '</div>'
                  '<div class="cd-fl cd-fl2" role="group" aria-label="見る時間で絞り込む"><button type="button" data-l="all" aria-pressed="true">見る時間：すべて</button><button type="button" data-l="s" aria-pressed="false">ショート</button><button type="button" data-l="m" aria-pressed="false">ミドル</button><button type="button" data-l="l" aria-pressed="false">ロング</button></div>'
