@@ -206,22 +206,22 @@ CARDS = [
       facts=['劇団猫まみれ', '各章に3問クイズとゲーム', '7つの言葉で読める']),
  dict(id='shikotei', ln=('ロング', '全10章・ゲーム10本'), href='../neko-shikotei/', make='../neko-shikotei/#make', img='shikotei', name='しこうてい ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、中国の初めての皇帝の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全10章・ゲーム10本）。ひらがなだけ・漢字入りを選べます。',
-      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
+      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '7つの言葉で読める']),
  dict(id='hangul', ln=('ロング', '全10章・ゲーム10本'), href='../neko-hangul/', make='../neko-hangul/#make', img='hangul', name='ハングル ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、誰でも読める文字「ハングル」を作った王様の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全10章・ゲーム10本）。ひらがなだけ・漢字入りを選べます。',
-      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
+      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '7つの言葉で読める']),
  dict(id='london', ln=('ロング', '全6章・ゲーム6本'), href='../neko-london/', make='../neko-london/#make', img='london', name='ロンドン大火 ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、1666年にロンドンの町を焼いた大きな火事の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全6章・ゲーム6本）。ひらがなだけ・漢字入りを選べます。',
-      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
+      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '7つの言葉で読める']),
  dict(id='torisetsu', ln=('ロング', 'かんたん 約4分／本格 約10分'), href='../neko-torisetsu/', make=None, img='torisetsu', name='猫が書く、あなたの取扱説明書（ねこトリ）', kind='itsudemo', tag='性格診断・いつでも', s=None, e=None, bp='調べてみる', bs='LINEで送る', send='猫があなたの取扱説明書を書いてくれる、無料の性格診断「ねこトリ」。あなたは何猫？　やってみて！',
       desc='質問に答えると、猫があなたの取扱説明書を書いてくれます。あなたは何猫で、どんな職業？　24種の猫と24の職業、あわせて576通り。性格、強み、恋愛、相性、天敵までわかります。',
       facts=['登録なし・無料', '友だちとの相性', 'ミニゲームつき', '曲あり']),
  dict(id='taishi', ln=('ロング', '全10章・ゲーム10本'), href='../neko-taishi/', make='../neko-taishi/#make', img='taishi', name='しょうとくたいし ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、冠位十二階・十七条の憲法・遣隋使・法隆寺の聖徳太子の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全10章・ゲーム10本）。ひらがなだけ・漢字入りを選べます。',
-      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
+      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '7つの言葉で読める']),
  dict(id='taika', ln=('ロング', '全6章・ゲーム6本'), href='../neko-taika/', make='../neko-taika/#make', img='taika', name='たいかの かいしん', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、中大兄皇子と中臣鎌足の大化の改新（645年）の物語。さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全6章・ゲーム6本）。ひらがなだけ・漢字入りを選べます。',
-      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
+      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '7つの言葉で読める']),
  dict(id='mamori', ln=('ミドル', '約4分'), href='../neko-mamori/', make=None, img='mamori-20270102', name='わたしを守る、三つの光', kind='itsudemo', tag='守り神・いつでも', s=None, e=None, bp='調べてみる', bs='LINEで送る', send='生まれた土地と干支から、自分を守ってくれる神様と仏様がわかる「わたしを守る、三つの光」。無料です。やってみて！',
       desc='あなたを守る神様、仏様は、だれ？　生まれた土地、生まれ年の干支、いまの心から、三つの守りを調べます。神様の姿をした猫が現れて、お守りをくれます。お参りの作法と、毎日のおみくじつき。',
       facts=['登録なし・無料', '友だちとの重なり', 'ミニゲームつき', '曲あり']),
@@ -230,10 +230,10 @@ CARDS = [
       facts=['劇団猫まみれ', '各章に3問クイズとゲーム', '7つの言葉で読める']),
  dict(id='murasaki', ln=('ロング', '全8章・ゲーム8本'), href='../neko-murasaki/', make='../neko-murasaki/#make', img='murasaki', name='むらさきしきぶ ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='劇団猫まみれの24匹の猫が演じる、『源氏物語』を書いた紫式部と、平安時代の宮中（1008年ごろ）の物語。 さわって読む歴史絵本です。遊んでいる気分のまま、楽しく歴史の勉強ができます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全8章・ゲーム8本）。ひらがなだけ・漢字入りを選べます。',
-      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '各章に3問クイズとゲーム']),
+      facts=['劇団猫まみれ', '遊びながら歴史の勉強', '7つの言葉で読める']),
  dict(id='genji', ln=('ロング', '全30章・4幕・ゲーム30本'), href='../neko-genji/', make='../neko-genji/#make', img='genji', name='げんじものがたり', kind='itsudemo', tag='古典・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='千年前に紫式部が書いた『源氏物語』を、劇団猫まみれの24匹の猫が演じます。光源氏の誕生から宇治の物語まで、さわって読む大作です。遊んでいる気分のまま、古典の世界にふれられます。どの章も、最後に3問のクイズと楽しいゲームが付いています（全30章・4幕、ゲーム30本）。ひらがなだけ・漢字入りを選べます。',
-      facts=['劇団猫まみれ', '遊びながら古典にふれる', '各章に3問クイズとゲーム']),
+      facts=['劇団猫まみれ', '遊びながら古典にふれる', '7つの言葉で読める']),
  dict(id='genpei', ln=('ロング', '全31章・ゲーム31本'), href='../neko-genpei/', make='../neko-genpei/#make', img='genpei-20270102', name='げんぺい ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='牛若丸と弁慶、扇の的、壇ノ浦、そして鎌倉幕府。源氏と平氏の物語を、24匹の猫が演じる、さわって読む動く絵本。全31章、ゲーム31本つき',
       facts=['劇団猫まみれ', '各章3問クイズ＋ゲーム', '7つの言葉で読める']),
@@ -330,9 +330,13 @@ FAQ = [('本当に無料ですか？', 'はい。どなたでも無料で、何�
 
 E = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
+# 一覧で「見る・送る・薦める」の3つを出す作品（薦める＝作品の #susume）
+SUSUME3 = {'himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei'}
 def card_li(c, pre=''):
     c = dict(c, href=pre + c['href'], make=(pre + c['make']) if c['make'] else c['make'])
-    if c['make']:
+    if c['make'] and c['id'] in SUSUME3:
+        btn = '<a class="p" href="%s" data-card="%s">見る</a><a class="s" href="%s" data-card="%s">送る</a><a class="s k3" href="%s#susume" data-card="%s">薦める</a>' % (c['href'], c['id'], c['make'], c['id'], c['href'], c['id'])
+    elif c['make']:
         btn = '<a class="p" href="%s" data-card="%s">%s</a><a class="s" href="%s" data-card="%s">%s</a>' % (c['href'], c['id'], c.get('bp', '見る'), c['make'], c['id'], c.get('bs', '作って送る'))
     elif c.get('send'):
         import urllib.parse as _up
@@ -375,6 +379,7 @@ CSS = '''<style>
 .fc-f li{font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
 .fc-btn{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .fc-btn a{flex:1 1 130px;text-align:center;padding:11px 12px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--pine);min-height:44px;display:flex;align-items:center;justify-content:center}
+.fc-btn:has(.k3) a{flex:1 1 0;min-width:0;padding:11px 6px}
 .fc-btn a.p{background:var(--pine);color:var(--on-pine)}
 .fc-btn a.s{color:var(--pine)}
 .cd-sc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
