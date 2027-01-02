@@ -6,14 +6,14 @@ NK.QR=['11111110100111100110001111111','10000010000011101101001000001','10111010
 const $=i=>document.getElementById(i),q=s=>NK.kj(s),t=s=>NK.t(q(s)),U=NK.CONFIG.PAGE_URL,E=(n,c,x,o={})=>{const e=document.createElement(n);if(c)e.className=c;if(x)e.textContent=x;return Object.assign(e,o)};
 const HITO=['おやこで たのしめます§親子で楽しめます','ねこたちが かわいいです§猫たちがかわいいです','べんきょうにも なります§勉強にもなります','ゲームが おもしろいです§ゲームが面白いです'];
 let h=0,tokui='',gn=0;const box=E('section','ov');box.id='susume';box.hidden=true;box.setAttribute('role','dialog');document.getElementById('load').before(box);
-const dai9=()=>NK.JK[NK.EP.title]||NK.EP.title;const bun=()=>(tokui?tokui+'\n':'')+'『'+dai9()+'』\n24匹の猫が演じる、さわって動く絵本です。'+NK.JK[q(HITO[h])]+'！\n無料で、登録もいりません。';
+const dai9=()=>NK.JK[NK.EP.title]||NK.EP.title;const bun=()=>NK.lang!=='ja'?(tokui?tokui+'\n':'')+'“'+NK.t(NK.EP.title)+'”\n'+NK.t('24匹の猫が演じる、\nさわって読む動く絵本です。')+'\n'+t(HITO[h]):(tokui?tokui+'\n':'')+'『'+dai9()+'』\n24匹の猫が演じる、さわって動く絵本です。'+NK.JK[q(HITO[h])]+'！\n無料で、登録もいりません。';
 const dasu=k=>{tokui=k||'';const d=E('div'),L=[];d.append(E('h2','',t('ひとに すすめる§人にすすめる')));
  if(tokui)d.append(E('p','sus',tokui));
  d.append(E('p','',t('どんな ところが よかった？§どんなところが良かったですか？')));const g=E('div','susH');g.setAttribute('role','radiogroup');HITO.forEach((s,i)=>{const b=E('button','btn',t(s),{type:'button'});b.setAttribute('role','radio');b.setAttribute('aria-checked',i===h);b.onclick=()=>{h=i;NK.audio.sfx('tick',5);for(const[j,c]of[...g.children].entries())c.setAttribute('aria-checked',j===h);upd()};g.append(b)});d.append(g);
  const a=(c,x,f)=>{const e=E('a',c,x);e.target='_blank';e.rel='noopener';L.push([e,f]);d.append(e);return e},e9=encodeURIComponent;
  a('btn line',t('LINEで すすめる§LINEですすめる'),()=>'https://line.me/R/share?text='+e9(bun()+'\n'+U));
  if(navigator.share){const b=E('button','btn',t('ほかの アプリで すすめる§ほかのアプリですすめる'),{type:'button'});b.onclick=()=>navigator.share({title:dai9(),text:bun(),url:U}).catch(()=>{});d.append(b)}
- const m=a('btn',t('メールで すすめる§メールですすめる'),()=>'mailto:?subject='+e9('おすすめの絵本『'+dai9()+'』')+'&body='+e9(bun()+'\n\n'+U));m.removeAttribute('target');
+ const m=a('btn',t('メールで すすめる§メールですすめる'),()=>'mailto:?subject='+e9(NK.lang!=='ja'?NK.t(NK.EP.title):'おすすめの絵本『'+dai9()+'』')+'&body='+e9(bun()+'\n\n'+U));m.removeAttribute('target');
  const r=E('div','sus2');d.append(r);for(const[x,f]of[['X',()=>'https://twitter.com/intent/tweet?text='+e9(bun())+'&url='+e9(U)],['Facebook',()=>'https://www.facebook.com/sharer/sharer.php?u='+e9(U)]]){const e=a('btn',x,f);r.append(e)}
  const c=E('button','btn',t('リンクを コピー§リンクをコピー'),{type:'button'}),st=E('p','');st.setAttribute('role','status');c.onclick=async()=>{let ok=true;const s=bun()+'\n'+U;try{await navigator.clipboard.writeText(s)}catch(_){const x=E('textarea','',s);x.value=s;d.append(x);x.select();try{ok=document.execCommand('copy')}catch(_){ok=false}x.remove()}st.textContent=ok?t('コピーしました。はりつけて おくれます。§コピーしました。貼り付けて送れます。'):t('コピー できませんでした。§コピーできませんでした。')+U};d.append(c,st);
  d.append(E('p','',t('となりの ひとには、これを よんで もらおう！§隣の人には、これを読み取ってもらえます。')));d.append(qr());
@@ -24,5 +24,5 @@ NK.susume=dasu;
 const btn=(id,s,f)=>{const b=E('button','btn',q(s).trim?q(s):s,{type:'button',id});b.setAttribute('data-i','');b.onclick=f;return b},S9='ひとに すすめる§人にすすめる';
 const S2=NK.CONFIG.SUSUME===2;if(!S2){$('mk0').after(btn('sus1',S9,()=>dasu()));$('s4').before(btn('sus3',S9,()=>dasu()))}$('m2').after(btn('sus4',S2?'この えほんを おすすめ する§この絵本をお勧めする':S9,()=>dasu()));
 const as=NK.HM.asobu;NK.HM.asobu=(n,...a)=>{gn=n;return as(n,...a)};
-$('gowa').before(btn('sus5',S2?'けっかを きょうゆう する§結果を共有する':'この けっかを ともだちに おしえる§この結果を友だちに教える',()=>{const o=NK.HM.SH[gn];dasu('ゲーム「'+NK.t(NK.kj(o.G.n))+'」で '+$('gtok').textContent+'点！　称号は「'+$('gdan').textContent+'」でした。')}));
+$('gowa').before(btn('sus5',S2?'けっかを きょうゆう する§結果を共有する':'この けっかを ともだちに おしえる§この結果を友だちに教える',()=>{const o=NK.HM.SH[gn];if(NK.lang!=='ja'){dasu(NK.t(NK.kj(o.G.n))+': '+$('gtok').textContent+' '+NK.t('てん')+' – '+$('gdan').textContent);return}dasu('ゲーム「'+NK.t(NK.kj(o.G.n))+'」で '+$('gtok').textContent+'点！　称号は「'+$('gdan').textContent+'」でした。')}));
 }

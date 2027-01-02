@@ -16,7 +16,7 @@ C.data=norm({});C.made=false;C.sig='';
 const yobi=(r,h)=>NK.lang!=='ja'?r:/(様|さま|さん|ちゃん|くん|君|先生|殿|たん|ママ|パパ|組)$/.test(r)?r:r+YB[h];C.honor=s=>yobi(s,C.data.h);
 C.minna=()=>C.made&&!!C.data.w;
 C.read=()=>{const m=location.hash.match(/^#2([\w-]{3,4000})$/);if(m)try{C.data=unpack(m[1]);C.made=true;let h=5381;for(const c of m[1])h=(h*33^c.charCodeAt(0))>>>0;C.sig=h.toString(36)}catch(e){C.data=norm({})}};
-const bun=d=>{const nm=d.r?yobi(d.r,d.h).replace(/\s/g,''):t('あなた');return(d.v===2?d.m:t(d.w&&AT[d.t].p||AT[d.t].m)).replace(/\{r\}/g,()=>nm)};
+const bun=d=>{const nm=d.r?yobi(d.r,d.h).replace(NK.lang==='ja'?/\s/g:/\s+/g,NK.lang==='ja'?'':' '):t('あなた');return(d.v===2?d.m:t(d.w&&AT[d.t].p||AT[d.t].m)).replace(/\{r\}/g,()=>nm)};
 const ate=d=>t('{na}へ',{na:d.r?yobi(d.r,d.h):d.w?t('みなさま'):t('あなた')}),yori=d=>t('{na}より',{na:d.s||t('ないしょ')});
 /* 物語のあとに出る手紙 */
 C.letter=()=>new Promise(r=>{const d=C.data;$('ltT').textContent=ate(d);let b=bun(d);if(NK.lang==='ja'&&!d.v)b=b.replace(/^[^\n]*へ\n\n/,'');$('ltB').textContent=b;$('ltF').textContent=yori(d);NK.audio.sfx('paper');$('letter').scrollTop=0;$('letter').hidden=false;$('ltOK').onclick=()=>{NK.audio.sfx('tick',5);$('letter').hidden=true;r()}});

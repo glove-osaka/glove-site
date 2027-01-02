@@ -8,7 +8,7 @@ const VO={boss:.80,chatora:.92,kuro:.72,shiro:1.2,mike:1.05,hachi:1.42,sabi:.62,
 const M=X.M={tome:null};
 X.setup=()=>{U=NK.ui;A=NK.audio;c=NK.cats};
 /* 受け取る人の呼び方 */
-const na=X.na=()=>{const d=NK.card.data;return d.r?NK.card.honor(d.r).replace(/\s/g,''):NK.card.minna()?t('みんな'):t('あなた')};
+const na=X.na=()=>{const d=NK.card.data;return d.r?NK.card.honor(d.r).replace(NK.lang==='ja'?/\s/g:/\s+/g,NK.lang==='ja'?'':' '):NK.card.minna()?t('みんな'):t('あなた')};
 
 /* ── 猫をならべる・立たせる・たたむ ── */
 const all=()=>Object.values(c);

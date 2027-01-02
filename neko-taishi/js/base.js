@@ -74,7 +74,7 @@ NK.GM=async o=>{const t9=(s,v)=>NK.t(NK.kj(s),v),$=i=>document.getElementById(i)
  Object.values(c).forEach(k=>{k.on=false;k.moving=0;k.fold=0;k.pose(null).face('normal').snap();k.tiltG.rotation.set(0,0,0);k.tiltG.position.set(0,0,0);k.blob.visible=true;if(k.mochi){k.sqG.remove(k.mochi);k.mochi=null}});B.rise();
  const g={ten:0,ren:0,mx:0,left:o.time,time:o.time,put(n,x,z,yaw=0,y=0,s=.8){const k=c[n];k.at(x,z,yaw,y);k.sc=s;k.on=true;return k},
   hud(){$('gten').textContent=g.ten;$('gbyo').textContent=Math.ceil(Math.max(0,g.left));$('gren').textContent=g.ren>=3?t9('{n}れんぞく！',{n:g.ren}):''},
-  pop(x,y,z,s,cl){const e=document.createElement('i');e.textContent=s;e.className=cl||'';const p=NK.pokasane(NK.project(new T.Vector3(x,y,z)),e);e.style.left=p.x+'px';e.style.top=p.y+'px';$('ghud').append(e);setTimeout(()=>e.remove(),900)},
+  pop(x,y,z,s,cl){const e=document.createElement('i');e.textContent=s;e.className=cl||'';const p=NK.pokasane(NK.project(new T.Vector3(x,y,z)),e);e.style.left=p.x+'px';e.style.top=p.y+'px';$('ghud').append(e);if(NK.lang!=='ja'){const w=e.offsetWidth/2+8;e.style.left=NK.clamp(p.x,w,innerWidth-w)+'px'}setTimeout(()=>e.remove(),900)},
   yoshi(n){g.ren++;g.mx=Math.max(g.mx,g.ren);const v=n+(g.ren%5===0?2:0);g.ten+=v;A.sfx('ting',g.ren%11);if(g.ren%5===0)A.sfx('find');return v}};
  await o.init(g);g.hud();U.show('ghud');U.guide(t9(o.guide));
  for(const n of['3','2','1']){$('gren').textContent=n;A.sfx('tick',3);await wait(.7)}$('gren').textContent=t9('それっ！');A.sfx('whistle');A.music(o.music);wait(2.8).then(()=>{if(run===NK.run())U.show('txt',false)});

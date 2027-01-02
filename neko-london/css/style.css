@@ -79,5 +79,14 @@ html[data-y=k] #oshie p,html[data-y=k] #oshie li,html:lang(zh) #oshie p,html:lan
 #shoend{text-align:center}#sN{margin:0;font:500 17px/1.5 "NK Kiwi",sans-serif;color:var(--ai)}#maku{position:fixed;inset:0;background:#0a0606;opacity:0;pointer-events:none;z-index:6}
 .mkd{display:grid;grid-template-columns:1fr auto;gap:7px}#mkL .mkg{background:#fff;border:2px solid var(--shu);color:var(--shu);padding:4px 12px;font-size:15px;text-align:center}#mkL .mk1{word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
 #shoend h2,#mokuji h2{word-break:keep-all;text-wrap:balance}#oL li{margin:8px 0}#oCall{font-size:15px}
+#ring.drag.left svg{animation-name:hiku-left}@keyframes hiku-left{0%{transform:translate(46px,4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(-46px,4px);opacity:0}}
+#ring.drag.up svg{animation-name:hiku-up}@keyframes hiku-up{0%{transform:translate(6px,46px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(6px,-46px);opacity:0}}
+#ring.drag.down svg{animation-name:hiku-down}@keyframes hiku-down{0%{transform:translate(6px,-46px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(6px,46px);opacity:0}}
 
-/* 家じまい123：指の動きを、引く向きに合わせる */#ring.drag.up svg{animation-name:hiku-up}#ring.drag.down svg{animation-name:hiku-down}#ring.drag.left svg{animation-name:hiku-left}@keyframes hiku-up{0%{transform:translate(4px,22px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(4px,-46px);opacity:0}}@keyframes hiku-down{0%{transform:translate(4px,-22px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(4px,46px);opacity:0}}@keyframes hiku-left{0%{transform:translate(22px,4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(-46px,4px);opacity:0}}
+/* 人に すすめる */
+#susume .susH{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}#susume .susH .btn{width:100%;margin:0;font-size:15px;padding:10px 6px;min-height:48px}#susume .susH [aria-checked=true]{background:#24507c;color:#fff;border-color:#24507c}
+#susume .sus{background:#fff3cf;border-radius:12px;padding:10px 12px;margin:0 0 10px}#susume .sus2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#susume .sus2 .btn{width:100%;margin:0;padding:10px 2px;font-size:16px;white-space:nowrap}#susume .susQ{display:block;width:min(200px,54vw);height:auto;margin:8px auto 14px;border-radius:8px}#susume a.btn{box-sizing:border-box}
+@media(orientation:portrait){.tb{grid-template-columns:1fr 1fr}.tb>*{grid-column:1/-1}.tb>#mk0{grid-column:1}.tb>#sus1{grid-column:2}.tb>#mk0,.tb>#sus1{padding-left:6px;padding-right:6px;font-size:16px}}
+html:not(:lang(ja)) .yomi{display:none}
+@media(max-width:700px){html:not(:lang(ja)) #mokujiB:not([hidden])~#gengoB #geN{display:none}}
+html:not(:lang(ja)) #ghud i{white-space:nowrap;font-size:22px}html:not(:lang(ja)) #ghud i.big{font-size:27px}
