@@ -773,7 +773,7 @@ body.has-telbar{padding-bottom:76px}}
 .grp-h p{margin:0 0 6px;line-height:1.8}.grp-h .n{font-weight:700;color:var(--pine)}
 @media (max-width:640px){.grp-h.has-img{grid-template-columns:1fr}}
 .gk-mini{align-self:start}.gk-off{opacity:.6}.gk-off .p.off{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#ddd;color:#555;font-weight:700;cursor:not-allowed}
-.gk-km-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.gk-km-nav a{padding:6px 14px;border-radius:99px;border:1.5px solid var(--pine);color:var(--pine);font-weight:700;text-decoration:none}
+.gk-kh{grid-column:1/-1;list-style:none;margin:6px 0 -4px;scroll-margin-top:90px}.gk-kh span{display:inline-block;font-weight:700;color:var(--pine);border-left:5px solid var(--pine);padding:2px 0 2px 10px;font-size:1.05rem}.gk-km-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.gk-km-nav a{padding:6px 14px;border-radius:99px;border:1.5px solid var(--pine);color:var(--pine);font-weight:700;text-decoration:none}
 .sel-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:1rem;color:var(--pine);font-weight:700}
 .sel-h small{color:var(--muted);font-weight:400;font-size:.85rem}
 .ct-nav2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 18px}
@@ -826,13 +826,14 @@ body.has-telbar{padding-bottom:76px}}
     function open(b,kind){
       back=b;var card=b.dataset.card,U=b.dataset.u,T=b.dataset.t,Dd=b.dataset.d||'',pn=el('div','pn'),ms=el('p','ms');ms.setAttribute('role','status');
       function u(src){return U+'?utm_source='+src+'&utm_medium=social&utm_campaign='+(kind==='send'?'list_send':'list_susume')}
-      var txt=kind==='send'?(b.dataset.st||('『'+T+'』を見つけたので、送ります。'))+'\n':('『'+T+'』\n'+(Dd.length>90?Dd.slice(0,89)+'…':Dd)+'\n');
+      var QT=T.indexOf('『')>=0?T:'『'+T+'』';
+      var txt=kind==='send'?(b.dataset.st||(QT+'を見つけたので、送ります。'))+'\n':(QT+'\n'+(Dd.length>90?Dd.slice(0,89)+'…':Dd)+'\n');
       sh.setAttribute('aria-label',kind==='send'?'この作品を送る':'この作品を薦める');
       pn.appendChild(el('h2','',kind==='send'?'この作品を送る':'この作品を薦める'));pn.appendChild(el('p','pv',txt+u('preview').split('?')[0]));
       var g=el('div','gr');pn.appendChild(g);
       if(kind==='send'){
         g.appendChild(link('ln','LINEで送る','https://line.me/R/share?text='+q(txt+u('line')),card,'line','send'));
-        g.appendChild(link('ml','メールで送る','mailto:?subject='+q('『'+T+'』')+'&body='+q(txt+'\n'+u('mail')),card,'mail','send'));
+        g.appendChild(link('ml','メールで送る','mailto:?subject='+q(QT)+'&body='+q(txt+'\n'+u('mail')),card,'mail','send'));
         var c=el('button','cp','リンクをコピー');c.type='button';c.onclick=function(){gt(card,'copy','send');copy(txt+u('copy'),ms)};g.appendChild(c);
       }else{
         var og=U+'og.jpg',IMG={ig:'Instagram',tt:'TikTok',wc:'微信',kk:'KakaoTalk'};

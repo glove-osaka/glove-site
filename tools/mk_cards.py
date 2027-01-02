@@ -306,6 +306,12 @@ CARDS = [
  dict(id='sensei', ln=('ロング', '全7章・ゲームつき'), href='../neko-sensei/', make='../neko-sensei/#make', img='sensei', name='つづきは、また明日。', kind='itsudemo', tag='開校のお話・いつでも', s=None, e=None, bp='読む', bs='送る', grp='gakuen', kamoku='理科',
       desc='「空は、なんで青いの？」という手紙に、だれも答えられない6匹の猫。古い学校で、自分たちの学校を開きます。全7章と、手紙くばりのゲームつき。',
       facts=['私立六猫学園', '開校のお話', '7つの言葉で読める']),
+ dict(id='rika-sora', ln=('ロング', ''), href='../neko-sora/', make='../neko-sora/#make', img='g-sora', name='1時間目『空は、なんで 青いの？』', kind='itsudemo', tag='理科・いつでも', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='理科',
+      desc='える先生が、空を びんに つめて 持って帰ろうとしたら……。光を虹に分けて、空気を空にもどして、太陽を自分の指で しずめます。夕やけは、なんで赤い？　終わりに30秒のゲームと、中学、高校、大学の階があります。',
+      facts=['私立六猫学園', '担当：える先生', '7つの言葉で読める']),
+ dict(id='takara', ln=('ロング', ''), href='../neko-takara/', make='../neko-takara/#make', img='g-takara', name='1時間目『宝って、なに？』', kind='itsudemo', tag='にほんの たからもの・社会', s=None, e=None, bp='見る', bs='送る', grp='gakuen', kamoku='社会',
+      desc='えるの宝は、ただの石。みんなに笑われて、暗い蔵で本物の宝をさがします。金印は、どこから見つかった？　宝は、だれが決める？　終わったら、中学、高校、大学の階へ上がれます。',
+      facts=['私立六猫学園', '担当：イブ先生（主役は える）', '7つの言葉で読める']),
  dict(id='enuma', ln=('ロング', '全5幕25章・ゲームつき'), href='../neko-enuma/', make='../neko-enuma/#make', img='enuma', name='エヌマ・エリシュ（バビロニアの せかいの はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='3000年ほど前から伝わる天地創造の詩を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第2作', '6つの言葉で読める']),
@@ -533,7 +539,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('gakuen', '私立六猫学園', '先生は6匹の猫。いっしょに調べる、遊びながら学べる学校。', '🏫', '#E8EEF8', '#2A4C86', '先生は、6匹の猫。知らない事ばかりなので、いっしょに調べます。小学校から大学までの勉強を、遊びながら学べる学校です。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'rika-sora', 'takara', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -544,7 +550,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', genko='manabu', sensei='gakuen')
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', genko='manabu', sensei='gakuen', **{'rika-sora': 'gakuen'}, takara='gakuen')
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
@@ -660,13 +666,14 @@ PAGEJS = '''<script>
     function open(b,kind){
       back=b;var card=b.dataset.card,U=b.dataset.u,T=b.dataset.t,Dd=b.dataset.d||'',pn=el('div','pn'),ms=el('p','ms');ms.setAttribute('role','status');
       function u(src){return U+'?utm_source='+src+'&utm_medium=social&utm_campaign='+(kind==='send'?'list_send':'list_susume')}
-      var txt=kind==='send'?(b.dataset.st||('『'+T+'』を見つけたので、送ります。'))+'\\n':('『'+T+'』\\n'+(Dd.length>90?Dd.slice(0,89)+'…':Dd)+'\\n');
+      var QT=T.indexOf('『')>=0?T:'『'+T+'』';
+      var txt=kind==='send'?(b.dataset.st||(QT+'を見つけたので、送ります。'))+'\\n':(QT+'\\n'+(Dd.length>90?Dd.slice(0,89)+'…':Dd)+'\\n');
       sh.setAttribute('aria-label',kind==='send'?'この作品を送る':'この作品を薦める');
       pn.appendChild(el('h2','',kind==='send'?'この作品を送る':'この作品を薦める'));pn.appendChild(el('p','pv',txt+u('preview').split('?')[0]));
       var g=el('div','gr');pn.appendChild(g);
       if(kind==='send'){
         g.appendChild(link('ln','LINEで送る','https://line.me/R/share?text='+q(txt+u('line')),card,'line','send'));
-        g.appendChild(link('ml','メールで送る','mailto:?subject='+q('『'+T+'』')+'&body='+q(txt+'\\n'+u('mail')),card,'mail','send'));
+        g.appendChild(link('ml','メールで送る','mailto:?subject='+q(QT)+'&body='+q(txt+'\\n'+u('mail')),card,'mail','send'));
         var c=el('button','cp','リンクをコピー');c.type='button';c.onclick=function(){gt(card,'copy','send');copy(txt+u('copy'),ms)};g.appendChild(c);
       }else{
         var og=U+'og.jpg',IMG={ig:'Instagram',tt:'TikTok',wc:'微信',kk:'KakaoTalk'};
@@ -712,7 +719,7 @@ SUBCSS2 = '''<style>
 .grp-h p{margin:0 0 6px;line-height:1.8}.grp-h .n{font-weight:700;color:var(--pine)}
 @media (max-width:640px){.grp-h.has-img{grid-template-columns:1fr}}
 .gk-mini{align-self:start}.gk-off{opacity:.6}.gk-off .p.off{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#ddd;color:#555;font-weight:700;cursor:not-allowed}
-.gk-km-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.gk-km-nav a{padding:6px 14px;border-radius:99px;border:1.5px solid var(--pine);color:var(--pine);font-weight:700;text-decoration:none}
+.gk-kh{grid-column:1/-1;list-style:none;margin:6px 0 -4px;scroll-margin-top:90px}.gk-kh span{display:inline-block;font-weight:700;color:var(--pine);border-left:5px solid var(--pine);padding:2px 0 2px 10px;font-size:1.05rem}.gk-km-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.gk-km-nav a{padding:6px 14px;border-radius:99px;border:1.5px solid var(--pine);color:var(--pine);font-weight:700;text-decoration:none}
 .sel-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:1rem;color:var(--pine);font-weight:700}
 .sel-h small{color:var(--muted);font-weight:400;font-size:.85rem}
 .ct-nav2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 18px}
@@ -760,11 +767,12 @@ def gakuen_block(G, pre):
         out += '<p class="gk-km-nav">' + ''.join('<a href="#km-%d">%s</a>' % (KAMOKU.index(k), E(k)) for k in have) + '</p>'
     out += '<ul class="fcl gk-l">'
     for k in have:
+        if len(have) > 1: out += '<li class="gk-kh" id="km-%d"><span>%s</span></li>' % (KAMOKU.index(k), E(k))
         out += ''.join(li2(c, pre).replace('<li class="fc"', '<li class="fc" data-kamoku="%s"' % E(k), 1) for c in G if c.get('kamoku') == k)
     hk = pre + '../neko-sensei/#kibou'
     out += ('<li class="fc gk-mini" id="c-gakuen-kibou"><div class="fc-b"><div class="fc-top"><span class="fc-t">私立六猫学園</span></div><h3>授業の希望を 出す</h3>'
             '<p>知りたい事を、お手紙に書いてください。猫たちが調べて、授業にします。</p><div class="fc-btn"><a class="p" href="%s" data-card="sensei">お手紙を書く</a></div></div></li>' % hk)
-    out += ('<li class="fc gk-mini gk-off" id="c-gakuen-next" aria-disabled="true"><div class="fc-b"><div class="fc-top"><span class="fc-t">つぎの授業・社会</span><span class="fc-len">準備中</span></div><h3>にほんの たからもの</h3>'
+    out += ('<li class="fc gk-mini gk-off" id="c-gakuen-next" aria-disabled="true"><div class="fc-b"><div class="fc-top"><span class="fc-t">にほんの たからもの・社会</span><span class="fc-len">準備中</span></div><h3>2時間目『だれが決めるの？』</h3>'
             '<p>つぎの授業は、ただいま準備中です。できあがったら、ここに出ます。</p><div class="fc-btn"><span class="p off">準備中</span></div></div></li>')
     return out + '</ul>'
 
