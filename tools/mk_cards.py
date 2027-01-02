@@ -261,6 +261,9 @@ CARDS = [
  dict(id='n-ashiato', ln=('ロング', '約5分'), href='../neko-ashiato/', make='../neko-ashiato/#make', img='n-ashiato', name='わたしが残した、足あと', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='見る', bs='送る',
       desc='自分がした親切は、自分では忘れていくもの。雪の夜に光る足あとをたどり、12の質問に答えると、あなたの親切の形が見つかります。最後に、足あとが花に変わります。受け取った人に、3つだけ聞くこともできます。',
       facts=['登録なし・無料', '友だちにも聞ける', 'ミニゲームつき', '曲あり']),
+ dict(id='n-genki', ln=('ロング', '約6分'), href='../neko-genki/', make='../neko-genki/#make', img='n-genki', name='わたしの元気、どこにある', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='見る', bs='送る',
+      desc='「元気？」と聞かれると、ちょっと困る日に。朝から夜までの1日を猫と歩き、15の質問に答えると、あなたの元気の木に灯りがともります。体重や回数は聞きません。点数も、病気の判定もありません。',
+      facts=['登録なし・無料', '家族にも聞ける', 'ミニゲームつき', '曲あり']),
  dict(id='umaredoshi', ln=('ミドル', '約4分'), href='../neko-umaredoshi/', make='../neko-umaredoshi/#make', img='umaredoshi-20270102', name='生まれた年の、猫の町', kind='itsudemo', tag='なつかしい・いつでも', s=None, e=None, bp='乗ってみる', bs='作って送る',
       desc='あなたが生まれた年は、どんな町でしたか？　猫の電車で、その年へ会いに行けます。なつかしい物や歌、その時にできた名所をめぐって、いまの町まで帰ってきます。家族や友だちの年とも、光の道でつながります。',
       facts=['登録なし・無料', 'なつかしい話', 'ミニゲームつき', '曲あり']),
@@ -470,7 +473,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('gakuen', '私立六猫学園', '先生は6匹の猫。いっしょに調べる、遊びながら学べる学校。', '🏫', '#E8EEF8', '#2A4C86', '先生は、6匹の猫。知らない事ばかりなので、いっしょに調べます。小学校から大学までの勉強を、遊びながら学べる学校です。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato'] + ['ehon%d' % n for n in range(1, 31)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'sensei', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 31)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'sensei', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -481,7 +484,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato']}, **{'ehon%d' % n: 'ehon' for n in range(1, 31)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', sensei='gakuen')
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 31)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', sensei='gakuen')
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
