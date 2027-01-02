@@ -243,6 +243,9 @@ CARDS = [
  dict(id='shintoki', ln=('ロング', '全6幕36章・ゲームつき'), href='../neko-shintoki/', make='../neko-shintoki/#make', img='shintoki', name='しんとうき（ギリシャの神々の はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='2700年前の詩『神統記』を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第1作', '6つの言葉で読める']),
+ dict(id='enuma', ln=('ロング', '全5幕25章・ゲームつき'), href='../neko-enuma/', make='../neko-enuma/#make', img='enuma', name='エヌマ・エリシュ（バビロニアの せかいの はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='3000年ほど前から伝わる天地創造の詩を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
+      facts=['劇団猫まみれ', '海外の神様の話シリーズ第2作', '6つの言葉で読める']),
  dict(id='kojiki1', ln=('ロング', '全6章・ゲーム6本'), href='../neko-kojiki1/', make='../neko-kojiki1/#make', img='kojiki1', name='くにうみ ものがたり（古事記 第1話）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='日本でいちばん古い本『古事記』の、神さまの物語。矛で海をかきまぜると島ができ、日本の国が生まれます。24匹の猫が演じる、さわって読む動く絵本。古事記シリーズ第1話、全6章、ゲーム6本つき',
       facts=['劇団猫まみれ', '古事記シリーズ第1話', '6つの言葉で読める']),
@@ -435,7 +438,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('shinwa', '神話（日本・海外）', '日本と世界の神さまの物語。猫たちが演じる動く絵本。', '⛩', '#F6EEDC', '#6B4A12', '日本と海外の神話を、劇団猫まみれの猫たちが演じる動く絵本です。日本でいちばん古い本『古事記』のシリーズと、ギリシャ神話などの「海外の神様の話シリーズ」を、順に載せています。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku'] + ['ehon%d' % n for n in range(1, 31)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'kojiki1', 'kojiki2', 'shintoki'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku'] + ['ehon%d' % n for n in range(1, 31)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'kojiki1', 'kojiki2', 'shintoki', 'enuma'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -446,7 +449,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku']}, **{'ehon%d' % n: 'ehon' for n in range(1, 31)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', genpei='manabu')
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku']}, **{'ehon%d' % n: 'ehon' for n in range(1, 31)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', genpei='manabu')
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
