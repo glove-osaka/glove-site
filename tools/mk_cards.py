@@ -297,9 +297,9 @@ CARDS = [
  dict(id='genko', ln=('ロング', '全35章・ゲーム12本'), href='../neko-genko/', make='../neko-genko/#make', img='genko', name='げんこう ものがたり', kind='itsudemo', tag='歴史・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='草原の国から届いた、一通の手紙。海の向こうと日本、両方の目線で見る「元寇」の物語を、24匹の猫が演じる、さわって読む動く絵本。全35章、ゲーム12本つき',
       facts=['劇団猫まみれ', '両方の目線で見る元寇', '7つの言葉で読める']),
- dict(id='kojiki2', ln=('ロング', '全7章・ゲーム7本'), href='../neko-kojiki2/', make='../neko-kojiki2/#make', img='kojiki2', name='よみのくに ものがたり（古事記 第2話）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
-      desc='日本でいちばん古い本『古事記』の、神さまの物語。亡くなった妻に会うため、イザナギは黄泉の国へ向かいます。「のぞかないで」の約束、山ぶどうとたけのこ、桃の神さまが出てきます。24匹の猫が演じる、さわって読む動く絵本。古事記シリーズ第2話、全7章、ゲーム7本つき',
-      facts=['劇団猫まみれ', '古事記シリーズ第2話', '6つの言葉で読める']),
+ dict(id='kojiki', ln=('ロング', '全30話・全117章・ゲーム95本'), href='../neko-kojiki/', make='../neko-kojiki/#make', img='kojiki', name='古事記　神さまの物語', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
+      desc='日本でいちばん古い本『古事記』を、24匹の猫が演じる、さわると動く飛び出す絵本。国生みから始まる神さまの物語を、第1話から順に読めます。全30話、全117章。仕掛け、クイズ、ゲーム95本つき。',
+      facts=['劇団猫まみれ', '全30話で1つの作品', '6つの言葉で読める']),
  dict(id='shintoki', ln=('ロング', '全6幕36章・ゲームつき'), href='../neko-shintoki/', make='../neko-shintoki/#make', img='shintoki', name='しんとうき（ギリシャの神々の はじまり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='2700年前の詩『神統記』を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第1作', '6つの言葉で読める']),
@@ -327,9 +327,6 @@ CARDS = [
  dict(id='edda', ln=('ロング', '全5幕40章・ゲームつき'), href='../neko-edda/', make='../neko-edda/#make', img='edda', name='エッダ（ほくおうの かみがみの ものがたり）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
       desc='800年ほど前の本に残る北欧の神々の物語を、24匹の猫が演じます。さわると動く、飛び出す絵本。クイズとゲームつき。',
       facts=['劇団猫まみれ', '海外の神様の話シリーズ第3作', '6つの言葉で読める']),
- dict(id='kojiki1', ln=('ロング', '全6章・ゲーム6本'), href='../neko-kojiki1/', make='../neko-kojiki1/#make', img='kojiki1', name='くにうみ ものがたり（古事記 第1話）', kind='itsudemo', tag='神話・いつでも', s=None, e=None, bp='読む', bs='送る',
-      desc='日本でいちばん古い本『古事記』の、神さまの物語。矛で海をかきまぜると島ができ、日本の国が生まれます。24匹の猫が演じる、さわって読む動く絵本。古事記シリーズ第1話、全6章、ゲーム6本つき',
-      facts=['劇団猫まみれ', '古事記シリーズ第1話', '6つの言葉で読める']),
  dict(id='kazoku', ln=('ミドル', '約5分'), href='../neko-kazoku/', make=None, img='kazoku', name='家族の中の、わたしの席', kind='itsudemo', tag='自分を知る・いつでも', s=None, e=None, bp='調べてみる',
       desc='家族の中で、あなたはどんな役目の人？　13の質問に答えると、猫たちの食卓に、あなたの席が現れます。もう届いている事も見つかります。家族にも3つだけ聞いて、答えを重ねられます。離れた家族、亡くなった家族、ペットも選べます。',
       facts=['登録なし・無料', '家族にも聞ける', 'ミニゲームつき', '曲あり']),
@@ -548,7 +545,7 @@ MID = [  # key, 名前, 短い説明, 印, 背景色, 文字色, 長い説明
     ('gakuen', '私立六猫学園', '先生は6匹の猫。いっしょに調べる、遊びながら学べる学校。', '🏫', '#E8EEF8', '#2A4C86', '先生は、6匹の猫。知らない事ばかりなので、いっしょに調べます。小学校から大学までの勉強を、遊びながら学べる学校です。'),
 ]
 _S = {
-    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'rika-sora', 'takara', 'sansu-kami', 'kokugo-hatoga', 'eigo-1', 'kojiki1', 'kojiki2', 'shintoki', 'enuma', 'edda'],
+    'neko6': ['thanks', 'tegami', 'naisho', 'uragawa', 'hashi', 'mamemaki', 'hina', 'choco', 'haha', 'juni1', 'tantei', 'mirai', 'eki', 'bijutsukan', 'uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki'] + ['ehon%d' % n for n in range(1, 50)] + ['himiko', 'shikotei', 'hangul', 'london', 'taishi', 'taika', 'daibutsu', 'murasaki', 'genji', 'genpei', 'genko', 'sensei', 'rika-sora', 'takara', 'sansu-kami', 'kokugo-hatoga', 'eigo-1', 'kojiki', 'shintoki', 'enuma', 'edda'],
     'kuma': ['redthread', 'itodenwa', 'mikan', 'nidomiru', 'okurimono', 'kinen', 'candle', 'omochi'],
     'karakuri': ['bwaltz', 'birthday', 'xmas', 'kuma', 'mochinenga'],
     'omoshiro': ['h2027', 'hatsuhi', 'hagaki'],
@@ -559,7 +556,7 @@ _S = {
 }
 SERIES_OF = {i: k for k, L in _S.items() for i in L}
 ORDER = {i: n for n, i in enumerate(sum(_S.values(), []))}
-MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki1='shinwa', kojiki2='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', genko='manabu', sensei='gakuen', **{'rika-sora': 'gakuen'}, takara='gakuen', **{'sansu-kami': 'gakuen', 'kokugo-hatoga': 'gakuen', 'eigo-1': 'gakuen'})
+MID_OF = dict({i: 'nazo' for i in ['juni1', 'tantei', 'mirai', 'eki', 'bijutsukan']}, **{i: 'jibun' for i in ['uranai', 'myoji', 'zense', 'torisetsu', 'mamori', 'umaredoshi', 'kazoku', 'n-ashiato', 'n-genki']}, **{'ehon%d' % n: 'ehon' for n in range(1, 50)}, himiko='manabu', shikotei='manabu', hangul='manabu', london='manabu', taishi='manabu', taika='manabu', daibutsu='manabu', murasaki='manabu', genji='manabu', kojiki='shinwa', shintoki='shinwa', enuma='shinwa', edda='shinwa', genpei='manabu', genko='manabu', sensei='gakuen', **{'rika-sora': 'gakuen'}, takara='gakuen', **{'sansu-kami': 'gakuen', 'kokugo-hatoga': 'gakuen', 'eigo-1': 'gakuen'})
 SNAME = {k: n for k, n, *_ in SER}
 MNAME = {k: n for k, n, *_ in MID}
 BY = {c['id']: c for c in CARDS}
