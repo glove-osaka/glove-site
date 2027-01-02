@@ -16,10 +16,10 @@ X.michi=async(y1,y2,na,moto)=>{const y0=X.y,F=NK.F,U=NK.ui;await X.maku();X.scen
  let a={y:y1,n:'あなた'},b={y:y2,n:na||''};if(b.y<a.y)[a,b]=[b,a];const eA=NK.eOf(a.y,'m');let eB=NK.eOf(b.y,'m');if(eA===eB)eB=NK.eOf(b.y,'t');
  try{await F.miseru(eA,0);await F.tonari(eB)}catch(e){X.machi();return}F.u.uC.value=1;F.u.uX.value=.5;F.u.uS.value=.22;F.light(NK.CONFIG&&'yuu');F.u.uBr.value=.62;
  const L=$('nira');[a,b].forEach((q,i)=>{L.children[i].children[0].textContent=NK.gen(q.y);L.children[i].children[1].textContent=q.n||q.y+'年'});L.hidden=false;
- NK.updateCam(0);const hw=Math.min(2.6,NK.unproject(innerWidth,0,0).x-NK.cam.x),yk=innerWidth>=innerHeight,q=yk?.9:1,P={hachi:[-.76,.80,.48],kijitora:[-.53,.73,.38],kuro:[-.30,.80,.48],mike:[.30,.80,.48],shiro:[.53,.73,.38],chatora:[.76,.80,.48]},C=[];
+ NK.updateCam(0);const hw=Math.min(2.6,NK.unproject(innerWidth,0,0).x-NK.cam.x),yk=innerWidth>=innerHeight,q=yk?.9:1,P={hachi:[-.76,.80,.48],kurokiji:[-.53,.73,.38],kuro:[-.30,.80,.48],mike:[.30,.80,.48],shiro:[.53,.73,.38],chatora:[.76,.80,.48]},C=[];
  for(const k in P){const[x,v,s]=P[k],c=X.put(k,x*hw,F.y(v-(yk?.03:0)),s*q,.1,-x*.2);c.sj=C.length;c.look=new T.Vector3(0,2.6,9);C.push(c)}
  await X.maku(1);const id=NK.run(),ok=()=>id===NK.run(),G=new T.Group();NK.scene.add(G);X.kesuTo(G);
- U.say(NK.cats.kijitora,'ふたつの町が、\nとなりどうしだニャ',{wy:F.y(.625)});sfx('chime');await wait(2.8);if(!ok())return;U.hush();
+ U.say(NK.cats.kurokiji,'ふたつの町が、\nとなりどうしだニャ',{wy:F.y(.625)});sfx('chime');await wait(2.8);if(!ok())return;U.hush();
  const d=b.y-a.y,n=clamp(d+1,2,101),D=clamp(n*.13,2.6,7),yv=F.y(yk?.64:.615),yh=F.y(yk?.45:.40)-yv,H=[];U.caption(d?'あいだの '+d+'年に、\nあかりを ともします':'同じ年の、ふたつの あかり');NK.akari=1;await wait(1.5);
  const om=NK.OMOI.filter(o=>o.v[0]>a.y&&o.v[0]<b.y&&!o.v[5]);let i0=-1;
  await tween(D,k=>{if(!ok())return;const i=Math.min(n-1,Math.floor(k*n));while(i0<i){i0++;const u=n>1?i0/(n-1):.5,x=mix(-hw*.94,hw*.94,u),y=yv+Math.sin(u*Math.PI)*yh,s=NK.glow(i0===0||i0===n-1?'#fff2b0':'#ffc860',clamp(5/n,.24,.7),.95);s.position.set(x,y,.9);s.s0=s.scale.x;G.add(s);H.push(s);if(i0%Math.ceil(n/24)===0)sfx('glow',i0%12);const yy=a.y+i0;const o=om.find(o=>o.v[0]===yy);if(o)U.caption(yy+'年',o.v[1]);else if(!om.length||i0===0)U.caption(yy+'年')}F.u.uBr.value=mix(.62,1,k)},'lin');if(!ok())return;

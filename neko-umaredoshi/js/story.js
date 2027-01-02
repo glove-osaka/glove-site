@@ -5,7 +5,7 @@ const T=THREE,{wait,tween,until,each,shot,mix,clamp,rnd}=NK,PI=Math.PI,S=Math.si
 const X=NK.story={scene:'',y:1958,b:'m'};let F,U,A;const sfx=(...a)=>A.sfx(...a),$=i=>document.getElementById(i),yoko=()=>innerWidth>=innerHeight;
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},P=(p,...L)=>{L.forEach(e=>e&&p.append(e));return p};
 /* 6匹：毛色と、町での役 */
-const NEKO={kijitora:['キジトラ',.95],chatora:['茶トラ',.85],mike:['三毛',1.1],hachi:['ハチワレ',1.25],kuro:['黒猫',.72],shiro:['白猫',1.2]};
+const NEKO={kurokiji:['黒キジ',.95],chatora:['茶トラ',.85],mike:['三毛',1.1],hachi:['ハチワレ',1.25],kuro:['黒猫',.72],shiro:['白猫',1.2]};
 /* 場所での しぐさ */const shi=[];
 const naku=(c,v=.4)=>{sfx('meow',NEKO[c.key][1],v);c.P.mouth=.5;wait(.4).then(()=>c.P.mouth=0)};
 const fade=async(on,d=.6,c='#05060c')=>{const f=$('fade');f.style.background=c;f.style.transitionDuration=d+'s';f.className=on?'on':'';await wait(d)};
@@ -22,9 +22,9 @@ X.naosu=()=>cam(0);X.cam=cam;X.put=(...a)=>put(...a);X.shi=(n,c,t=0)=>shi.push({
 
 /* ━━ 1 停留所 ━━ */
 let me=null;
-X.start=async()=>{reset();X.scene='eki0';await F.miseru('eki',0);F.light('eki');cam();me=put('kijitora',.55,F.y(.68),1.0,.1,-.15);me.look=V(0,2.6,9);fade(false,1.4);sfx('wind',2.4);await wait(1.2);$('title').hidden=false;sfx('chime');await mateya(3.6);$('title').hidden=true;
+X.start=async()=>{reset();X.scene='eki0';await F.miseru('eki',0);F.light('eki');cam();me=put('kurokiji',.55,F.y(.68),1.0,.1,-.15);me.look=V(0,2.6,9);fade(false,1.4);sfx('wind',2.4);await wait(1.2);$('title').hidden=false;sfx('chime');await mateya(3.6);$('title').hidden=true;
  await hana(me,'いらっしゃい。\n猫の電車の 停留所だニャ');await hana(me,'生まれた年の町まで、\n連れていくニャ');if(NK.card.made)await hana(me,(NK.san(NK.card.data.s)||'だれか')+'から、\nお手紙を あずかっているニャ');X.eki()};
-X.eki=async()=>{const hj=X.scene!=='eki0';if(hj){reset();await F.miseru('eki',0);F.light('eki');fade(false,.4)}X.scene='eki';cam();me=put('kijitora',yoko()?(innerHeight<460?-.75:-.05):-1.22,F.y(yoko()?.70:.578),yoko()?.95:.74,.1,yoko()?-.1:.2);me.look=V(0,2.4,9);U.say(me,'何年まで？');naku(me);$('era').hidden=false;kawaru(X.y)};
+X.eki=async()=>{const hj=X.scene!=='eki0';if(hj){reset();await F.miseru('eki',0);F.light('eki');fade(false,.4)}X.scene='eki';cam();me=put('kurokiji',yoko()?(innerHeight<460?-.75:-.05):-1.22,F.y(yoko()?.70:.578),yoko()?.95:.74,.1,yoko()?-.1:.2);me.look=V(0,2.4,9);U.say(me,'何年まで？');naku(me);$('era').hidden=false;kawaru(X.y)};
 const kawaru=(y,o)=>{y=clamp(Math.round(y),1926,2026);const k=y!==X.y;X.y=y;$('yg').textContent=NK.gen(y);$('ys').textContent=y+'年'+({1926:'（大正15年）',1989:'（昭和64年）',2019:'（平成31年）'}[y]||'');$('yr').value=y;for(const b of $('yd').children)b.setAttribute('aria-pressed',+b.dataset.y===Math.floor(y/10)*10);if(k&&o)sfx('tick',y%5)};
 
 /* ━━ 2 電車で、その年へ ━━ */
@@ -36,7 +36,7 @@ X.iku=async()=>{const y=X.y;$('era').hidden=true;U.hush();X.scene='tabi0';sfx('p
  $('tobasu').hidden=true;U.caption('');F.kei.kesu();F.yuki.visible=F.hana.visible=false;sfx('chug');F.light(saki);const mm=wait(1.3).then(()=>F.miseru(saki,1.3));nagare(2.8);await Promise.all([mm,ka(y,2.6)]);await wait(.3);sfx('bigbell');await wait(.9);X.tsuku()};
 
 /* 窓の前に、6匹が外を向いて すわる */
-const sharyo=()=>{const w=NK.unproject(innerWidth,0,.3).x-NK.unproject(0,0,.3).x,h=NK.unproject(0,0,.3).y-NK.unproject(0,innerHeight,.3).y,J=['hachi','chatora','kuro','mike','shiro','kijitora'],s=Math.min(w/6.7/.66,h*.27/1.45,.86),x0=NK.cam.x;L6=J.map((k,i)=>{const c=put(k,x0+(i-2.5)*Math.min(w/6.6,s*.80),NK.madoY-s*(.92+(i%2)*.16),s,.3+(i%2)*.12,PI+(i-2.5)*-.10);F.shOn=false;c.look=null;c.sj=i;shi.push({n:'mado',c,t:rnd(3)});return c})};
+const sharyo=()=>{const w=NK.unproject(innerWidth,0,.3).x-NK.unproject(0,0,.3).x,h=NK.unproject(0,0,.3).y-NK.unproject(0,innerHeight,.3).y,J=['hachi','chatora','kuro','mike','shiro','kurokiji'],s=Math.min(w/6.7/.66,h*.27/1.45,.86),x0=NK.cam.x;L6=J.map((k,i)=>{const c=put(k,x0+(i-2.5)*Math.min(w/6.6,s*.80),NK.madoY-s*(.92+(i%2)*.16),s,.3+(i%2)*.12,PI+(i-2.5)*-.10);F.shOn=false;c.look=null;c.sj=i;shi.push({n:'mado',c,t:rnd(3)});return c})};
 /* ━━ はやった物を、猫に持たせる ━━ */
 const mochi=[];/* 今出ている物 */
 const suteru=g=>{g.parent&&g.parent.remove(g);g.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material.map){o.material.map.dispose();o.material.dispose()}}})};
@@ -91,12 +91,12 @@ X.ugoku=dt=>{for(const q of shi){q.t+=dt;if(q.t>0)NK.SHIGUSA[q.n](q.c,q.t)}for(c
 
 /* ━━ 3 着いた町 ━━ */
 let L6=[],hi=[],tab='mono',han=0;
-const TB=[['mono','はやり','mike'],['kotoba','ことば','hachi'],['uta','うた','kijitora'],['saku','作品',''],['hito','ひと','shiro'],['nedan','ねだん','chatora'],['deki','出来事','kuro']];
+const TB=[['mono','はやり','mike'],['kotoba','ことば','hachi'],['uta','うた','kurokiji'],['saku','作品',''],['hito','ひと','shiro'],['nedan','ねだん','chatora'],['deki','出来事','kuro']];
 const narabi=()=>{const y=yuka(),k=yoko()?.88:1,h=yoko()?.62:.70,oku=N[X.y].mono&&Mo[N[X.y].mono.k].p==='oku';/* 前に3匹、遠くに3匹。顔が 重ならないように、すき間へ置く */
- const L=oku?{mike:[-.34,-.04,.80,.35],hachi:[-1.42,.02,.64,.1],chatora:[1.46,.02,.64,.1],kuro:[-.90,h,.31,-.7],shiro:[1.00,h,.31,-.7],kijitora:[-1.93,h,.31,-.7]}:{mike:[0,-.05,.86,.35],hachi:[-1.27,.02,.66,.1],chatora:[1.27,.02,.66,.1],kuro:[-.70,h,.33,-.7],shiro:[.70,h,.33,-.7],kijitora:[-1.88,h,.31,-.7]};for(const q in L){const v=L[q];v[0]*=k;v[1]+=y;v[2]*=k}if(!yoko()){NK.updateCam(0);const m=NK.unproject(0,0,-.7).x+.24;L.kijitora[0]=Math.max(L.kijitora[0],m)}return L};
+ const L=oku?{mike:[-.34,-.04,.80,.35],hachi:[-1.42,.02,.64,.1],chatora:[1.46,.02,.64,.1],kuro:[-.90,h,.31,-.7],shiro:[1.00,h,.31,-.7],kurokiji:[-1.93,h,.31,-.7]}:{mike:[0,-.05,.86,.35],hachi:[-1.27,.02,.66,.1],chatora:[1.27,.02,.66,.1],kuro:[-.70,h,.33,-.7],shiro:[.70,h,.33,-.7],kurokiji:[-1.88,h,.31,-.7]};for(const q in L){const v=L[q];v[0]*=k;v[1]+=y;v[2]*=k}if(!yoko()){NK.updateCam(0);const m=NK.unproject(0,0,-.7).x+.24;L.kurokiji[0]=Math.max(L.kurokiji[0],m)}return L};
 const kemuri=(x,y,z,n=7)=>{for(let i=0;i<n;i++)F.puff(x+rnd(-.3,.3),y+rnd(.1,1.1),z+.3,{size:rnd(.4,.8),life:.6,vy:.5,col:'#fff4dc'})};
 /* その年の町に、猫と物をならべる */
-const machi=(uw)=>{const r=N[X.y],p=narabi(),sz=r.shizu;katazuke();L6=[];for(const k in p){const[x,y,s,z]=p[k];const c=put(k,x,y,s,z,-x*.14);c.look=V(0,2.4,9);L6.push(c)}if(r.mono){const c=NK.cats.mike;motasu(c,r.mono.k);if(uw)kemuri(c.hx,c.hy,c.hs)}if(NK.UTA[X.y]&&!sz)motasu(NK.cats.kijitora,'mic');
+const machi=(uw)=>{const r=N[X.y],p=narabi(),sz=r.shizu;katazuke();L6=[];for(const k in p){const[x,y,s,z]=p[k];const c=put(k,x,y,s,z,-x*.14);c.look=V(0,2.4,9);L6.push(c)}if(r.mono){const c=NK.cats.mike;motasu(c,r.mono.k);if(uw)kemuri(c.hx,c.hy,c.hs)}if(NK.UTA[X.y]&&!sz)motasu(NK.cats.kurokiji,'mic');
  if(sz)for(const c of L6){c.act='';c.pose({hp:.10,ts:.08,tc:.3});c.face('normal')}
  F.u.uBr.value=sz?.52:F.yoru(F.ima())?1.05:1;F.hana.visible=!sz&&X.y%4===1&&!F.yoru(F.ima());if(X.y%4===3&&!sz)F.yuki.visible=F.yoru(F.ima());else if(!(r.mono&&Mo[r.mono.k].yuki))F.yuki.visible=false};
 const nenF=()=>{const n=$('nen');n.className='';n.children[0].textContent=NK.gen(X.y);n.children[1].textContent=X.y+'年'+(X.b==='m'?(X.scene==='machi'?'\n':'　')+NK.mei(X.y)[2]:'');n.hidden=false;const a=$('akari');if(!a.children.length)for(let i=0;i<6;i++)a.append(E('i'));a.hidden=false};
@@ -104,11 +104,11 @@ const tomosu=i=>{if(hi[i])return;hi[i]=1;$('akari').children[i].classList.add('o
 const kome=r=>r.kome?NK.yen(r.kome):null;
 X.tsuku=async()=>{reset();X.scene='tsuku';cam();const r=N[X.y];hi=[];machi();F.light(NK.eOf(X.y,X.b));nenF();for(const e of $('akari').children)e.className='';F.u.uBr.value=.55*(r.shizu?.7:1);for(const c of L6)c.root.visible=false;katazuke();const p=narabi();
  const deru=async(k,m)=>{const c=NK.cats[k];c.root.visible=true;kemuri(c.hx,c.hy,.3,5);sfx('pop');c.hopUp(.12,.3);if(m)motasu(c,m);await wait(.35);return c};
- const tb=$('tobasu');const tobe=()=>{tb.textContent='町を歩く ▶▶';tb.onclick=()=>{sfx('chime');for(let i=0;i<6;i++)hi[i]=1;reset();cam();F.miseru(NK.eOf(X.y,X.b),0).catch(()=>{});X.shimai()};tb.hidden=false};tobe();let c=await deru('kijitora');await hana(c,r.shizu?'着いたニャ。\nこの年の町は、静かです':'着いたニャ！\nここが '+NK.gen(X.y)+'の町');tomosu(0);
+ const tb=$('tobasu');const tobe=()=>{tb.textContent='町を歩く ▶▶';tb.onclick=()=>{sfx('chime');for(let i=0;i<6;i++)hi[i]=1;reset();cam();F.miseru(NK.eOf(X.y,X.b),0).catch(()=>{});X.shimai()};tb.hidden=false};tobe();let c=await deru('kurokiji');await hana(c,r.shizu?'着いたニャ。\nこの年の町は、静かです':'着いたニャ！\nここが '+NK.gen(X.y)+'の町');tomosu(0);
  if(r.shizu){for(const k of['mike','hachi','chatora','shiro','kuro'])await deru(k);U.caption(r.kt.w,r.kt.d);await mateya(6);U.caption('');for(let i=1;i<6;i++){tomosu(i);await wait(.5)}}
  else{ c=await deru('mike',r.mono.k);U.caption(r.mono.n,r.mono.d);naku(c);sfx('find');await mateya(4.6);U.caption('');tomosu(1);
  c=await deru('hachi');c.act='';await hana(c,r.kt.c,3.4);U.caption(r.kt.w,(NK.GO[X.y]?(X.y<1991?'新語・流行語大賞 金賞\n':'新語・流行語大賞\n'):'')+r.kt.d);await mateya(4);U.caption('');tomosu(2);
- if(NK.UTA[X.y]){c=NK.cats.kijitora;motasu(c,'mic');kemuri(c.hx,c.hy,.2,3);await hana(c,'この年の 歌は……♪',2.4);U.caption(NK.UTA[X.y].map(v=>'「'+v[0]+'」').join('\n'),'日本レコード大賞\n'+NK.UTA[X.y].map(v=>v[1]).join('／'));sfx('sparkle');await mateya(4.4);U.caption('')}
+ if(NK.UTA[X.y]){c=NK.cats.kurokiji;motasu(c,'mic');kemuri(c.hx,c.hy,.2,3);await hana(c,'この年の 歌は……♪',2.4);U.caption(NK.UTA[X.y].map(v=>'「'+v[0]+'」').join('\n'),'日本レコード大賞\n'+NK.UTA[X.y].map(v=>v[1]).join('／'));sfx('sparkle');await mateya(4.4);U.caption('')}
  c=await deru('chatora');const kv=r.kome?['お米 10キロが、\n',r.kome]:r.gas?['ガソリン 1リットルが、\n',r.gas]:null;await hana(c,kv?kv[0]+NK.yen(kv[1])+'だニャ':'値段の記録は、\n見つからないニャ');tomosu(3);
  c=await deru('shiro');await hana(c,r.uma?'この年に生まれたのは、\n'+man(r.uma)+'だよ':'生まれた人の数は、\nまだ 分からないの');if(NK.UMARE[X.y]){U.caption('同い年の 有名な人',NK.UMARE[X.y].map(v=>v.replace(/（.*/,'')).join('\n'));await mateya(4.6);U.caption('')}tomosu(4);
  c=await deru('kuro');await hana(c,r.deta.length?'「'+r.deta[0].replace(/（.*?）/g,'')+'」\nそんな年だったニャ':r.uta.length?r.uta[0]+'\nが はやったニャ':'写真を 1枚、\nとっておくニャ');}
@@ -119,7 +119,7 @@ const man=n=>{const m=Math.floor(n/1e4);return 'およそ '+m+'万人'};
 /* ━━ あの年から、いまへ。その時にできた名所を、古い順に めぐる ━━ */
 X.imahe=async nochi=>{const y0=X.y;let L=NK.MEI.filter(m=>m[0]>y0&&!m[4]);if(!L.length)return nochi();const M=16;/* 多い時は、代表の建物を残して、近い年どうしから はぶく */while(L.length>M){let b=-1,g=1e9;L.forEach((m,i)=>{if(i===L.length-1)return;const d=(L[i+1][0]-(i?L[i-1][0]:y0))+(m[6]||0)*100;if(d<g){g=d;b=i}});L.splice(b,1)}
  await fade(true,.45);reset();X.scene='tsukuima';document.body.className='koto ima';NK.akari=1;L.forEach(v=>F.e(v[1]).catch(()=>{}));const s0=NK.eOf(y0,'m');try{await F.miseru(s0,0)}catch(_){}F.light(s0);cam();NK.updateCam(0);
- const yk=yoko(),hw=Math.min(2.5,NK.unproject(innerWidth,0,0).x-NK.cam.x),q=yk?.92:1;L6=[];[['hachi',-.58,1],['mike',0,1],['chatora',.58,1],['kijitora',-.84,0],['kuro',-.29,0],['shiro',.29,0]].forEach(([k,x,f],i)=>{x*=hw;const c=put(k,x,F.y((f?.865:.79)-(yk?.03:0)),(f?.54:.42)*q,f?.25:-.1,PI-x*.12);c.look=V(0,3.6,-6);L6.push(c)});
+ const yk=yoko(),hw=Math.min(2.5,NK.unproject(innerWidth,0,0).x-NK.cam.x),q=yk?.92:1;L6=[];[['hachi',-.58,1],['mike',0,1],['chatora',.58,1],['kurokiji',-.84,0],['kuro',-.29,0],['shiro',.29,0]].forEach(([k,x,f],i)=>{x*=hw;const c=put(k,x,F.y((f?.865:.79)-(yk?.03:0)),(f?.54:.42)*q,f?.25:-.1,PI-x*.12);c.look=V(0,3.6,-6);L6.push(c)});
  const n=$('nen'),kazu=v=>{n.children[0].textContent=v+'年';n.children[1].textContent=NK.gen(v)};n.className='ookii';n.hidden=false;kazu(y0);const tb=$('tobasu'),id=NK.run();tb.textContent='いまへ ▶▶';tb.hidden=false;let isogu=0;tb.onclick=()=>{isogu=1;tb.hidden=true;sfx('whistle');if(U.tapAny)U.tapAny()};
  fade(false,.6);U.caption(NK.gen(y0)+'から、\nいまへ 出発だニャ！');sfx('bell');await mateya(2.4);let ima=y0;
  for(const v of L){if(id!==NK.run())return;if(isogu&&v!==L[L.length-1])continue;if(await Promise.race([F.e(v[1]).then(()=>0,()=>1),wait(4).then(()=>1)]))continue;if(id!==NK.run())return;U.caption('');F.yuki.visible=F.hana.visible=false;F.kei.kesu();sfx('whoosh');NK.cam.shake=.15;for(const c of L6)c.hopUp(.14,.32);const a=ima;ima=v[0];let z=a;F.light(v[1]);await Promise.all([F.miseru(v[1],1.1),tween(1.0,k=>{const w=Math.round(mix(a,ima,k));if(w!==z){z=w;kazu(w);sfx('tick',w%7)}},'io')]);if(id!==NK.run())return;F.kei.dasu(v[1],0);U.caption(v[2],v[5]);sfx('glow',L.indexOf(v));F.spark(0,F.y(.3),.2,18,{sp:2.4,g:.6,life:1.2,w:1.6});await mateya(2.1)}
@@ -131,7 +131,7 @@ let bun=0;
 const kaeru=async(d=1.3)=>{const id=++bun,e=NK.eOf(X.y,X.b);nenF();$('akari').hidden=true;U.hush();$('bm').setAttribute('aria-pressed',X.b==='m');$('bk').setAttribute('aria-pressed',X.b==='k');$('bt').setAttribute('aria-pressed',X.b==='t');$('zm').disabled=X.y<=1926;$('zp').disabled=X.y>=2026;hyou();if(e!==F.ima()){sfx('whoosh');F.light(e)}const w=F.miseru(e,d);machi(1);sawaru();try{await w}catch(_){U.caption('絵を 読みこめませんでした。\nもう一度 えらんでください。');return}if(id!==bun)return;U.caption('');F.u.uBr.value=N[X.y].shizu?.62:F.yoru(e)?1.05:1;han++;shaberu(han)};
 /* 猫が、かわるがわる話す */
 const kotae=(k)=>{const r=N[X.y];if(k==='mike')return r.mono?r.mono.n+(r.mono.t==='は'?'！\nいま、大人気だニャ':'\nの年だニャ'):r.kt.w;if(k==='hachi')return r.shizu?r.kt.w:r.kt.c;if(k==='chatora')return r.kome?'お米 10キロ、\n'+kome(r):r.gas?'ガソリン 1リットル、\n'+NK.yen(r.gas):'値段は 記録なし、だニャ';if(k==='shiro')return r.uma?'生まれた人は、\n'+man(r.uma):'生まれた人の数は、\n記録なし、だよ';if(k==='kuro')return r.deta.length?r.deta[r.deta.length-1]:r.uta.length?r.uta[0]:'静かに 見ているニャ';const g=NK.UTA[X.y];return g&&!r.shizu?'レコード大賞は、\n「'+g[0][0].split(' 〜')[0]+'」':NK.gen(X.y)+'の\n'+(X.b==='m'?NK.mei(X.y)[2]:X.b==='k'?'町角':'都心')+'だニャ'};
-const shaberu=async id=>{const J=['hachi','mike','kijitora','chatora','shiro','kuro'];if(N[X.y].shizu)return;let i=0;while(id===han&&X.scene==='machi'){const c=NK.cats[J[i%6]];U.say(c,kotae(J[i%6]),fu(c));naku(c,.25);await wait(4.2);if(id!==han)return;U.hush();await wait(1.8);i++}};
+const shaberu=async id=>{const J=['hachi','mike','kurokiji','chatora','shiro','kuro'];if(N[X.y].shizu)return;let i=0;while(id===han&&X.scene==='machi'){const c=NK.cats[J[i%6]];U.say(c,kotae(J[i%6]),fu(c));naku(c,.25);await wait(4.2);if(id!==han)return;U.hush();await wait(1.8);i++}};
 const sawaru=()=>{U.clearPicks();for(const c of L6)U.pick({pos:()=>c.headPos(-.35),r:.62*c.hs,min:30,on:()=>{const id=++han;U.say(c,kotae(c.key),fu(c));naku(c);if(!c.asobi)c.hopUp(.14,.32);const q=TB.find(t=>t[2]===c.key);if(q){tab=q[0];hyou()}wait(5).then(()=>{if(id===han){U.hush();shaberu(++han)}})}})};
 const hyou=()=>{const r=N[X.y],b=$('naka'),t=$('tabs');if(!t.children.length)TB.forEach(([k,n])=>{const q=E('button','',n);q.type='button';q.dataset.k=k;q.setAttribute('role','tab');q.onclick=()=>{tab=k;sfx('tick',2);hyou()};t.append(q)});for(const q of t.children)q.setAttribute('aria-selected',q.dataset.k===tab);b.replaceChildren();b.scrollTop=0;
  const p=(x,c)=>E('p',c,x),sm=x=>E('small','',x),h=x=>E('h3','',x),li=L=>{const u=E('ul');L.forEach(x=>u.append(E('li','',x)));return u};
@@ -156,10 +156,10 @@ const ooki=v=>{sfx('pop');$('ooi').src='shina/'+v[0]+'.webp';$('ooi').alt=v[1];$
 const mita=()=>{try{return JSON.parse(localStorage.getItem('nm-omoi'))||[]}catch(e){return X.mt||[]}},mitaTasu=e=>{const m=mita();if(!m.includes(e))m.push(e);X.mt=m;try{localStorage.setItem('nm-omoi',JSON.stringify(m))}catch(_){}return m};
 /* 前に3匹、うしろに3匹。顔が重ならないよう、たがいちがいに。まず みんなで景色を見てから、ふり向く */
 const basho=async(v,k)=>{reset();X.scene='koto';document.body.className='koto';const e=NK.dE(v),b=NK.BA[e],si=v[5];try{await F.miseru(e,0)}catch(_){U.caption('絵を 読みこめませんでした。');await wait(2);U.caption('');return false}F.light(v[4]);F.kei.dasu(e);
- const yk=yoko(),n=$('nen');n.className='';n.children[0].textContent=v[0]+'年';n.children[1].textContent=NK.gen(v[0])+'　'+Math.floor(v[0]/10)*10+'年代の '+(k+1)+'位';n.hidden=false;const mae=['hachi','mike','chatora'],ato=['kijitora','kuro','shiro'],q=yk?.92:1;L6=[];
+ const yk=yoko(),n=$('nen');n.className='';n.children[0].textContent=v[0]+'年';n.children[1].textContent=NK.gen(v[0])+'　'+Math.floor(v[0]/10)*10+'年代の '+(k+1)+'位';n.hidden=false;const mae=['hachi','mike','chatora'],ato=['kurokiji','kuro','shiro'],q=yk?.92:1;L6=[];
  const go=Object.keys(b.neko).filter(c=>/hashiru|aruku/.test(b.neko[c]));
  cam();NK.updateCam(0);const hw=Math.min(2.5,NK.unproject(innerWidth,0,0).x-NK.cam.x),okuC=(c,i,f,n)=>{const x=(n<3?(f?[-.22,.46]:[-.58,.12]):(f?[-.50,.14,.76]:[-.78,-.18,.46]))[i]*hw,c2=put(c,x,F.y((f?.835:.755)-(yk?.03:0)-(b.up||0)),(f?.60:.47)*q,f?.25:-.1,PI-x*.12);c2.sj=i*1.7+(f?.6:0);c2.haba=yk?2.6:1.35;L6.push(c2)};
- if(go.length){mae.splice(0,3,'mike','shiro');ato.splice(0,3,'kijitora','kuro')}/* 走る・歩く猫は、遠くを行く */go.forEach((c,i)=>{const o=put(c,(i?.5:-.5)*hw,F.y(.672+i*.012),.36*q,-.5+i*.2,PI);o.sj=i*(b.neko[c]==='aruku'?1.1:.55);o.haba=hw*.82;L6.push(o)});mae.forEach((c,i)=>okuC(c,i,1,mae.length));ato.forEach((c,i)=>okuC(c,i,0,ato.length));
+ if(go.length){mae.splice(0,3,'mike','shiro');ato.splice(0,3,'kurokiji','kuro')}/* 走る・歩く猫は、遠くを行く */go.forEach((c,i)=>{const o=put(c,(i?.5:-.5)*hw,F.y(.672+i*.012),.36*q,-.5+i*.2,PI);o.sj=i*(b.neko[c]==='aruku'?1.1:.55);o.haba=hw*.82;L6.push(o)});mae.forEach((c,i)=>okuC(c,i,1,mae.length));ato.forEach((c,i)=>okuC(c,i,0,ato.length));
  const hx=(b.m[0]-.5)*F.W,hy=F.y(b.m[1]);for(const c of L6)c.look=V(hx,hy,-6);
  /* 見どころを大きく見せてから、引く */
  const id=NK.run();shot({x:clamp(hx,-1.2,1.2)*(yk?.3:.8),y:hy,z:0,w:1,h:yk?2.5:3.7,yaw:0,pitch:0},0);fade(false,.8);if(b.oto)sfx(b.oto);U.caption(v[1],v[2]);await wait(1.5);if(id!==NK.run())return true;shot(yk?{x:0,y:2.35,z:0,w:1,h:3.6,yaw:0,pitch:0}:{x:0,y:3,z:0,w:1,h:6.7,yaw:0,pitch:0},2.4);await wait(2.7);if(id!==NK.run())return true;cam();

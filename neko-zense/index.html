@@ -7,12 +7,12 @@
 <meta property="og:url" content="https://iejimai123.jp/neko-zense/">
 <meta property="og:title" content="前世の、忘れもの　あなたは何の仕事だった？">
 <meta property="og:description" content="猫が、前世のあなたの忘れものを あずかっています（6匹の猫　自分を知るシリーズ）">
-<meta property="og:image" content="https://iejimai123.jp/neko-zense/og.jpg">
+<meta property="og:image" content="https://iejimai123.jp/neko-zense/og.jpg?v=20270102">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="生年月日と3つの質問から、6匹の猫が前世台帳をめくり、前世の仕事・口ぐせ・今も残るクセ・忘れものを届ける作品。昔の日本に本当にあった24の仕事を使う。ふたりの前世、ゲーム、LINEで送る画面付き。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0a0c18">
-<link rel="stylesheet" href="css/machi.css"><link rel="stylesheet" href="css/card.css"><link rel="stylesheet" href="css/mae.css"><link rel="stylesheet" href="/assets/jfix.css?v=20270102b"><script src="/assets/jfix.js?v=20270102a" defer></script>
+<link rel="stylesheet" href="css/machi.css"><link rel="stylesheet" href="css/card.css"><link rel="stylesheet" href="css/mae.css?v=20270102"><link rel="stylesheet" href="/assets/jfix.css?v=20270102b"><script src="/assets/jfix.js?v=20270102a" defer></script>
 </head>
 <body>
 <canvas id="stage" tabindex="0" aria-label="前世の、忘れもの。画面を押すと進みます。"></canvas>
@@ -27,7 +27,7 @@
 <section id="tsu" hidden aria-label="忘れもの"><div class="hk"></div><button id="tsb" type="button" aria-label="つつみを ほどく"><svg viewBox="0 0 200 190" aria-hidden="true"><path class="a" d="M22 92Q18 172 40 178H160Q182 172 178 92Q100 62 22 92Z" fill="#7a4aa0"/><path d="M22 92Q100 132 178 92Q170 150 100 156Q30 150 22 92Z" fill="#935fbc"/><g fill="#e8c8f4" opacity=".75"><circle cx="58" cy="152" r="7"/><circle cx="100" cy="168" r="7"/><circle cx="143" cy="150" r="7"/><circle cx="76" cy="124" r="5"/><circle cx="126" cy="124" r="5"/></g><path d="M100 88Q60 20 22 34Q30 74 100 88Q170 74 178 34Q140 20 100 88Z" fill="#a874ce"/><path d="M100 88Q74 52 40 44M100 88Q126 52 160 44" stroke="#6a3c90" stroke-width="3" fill="none"/><ellipse cx="100" cy="88" rx="19" ry="16" fill="#6a3c90"/></svg><img id="tsi" alt="" hidden><span id="tsn" hidden>絵が ここに<br>入ります</span></button><p id="tst"></p></section>
 <section id="kek" hidden role="dialog" aria-label="あなたの前世"><div><div id="kek0"></div><button id="k1" type="button" class="pri">つぎへ</button></div></section>
 <button id="gm" type="button" hidden>あそぶ・送る</button>
-<section id="menu" hidden role="dialog" aria-label="あそぶ・送る"><div><h3>つぎは、何をする？</h3><button id="m1" type="button" class="pri">ふたりの前世を 調べる<small>家族や友だちと、どんな仲だった？</small></button><button id="m2" type="button" class="pri mi2">だれかに、すすめる<small>LINEで送れます</small></button><button id="m3" type="button">ゲーム『だれの 忘れもの？』</button><button id="m6" type="button">前世の札を もう一度</button><button id="m4" type="button">前世台帳（24の仕事）</button><button id="m5" type="button" hidden>とどいた手紙を もう一度</button><button id="m7" type="button">はじめから 調べる</button></div></section>
+<section id="menu" hidden role="dialog" aria-label="あそぶ・送る"><div><h3>つぎは、何をする？</h3><button id="m1" type="button" class="pri">ふたりの前世を 調べる<small>家族や友だちと、どんな仲だった？</small></button><button id="m2" type="button" class="pri mi2">だれかに、すすめる<small>LINEで送れます</small></button><button id="m3" type="button">ゲーム『だれの 忘れもの？』</button><button id="m6" type="button">前世の札を もう一度</button><button id="m4" type="button">前世台帳（24の仕事）</button><button id="m5" type="button" hidden>とどいた手紙を もう一度</button><button id="m7" type="button">はじめから 調べる</button><p class="cc">背景・忘れものの絵と曲は、AIで作りました。</p></div></section>
 <section id="ait" hidden role="dialog" aria-label="ふたりの前世"><div><h3>だれとの 前世？</h3><label for="an">お名前<em>なくても大丈夫</em></label><input id="an" maxlength="12" autocomplete="off" placeholder="例：お母さん"><label>相手の 生年月日</label><div class="ymd"><select id="ay" aria-label="年"></select><select id="am" aria-label="月"></select><select id="ad" aria-label="日"></select></div><button id="ago" type="button" class="pri">ふたりの前世を 見る</button><button id="ax" type="button">やめる</button><p class="cc">入れた内容は、このスマホの中だけで使います。</p></div></section>
 <section id="futa" hidden role="dialog" aria-label="ふたりの前世"><div><p class="fk">ふたりの前世</p><h3 id="ft"></h3><div class="fj" id="fj"></div><div id="fmm"></div><p id="fi"></p><button id="f1" type="button" class="pri mi2">だれかに、すすめる</button><button id="f2" type="button">ほかの人とも 調べる</button><button id="f3" type="button">とじる</button></div></section>
 <section id="gam" hidden aria-label="ゲーム だれの忘れもの？"><div><p class="gh"><span id="g1"></span><b id="g2"></b></p><div id="g3"></div><h3 id="g4"></h3><div id="g5"></div><p id="g6"></p><button id="g7" type="button" class="pri" hidden>つぎへ</button><button id="g8" type="button">やめる</button></div></section>
@@ -59,5 +59,5 @@
 </form>
 <button id="snd" type="button" aria-label="音を消す">♪</button>
 <div id="load"><p>6匹の猫　自分を知るシリーズ</p><b>前世の、<br>忘れもの</b><span>あなたの忘れもの、猫が あずかっています</span><p id="at" hidden></p><div class="lb"><i id="lp"></i></div><button id="hajime" type="button" hidden>受け取りに行く</button></div>
-<script src="vendor/three.min.js"></script><script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/stage.js"></script><script src="js/mae.js"></script><script src="js/shigusa.js"></script><script src="js/ui.js"></script><script src="js/story.js"></script><script src="js/card.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
+<script src="vendor/three.min.js"></script><script src="js/engine.js"></script><script src="js/config.js"></script><script src="js/audio.js"></script><script src="js/cats.js"></script><script src="js/stage.js"></script><script src="js/mae.js"></script><script src="js/shigusa.js"></script><script src="js/ui.js"></script><script src="js/story.js?v=20270102"></script><script src="js/card.js"></script><script src="js/main.js"></script><script src="js/ie123.js"></script>
 </body></html>

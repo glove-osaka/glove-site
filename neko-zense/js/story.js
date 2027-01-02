@@ -4,7 +4,7 @@
 const T=THREE,{wait,tween,shot,mix,clamp,rnd}=NK,PI=Math.PI,V=(x,y,z)=>new T.Vector3(x,y,z),D=NK.MAE_DATA,J=NK.JIDAI;
 const X=NK.story={scene:'',id:-1,ans:[0,0,0]};let F,U,A;const sfx=(...a)=>A.sfx(...a),$=i=>document.getElementById(i),yoko=()=>innerWidth>=innerHeight;
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},P=(p,...L)=>{L.forEach(e=>e&&p.append(e));return p};
-const KOE={kijitora:.95,chatora:.85,mike:1.1,hachi:1.25,kuro:.72,shiro:1.2},shi=[],GA=['ume','toi','chou','tsu','kek','menu','ait','futa','gam','zuk','title','gm'];
+const KOE={kurokiji:.95,chatora:.85,mike:1.1,hachi:1.25,kuro:.72,shiro:1.2},shi=[],GA=['ume','toi','chou','tsu','kek','menu','ait','futa','gam','zuk','title','gm'];
 /* 絵が読めない時は、今の絵のまま先へ進む */
 const mise=n=>F.miseru(n,0).catch(()=>{});
 const naku=(c,v=.4)=>{sfx('meow',KOE[c.key],v);c.P.mouth=.5;wait(.4).then(()=>c.P.mouth=0)};
@@ -19,15 +19,15 @@ const cam=(d=0)=>shot(yoko()?{x:/kura|machi|wasure|owari/.test(X.scene)?1.45*Mat
 X.ugoku=dt=>{for(const q of shi){q.t+=dt;if(q.t>0&&NK.SHIGUSA)NK.SHIGUSA[q.n](q.c,q.t)}};
 const su=(n,c,t=0)=>{for(let i=shi.length;i--;)if(shi[i].c===c)shi.splice(i,1);if(n)shi.push({n,c,t})};
 /* 6匹を、前後2列に ならべる。体が画面の外へ出ない幅にする */
-const J6=['kuro','kijitora','shiro','hachi','mike','chatora'],narabi=(L=J6,v0=.70)=>{NK.updateCam(0);const hw=Math.min(2.5,NK.unproject(innerWidth,0,0).x-NK.cam.x),yk=yoko(),n=L.length;return L.map((k,i)=>{const b=i<3,x=(yk?0:NK.cam.x)+((i%3)-1)*hw*(b?.52:.66)+(b?hw*.0:0),c=put(k,x,F.y((yk?v0+.02:v0)+(b?0:.095)),(b?.80:.98)*(yk?.84:Math.min(1,hw/1.55)),b?0:.55,-x*.10);c.sj=i;c.look=V(0,2.5,9);return c})};
+const J6=['kuro','kurokiji','shiro','hachi','mike','chatora'],narabi=(L=J6,v0=.70)=>{NK.updateCam(0);const hw=Math.min(2.5,NK.unproject(innerWidth,0,0).x-NK.cam.x),yk=yoko(),n=L.length;return L.map((k,i)=>{const b=i<3,x=(yk?0:NK.cam.x)+((i%3)-1)*hw*(b?.52:.66)+(b?hw*.0:0),c=put(k,x,F.y((yk?v0+.02:v0)+(b?0:.095)),(b?.80:.98)*(yk?.84:Math.min(1,hw/1.55)),b?0:.55,-x*.10);c.sj=i;c.look=V(0,2.5,9);return c})};
 const oke=F0=>F.y(F0);
 
 /* ━━ 1 川べり ━━ */
 let me;
-X.start=async()=>{NK.akari=0;reset();X.scene='kawa';await mise('kawa');F.light('yoru');cam();me=put('kijitora',yoko()?.8:.45,F.y(yoko()?.80:.80),1.1,.1,-.15);me.look=V(0,2.6,9);fade(false,1.4);sfx('wind',2.4);await wait(1.1);$('title').hidden=false;sfx('chime');await mateya(3.6);$('title').hidden=true;
+X.start=async()=>{NK.akari=0;reset();X.scene='kawa';await mise('kawa');F.light('yoru');cam();me=put('kurokiji',yoko()?.8:.45,F.y(yoko()?.80:.80),1.1,.1,-.15);me.look=V(0,2.6,9);fade(false,1.4);sfx('wind',2.4);await wait(1.1);$('title').hidden=false;sfx('chime');await mateya(3.6);$('title').hidden=true;
  await hana(me,'ニャ。\nあなたを さがしていたニャ');await hana(me,'前世の あなたが、\n忘れものを したままなんだニャ');if(NK.card.made)await hana(me,(NK.san(NK.card.data.s)||'だれか')+'から、\nお手紙も あずかっているニャ');X.kiku()};
 /* 下の札に 足もとが かくれる高さ */const oku=id=>{NK.updateCam(0);return yoko()?F.y(.80):NK.unproject(0,Math.min(innerHeight*.80,$(id).getBoundingClientRect().top+innerHeight*.035),.1).y};
-X.kiku=async()=>{NK.akari=0;if(X.scene!=='kawa'){reset();await mise('kawa');F.light('yoru');cam();fade(false,.4)}X.scene='kiku';$('ume').hidden=false;me=put('kijitora',yoko()?-.9:.35,oku('ume'),yoko()?.95:innerHeight<620?.8:.86,.1,yoko()?.2:0);me.look=V(0,2.6,9);yoko()||U.say(me,'だれのか、\n台帳で 調べるニャ');naku(me);await osu('ugo');sfx('snap');$('ume').hidden=true;U.hush();kioku();X.toi()};
+X.kiku=async()=>{NK.akari=0;if(X.scene!=='kawa'){reset();await mise('kawa');F.light('yoru');cam();fade(false,.4)}X.scene='kiku';$('ume').hidden=false;me=put('kurokiji',yoko()?-.9:.35,oku('ume'),yoko()?.95:innerHeight<620?.8:.86,.1,yoko()?.2:0);me.look=V(0,2.6,9);yoko()||U.say(me,'だれのか、\n台帳で 調べるニャ');naku(me);await osu('ugo');sfx('snap');$('ume').hidden=true;U.hush();kioku();X.toi()};
 /* 生年月日（このスマホの中だけ） */
 const hi=(p,d)=>{const y=$(p+'y'),m=$(p+'m'),q=$(p+'d'),N=new Date().getFullYear(),op=(s,v,t)=>{const o=E('option','',t);o.value=v;s.append(o)};const wa=v=>v>=2019?'令'+(v-2018||''):v>=1989?'平'+(v-1988):v>=1926?'昭'+(v-1925):'大'+(v-1911);for(let v=N;v>=1920;v--)op(y,v,v+'（'+wa(v)+'）');for(let v=1;v<13;v++)op(m,v,v+'月');const nd=()=>{const k=+q.value||1,n=new Date(+y.value,+m.value,0).getDate();q.replaceChildren();for(let v=1;v<=n;v++)op(q,v,v+'日');q.value=Math.min(k,n)};y.value=d[0];m.value=d[1];nd();q.value=d[2];y.onchange=m.onchange=nd;return()=>[+y.value,+m.value,+q.value]};
 let um,ai;const kioku=()=>{X.um=um()};
@@ -58,7 +58,7 @@ const erabu=L=>new Promise(r=>{$('tq').textContent='';const g=$('ta');g.replaceC
 
 /* ━━ 5 忘れもの ━━ */
 const shina=i=>'pic/w'+i+'.webp';
-X.wasure=async()=>{const v=D[X.id],b=$('tsb');for(const k in NK.cats){NK.cats[k].face('normal')}await hana(NK.cats.kijitora,'これが、\nあなたの 忘れものニャ',2.4);X.scene='wasure';$('tsi').hidden=$('tsn').hidden=true;b.firstElementChild.style.display='';$('tsu').className='';b.className='';$('tst').textContent='つつみを 3回 押して、ほどいてね';$('tsu').hidden=false;sfx('thud');
+X.wasure=async()=>{const v=D[X.id],b=$('tsb');for(const k in NK.cats){NK.cats[k].face('normal')}await hana(NK.cats.kurokiji,'これが、\nあなたの 忘れものニャ',2.4);X.scene='wasure';$('tsi').hidden=$('tsn').hidden=true;b.firstElementChild.style.display='';$('tsu').className='';b.className='';$('tst').textContent='つつみを 3回 押して、ほどいてね';$('tsu').hidden=false;sfx('thud');
  for(let i=0;i<3;i++){await osu('tsb');b.className='';void b.offsetWidth;b.className='yu yu'+i;sfx(i<2?'paper':'snap');await wait(.3)}
  NK.akari=1;$('tsu').className='ake';sfx('bigbell');b.firstElementChild.style.display='none';if(NK.CONFIG.SHINA){$('tsi').src=shina(X.id);$('tsi').hidden=false}else $('tsn').hidden=false;$('tst').textContent=v.w;await wait(.6);sfx('sparkle');await wait(1.6);$('tst').textContent=v.w+'\n\n手紙が 入っています';await wait(1.8);tegami()};
 /* 前世のあなたからの手紙。便せんは、送る手紙と同じ物を使う */

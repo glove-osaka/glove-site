@@ -3,7 +3,7 @@
 {
 const T=THREE,{wait,shot,rnd}=NK,V=(x,y,z)=>new T.Vector3(x,y,z),$=i=>document.getElementById(i),yoko=()=>innerWidth>=innerHeight;
 const X=NK.story={scene:''};let F,U,A,me;const sfx=(...a)=>A.sfx(...a),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},P=(p,...L)=>{L.forEach(e=>e&&p.append(e));return p};
-const J6=['kuro','kijitora','shiro','hachi','mike','chatora'],KOE={kijitora:.95,chatora:.85,mike:1.1,hachi:1.25,kuro:.72,shiro:1.2},shi=[];
+const J6=['kuro','kurokiji','shiro','hachi','mike','chatora'],KOE={kurokiji:.95,chatora:.85,mike:1.1,hachi:1.25,kuro:.72,shiro:1.2},shi=[];
 /* ── しまっておく所 ── */
 let D={a:{},ms:{},c:0,t:{},w:[],r:[],b:{},p:[]};const KEY='nk-tori';const shimau=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 const yomu=()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o||typeof o!=='object')return;const a={},ms={};for(const q of NK.Q){const v=o.a&&o.a[q.id];if(Number.isInteger(v)&&v>=0&&v<5)a[q.id]=v;const m=o.ms&&+o.ms[q.id];if(m>0)ms[q.id]=m}const int=(v,n)=>Number.isInteger(v)&&v>=0&&v<=n?v:undefined,t=o.t||{};D={a,ms,c:o.c?1:0,t:{m:int(t.m,NK.MATSU.length),s:int(t.s,NK.SON.length)},w:Array.isArray(o.w)?o.w.filter(x=>int(x,23)!==undefined).slice(0,5):[],r:(Array.isArray(o.r)?o.r:[]).map(r=>NK.hodoku(NK.tsutsumu('r',r))).filter(Boolean).slice(0,30),i:NK.ji(o.i,8),n:NK.ji(o.n,16),b:(b=>{const q={};for(const[k,m]of[['w',6],['n',100],['f',20],['k',100]])if(typeof b[k]==='number'&&b[k]>=0&&b[k]<=m)q[k]=b[k];if(Array.isArray(b.u)&&b.u.length===5)q.u=b.u.map(v=>typeof v==='number'&&v>=0&&v<=100?v:null);return q})(o.b||{}),p:(Array.isArray(o.p)?o.p:[]).filter(x=>x&&int(x.c,23)!==undefined&&int(x.j,23)!==undefined).map(x=>({n:NK.ji(x.n,16),c:x.c,j:x.j})).slice(-12)}}catch(e){}};X.D=()=>D;
@@ -23,13 +23,13 @@ let nakama=[];/* 札がない時は、床に並ぶ */const yuka=k=>{for(const q 
 const tatsu=k=>{if($('toi').hidden&&$('era2').hidden)return yuka(k);const id=$('toi').hidden?'era2':'toi';for(const q in NK.cats)NK.cats[q].root.visible=false;cam();NK.updateCam(0);const L=nakama.filter(q=>q!==k).slice(-4);
  if(yoko()){me=put(k,-.75,F.y(.84),.95,.3,.2);L.forEach((q,i)=>{const c=put(q,[-1.75,.15,-1.3,-.25][i],F.y(i<2?.76:.72),i<2?.66:.56,i<2?-.2:-.6,i%2?-.1:.2);c.look=V(0,2.6,9);c.sj=i})}
  else{const t=$(id).getBoundingClientRect().top,y=NK.unproject(0,t+innerHeight*.03,.1).y,ue=NK.unproject(0,54,.1).y,s=Math.max(.3,Math.min(1.05,(ue-y)/2.45)),hw=NK.unproject(innerWidth,0,0).x-NK.cam.x;me=put(k,0,y,s,.3,0);L.forEach((q,i)=>{const z=i<2?-.15:-.6,e=s*(i<2?.66:.54),x=Math.min(hw-.46*e,s*(i<2?.98:.62))*(i%2?1:-1)*(i<2?1:.9),c=put(q,x,y+s*(i<2?.16:.62),e,z,-x*.15);c.look=V(0,2.6,9);c.sj=i})}me.look=V(0,2.6,9);return me};
-let ima='kijitora';X.naosu=()=>{cam(0);if(/toi|kiku/.test(X.scene)&&me)tatsu(ima)};
+let ima='kurokiji';X.naosu=()=>{cam(0);if(/toi|kiku/.test(X.scene)&&me)tatsu(ima)};
 
 /* ━━ はじまり ━━ */
 X.start=async()=>{const h=NK.hodoku(location.hash);if(h&&h.k==='h')return X.hoshonin(h);if(h&&h.k==='r')uketoru(h);reset();X.scene='hajime';await mise('mura');F.light('hiru');cam();const L=narabi();await fade(false,1);$('title').hidden=false;sfx('chime');await mateya(3.4);$('title').hidden=true;
  if(h&&D.w.length===5){const g=NK.SHOGO[NK.shogo(D.r.length)];await hana(L[1],'お返事が、\n届いたニャ！',2.4);L.forEach(c=>{c.face('happy');c.hopUp(.2,.4)});sfx('find');U.caption('称号「'+g[1]+'」',g[2]);await mateya(3.6);U.caption('');return X.hon('akashi')}
  await hana(L[1],'きみは、どんな猫で、\nどんな職業かニャ？');await hana(L[4],'旅をしながら、\n調べてみましょ');X.kiku()};
-X.kiku=async()=>{reset();X.scene='kiku';nakama=[];await mise('mura');F.light('hiru');$('e2').hidden=!(Object.keys(D.a).length>=20&&D.w.length===5);$('era2').hidden=false;ima='kijitora';tatsu(ima);fade(false,.4);const nk=NK.Q.filter(q=>D.a[q.id]!==undefined).length;$('e1').firstChild.textContent=nk>0&&nk<68&&D.c?'旅の つづきへ':'本格の旅';$('e1').onclick=()=>{sfx('snap');hajimeru(1)};$('e0').onclick=()=>{sfx('snap');hajimeru(0)};$('e2').onclick=()=>X.hon()};
+X.kiku=async()=>{reset();X.scene='kiku';nakama=[];await mise('mura');F.light('hiru');$('e2').hidden=!(Object.keys(D.a).length>=20&&D.w.length===5);$('era2').hidden=false;ima='kurokiji';tatsu(ima);fade(false,.4);const nk=NK.Q.filter(q=>D.a[q.id]!==undefined).length;$('e1').firstChild.textContent=nk>0&&nk<68&&D.c?'旅の つづきへ':'本格の旅';$('e1').onclick=()=>{sfx('snap');hajimeru(1)};$('e0').onclick=()=>{sfx('snap');hajimeru(0)};$('e2').onclick=()=>X.hon()};
 const hajimeru=async c=>{const Z=NK.Q.filter(q=>c||q.s);if(Z.every(q=>D.a[q.id]!==undefined)){/* 全部答えてある時は、はじめから */Z.forEach(q=>{delete D.a[q.id];delete D.ms[q.id]});if(c)D.t={};D.b={};D.w=[]}D.c=c;shimau();await X.tabi(c);if(D.w.length<5)await jibun();X.kaku()};
 /* ━━ 旅 ━━ */
 const HAGE=['いいペースニャ','ふむふむ……','なるほど〜','メモしたぞ','その調子よ','……うむ','へえ〜！','次、いくニャ'];
