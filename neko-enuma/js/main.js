@@ -42,6 +42,6 @@ function mokuL(){const L=$('mkL'),k=NK.kj,mk=(c,t,f)=>{const b=document.createEl
 on('mokujiB',moku);on('mkX',()=>{U.show('mokuji',false);if(fromMenu){fromMenu=0;U.show('menu')}else if(fromSho){fromSho=0;U.show('shoend')}});on('mkH',()=>{fromMenu=fromSho=0;U.show('shoend',false);U.show('menu',false);U.show('mokuji',false);X.cover()});
 const vi=()=>{const m=A.mute()||A.vol()===0;$('snd').setAttribute('aria-pressed',m);$('snd').classList.toggle('off',m)};$('snd').onclick=()=>{A.unlock();A.mute(!A.mute());vi()};vi();
 document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
-kotoba();X.cover();step(.016);draw();bar(100);await raf();$('load').classList.add('out');setTimeout(()=>$('load').hidden=true,700);if(location.hash==='#make')NK.card.openForm();
+kotoba();X.cover();step(.016);draw();bar(100);await raf();$('load').classList.add('out');setTimeout(()=>$('load').hidden=true,700);if(location.hash==='#make')NK.card.openForm();if(location.hash==='#susume')NK.susume('title');
 if(test){NK.step=(s,d=1/30,q)=>new Promise(async r=>{for(let t=0;t<s;t+=d){step(d);for(let i=0;i<5;i++)await 0}if(!q)draw();r()});NK.ready=true}else requestAnimationFrame(t=>{last=t;requestAnimationFrame(loop)});
 })();
